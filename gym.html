@@ -896,6 +896,168 @@
       renderExercise();
       showScreen('screen-exercise');
     }
+
+    // ════════════════════════════════════════════════════════
+    // EXERCISE DETAIL
+    // ════════════════════════════════════════════════════════
+
+    function renderExercise() {
+      const found = findExerciseAnywhere(appData, currentExId);
+      if (!found) return;
+      const { ex } = found;
+
+      document.getElementById('ex-title').textContent = ex.name;
+      const content = document.getElementById('ex-content');
+      content.innerHTML = '';
+
+      // ── Current weight display ─────────────────────────
+      const latest = ex.history.length ? ex.history[ex.history.length - 1] : null;
+      const weightDiv = document.createElement('div');
+      weightDiv.className = 'weight-display';
+      if (latest) {
+        weightDiv.innerHTML = `
+          <div><span class="kg-value">${latest.weight}</span><span class="kg-unit">kg</span></div>
+          <div class="last-logged">Last logged ${formatDate(latest.date)}</div>
+        `;
+      } else {
+        weightDiv.innerHTML = `
+          <div style="font-size:32px;color:var(--muted);font-weight:700;padding:20px 0">No weight logged yet</div>
+        `;
+      }
+      content.appendChild(weightDiv);
+
+      // ── Log new weight button ──────────────────────────
+      const logBtn = document.createElement('button');
+      logBtn.className = 'btn btn-primary';
+      logBtn.textContent = latest ? 'Log New Weight' : '+ Log First Weight';
+      logBtn.style.marginBottom = '20px';
+      logBtn.addEventListener('click', () => promptLogWeight(ex.id));
+      content.appendChild(logBtn);
+
+      // ── Note field ────────────────────────────────────
+      const noteDiv = document.createElement('div');
+      noteDiv.className = 'note-field';
+      noteDiv.innerHTML = `
+        <label>Notes</label>
+        <textarea id="ex-note" rows="3" placeholder="e.g. keep elbows tucked, use EZ bar…">${escHtml(ex.note || '')}</textarea>
+      `;
+      content.appendChild(noteDiv);
+
+      // Auto-save note on blur
+      noteDiv.querySelector('#ex-note').addEventListener('blur', () => {
+        const val = document.getElementById('ex-note').value;
+        ex.note = val;
+        saveData(appData);
+      });
+
+      // ── Chart placeholder (filled in Task 6) ──────────
+      const chartDiv = document.createElement('div');
+      chartDiv.className = 'chart-container';
+      chartDiv.id = 'chart-section';
+      if (ex.history.length >= 2) {
+        chartDiv.innerHTML = `<h3>Progress</h3><canvas id="chart-canvas"></canvas>`;
+        content.appendChild(chartDiv);
+        // drawChart defined in Task 6 — guard prevents ReferenceError during Task 5
+        requestAnimationFrame(() => typeof drawChart === 'function' && drawChart(ex.history));
+      } else if (ex.history.length === 1) {
+        chartDiv.innerHTML = `<h3>Progress</h3><p class="chart-empty">Log at least 2 entries to see your chart.</p>`;
+        content.appendChild(chartDiv);
+      }
+
+      // ── History list ───────────────────────────────────
+      if (ex.history.length) {
+        const histDiv = document.createElement('div');
+        histDiv.className = 'history-section';
+        histDiv.innerHTML = `<h3>Full History</h3>`;
+        const reversed = [...ex.history].reverse();
+        reversed.forEach((entry, i) => {
+          const isCurrent = i === 0;
+          const row = document.createElement('div');
+          row.className = `history-row${isCurrent ? ' is-current' : ''}`;
+          row.innerHTML = `
+            <span class="history-weight">${entry.weight}kg</span>
+            <div class="history-meta">
+              <div class="history-date">${formatDate(entry.date)}</div>
+              ${isCurrent ? '<div class="history-badge">Current</div>' : ''}
+            </div>
+          `;
+          if (!isCurrent) {
+            row.addEventListener('click', () => promptRevert(ex.id, entry));
+          }
+          histDiv.appendChild(row);
+        });
+        content.appendChild(histDiv);
+      }
+    }
+
+    // ── Log new weight ────────────────────────────────────
+    function promptLogWeight(exId) {
+      showModal({
+        title: 'Log New Weight',
+        body: `
+          <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Enter weight in kg</p>
+          <input type="number" id="modal-weight-input" placeholder="e.g. 100" min="0" step="0.5"
+            style="font-size:24px;font-weight:700;text-align:center;color:var(--accent);" />
+        `,
+        actions: [
+          { label: 'Save', cls: 'btn-primary', onClick: () => {
+            const val = parseFloat(document.getElementById('modal-weight-input').value);
+            if (isNaN(val) || val <= 0) return;
+            const found = findExerciseAnywhere(appData, exId);
+            if (!found) return;
+            found.ex.history.push({ weight: val, date: todayISO() });
+            saveData(appData);
+            renderExercise();
+          }},
+          { label: 'Cancel', cls: 'btn-secondary', onClick: () => {} },
+        ]
+      });
+      setTimeout(() => document.getElementById('modal-weight-input')?.focus(), 100);
+    }
+
+    // ── Revert to old weight ──────────────────────────────
+    function promptRevert(exId, entry) {
+      showModal({
+        title: 'Revert Weight?',
+        body: `<p style="color:var(--muted);font-size:15px;line-height:1.6">Set current weight to <strong style="color:var(--text)">${entry.weight}kg</strong> (from ${formatDate(entry.date)})?<br><br>This adds a new entry today — your full history is preserved.</p>`,
+        actions: [
+          { label: `Use ${entry.weight}kg`, cls: 'btn-primary', onClick: () => {
+            const found = findExerciseAnywhere(appData, exId);
+            if (!found) return;
+            found.ex.history.push({ weight: entry.weight, date: todayISO() });
+            saveData(appData);
+            renderExercise();
+          }},
+          { label: 'Cancel', cls: 'btn-secondary', onClick: () => {} },
+        ]
+      });
+    }
+
+    // Exercise rename
+    document.getElementById('ex-rename-btn').addEventListener('click', () => {
+      const found = findExerciseAnywhere(appData, currentExId);
+      if (!found) return;
+      showModal({
+        title: 'Rename Exercise',
+        body: `<input type="text" id="modal-input" value="${escHtml(found.ex.name)}" placeholder="Exercise name" />`,
+        actions: [
+          { label: 'Save', cls: 'btn-primary', onClick: () => {
+            const val = document.getElementById('modal-input').value.trim();
+            if (!val) return;
+            found.ex.name = val;
+            saveData(appData);
+            renderExercise();
+          }},
+          { label: 'Cancel', cls: 'btn-secondary', onClick: () => {} },
+        ]
+      });
+      setTimeout(() => document.getElementById('modal-input')?.focus(), 100);
+    });
+
+    document.getElementById('ex-back-btn').addEventListener('click', () => {
+      renderDay();
+      showScreen('screen-day');
+    });
   </script>
 </body>
 </html>
