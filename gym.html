@@ -833,6 +833,69 @@
     // ── BOOT ────────────────────────────────────────────
     renderHome();
     showScreen('screen-home');
+
+    // ════════════════════════════════════════════════════════
+    // DAY VIEW
+    // ════════════════════════════════════════════════════════
+
+    function renderDay() {
+      const day = findDay(appData, currentDayId);
+      if (!day) return;
+      document.getElementById('day-title').textContent = day.name;
+      const content = document.getElementById('day-content');
+      content.innerHTML = '';
+
+      if (!day.groups.length) {
+        content.innerHTML = '<div class="empty-state"><p>No muscle groups yet.<br>Tap ✏️ to add one.</p></div>';
+        return;
+      }
+
+      day.groups.forEach(group => {
+        // Group header
+        const headerEl = document.createElement('div');
+        headerEl.className = 'group-header';
+        headerEl.innerHTML = `<span class="group-label">${escHtml(group.name)}</span>`;
+        content.appendChild(headerEl);
+
+        // Exercises in group
+        if (!group.exercises.length) {
+          const empty = document.createElement('p');
+          empty.style.cssText = 'color:var(--muted);font-size:13px;padding:8px 0 16px;';
+          empty.textContent = 'No exercises yet — tap ✏️ to add.';
+          content.appendChild(empty);
+        }
+
+        group.exercises.forEach(ex => {
+          const row = document.createElement('div');
+          row.className = 'exercise-row';
+          const weight = currentWeight(ex);
+          const weightStr = weight !== null ? `${weight}<span>kg</span>` : `<span style="color:var(--muted);font-size:14px">No data</span>`;
+          row.innerHTML = `
+            <span class="exercise-row-name">${escHtml(ex.name)}</span>
+            <span class="exercise-row-weight">${weightStr}</span>
+          `;
+          row.addEventListener('click', () => openExercise(ex.id));
+          content.appendChild(row);
+        });
+      });
+    }
+
+    // Navigation
+    document.getElementById('day-back-btn').addEventListener('click', () => {
+      renderHome();
+      showScreen('screen-home');
+    });
+
+    document.getElementById('day-edit-btn').addEventListener('click', () => {
+      renderEdit();
+      showScreen('screen-edit');
+    });
+
+    function openExercise(exId) {
+      currentExId = exId;
+      renderExercise();
+      showScreen('screen-exercise');
+    }
   </script>
 </body>
 </html>
