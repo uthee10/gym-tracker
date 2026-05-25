@@ -1058,6 +1058,103 @@
       renderDay();
       showScreen('screen-day');
     });
+
+    // ════════════════════════════════════════════════════════
+    // PROGRESS CHART
+    // ════════════════════════════════════════════════════════
+
+    function drawChart(history) {
+      const canvas = document.getElementById('chart-canvas');
+      if (!canvas || history.length < 2) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const W = rect.width  || canvas.offsetParent?.clientWidth || 300;
+      const H = 140;
+
+      canvas.width  = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width  = W + 'px';
+      canvas.style.height = H + 'px';
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const PAD = { top: 12, right: 16, bottom: 32, left: 40 };
+      const plotW = W - PAD.left - PAD.right;
+      const plotH = H - PAD.top  - PAD.bottom;
+
+      const weights = history.map(e => e.weight);
+      const minW = Math.min(...weights);
+      const maxW = Math.max(...weights);
+      const range = maxW - minW || 1;
+
+      const dates = history.map(e => new Date(e.date).getTime());
+      const minD = Math.min(...dates);
+      const maxD = Math.max(...dates);
+      const dateRange = maxD - minD || 1;
+
+      function xOf(d) { return PAD.left + ((new Date(d).getTime() - minD) / dateRange) * plotW; }
+      function yOf(w) { return PAD.top  + (1 - (w - minW) / range) * plotH; }
+
+      // ── Grid lines ───────────────────────────────────
+      ctx.strokeStyle = '#2A2A2A';
+      ctx.lineWidth = 1;
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const y = PAD.top + (i / steps) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(PAD.left, y);
+        ctx.lineTo(W - PAD.right, y);
+        ctx.stroke();
+        // Y label
+        const wLabel = (maxW - (i / steps) * range).toFixed(1).replace('.0', '');
+        ctx.fillStyle = '#666';
+        ctx.font = `${10 * dpr / dpr}px -apple-system`;
+        ctx.textAlign = 'right';
+        ctx.fillText(wLabel, PAD.left - 6, y + 4);
+      }
+
+      // ── Line ─────────────────────────────────────────
+      ctx.beginPath();
+      ctx.strokeStyle = '#C8FF00';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      history.forEach((entry, i) => {
+        const x = xOf(entry.date);
+        const y = yOf(entry.weight);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      // ── Dots ─────────────────────────────────────────
+      history.forEach((entry, i) => {
+        const x = xOf(entry.date);
+        const y = yOf(entry.weight);
+        const isCurrent = i === history.length - 1;
+        ctx.beginPath();
+        ctx.arc(x, y, isCurrent ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = isCurrent ? '#C8FF00' : '#8FB300';
+        ctx.fill();
+        if (isCurrent) {
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+      });
+
+      // ── Date labels (first + last) ────────────────────
+      ctx.fillStyle = '#666';
+      ctx.font = `10px -apple-system`;
+      ctx.textAlign = 'left';
+      const firstDate = formatDate(history[0].date).replace(/\d{4}/, '').trim();
+      const lastDate  = formatDate(history[history.length - 1].date).replace(/\d{4}/, '').trim();
+      ctx.fillText(firstDate, PAD.left, H - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(lastDate, W - PAD.right, H - 8);
+    }
   </script>
 </body>
 </html>
