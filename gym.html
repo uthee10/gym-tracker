@@ -831,6 +831,62 @@
     }
 
     // ── BOOT ────────────────────────────────────────────
+
+    // ════════════════════════════════════════════════════════
+    // PWA — APPLE TOUCH ICON (generated via canvas)
+    // ════════════════════════════════════════════════════════
+
+    (function generateIcon() {
+      const c = document.createElement('canvas');
+      c.width = 180; c.height = 180;
+      const ctx = c.getContext('2d');
+      // Background
+      ctx.fillStyle = '#0F0F0F';
+      ctx.fillRect(0, 0, 180, 180);
+      // Accent circle
+      ctx.beginPath();
+      ctx.arc(90, 90, 70, 0, Math.PI * 2);
+      ctx.fillStyle = '#C8FF00';
+      ctx.fill();
+      // Dumbbell emoji via text
+      ctx.font = '72px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🏋️', 90, 90);
+      document.getElementById('apple-touch-icon').href = c.toDataURL('image/png');
+    })();
+
+    // ════════════════════════════════════════════════════════
+    // PWA — INSTALL HINT BANNER (shown once on iOS)
+    // ════════════════════════════════════════════════════════
+
+    (function showInstallHint() {
+      const isStandalone = window.navigator.standalone === true;
+      const dismissed = localStorage.getItem('gymInstallDismissed');
+      const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      if (isStandalone || dismissed || !isIOS) return;
+
+      const banner = document.createElement('div');
+      banner.style.cssText = `
+        position: fixed; bottom: 0; left: 0; right: 0;
+        background: #1A1A1A; border-top: 1px solid #2A2A2A;
+        padding: 16px 20px calc(16px + env(safe-area-inset-bottom));
+        z-index: 200; display: flex; align-items: center; gap: 12px;
+      `;
+      banner.innerHTML = `
+        <div style="flex:1">
+          <p style="font-weight:700;font-size:14px;color:#fff">Add to Home Screen</p>
+          <p style="font-size:12px;color:#888;margin-top:2px">Tap <strong style="color:#C8FF00">Share ↑</strong> then <strong style="color:#C8FF00">Add to Home Screen</strong></p>
+        </div>
+        <button id="install-dismiss" style="background:none;border:none;color:#888;font-size:22px;cursor:pointer;padding:8px;">✕</button>
+      `;
+      document.body.appendChild(banner);
+      document.getElementById('install-dismiss').addEventListener('click', () => {
+        localStorage.setItem('gymInstallDismissed', '1');
+        banner.remove();
+      });
+    })();
+
     renderHome();
     showScreen('screen-home');
 
