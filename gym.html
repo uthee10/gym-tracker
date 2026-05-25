@@ -561,8 +561,155 @@
   </div>
 
   <script>
-    // ── PLACEHOLDER: JS will be added in subsequent tasks ──
-    console.log('Gym Tracker shell loaded');
+    // ════════════════════════════════════════════════════════
+    // DATA LAYER
+    // ════════════════════════════════════════════════════════
+
+    const STORAGE_KEY = 'gymTrackerData';
+
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+    }
+
+    function formatDate(iso) {
+      const [y, m, d] = iso.split('-');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun',
+                      'Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${parseInt(d)} ${months[parseInt(m) - 1]} ${y}`;
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function saveData(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function initDefaultData() {
+      const data = {
+        days: [
+          {
+            id: uid(), name: 'Back, Bi & Abs',
+            groups: [
+              { id: uid(), name: 'Back', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+                { id: uid(), name: 'Exercise 4', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Biceps', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Abs', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+            ]
+          },
+          {
+            id: uid(), name: 'Chest, Tri & Shoulders',
+            groups: [
+              { id: uid(), name: 'Chest', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+                { id: uid(), name: 'Exercise 4', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Triceps', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Shoulders', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+            ]
+          },
+          {
+            id: uid(), name: 'Bi, Tri & Abs',
+            groups: [
+              { id: uid(), name: 'Biceps', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Triceps', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Abs', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+              ]},
+            ]
+          },
+          {
+            id: uid(), name: 'Chest & Back',
+            groups: [
+              { id: uid(), name: 'Chest', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+                { id: uid(), name: 'Exercise 4', note: '', history: [] },
+              ]},
+              { id: uid(), name: 'Back', exercises: [
+                { id: uid(), name: 'Exercise 1', note: '', history: [] },
+                { id: uid(), name: 'Exercise 2', note: '', history: [] },
+                { id: uid(), name: 'Exercise 3', note: '', history: [] },
+                { id: uid(), name: 'Exercise 4', note: '', history: [] },
+              ]},
+            ]
+          },
+        ]
+      };
+      saveData(data);
+      return data;
+    }
+
+    // Helper lookups
+    function findDay(data, dayId) {
+      return data.days.find(d => d.id === dayId);
+    }
+    function findGroup(day, groupId) {
+      return day.groups.find(g => g.id === groupId);
+    }
+    function findExercise(group, exId) {
+      return group.exercises.find(e => e.id === exId);
+    }
+    function findExerciseAnywhere(data, exId) {
+      for (const day of data.days) {
+        for (const group of day.groups) {
+          const ex = group.exercises.find(e => e.id === exId);
+          if (ex) return { day, group, ex };
+        }
+      }
+      return null;
+    }
+    function currentWeight(ex) {
+      if (!ex.history.length) return null;
+      return ex.history[ex.history.length - 1].weight;
+    }
+
+    // ── INITIALISE ──────────────────────────────────────
+    let appData = loadData() || initDefaultData();
+
+    console.log('Data layer ready. Days:', appData.days.map(d => d.name));
   </script>
 </body>
 </html>
