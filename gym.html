@@ -1383,6 +1383,61 @@
       renderDay();
       showScreen('screen-day');
     });
+
+    // ════════════════════════════════════════════════════════
+    // EXPORT / IMPORT
+    // ════════════════════════════════════════════════════════
+
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const json = JSON.stringify(appData, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      a.href     = url;
+      a.download = `gymtracker-backup-${todayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('import-btn').addEventListener('click', () => {
+      document.getElementById('import-file-input').click();
+    });
+
+    document.getElementById('import-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.days || !Array.isArray(parsed.days)) throw new Error('Invalid format');
+          showModal({
+            title: 'Restore Backup?',
+            body: `<p style="color:var(--muted);font-size:15px;line-height:1.6">This will replace ALL current data with the backup file.<br><br>This cannot be undone.</p>`,
+            actions: [
+              { label: 'Restore', cls: 'btn-primary', onClick: () => {
+                appData = parsed;
+                saveData(appData);
+                renderHome();
+                showScreen('screen-home');
+              }},
+              { label: 'Cancel', cls: 'btn-secondary', onClick: () => {} },
+            ]
+          });
+        } catch (err) {
+          showModal({
+            title: 'Invalid File',
+            body: `<p style="color:var(--muted);font-size:15px">This file doesn't look like a Gym Tracker backup. Please choose a valid .json file.</p>`,
+            actions: [{ label: 'OK', cls: 'btn-secondary', onClick: () => {} }]
+          });
+        }
+        // Reset input so same file can be re-selected
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
   </script>
 </body>
 </html>
