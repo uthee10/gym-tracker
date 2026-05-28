@@ -6,7 +6,7 @@
 
 ## Overview
 
-A personal finance PWA for UK users that connects to real bank and credit card accounts via TrueLayer (Open Banking), provides real-time transaction updates, full spending history, analytics, budgets, goals, and a custom data section. Designed to run on two phones with no bank apps required.
+A personal finance PWA for UK users that connects to real bank and credit card accounts via TrueLayer (Open Banking) and investment accounts via Trading212's API, provides real-time transaction updates, full spending history, investment portfolio tracking, analytics, budgets, goals, and a custom data section. Designed to run on two phones with no bank apps required.
 
 ---
 
@@ -17,6 +17,7 @@ A personal finance PWA for UK users that connects to real bank and credit card a
 | Layer | Tool | Cost |
 |---|---|---|
 | Banking API | TrueLayer UK (Open Banking, Starter plan) | Free |
+| Investment API | Trading212 Data API (personal API key) | Free |
 | Backend / Database | Supabase (Postgres + Edge Functions + Realtime) | Free tier |
 | Authentication | Supabase Auth (magic link + biometric) | Free |
 | Frontend | PWA (React + Vite) | Free |
@@ -66,12 +67,13 @@ Bottom navigation bar with 5 tabs: Dashboard · Accounts · Analytics · My Data
 ---
 
 ### Screen 2 — Accounts
-- List of all connected bank and credit card accounts
+- List of all connected bank, credit card, and investment accounts
 - Live balance per account
 - Credit cards: balance owed + credit limit + utilisation percentage
-- Tap any account → full transaction history for that account
-  - Filterable by: category, vendor/merchant, date range, amount range
-- "Connect new account" button → triggers TrueLayer OAuth
+- Investment accounts (Trading212): total portfolio value, cash balance, overall P&L (£ and %)
+- Tap any bank/card account → full transaction history, filterable by category, vendor, date range, amount
+- Tap investment account → portfolio breakdown (holdings list with ticker, quantity, current value, P&L per position)
+- "Connect new account" button → TrueLayer OAuth for banks/cards, API key entry for Trading212
 
 ---
 
@@ -237,6 +239,32 @@ Three tabs:
 | ip_address | text | Hashed, not stored raw |
 | created_at | timestamptz | |
 
+#### `positions`
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | FK → auth.users, RLS |
+| ticker | text | e.g. "AAPL", "VUSA" |
+| full_name | text | e.g. "Apple Inc." |
+| quantity | numeric | Number of shares held |
+| average_price | numeric | Average buy price (GBP) |
+| current_price | numeric | Latest price from Trading212 |
+| current_value | numeric | quantity × current_price |
+| pnl | numeric | Unrealised P&L in GBP |
+| pnl_percentage | numeric | P&L as % |
+| last_updated | timestamptz | When Trading212 was last polled |
+
+#### `trading212_config`
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | FK → auth.users, RLS |
+| api_key | text | AES-256 encrypted |
+| environment | text | `live` or `demo` |
+| cash_balance | numeric | Free cash in the account |
+| portfolio_value | numeric | Total portfolio value |
+| last_synced_at | timestamptz | Last successful poll |
+
 #### `truelayer_tokens`
 | Column | Type | Notes |
 |---|---|---|
@@ -306,10 +334,24 @@ Three tabs:
 
 ---
 
-## 6. Out of Scope (Phase 2)
+## 6. Trading212 Integration Notes
+
+- Trading212 API uses a **personal API key** (not OAuth) — generated from Settings → API inside the Trading212 app or website
+- Base URL: `https://live.trading212.com/api/v0/` (use `demo.trading212.com` for demo accounts)
+- Key endpoints used:
+  - `GET /equity/account/cash` — free cash balance
+  - `GET /equity/portfolio` — current holdings with quantities and values
+  - `GET /equity/history/orders` — historical buy/sell orders
+- Trading212 has **no webhook support** — data is refreshed via a Supabase scheduled Edge Function running every 15 minutes (pg_cron)
+- The API key is stored AES-256 encrypted in `trading212_config`, same pattern as TrueLayer tokens
+- Investment data is **read-only** — the app never places trades
+
+---
+
+## 7. Out of Scope (Phase 2)
 
 - Push notifications for large/suspicious transactions
 - Multi-currency support
 - Tax reporting / HMRC export
 - Joint accounts / shared access
-- Investment portfolio live pricing (manual tracking only in Phase 1)
+- Live streaming stock prices (positions update every 15 min via polling)
