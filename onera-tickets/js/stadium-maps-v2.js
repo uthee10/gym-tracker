@@ -229,14 +229,9 @@ function mapsBlockClick(clubKey, standId, blockId) {
       labels:['ELN1','ELN2','ELS1','ELS2','ELS3','ELS4'] },
 
     { id:'esu', name:'East Stand Upper', tier:'club', isAway:false,
-      label:'EAST UPPER', labelX:672, labelY:280,
+      label:'EAST UPPER', labelX:680, labelY:280,
       p1:[704,140], p2:[654,140], p3:[654,420], p4:[704,420],
       labels:['EU1','EU3','EU5','EU7'] },
-
-    { id:'ess', name:'East Stand Suites', tier:'suite', isAway:false,
-      label:'EAST SUITE', labelX:717, labelY:280,
-      p1:[730,140], p2:[704,140], p3:[704,420], p4:[730,420],
-      labels:['EU2','EU4','EU6'] },
   ];
 
   STADIUM_DEFS_V2['che'] = {
