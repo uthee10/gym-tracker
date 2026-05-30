@@ -15,20 +15,27 @@ Future: both bots expose a read API that the finance dashboard can consume for p
 ```
 investing-bot/
 ├── long_term/
-│   └── bot.py              # DCA into ETFs via Trading212 Pie API
+│   └── bot.py                  # DCA into ETFs via Trading212 Pie API
 ├── short_term/
-│   ├── bot.py              # Orchestrator — runs regime check, fires strategies
-│   ├── momentum.py         # Momentum stock strategy
-│   ├── options.py          # Options strategy (cash-secured puts, bull call spreads)
-│   └── crypto.py           # BTC/ETH strategy via Binance (ccxt)
+│   ├── bot.py                  # Orchestrator — runs regime check, fires strategies
+│   ├── momentum.py             # Strategy 1: Momentum stocks
+│   ├── options.py              # Strategy 2: Cash-secured puts / bull call spreads
+│   ├── crypto.py               # Strategy 3: BTC/ETH trend + mean reversion
+│   ├── mean_reversion.py       # Strategy 4: RSI oversold bounce
+│   ├── pairs_trading.py        # Strategy 5: Correlated stock pairs
+│   ├── dividend_capture.py     # Strategy 6: Ex-dividend date buying
+│   ├── trend_following.py      # Strategy 7: Turtle 20/55-day breakout
+│   ├── volatility_harvest.py   # Strategy 8: Sell options premium on VIX spikes
+│   └── sector_rotation.py      # Strategy 9: Economic cycle ETF rotation
 ├── shared/
-│   ├── regime.py           # Market regime detection (SPY MA, VIX)
-│   ├── logger.py           # Structured logging to file + console
-│   ├── alerts.py           # Gmail SMTP email alerts
-│   └── journal.py          # Trade decision journal (CSV per day)
-├── config.yml              # All user-facing settings
+│   ├── regime.py               # Market regime detection (SPY MA, VIX)
+│   ├── logger.py               # Structured logging to file + console
+│   ├── alerts.py               # Gmail SMTP email alerts
+│   ├── journal.py              # Trade decision journal (CSV per day)
+│   └── strategy_registry.py   # Strategy metadata — name, style, risk, notes
+├── config.yml                  # All user-facing settings
 ├── requirements.txt
-└── .env                    # API keys (never committed)
+└── .env                        # API keys (never committed)
 ```
 
 ### Key Libraries
@@ -36,7 +43,7 @@ investing-bot/
 - `ccxt` — Binance API (crypto)
 - `yfinance` — Market data for screening and regime detection
 - `pandas`, `pandas-ta` — Data manipulation and technical indicators
-- `schedule` — In-process scheduling for crypto 4H loop
+- `tabulate` — Pretty-print strategy table in terminal
 - `smtplib` — Gmail SMTP alerts
 - Windows Task Scheduler — Triggers long-term bot (Monday 10:00 AM) and short-term bot (daily 8:05 AM / 8:30 AM)
 
@@ -97,12 +104,66 @@ long_term:
 
 ---
 
+## Strategy Registry & CLI
+
+`shared/strategy_registry.py` holds the metadata for every strategy. Running `python -m short_term.bot --list` prints the full table to the terminal:
+
+```
+$ python -m short_term.bot --list
+
+Available Strategies
+──────────────────────────────────────────────────────────────────────────────────────────────
+ #  Strategy              Style             Risk        Status     Notes
+────┼──────────────────────┼──────────────────┼────────────┼───────────┼───────────────────────
+ 1  Momentum              Short-term        Medium      enabled    3-TF breakout, 2:1 R/R
+ 2  Options               Income/Spec       Medium      enabled    CSPs + bull spreads, 50% close
+ 3  Crypto                Short-term        High        enabled    BTC/ETH only, 4H entry
+ 4  Mean Reversion        Short-term        Medium      disabled   RSI <30 oversold bounce
+ 5  Pairs Trading         Market-neutral    Low-Med     disabled   Correlated pairs, hedge
+ 6  Dividend Capture      Short-term income Low         disabled   Buy pre-ex-div, sell after
+ 7  Trend Following       Medium-term       Medium      disabled   Turtle 20/55-day breakout
+ 8  Volatility Harvest    Options income    Medium      disabled   Sell premium when VIX spikes
+ 9  Sector Rotation       Long-term         Low         disabled   ETF cycle rotation (quarterly)
+──────────────────────────────────────────────────────────────────────────────────────────────
+Toggle strategies in config.yml → short_term.strategies
+Modes: enabled = live/paper trade | backtest = historical simulation only
+```
+
+Additionally:
+- `python -m short_term.bot --list 4` prints the full detail for strategy #4
+- `python -m short_term.bot --backtest 4 --from 2022-01-01` runs strategy 4 in backtest mode
+
+---
+
+## Backtest Mode
+
+Each strategy module implements a `backtest(from_date, to_date)` function that runs its signal logic against historical `yfinance` data and returns a simulated P&L report. No broker connections are made.
+
+**Backtest output (printed + saved to `backtest/YYYY-MM-DD-<strategy>.txt`):**
+```
+Strategy:      Mean Reversion
+Period:        2022-01-01 → 2024-12-31
+Total trades:  47
+Win rate:      62%
+Avg win:       +4.1%
+Avg loss:      -2.0%
+Max drawdown:  -11.3%
+Net return:    +38.6%
+Sharpe ratio:  1.42
+```
+
+**How to use:** Run a backtest on any strategy before enabling it live. If the backtest shows consistent positive expectancy (win rate × avg win > avg loss), enable it in paper mode next, then live.
+
+Config flag per strategy: `mode: backtest | paper | live`
+
+---
+
 ## Short-Term High-ROI Bot
 
 ### Orchestrator (`bot.py`)
 1. Run regime check — determine regime and position size multiplier
 2. If Bear or Crash: log, send alert, exit
-3. Fire each active strategy module in sequence
+3. For each enabled strategy (mode = `paper` or `live`): fire the strategy module
 4. Write daily journal entry
 5. Send end-of-day summary email
 
@@ -185,6 +246,139 @@ long_term:
 
 ---
 
+### Strategy 4: Mean Reversion
+
+**Style:** Short-term | **Risk:** Medium | **Default mode:** backtest
+
+Buys stocks that have been oversold and are expected to snap back to their average price. Profits from the market's tendency to overcorrect.
+
+**Signal:**
+- RSI(14) drops below 30 on the daily chart (oversold)
+- Price touches or pierces the lower Bollinger Band (2 std dev)
+- Volume is declining on the selloff (no panic selling — just a pullback)
+- Stock is above its 200-day MA (only trade pullbacks in uptrends)
+
+**Entry:** Next day open after all conditions met.
+**Stop:** 1 ATR below entry.
+**Target:** Return to the 20-day moving average (mean).
+**Time stop:** Close after 5 trading days if target not reached.
+
+**Position sizing:** 2% of portfolio, adjusted by regime multiplier.
+
+---
+
+### Strategy 5: Pairs Trading
+
+**Style:** Market-neutral | **Risk:** Low-Medium | **Default mode:** backtest
+
+Trades two historically correlated stocks against each other — goes long the underperformer and short the outperformer. Profits from the spread converging, regardless of overall market direction. Regime-independent: runs in Bull, Neutral, and Bear (not Crash).
+
+**Pairs tracked:**
+- BP vs Shell (RDSB) — UK oil majors
+- HSBC vs Barclays — UK banks
+- Tesco vs Sainsbury's — UK supermarkets
+- Apple vs Microsoft — US mega-cap tech
+
+**Signal:**
+- Calculate the z-score of the price ratio between the two stocks over a 60-day rolling window
+- Z-score > 2.0: spread is unusually wide → short the outperformer, long the underperformer
+- Z-score < 0.5: spread converging → close the position
+
+**Stop:** Z-score exceeds 3.5 (spread widening further, assumption broken — exit).
+**Max hold:** 20 trading days.
+
+**Position sizing:** 1% per leg (2% total exposure).
+
+---
+
+### Strategy 6: Dividend Capture
+
+**Style:** Short-term income | **Risk:** Low | **Default mode:** backtest
+
+Buys a dividend-paying stock just before its ex-dividend date, collects the dividend, and sells shortly after. Generates regular income with low directional risk.
+
+**Signal:**
+- Scan for FTSE 350 stocks with ex-dividend date within 5 trading days
+- Dividend yield for the payment ≥ 0.5% (worth the trade)
+- Stock is above its 50-day MA (avoid catching falling knives)
+- Average daily volume > 500,000 shares (liquid enough to exit cleanly)
+
+**Entry:** 3 trading days before ex-dividend date.
+**Exit:** 2 trading days after ex-dividend date (dividend is locked in at ex-date).
+**Stop:** 1.5x the dividend amount below entry (never risk more than you stand to earn).
+
+**Position sizing:** 3% of portfolio per trade (lower risk allows slightly larger size).
+
+---
+
+### Strategy 7: Trend Following (Turtle System)
+
+**Style:** Medium-term | **Risk:** Medium | **Default mode:** backtest
+
+The classic Turtle Trading system from the 1980s — one of the most proven systematic strategies in history. Buys on 20-day price breakouts, holds through the trend, exits on 10-day breakdowns. Simple, mechanical, no discretion.
+
+**Entry signal (Unit 1):** Price breaks above the 20-day high on above-average volume.
+**Entry signal (Unit 2):** Add a second unit if price moves 0.5 ATR in our favour after Unit 1 (pyramiding).
+**Stop:** 2 ATR below entry for each unit.
+**Exit:** Price breaks below the 10-day low.
+
+**Filters:**
+- Only trade stocks/ETFs with ADR (average daily range) > 1% — needs volatility to work
+- Skip if there has been a 20-day breakout signal in the last 30 days that would have been profitable (avoids whipsaws in choppy markets)
+
+**Position sizing:** 1% risk per ATR unit, max 2 units per instrument (2% total).
+**Universe:** FTSE 100 stocks + S&P 500 stocks + major commodity ETFs.
+
+---
+
+### Strategy 8: Volatility Harvesting
+
+**Style:** Options income | **Risk:** Medium | **Default mode:** backtest
+
+Systematically sells options premium when implied volatility is elevated. High IV means options are expensive — selling them when they're expensive is statistically profitable over time. Volatility tends to mean-revert, so elevated IV typically falls back, which benefits the option seller.
+
+**Signal:**
+- VIX > 22 (elevated volatility environment — premium is rich)
+- IV Rank of the target stock > 40 (stock-specific IV is also elevated)
+- Stock is in a defined trend (not in freefall)
+
+**Instruments:** Short strangles (sell OTM put + OTM call simultaneously) on liquid ETFs only (SPY, QQQ, IWM). ETFs cannot go to zero and have the tightest bid/ask spreads.
+
+**Entry:** Sell the 16-delta put and 16-delta call, 30–45 DTE.
+**Exit:**
+- Close at 50% of max profit
+- Close at 200% of credit received (loss stop)
+- Close at 21 DTE regardless of P&L (avoid gamma risk in final weeks)
+
+**Adjustment rule:** If one leg is tested (price moves within 1 strike of short strike), roll that leg out 30 days at the same strike for a credit. Only adjust once — if tested again, close the position.
+
+**Regime dependency:** Only active when VIX is 22–35. Above 35, premium is rich but risk of catastrophic gap moves is too high.
+
+---
+
+### Strategy 9: Sector Rotation
+
+**Style:** Long-term allocation | **Risk:** Low | **Default mode:** backtest
+
+Rotates ETF holdings between market sectors based on where we are in the economic cycle. Different sectors outperform at different stages — rotating into the right sector at the right time beats holding a static allocation.
+
+**Economic cycle model:**
+
+| Cycle Stage | Leading Indicators | Overweight | Underweight |
+|---|---|---|---|
+| Early expansion | Rising PMI, low rates | Financials (XLF), Industrials (XLI) | Utilities, Bonds |
+| Mid expansion | Peak PMI, rising earnings | Technology (XLK), Consumer Disc (XLY) | Staples |
+| Late expansion | Falling PMI, rising inflation | Energy (XLE), Materials (XLB) | Tech |
+| Recession | Falling PMI, rising unemployment | Utilities (XLU), Staples (XLP), Bonds | Cyclicals |
+
+**Signal:** Monthly check. Reads PMI data (via FRED API) + yield curve spread (10Y - 2Y) to classify current cycle stage. If classification changes from prior month, rebalance ETF allocation accordingly.
+
+**Execution:** Rebalances the Trading212 Pie allocation — adjusts weights between sector ETFs.
+**Schedule:** Runs on the first Monday of each month after the long-term DCA contribution.
+**Position:** Replaces or supplements the static VWRL/VUSA/VAGP allocation as an optional advanced mode.
+
+---
+
 ## Risk Management (System-Wide)
 
 - **Per-trade max:** 2% of portfolio (enforced in code before every order)
@@ -228,14 +422,31 @@ long_term:
     VAGP: 0.10
 
 short_term:
-  paper_mode: true          # master toggle — flip to false for live trading
-  portfolio_value: 1000     # GBP fallback — bot auto-fetches live value from IBKR on startup; this value used only if IBKR is unreachable
-  max_risk_per_trade: 0.02  # 2%
-  daily_loss_limit: 0.05    # 5%
+  portfolio_value: 1000       # GBP fallback — bot auto-fetches live value from IBKR on startup; this value used only if IBKR is unreachable
+  max_risk_per_trade: 0.02    # 2%
+  daily_loss_limit: 0.05      # 5%
+
+  # Strategy modes: "live" | "paper" | "backtest" | "disabled"
+  # Run "python -m short_term.bot --list" to see full details on each strategy
   strategies:
-    momentum: true
-    options: true
-    crypto: true
+    momentum:
+      mode: paper             # Style: Short-term | Risk: Medium | 3-TF breakout, 2:1 R/R
+    options:
+      mode: paper             # Style: Income/Spec | Risk: Medium | CSPs + bull spreads, close at 50%
+    crypto:
+      mode: paper             # Style: Short-term | Risk: High | BTC/ETH only, 4H pullback entry
+    mean_reversion:
+      mode: backtest          # Style: Short-term | Risk: Medium | RSI<30 oversold bounce to MA
+    pairs_trading:
+      mode: backtest          # Style: Market-neutral | Risk: Low-Med | Correlated pairs z-score
+    dividend_capture:
+      mode: backtest          # Style: Short-term income | Risk: Low | Buy pre-ex-div, sell after
+    trend_following:
+      mode: backtest          # Style: Medium-term | Risk: Medium | Turtle 20/55-day breakout system
+    volatility_harvest:
+      mode: backtest          # Style: Options income | Risk: Medium | Sell strangles on VIX spikes
+    sector_rotation:
+      mode: backtest          # Style: Long-term | Risk: Low | ETF rotation by economic cycle (quarterly)
 
 alerts:
   email: "uthmaanibnabdulmaalik@gmail.com"
