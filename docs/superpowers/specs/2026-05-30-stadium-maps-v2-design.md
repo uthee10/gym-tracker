@@ -59,6 +59,31 @@ STADIUM_DEFS_V2['che'] = {
 };
 ```
 
+### Dual Pricing Model
+
+Each stand has **two price points** per fixture:
+
+| Price type | What the user gets | Expected price |
+|---|---|---|
+| **Block price** | A specific numbered block — they know exactly which block they're in | Higher |
+| **Stand price** | Any block within that stand — Onera allocates the best available | Lower |
+
+Prices are defined **per fixture, per tier** in `data.js`. The stand's `tier` field determines which price band applies. The new pricing structure in each fixture object:
+
+```js
+// data.js — updated fixture price structure
+prices: {
+  standard: { block: 150, stand: 120 },
+  club:     { block: 350, stand: 280 },
+  suite:    { block: 800, stand: 650 },
+}
+```
+
+- `block` price is always greater than `stand` price for the same tier
+- Away sections always use the stand price only (no specific block guarantee)
+- Suite tier stands (executive boxes) only offer the block price — the box itself is the unit, there is no "any box in this stand" option for suites
+```
+
 **Tier colour coding** (retained from v1 palette):
 - Standard: `#2d6b4a` / hover `#3d8b60`
 - Club: `#b84018` / hover `#e8612e`
@@ -212,14 +237,25 @@ Each stand is rendered as a polygon with the correct visual depth. Individual bl
 
 ### Step 1 — Map interaction
 - **Hover block**: block highlights + tooltip shows block number and stand name
-- **Click block**: selection popover appears with:
-  - Block number (e.g. "Block L10")
-  - Stand name (e.g. "Matthew Harding Lower")
-  - Tier badge (Standard / Club / Suite / Away)
-  - Price per head: the block's tier (standard/club/suite) maps to the matching package price already defined for that fixture in `data.js` (e.g. standard block → `prices.standard`, club block → `prices.club`). No separate per-block pricing — tier determines price.
-  - CTA 1: **"Select Block L10"**
-  - CTA 2: **"Select all of Matthew Harding Lower"** — adds the entire stand as a single line item in the cart (not individual blocks)
-- Away blocks show a note: "Away section — contact us to confirm availability"
+- **Click block**: selection popover appears with two distinct options side by side:
+
+  **Option A — Specific block**
+  - Label: "Block L10, Matthew Harding Lower"
+  - Tier badge (Standard / Club / Suite)
+  - Price: `prices.standard.block` per head
+  - CTA: **"Select Block L10"**
+  - Description: "You're allocated specifically to Block L10"
+
+  **Option B — Stand allocation**
+  - Label: "Matthew Harding Lower — any block"
+  - Same tier badge
+  - Price: `prices.standard.stand` per head (lower)
+  - CTA: **"Select Matthew Harding Lower"** — adds the entire stand as a single line item in the cart (not individual blocks)
+  - Description: "Onera allocates the best available block in this stand"
+
+  **Exception — Suite tier**: Only Option A shown (the box is the unit; there is no stand-allocation option for executive boxes).
+
+  **Exception — Away blocks**: Only Option B shown at stand price. Popover note: "Away allocation — Onera confirms availability after enquiry."
 
 ### Step 2 — Selection panel
 Persistent panel on the right (desktop) / bottom drawer (mobile). Shows:
