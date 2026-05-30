@@ -174,3 +174,68 @@ function mapsLeave(el) { /* CSS handles hover */ }
 function mapsBlockClick(clubKey, standId, blockId) {
   if (typeof MapsUI !== 'undefined') MapsUI.blockClick(clubKey, standId, blockId);
 }
+
+/* ─── STAMFORD BRIDGE — Chelsea FC ──────────────────── */
+(function() {
+  var defs = [
+    { id:'mhl', name:'Matthew Harding Lower', tier:'standard', isAway:false,
+      label:'MH LOWER', labelX:400, labelY:112,
+      p1:[196,86],  p2:[220,140], p3:[580,140], p4:[604,86],
+      labels:['L08','L09','L10','L11','L12','L13','L14','L15','L16'] },
+
+    { id:'mhu', name:'Matthew Harding Upper', tier:'club', isAway:false,
+      label:'MH UPPER', labelX:400, labelY:56,
+      p1:[190,26],  p2:[196,86],  p3:[604,86],  p4:[610,26],
+      labels:['U08','U09','U10','U11','U12','U13','U14','U15','U16','U17'] },
+
+    { id:'shel', name:'Shed End Lower', tier:'standard', isAway:false,
+      label:'SHED LOWER', labelX:488, labelY:448,
+      p1:[355,476], p2:[355,420], p3:[580,420], p4:[580,476],
+      labels:['SL4','SL5','SL6','SL7','SL8'] },
+
+    { id:'shel_away', name:'Shed End Lower', tier:'standard', isAway:true,
+      label:'', labelX:0, labelY:0,
+      p1:[220,476], p2:[220,420], p3:[355,420], p4:[355,476],
+      labels:['SL1','SL2','SL3'] },
+
+    { id:'sheu', name:'Shed End Upper', tier:'club', isAway:false,
+      label:'SHED UPPER', labelX:488, labelY:500,
+      p1:[355,524], p2:[355,476], p3:[580,476], p4:[580,524],
+      labels:['SU4','SU5','SU6','SU7','SU8'] },
+
+    { id:'sheu_away', name:'Shed End Upper', tier:'club', isAway:true,
+      label:'', labelX:0, labelY:0,
+      p1:[220,524], p2:[220,476], p3:[355,476], p4:[355,524],
+      labels:['SU1','SU2','SU3'] },
+
+    { id:'wsl', name:'West Stand Lower', tier:'standard', isAway:false,
+      label:'WEST LOWER', labelX:174, labelY:280,
+      p1:[126,140], p2:[220,140], p3:[220,420], p4:[126,420],
+      labels:['WL1','WL2','WL3','WL4','WL5','WL6','WL7','WL8'] },
+
+    { id:'wsc', name:'West Stand Club', tier:'suite', isAway:false,
+      label:'WEST CLUB', labelX:100, labelY:280,
+      p1:[74,140],  p2:[126,140], p3:[126,420], p4:[74,420],
+      labels:['Bonetti','Canalettos','Canoville','Harris','Osgood','Hollins'] },
+
+    { id:'wsu', name:'West Stand Upper', tier:'club', isAway:false,
+      label:'WEST UPPER', labelX:50, labelY:280,
+      p1:[24,140],  p2:[74,140],  p3:[74,420],  p4:[24,420],
+      labels:['WU1','WU2','WU3','WU4','WU5','WU6','WU7','WU8'] },
+
+    { id:'esl', name:'East Stand Lower', tier:'standard', isAway:false,
+      label:'EAST LOWER', labelX:617, labelY:280,
+      p1:[654,140], p2:[580,140], p3:[580,420], p4:[654,420],
+      labels:['ELN1','ELN2','ELS1','ELS2','ELS3','ELS4'] },
+
+    { id:'esu', name:'East Stand Upper', tier:'club', isAway:false,
+      label:'EAST UPPER', labelX:680, labelY:280,
+      p1:[704,140], p2:[654,140], p3:[654,420], p4:[704,420],
+      labels:['EU1','EU3','EU5','EU7'] },
+  ];
+
+  STADIUM_DEFS_V2['che'] = {
+    name: 'Stamford Bridge',
+    stands: defs.map(buildStand)
+  };
+})();
