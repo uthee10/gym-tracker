@@ -20,7 +20,7 @@ var MAPS2_COLORS = {
 
 /* ── Club → stadium key map ──────────────────────────── */
 var HOME_TO_STADIUM = {
-  'CHE':'che','ARS':'ars','MAN':'mnu','LIV':'lfc',
+  'CHE':'che','ARS':'ars','MNU':'mnu','LIV':'lfc',
   'MCI':'mci','TOT':'tot','AVL':'avl','NEW':'new',
   'NFO':'nfo','FUL':'ful','BRE':'bre','BHA':'bha',
   'CRY':'cry','BOU':'bou','IPS':'ips','LEE':'lee',
@@ -121,10 +121,7 @@ function buildStadiumSVG_v2(clubKey) {
     '<svg id="stadv2-'+clubKey+'" viewBox="0 0 800 560"',
     ' style="width:100%;display:block;" xmlns="http://www.w3.org/2000/svg"',
     ' role="img" aria-label="'+def.name+' seating map">',
-    '<defs><style>',
-    '.mb2{transition:opacity .12s,filter .12s;cursor:pointer;}',
-    '.mb2:hover{filter:brightness(1.35);}',
-    '</style></defs>',
+    '<defs></defs>',
     '<rect width="800" height="560" fill="'+c.bg+'"/>',
     '<rect x="10" y="10" width="780" height="540" rx="10" fill="'+c.bowl+'"/>',
   ];
@@ -153,7 +150,7 @@ function buildStadiumSVG_v2(clubKey) {
       );
     });
 
-    if (stand.label && stand.labelX) {
+    if (stand.label) {
       parts.push(
         '<text x="'+stand.labelX+'" y="'+stand.labelY+'"'+
         ' text-anchor="middle" dominant-baseline="middle"'+
@@ -169,14 +166,9 @@ function buildStadiumSVG_v2(clubKey) {
   return parts.join('');
 }
 
-/* ── Hover handlers ─────────────────────────────────── */
-function mapsHover(el, hov) {
-  el._origFill = el._origFill || el.getAttribute('fill');
-  el.setAttribute('fill', hov);
-}
-function mapsLeave(el) {
-  if (el._origFill) el.setAttribute('fill', el._origFill);
-}
+/* ── Hover handled by CSS .mb2:hover (no fill-swap needed) ── */
+function mapsHover(el, hov) { /* CSS handles hover */ }
+function mapsLeave(el) { /* CSS handles hover */ }
 
 /* ── Global bridge for SVG inline onclick ────────────── */
 function mapsBlockClick(clubKey, standId, blockId) {

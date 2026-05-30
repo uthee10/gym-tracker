@@ -34,10 +34,10 @@
 }
 
 /* ── Block hover/selected states ──────────────────────── */
-.map-block { transition: opacity .12s, filter .12s; cursor: pointer; }
-.map-block:hover { opacity: 1 !important; filter: brightness(1.35); }
-.map-block.is-selected { outline: 2px solid #E8612E; outline-offset: 1px; }
-.map-block.is-dimmed { opacity: .35; }
+.mb2 { transition: opacity .12s, filter .12s; cursor: pointer; }
+.mb2:hover { opacity: 1 !important; filter: brightness(1.35); }
+.mb2.is-selected { outline: 2px solid #E8612E; outline-offset: 1px; }
+.mb2.is-dimmed { opacity: .35; }
 
 /* ── Block popover ────────────────────────────────────── */
 .map-popover {
