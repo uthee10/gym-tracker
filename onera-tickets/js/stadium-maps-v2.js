@@ -226,7 +226,7 @@ function mapsBlockClick(clubKey, standId, blockId) {
     { id:'esl', name:'East Stand Lower', tier:'standard', isAway:false,
       label:'EAST LOWER', labelX:617, labelY:280,
       p1:[654,140], p2:[580,140], p3:[580,420], p4:[654,420],
-      labels:['ELN1','ELN2','ELS1','ELS2','ELS3','ELS4'] },
+      labels:['ELS4A','ELS4B','ELS4C','ELS4D','ELN6'] },
 
     { id:'esu', name:'East Stand Upper', tier:'club', isAway:false,
       label:'EAST UPPER', labelX:672, labelY:280,
