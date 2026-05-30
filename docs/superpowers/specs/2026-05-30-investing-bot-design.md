@@ -112,21 +112,22 @@ long_term:
 $ python -m short_term.bot --list
 
 Available Strategies
-──────────────────────────────────────────────────────────────────────────────────────────────
- #  Strategy              Style             Risk        Status     Notes
-────┼──────────────────────┼──────────────────┼────────────┼───────────┼───────────────────────
- 1  Momentum              Short-term        Medium      enabled    3-TF breakout, 2:1 R/R
- 2  Options               Income/Spec       Medium      enabled    CSPs + bull spreads, 50% close
- 3  Crypto                Short-term        High        enabled    BTC/ETH only, 4H entry
- 4  Mean Reversion        Short-term        Medium      disabled   RSI <30 oversold bounce
- 5  Pairs Trading         Market-neutral    Low-Med     disabled   Correlated pairs, hedge
- 6  Dividend Capture      Short-term income Low         disabled   Buy pre-ex-div, sell after
- 7  Trend Following       Medium-term       Medium      disabled   Turtle 20/55-day breakout
- 8  Volatility Harvest    Options income    Medium      disabled   Sell premium when VIX spikes
- 9  Sector Rotation       Long-term         Low         disabled   ETF cycle rotation (quarterly)
-──────────────────────────────────────────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ #  Strategy              Style             Risk        Status     Best For               Notes
+────┼──────────────────────┼──────────────────┼────────────┼───────────┼───────────────────────────────────────
+ 1  Momentum              Short-term        Medium      paper      ★ Short-term           3-TF breakout, 2:1 R/R
+ 2  Options               Income/Spec       Medium      paper        Short-term           CSPs + bull spreads, 50% close
+ 3  Crypto                Short-term        High        paper        Short-term           BTC/ETH only, 4H entry
+ 4  Mean Reversion        Short-term        Medium      backtest     Short-term           RSI <30 oversold bounce
+ 5  Pairs Trading         Market-neutral    Low-Med     backtest     Short/Long-term      Correlated pairs, regime-neutral
+ 6  Dividend Capture      Short-term income Low         backtest     Short-term           Buy pre-ex-div, sell after
+ 7  Trend Following       Medium-term       Medium      backtest     Short/Long-term      Turtle 20/55-day breakout
+ 8  Volatility Harvest    Options income    Medium      backtest     Short-term           Sell strangles on VIX spikes
+ 9  Sector Rotation       Long-term         Low         backtest   ★ Long-term            ETF cycle rotation (quarterly)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────
+★ = Recommended for that time horizon
 Toggle strategies in config.yml → short_term.strategies
-Modes: enabled = live/paper trade | backtest = historical simulation only
+Modes: paper | live | backtest | disabled
 ```
 
 Additionally:
@@ -430,7 +431,7 @@ short_term:
   # Run "python -m short_term.bot --list" to see full details on each strategy
   strategies:
     momentum:
-      mode: paper             # Style: Short-term | Risk: Medium | 3-TF breakout, 2:1 R/R
+      mode: paper             # ★ Recommended short-term | Style: Short-term | Risk: Medium | 3-TF breakout, 2:1 R/R
     options:
       mode: paper             # Style: Income/Spec | Risk: Medium | CSPs + bull spreads, close at 50%
     crypto:
@@ -446,7 +447,7 @@ short_term:
     volatility_harvest:
       mode: backtest          # Style: Options income | Risk: Medium | Sell strangles on VIX spikes
     sector_rotation:
-      mode: backtest          # Style: Long-term | Risk: Low | ETF rotation by economic cycle (quarterly)
+      mode: backtest          # ★ Recommended long-term | Style: Long-term | Risk: Low | ETF rotation by economic cycle
 
 alerts:
   email: "uthmaanibnabdulmaalik@gmail.com"
