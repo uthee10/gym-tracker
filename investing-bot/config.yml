@@ -1,0 +1,36 @@
+long_term:
+  paper_mode: true
+  weekly_amount: 50
+  pie_id: ""
+  allocation:
+    VWRL: 0.60
+    VUSA: 0.30
+    VAGP: 0.10
+
+short_term:
+  portfolio_value: 1000
+  max_risk_per_trade: 0.02
+  daily_loss_limit: 0.05
+  strategies:
+    momentum:
+      mode: paper             # Recommended short-term | Style: Short-term | Risk: Medium | 3-TF breakout, 2:1 R/R
+    options:
+      mode: paper             # Style: Income/Spec | Risk: Medium | CSPs + bull spreads, close at 50%
+    crypto:
+      mode: paper             # Style: Short-term | Risk: High | BTC/ETH only, 4H pullback entry
+    mean_reversion:
+      mode: backtest          # Style: Short-term | Risk: Medium | RSI<30 oversold bounce to MA
+    pairs_trading:
+      mode: backtest          # Style: Market-neutral | Risk: Low-Med | Correlated pairs z-score
+    dividend_capture:
+      mode: backtest          # Style: Short-term income | Risk: Low | Buy pre-ex-div, sell after
+    trend_following:
+      mode: backtest          # Style: Medium-term | Risk: Medium | Turtle 20/55-day breakout system
+    volatility_harvest:
+      mode: backtest          # Style: Options income | Risk: Medium | Sell strangles on VIX spikes
+    sector_rotation:
+      mode: backtest          # Recommended long-term | Style: Long-term | Risk: Low | ETF rotation by economic cycle
+
+alerts:
+  email: "uthmaanibnabdulmaalik@gmail.com"
+  weekly_summary_day: "sunday"
