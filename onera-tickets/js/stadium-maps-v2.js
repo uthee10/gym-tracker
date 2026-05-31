@@ -249,3 +249,73 @@ function mapsBlockClick(clubKey, standId, blockId) {
     stands: defs.map(buildStand)
   };
 })();
+
+/* ─── EMIRATES STADIUM — Arsenal FC ─────────────────── */
+(function() {
+  var defs = [
+    { id:'nbl', name:'North Bank Lower', tier:'standard', isAway:false,
+      label:'NORTH LOWER', labelX:400, labelY:92,
+      p1:[192,54],  p2:[220,140], p3:[580,140], p4:[608,54],
+      labels:['5','6','7','8','9','10','11','12'] },
+
+    { id:'nbu', name:'North Bank Upper', tier:'standard', isAway:false,
+      label:'NORTH UPPER', labelX:400, labelY:30,
+      p1:[182,8],   p2:[192,54],  p3:[608,54],  p4:[618,8],
+      labels:['95','96','97','98','99','100','101','102','103','104','105','106','107','108'] },
+
+    { id:'cel_away', name:'Clock End Lower', tier:'standard', isAway:true,
+      label:'', labelX:0, labelY:0,
+      p1:[220,488], p2:[220,420], p3:[446,420], p4:[446,488],
+      labels:['21','22','23','24','25'] },
+
+    { id:'cel', name:'Clock End Lower', tier:'standard', isAway:false,
+      label:'CLOCK LOWER', labelX:510, labelY:454,
+      p1:[446,488], p2:[446,420], p3:[580,420], p4:[580,488],
+      labels:['26','27','28'] },
+
+    { id:'ceu', name:'Clock End Upper', tier:'standard', isAway:false,
+      label:'CLOCK UPPER', labelX:400, labelY:516,
+      p1:[220,544], p2:[220,488], p3:[580,488], p4:[580,544],
+      labels:['117','118','119','120','121','122','123','124','125','126','127','128','129','130'] },
+
+    { id:'wsl_n', name:'West Stand Lower', tier:'standard', isAway:false,
+      label:'WEST LWR N', labelX:154, labelY:187,
+      p1:[88,140],  p2:[220,140], p3:[220,235], p4:[88,235],
+      labels:['29','30','31','32'] },
+
+    { id:'wsl_s', name:'West Stand Lower', tier:'standard', isAway:false,
+      label:'WEST LWR S', labelX:154, labelY:362,
+      p1:[88,305],  p2:[220,305], p3:[220,420], p4:[88,420],
+      labels:['1','2','3','4'] },
+
+    { id:'wss', name:'West Stand Suites', tier:'suite', isAway:false,
+      label:'WEST SUITE', labelX:62, labelY:280,
+      p1:[36,140],  p2:[88,140],  p3:[88,420],  p4:[36,420],
+      labels:['Diamond Club','Avenell Club','Directors\' Box','Foundry'] },
+
+    { id:'wsu_n', name:'West Stand Upper', tier:'club', isAway:false,
+      label:'WEST UPR N', labelX:20, labelY:187,
+      p1:[6,140],   p2:[36,140],  p3:[36,235],  p4:[6,235],
+      labels:['91','92','93','94'] },
+
+    { id:'wsu_s', name:'West Stand Upper', tier:'club', isAway:false,
+      label:'WEST UPR S', labelX:20, labelY:362,
+      p1:[6,305],   p2:[36,305],  p3:[36,420],  p4:[6,420],
+      labels:['131','132','133','134'] },
+
+    { id:'esl', name:'East Stand Lower', tier:'standard', isAway:false,
+      label:'EAST LOWER', labelX:643, labelY:280,
+      p1:[706,140], p2:[580,140], p3:[580,420], p4:[706,420],
+      labels:['13','14','15','16','17','18','19','20'] },
+
+    { id:'esu', name:'East Stand Upper', tier:'standard', isAway:false,
+      label:'EAST UPPER', labelX:736, labelY:280,
+      p1:[766,140], p2:[706,140], p3:[706,420], p4:[766,420],
+      labels:['109','110','111','112','113','114','115','116'] },
+  ];
+
+  STADIUM_DEFS_V2['ars'] = {
+    name: 'Emirates Stadium',
+    stands: defs.map(buildStand)
+  };
+})();
