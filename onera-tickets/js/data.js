@@ -1,6 +1,12 @@
 /* ═══════════════════════════════════════════════════════
    ONERA HOSPITALITY — Fixture & Pricing Data
-   2026/27 Premier League · 114 Big Six Home Fixtures
+   2026/27 Season · Big Six Home & Away fixtures
+   Includes: PL home (Big Six vs Big Six + vs non-Big-Six),
+             84 away PL fixtures, UCL home stubs (4 per club),
+             FA Cup & Carabao Cup stubs per club.
+   Chelsea & Tottenham: NOT in Europe 2026/27.
+   All dates TBC until PL announces schedule (19 Jun 2026).
+   UCL opponents TBC until draw (27 Aug 2026).
    Prices editable via admin panel (stored in localStorage)
    Key pattern: onera_prices_{fixture_id}
 ═══════════════════════════════════════════════════════ */
@@ -38,38 +44,9 @@ var TEAM_LOGOS = {
    Dates in the past are automatically hidden from Featured.
 ═══════════════════════════════════════════════════════ */
 var FIXTURE_DATES = {
-  /* ─── Marquee fixtures ─── */
-  'fix-lfc-mci':  { date: '2026-08-15', kickoff: '12:30' },
-  'fix-ars-tot':  { date: '2026-08-29', kickoff: '17:30' },
-  'fix-mci-che':  { date: '2026-10-03', kickoff: '12:30' },
-  'fix-che-lfc':  { date: '2026-10-24', kickoff: '17:30' },
-  'fix-tot-mnu':  { date: '2026-11-28', kickoff: '17:30' },
-  'fix-mnu-ars':  { date: '2026-12-05', kickoff: '12:30' },
-  /* ─── Other Big Six vs Big Six ─── */
-  'fix-tot-ars':  { date: '2026-09-12', kickoff: '17:30' },
-  'fix-che-tot':  { date: '2026-09-19', kickoff: '15:00' },
-  'fix-mci-ars':  { date: '2026-11-07', kickoff: '17:30' },
-  'fix-mci-mnu':  { date: '2026-11-21', kickoff: '15:00' },
-  'fix-ars-mnu':  { date: '2026-12-12', kickoff: '15:00' },
-  'fix-mnu-lfc':  { date: '2026-12-19', kickoff: '12:30' },
-  'fix-lfc-tot':  { date: '2026-12-26', kickoff: '15:00' },
-  'fix-ars-lfc':  { date: '2027-01-16', kickoff: '17:30' },
-  'fix-ars-che':  { date: '2027-01-23', kickoff: '15:00' },
-  'fix-lfc-che':  { date: '2027-01-30', kickoff: '15:00' },
-  'fix-mnu-che':  { date: '2027-02-06', kickoff: '17:30' },
-  'fix-mnu-mci':  { date: '2027-02-20', kickoff: '15:00' },
-  'fix-che-mci':  { date: '2027-02-27', kickoff: '15:00' },
-  'fix-tot-lfc':  { date: '2027-03-06', kickoff: '17:30' },
-  'fix-tot-mci':  { date: '2027-03-13', kickoff: '15:00' },
-  'fix-che-ars':  { date: '2027-03-20', kickoff: '15:00' },
-  'fix-lfc-mnu':  { date: '2027-04-03', kickoff: '17:30' },
-  'fix-ars-mci':  { date: '2027-04-10', kickoff: '15:00' },
-  'fix-mci-tot':  { date: '2027-04-17', kickoff: '17:30' },
-  'fix-lfc-ars':  { date: '2027-04-24', kickoff: '15:00' },
-  'fix-mnu-tot':  { date: '2027-05-01', kickoff: '17:30' },
-  'fix-che-mnu':  { date: '2027-05-08', kickoff: '15:00' },
-  'fix-mci-lfc':  { date: '2027-05-15', kickoff: '17:30' },
-  'fix-tot-che':  { date: '2027-05-22', kickoff: '15:00' },
+  /* ── Paste confirmed PL dates here once released (19 Jun 2026) ──
+     Format: 'fix-lfc-mci': { date: '2026-08-22', kickoff: '12:30' }
+  */
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -104,31 +81,27 @@ var CUP_FIXTURES = [
      Add each home fixture for Big Six clubs as drawn.    */
 
   /* ── CHAMPIONS LEAGUE 2026/27 — League Phase (4 home games each) ── */
+  /* Opponents + dates confirmed after UCL draw on 27 Aug 2026 — all TBC until then */
   /* Arsenal UCL */
-  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'PSV EINDHOVEN'},   date:'2026-09-17', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'SHAKHTAR DONETSK'}, date:'2026-10-22', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'DINAMO ZAGREB'},    date:'2026-11-26', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'INTER MILAN'},       date:'2027-01-21', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Liverpool UCL */
-  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'BENFICA'},         date:'2026-09-16', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'RB LEIPZIG'},       date:'2026-10-21', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'CELTIC'},           date:'2026-11-25', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'JUVENTUS'},         date:'2027-01-20', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Man City UCL */
-  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'SPORTING CP'},      date:'2026-09-18', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'BORUSSIA DORTMUND'},date:'2026-10-22', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'CLUB BRUGGE'},      date:'2026-11-26', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'BARCELONA'},         date:'2027-01-21', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  /* Chelsea UEL — Europa League (finished outside UCL spots 2024/25) */
-  { id:'cup-che-el-md1', competition:'Europa League', compTag:'UEL · 2026/27', round:'League Phase MD1', home:'che', away:{name:'FC PORTO'},             date:'2026-09-18', kickoff:'20:00', tier:'top', marquee:false, hotLabel:'UEL' },
-  { id:'cup-che-el-md3', competition:'Europa League', compTag:'UEL · 2026/27', round:'League Phase MD3', home:'che', away:{name:'FEYENOORD'},              date:'2026-10-22', kickoff:'20:00', tier:'top', marquee:false, hotLabel:'UEL' },
-  { id:'cup-che-el-md5', competition:'Europa League', compTag:'UEL · 2026/27', round:'League Phase MD5', home:'che', away:{name:'OLYMPIQUE LYON'},         date:'2026-11-26', kickoff:'20:00', tier:'top', marquee:false, hotLabel:'UEL' },
-  { id:'cup-che-el-md7', competition:'Europa League', compTag:'UEL · 2026/27', round:'League Phase MD7', home:'che', away:{name:'EINTRACHT FRANKFURT'},    date:'2027-01-22', kickoff:'20:00', tier:'top', marquee:true,  hotLabel:'UEL' },
-  /* Tottenham UECL — Conference League (finished outside UCL/UEL spots 2024/25) */
-  { id:'cup-tot-ecl-md1', competition:'Conference League', compTag:'UECL · 2026/27', round:'League Phase MD1', home:'tot', away:{name:'FIORENTINA'},       date:'2026-09-17', kickoff:'20:00', tier:'mid', marquee:false, hotLabel:'UECL' },
-  { id:'cup-tot-ecl-md3', competition:'Conference League', compTag:'UECL · 2026/27', round:'League Phase MD3', home:'tot', away:{name:'GENT'},              date:'2026-10-22', kickoff:'20:00', tier:'mid', marquee:false, hotLabel:'UECL' },
-  { id:'cup-tot-ecl-md5', competition:'Conference League', compTag:'UECL · 2026/27', round:'League Phase MD5', home:'tot', away:{name:'BASEL'},             date:'2026-11-26', kickoff:'20:00', tier:'mid', marquee:false, hotLabel:'UECL' },
-  { id:'cup-tot-ecl-md7', competition:'Conference League', compTag:'UECL · 2026/27', round:'League Phase MD7', home:'tot', away:{name:'PAOK'},              date:'2027-01-21', kickoff:'20:00', tier:'mid', marquee:false, hotLabel:'UECL' },
+  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  /* Chelsea — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
+  /* Tottenham — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
+  /* 2025/26 final standings: 1-Arsenal, 2-Man City, 3-Man Utd, 4-Aston Villa, 5-Liverpool (UCL) */
+  /* 6-Bournemouth, 7-Sunderland (UEL), + Crystal Palace (UEL, Conference League winners) */
+  /* 8-Brighton (UECL). Chelsea & Spurs have no European fixtures this season. */
 
   /* ── UCL KNOCKOUT — add when drawn (Feb–May 2027) ──────
      Paste real fixtures here when the draw is made:
@@ -136,11 +109,11 @@ var CUP_FIXTURES = [
     home:'ars', away:{name:'REAL MADRID'}, date:'2027-02-18', kickoff:'20:00', tier:'b6', marquee:true, hotLabel:'UCL' },
   ── */
 
-  /* ── CHAMPIONS LEAGUE 2026/27 — Man Utd (qualified via 2024/25 league finish) ── */
-  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'BAYER LEVERKUSEN'},  date:'2026-09-16', kickoff:'20:00', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'ATLETICO MADRID'},   date:'2026-10-21', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'PSG'},               date:'2026-11-25', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'REAL MADRID'},        date:'2027-01-20', kickoff:'20:00', tier:'b6', marquee:true,  hotLabel:'UCL' },
+  /* ── CHAMPIONS LEAGUE 2026/27 — Man Utd (3rd place 2025/26) ── */
+  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
 
   /* ── FA CUP 2026/27 ─────────────────────────────────
      3rd Round: first weekend Jan 2027
@@ -245,27 +218,11 @@ var _H = {
   ars: {
     name: 'ARSENAL', short: 'ARS', venue: 'Emirates Stadium', city: 'London',
     stdTag: 'CATEGORY A · EMIRATES',
-    clubName: 'EAST STAND CLUB', clubTag: 'PADDED SEAT · HALFWAY LINE',
-    suiteTag: 'PRIVATE BOX · 10 GUESTS',
     stdIncludes: [
       'Category A match ticket, Emirates Stadium',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off',
       'Fan zone entry'
-    ],
-    clubIncludes: [
-      'East Stand Club padded seat, halfway line',
-      '3-course pre-match dining',
-      'Hosted bar throughout',
-      'Named Onera host on WhatsApp',
-      'Premium programme'
-    ],
-    suiteIncludes: [
-      'Private executive box, Emirates Stadium',
-      'In-suite catering and bar',
-      'Dedicated Onera host',
-      'Post-match lounge access',
-      'Bespoke arrival experience'
     ],
     arrival: 'East Stand Club entrance. Greeted by your Onera host. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match meal, East Stand Club Lounge.',
@@ -283,26 +240,10 @@ var _H = {
   che: {
     name: 'CHELSEA', short: 'CHE', venue: 'Stamford Bridge', city: 'London',
     stdTag: 'CATEGORY A · STAMFORD BRIDGE',
-    clubName: 'WEST STAND CLUB', clubTag: 'PADDED SEAT · HOSTED',
-    suiteTag: 'PRIVATE BOX · 10 GUESTS',
     stdIncludes: [
       'Category A match ticket, Stamford Bridge',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off'
-    ],
-    clubIncludes: [
-      'West Stand Club padded seat, halfway line',
-      '3-course pre-match dining',
-      'Hosted bar throughout',
-      'Named Onera host on WhatsApp',
-      'Premium programme'
-    ],
-    suiteIncludes: [
-      'Private executive box, West Stand',
-      'In-suite catering and bar',
-      'Dedicated Onera host',
-      'Post-match lounge access',
-      'Bespoke arrival experience'
     ],
     arrival: 'West Stand Club entrance. Greeted by your host. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match meal.',
@@ -320,27 +261,11 @@ var _H = {
   lfc: {
     name: 'LIVERPOOL', short: 'LFC', venue: 'Anfield', city: 'Liverpool',
     stdTag: 'CATEGORY A · ANFIELD',
-    clubName: 'MAIN STAND CLUB', clubTag: 'PADDED SEAT · HOSTED BAR',
-    suiteTag: 'PRIVATE BOX · 10 GUESTS',
     stdIncludes: [
       'Category A match ticket, Anfield',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off',
       'Fan zone & pre-match atmosphere access'
-    ],
-    clubIncludes: [
-      'Main Stand Club padded seat, halfway line',
-      '3-course pre-match dining',
-      'Hosted bar from arrival through full time',
-      'Named Onera host on WhatsApp',
-      'Premium programme'
-    ],
-    suiteIncludes: [
-      'Private executive box, Main Stand',
-      'In-suite chef and dedicated bar',
-      'Dedicated Onera host throughout',
-      'Post-match suite access',
-      'Priority concierge arrival'
     ],
     arrival: 'Main Stand Club entrance. Met by your named Onera host. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match menu. Hosted bar opens.',
@@ -358,26 +283,10 @@ var _H = {
   mci: {
     name: 'MAN CITY', short: 'MCI', venue: 'Etihad Stadium', city: 'Manchester',
     stdTag: 'CATEGORY A · ETIHAD',
-    clubName: 'TUNNEL CLUB', clubTag: 'PITCHSIDE · HOSTED',
-    suiteTag: 'EXECUTIVE BOX · 12 GUESTS',
     stdIncludes: [
       'Category A match ticket, Etihad Stadium',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off'
-    ],
-    clubIncludes: [
-      'Pitchside padded seat, halfway line',
-      'Tunnel Club lounge access',
-      '3-course pre-match dining',
-      'Hosted bar throughout',
-      'Named Onera host on WhatsApp'
-    ],
-    suiteIncludes: [
-      'Private executive box, Main Stand',
-      'In-suite chef and dedicated bar',
-      'Onera host throughout',
-      'Post-match lounge access',
-      'Priority exits and concierge'
     ],
     arrival: 'Tunnel Club entrance. Host meets you on arrival. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match dining. Hosted bar opens.',
@@ -395,26 +304,10 @@ var _H = {
   mnu: {
     name: 'MAN UTD', short: 'MNU', venue: 'Old Trafford', city: 'Manchester',
     stdTag: 'CATEGORY A · OLD TRAFFORD',
-    clubName: 'NORTH STAND CLUB', clubTag: 'PADDED SEAT · HOSTED',
-    suiteTag: 'PRIVATE BOX · 10 GUESTS',
     stdIncludes: [
       'Category A match ticket, Old Trafford',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off'
-    ],
-    clubIncludes: [
-      'North Stand Club padded seat',
-      '3-course pre-match dining',
-      'Hosted bar throughout',
-      'Onera host on WhatsApp',
-      'Premium programme'
-    ],
-    suiteIncludes: [
-      'Private executive box, West Stand',
-      'In-suite catering and full bar',
-      'Dedicated Onera host',
-      'Post-match lounge access',
-      'Priority concierge arrival'
     ],
     arrival: 'North Stand Club entrance. Met by your Onera host. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match meal, North Stand Lounge.',
@@ -432,26 +325,10 @@ var _H = {
   tot: {
     name: 'TOTTENHAM', short: 'TOT', venue: 'Tottenham Hotspur Stadium', city: 'London',
     stdTag: 'CATEGORY A · TH STADIUM',
-    clubName: 'GOLD PREMIUM', clubTag: 'PADDED SEAT · HOSTED',
-    suiteTag: 'EXECUTIVE BOX · 12 GUESTS',
     stdIncludes: [
       'Category A match ticket, Tottenham Hotspur Stadium',
       'Matchday programme',
       'Stadium access 2.5 hours before kick-off'
-    ],
-    clubIncludes: [
-      'Gold Premium padded seat, halfway line',
-      '3-course pre-match dining',
-      'Hosted bar throughout',
-      'Onera host on WhatsApp',
-      'Premium programme'
-    ],
-    suiteIncludes: [
-      'Private executive box, South Stand',
-      'In-suite chef and full bar',
-      'Dedicated Onera host',
-      'Post-match lounge until late',
-      'Priority parking arranged'
     ],
     arrival: 'West Stand, Gold Premium entrance. Greeted by host. Times indicative for a 15:00 kick-off.',
     dining: '3-course pre-match dining, hosted bar.',
@@ -492,22 +369,22 @@ var _A = {
   tot: { name: 'TOTTENHAM',      short: 'TOT', tier: 'b6',  narr: 'Big Six clash · Tottenham visit' }
 };
 
-/* ── PRICING TIERS [std, club, suite] per home venue ─── */
+/* ── PRICING TIERS [std] per home venue ─── */
 var _P = {
-  ars: { b6: [215, 950, 2400], top: [165, 775, 1850], mid: [140, 650, 1550], new: [115, 525, 1250] },
-  che: { b6: [205, 920, 2250], top: [160, 760, 1800], mid: [135, 630, 1500], new: [110, 510, 1200] },
-  lfc: { b6: [225, 980, 2500], top: [175, 800, 1950], mid: [150, 675, 1600], new: [125, 550, 1300] },
-  mci: { b6: [195, 890, 2100], top: [155, 750, 1750], mid: [130, 625, 1450], new: [105, 500, 1150] },
-  mnu: { b6: [195, 875, 1950], top: [150, 725, 1700], mid: [125, 600, 1400], new: [100, 475, 1100] },
-  tot: { b6: [205, 910, 2200], top: [160, 750, 1800], mid: [135, 625, 1450], new: [110, 500, 1200] }
+  ars: { b6: 215, top: 165, mid: 140, new: 115 },
+  che: { b6: 205, top: 160, mid: 135, new: 110 },
+  lfc: { b6: 225, top: 175, mid: 150, new: 125 },
+  mci: { b6: 195, top: 155, mid: 130, new: 105 },
+  mnu: { b6: 195, top: 150, mid: 125, new: 100 },
+  tot: { b6: 205, top: 160, mid: 135, new: 110 }
 };
 
 /* ── SEAT COUNTS PER TIER ────────────────────────────── */
 var _S = {
-  b6:  { standard: 8,  club: 3, suite: 2 },
-  top: { standard: 12, club: 4, suite: 2 },
-  mid: { standard: 18, club: 6, suite: 3 },
-  new: { standard: 24, club: 8, suite: 4 }
+  b6:  { standard: 8  },
+  top: { standard: 12 },
+  mid: { standard: 18 },
+  new: { standard: 24 }
 };
 
 /* ── FIXTURE FACTORY ─────────────────────────────────── */
@@ -515,7 +392,7 @@ function _fix(hKey, aKey) {
   var h = _H[hKey];
   var a = _A[aKey];
   var tier = a.tier;
-  var prices = _P[hKey][tier];
+  var price = _P[hKey][tier];
   var seats = _S[tier];
   var id = 'fix-' + hKey + '-' + aKey;
   var sched = FIXTURE_DATES[id] || null;
@@ -533,28 +410,14 @@ function _fix(hKey, aKey) {
     tag: 'PREMIER LEAGUE · 2026/27',
     marquee: false, hotLabel: null,
     imgLabel: h.venue + ' · 2026/27',
-    seatsDefault: { standard: seats.standard, club: seats.club, suite: seats.suite },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: seats.standard },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: prices[0],
-        includes: h.stdIncludes, type: 'buy', featured: true,
-        stripeLink: ''
-      },
-      club: {
-        name: h.clubName, tag: h.clubTag, defaultPrice: prices[1],
-        includes: h.clubIncludes, type: 'enquire',
-        stripeLink: ''
-      },
-      suite: {
-        name: 'EXECUTIVE SUITE', tag: h.suiteTag, defaultPrice: prices[2],
-        includes: h.suiteIncludes, type: 'enquire',
+        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: null,
+        includes: h.stdIncludes, type: 'enquire', featured: true,
         stripeLink: ''
       }
-    },
-    prices: {
-      standard: { block: Math.round(prices[0] * 1.25 / 10) * 10, stand: prices[0] },
-      club:     { block: Math.round(prices[1] * 1.25 / 10) * 10, stand: prices[1] },
-      suite:    { block: prices[2], stand: prices[2] },
     },
     timeline: [
       { time: '12:00', label: 'ARRIVAL',   body: h.arrival },
@@ -572,7 +435,6 @@ function _fixCup(entry) {
   var h = _H[entry.home];
   if (!h) return null;
   var tier   = entry.tier || 'b6';
-  var prices = _P[entry.home][tier];
   var seats  = _S[tier];
   var awayName  = entry.away ? entry.away.name  : 'TBC';
   var awayShort = entry.away ? entry.away.short  : null;
@@ -595,25 +457,12 @@ function _fixCup(entry) {
     marquee:   entry.marquee  || false,
     hotLabel:  entry.hotLabel || null,
     imgLabel:  h.venue + ' · ' + entry.competition,
-    seatsDefault: { standard: seats.standard, club: seats.club, suite: seats.suite },
+    seatsDefault: { standard: seats.standard },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: prices[0],
-        includes: h.stdIncludes, type: 'buy', featured: true, stripeLink: ''
-      },
-      club: {
-        name: h.clubName, tag: h.clubTag, defaultPrice: prices[1],
-        includes: h.clubIncludes, type: 'enquire', stripeLink: ''
-      },
-      suite: {
-        name: 'EXECUTIVE SUITE', tag: h.suiteTag, defaultPrice: prices[2],
-        includes: h.suiteIncludes, type: 'enquire', stripeLink: ''
+        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: null,
+        includes: h.stdIncludes, type: 'enquire', featured: true, stripeLink: ''
       }
-    },
-    prices: {
-      standard: { block: Math.round(prices[0] * 1.25 / 10) * 10, stand: prices[0] },
-      club:     { block: Math.round(prices[1] * 1.25 / 10) * 10, stand: prices[1] },
-      suite:    { block: prices[2], stand: prices[2] },
     },
     timeline: [
       { time: '12:00', label: 'ARRIVAL',   body: h.arrival },
@@ -641,50 +490,27 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     marquee: true, hotLabel: 'TITLE RACE',
     imgLabel: 'Anfield · 2026/27',
-    seatsDefault: { standard: 8, club: 3, suite: 2 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 8 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · ANFIELD',
-        defaultPrice: 225,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Anfield',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
           'Fan zone & pre-match atmosphere access',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'MAIN STAND CLUB', tag: 'PADDED SEAT · HOSTED BAR',
-        defaultPrice: 995,
-        includes: [
-          'Main Stand Club padded seat, halfway line',
-          '3-course pre-match dining',
-          'Hosted bar from arrival through full time',
-          'Named Onera host on WhatsApp',
-          'Premium programme',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'EXECUTIVE SUITE', tag: 'PRIVATE BOX · 10 GUESTS',
-        defaultPrice: 2500,
-        includes: [
-          'Private executive box, Main Stand',
-          'In-suite chef and dedicated bar',
-          'Dedicated Onera host throughout',
-          'Post-match suite access',
-          'Priority concierge arrival',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Main Stand Club entrance. Met by your named Onera host. Times shown are indicative for a 15:00 kick-off and confirmed on fixture announcement.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match menu. Hosted bar opens.' },
-      { time: '14:30', label: 'SEATED', body: 'Walk to your Club Level padded seat. Halfway line.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Main Stand, Onera hospitality area. Met by your named Onera host. Times shown are indicative for a 15:00 kick-off and confirmed on fixture announcement.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
+      { time: '14:30', label: 'SEATED', body: 'Walk to your seat. Halfway line.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Liverpool v Man City — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Return to Club Lounge. Bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. Your Onera host pre-loads them and confirms via WhatsApp.' },
@@ -706,50 +532,27 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     marquee: true, hotLabel: 'LONDON DERBY',
     imgLabel: 'Emirates · 2026/27',
-    seatsDefault: { standard: 12, club: 4, suite: 2 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 12 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · EMIRATES',
-        defaultPrice: 215,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Emirates Stadium',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
           'Fan zone entry',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'EAST STAND CLUB', tag: 'PADDED SEAT · HOSTED',
-        defaultPrice: 950,
-        includes: [
-          'East Stand Club padded seat, halfway line',
-          '3-course pre-match dining',
-          'Hosted bar throughout',
-          'Named Onera host on WhatsApp',
-          'Premium programme',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'EXECUTIVE SUITE', tag: 'PRIVATE BOX · 10 GUESTS',
-        defaultPrice: 2400,
-        includes: [
-          'Private executive box, Emirates Stadium',
-          'In-suite catering and bar',
-          'Dedicated Onera host',
-          'Post-match lounge access',
-          'Bespoke arrival experience',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'East Stand Club entrance. Greeted by your Onera host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match meal, East Stand Club Lounge.' },
-      { time: '14:30', label: 'SEATED', body: 'Club Level padded seats, halfway line.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Emirates Stadium, Onera hospitality area. Greeted by your Onera host. Times indicative for a 15:00 kick-off.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
+      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Arsenal v Tottenham — North London Derby · 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Return to lounge. Hosted bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Hosted bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Arsenal FC official app, released 48 hours before kick-off.' },
@@ -770,49 +573,26 @@ var FIXTURES_DEFAULT = [
     narrative: 'Big Six clash · City vs Blues',
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Etihad · 2026/27',
-    seatsDefault: { standard: 16, club: 6, suite: 3 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 16 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · ETIHAD',
-        defaultPrice: 195,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Etihad Stadium',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'TUNNEL CLUB', tag: 'PITCHSIDE · HOSTED',
-        defaultPrice: 890,
-        includes: [
-          'Pitchside padded seat, halfway line',
-          'Tunnel Club lounge access',
-          '3-course pre-match dining',
-          'Hosted bar throughout',
-          'Named Onera host on WhatsApp',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'PREMIUM SUITE', tag: 'EXECUTIVE BOX · 12 GUESTS',
-        defaultPrice: 2100,
-        includes: [
-          'Private executive box, Main Stand',
-          'In-suite chef and dedicated bar',
-          'Onera host throughout',
-          'Post-match lounge access',
-          'Priority exits and concierge',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Tunnel Club entrance. Host meets you on arrival. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match dining. Hosted bar opens.' },
-      { time: '14:30', label: 'SEATED', body: 'Pitchside padded seats, halfway line.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Etihad Stadium, Onera hospitality area. Host meets you on arrival. Times indicative for a 15:00 kick-off.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
+      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Man City v Chelsea — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Tunnel Club reopens. Bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Man City official app, released 48 hours before kick-off.' },
@@ -833,49 +613,26 @@ var FIXTURES_DEFAULT = [
     narrative: 'London vs Liverpool · Stamford Bridge',
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Stamford Bridge · 2026/27',
-    seatsDefault: { standard: 14, club: 5, suite: 2 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 14 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · STAMFORD BRIDGE',
-        defaultPrice: 195,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Stamford Bridge',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'WEST STAND CLUB', tag: 'PADDED SEAT · HOSTED',
-        defaultPrice: 880,
-        includes: [
-          'West Stand Club padded seat, halfway line',
-          '3-course pre-match dining',
-          'Hosted bar throughout',
-          'Named Onera host on WhatsApp',
-          'Premium programme',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'STAMFORD BRIDGE SUITE', tag: 'PRIVATE BOX · 10 GUESTS',
-        defaultPrice: 2000,
-        includes: [
-          'Private executive box, West Stand',
-          'In-suite catering and bar',
-          'Dedicated Onera host',
-          'Post-match lounge access',
-          'Bespoke arrival experience',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'West Stand Club entrance. Greeted by your host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match meal.' },
-      { time: '14:30', label: 'SEATED', body: 'West Stand Club Level padded seats.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Stamford Bridge, Onera hospitality area. Greeted by your host. Times indicative for a 15:00 kick-off.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
+      { time: '14:30', label: 'SEATED', body: 'Padded seats, West Stand.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Chelsea v Liverpool — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Lounge reopens. Hosted bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Hosted bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, released 48 hours before kick-off.' },
@@ -896,49 +653,26 @@ var FIXTURES_DEFAULT = [
     narrative: 'North London vs Manchester · Premier League',
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'TH Stadium · 2026/27',
-    seatsDefault: { standard: 18, club: 7, suite: 3 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 18 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · TH STADIUM',
-        defaultPrice: 205,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Tottenham Hotspur Stadium',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'GOLD PREMIUM', tag: 'PADDED SEAT · HOSTED',
-        defaultPrice: 910,
-        includes: [
-          'Gold Premium padded seat, halfway line',
-          '3-course pre-match dining',
-          'Hosted bar throughout',
-          'Onera host on WhatsApp',
-          'Premium programme',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'PREMIUM SUITE', tag: 'EXECUTIVE BOX · 12 GUESTS',
-        defaultPrice: 2200,
-        includes: [
-          'Private executive box, South Stand',
-          'In-suite chef and full bar',
-          'Dedicated Onera host',
-          'Post-match lounge until late',
-          'Priority parking arranged',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'West Stand, Gold Premium entrance. Greeted by host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match dining, hosted bar.' },
-      { time: '14:30', label: 'SEATED', body: 'Gold Premium padded seats.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Tottenham Hotspur Stadium, Onera hospitality area. Greeted by host. Times indicative for a 15:00 kick-off.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
+      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Tottenham v Man Utd — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Lounge reopens. Bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Tottenham Hotspur official app, released 48 hours before kick-off.' },
@@ -959,49 +693,26 @@ var FIXTURES_DEFAULT = [
     narrative: 'Old Trafford classic · Red vs Red',
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Old Trafford · 2026/27',
-    seatsDefault: { standard: 22, club: 10, suite: 4 },
+    awaySectionAvailable: false,
+    seatsDefault: { standard: 22 },
     packages: {
       standard: {
         name: 'PREMIUM SEAT', tag: 'CATEGORY A · OLD TRAFFORD',
-        defaultPrice: 195,
+        defaultPrice: null,
         includes: [
           'Category A match ticket, Old Trafford',
           'Matchday programme',
           'Stadium access 2.5 hours before kick-off',
         ],
-        type: 'buy', featured: true,
-      },
-      club: {
-        name: 'NORTH STAND CLUB', tag: 'PADDED SEAT · HOSTED',
-        defaultPrice: 875,
-        includes: [
-          'North Stand Club padded seat',
-          '3-course pre-match dining',
-          'Hosted bar throughout',
-          'Onera host on WhatsApp',
-          'Premium programme',
-        ],
-        type: 'enquire',
-      },
-      suite: {
-        name: 'EXECUTIVE SUITE', tag: 'PRIVATE BOX · 10 GUESTS',
-        defaultPrice: 1950,
-        includes: [
-          'Private executive box, West Stand',
-          'In-suite catering and full bar',
-          'Dedicated Onera host',
-          'Post-match lounge access',
-          'Priority concierge arrival',
-        ],
-        type: 'enquire',
+        type: 'enquire', featured: true,
       },
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'North Stand Club entrance. Met by your Onera host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: '3-course pre-match meal, North Stand Lounge.' },
-      { time: '14:30', label: 'SEATED', body: 'Club Level padded seats.' },
+      { time: '12:00', label: 'ARRIVAL', body: 'Old Trafford, Onera hospitality area. Met by your Onera host. Times indicative for a 15:00 kick-off.' },
+      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
+      { time: '14:30', label: 'SEATED', body: 'Padded seats.' },
       { time: 'KO', label: 'KICK-OFF', body: 'Man Utd v Arsenal — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Lounge reopens. Bar open post-match.' },
+      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Manchester United official app, released 48 hours before kick-off.' },
@@ -1115,18 +826,16 @@ function _awayFix(awayKey, oppKey) {
     imgLabel:  oppH.venue + ' · Premier League',
     isAway:    true,
     tier:      'mid',
-    seatsDefault: { standard: 22, club: 0, suite: 0 },
+    seatsDefault: { standard: 22 },
     packages: {
       standard: {
-        name: 'AWAY SECTION', tag: 'AWAY END · CATEGORY 2',
-        defaultPrice: 85,
+        name: 'AWAY SECTION', tag: 'AWAY SECTION · £85',
+        defaultPrice: null,
         includes: [
-          'Category 2 away section seat',
-          'Standard matchday programme',
-          'Stadium access 90 minutes before kick-off',
-          'Onera concierge contact pre-match',
+          'Away section match ticket',
+          'Stadium access with away supporters',
         ],
-        type: 'buy', featured: true, stripeLink: '',
+        type: 'enquire', featured: true, stripeLink: '',
       },
     },
     timeline: [
@@ -1166,14 +875,10 @@ function getFixtures() {
 
     if (!stored) return base;
     var pkgs = { standard: Object.assign({}, base.packages.standard, { defaultPrice: stored.standard != null ? stored.standard : base.packages.standard.defaultPrice }) };
-    if (base.packages.club)  pkgs.club  = Object.assign({}, base.packages.club,  { defaultPrice: stored.club  != null ? stored.club  : base.packages.club.defaultPrice  });
-    if (base.packages.suite) pkgs.suite = Object.assign({}, base.packages.suite, { defaultPrice: stored.suite != null ? stored.suite : base.packages.suite.defaultPrice });
     return Object.assign({}, base, {
       packages: pkgs,
       seatsDefault: {
-        standard: stored.seatsStd  != null ? stored.seatsStd  : base.seatsDefault.standard,
-        club:     stored.seatsClub != null ? stored.seatsClub : base.seatsDefault.club,
-        suite:    stored.seatsSte  != null ? stored.seatsSte  : base.seatsDefault.suite,
+        standard: stored.seatsStd != null ? stored.seatsStd : base.seatsDefault.standard,
       },
     });
   });
@@ -1214,9 +919,8 @@ function getFixtureById(id) {
 }
 
 function getLowestPrice(fixture) {
-  return Math.min.apply(null, ['standard','club','suite']
-    .filter(function(k) { return fixture.packages[k]; })
-    .map(function(k) { return fixture.packages[k].defaultPrice; }));
+  if (!fixture || !fixture.packages || !fixture.packages.standard) return null;
+  return fixture.packages.standard.defaultPrice;
 }
 
 function fmt(p) {
@@ -1224,7 +928,7 @@ function fmt(p) {
 }
 
 function availInfo(fixture) {
-  var total = fixture.seatsDefault.standard + fixture.seatsDefault.club + fixture.seatsDefault.suite;
+  var total = fixture.seatsDefault.standard;
   if (total <= 6)  return { label: total + ' LEFT',    cls: 'avail-pill--hot' };
   if (total <= 18) return { label: total + ' LEFT',    cls: 'avail-pill--mid' };
   return               { label: total + '+ AVAILABLE', cls: 'avail-pill--low' };
