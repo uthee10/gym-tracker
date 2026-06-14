@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fixture Detail · Onera Hospitality</title>
+  <meta name="description" content="Premium hospitality packages for this fixture — standard seats, club level dining and executive suites. Named host, no hidden fees, guaranteed seats." />
+  <meta property="og:type" content="event" />
+  <meta property="og:title" content="Hospitality Packages · Onera" />
+  <meta property="og:description" content="Standard seats to executive suites. Named host, no hidden fees, all-inclusive pricing." />
+  <meta property="og:url" content="https://onera.co.uk/event.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    /* ── Selector controls on package cards ── */
+    .pkg-selectors { padding:14px 0 4px; border-top:1px solid rgba(14,19,24,.12); display:flex; flex-direction:column; gap:11px; }
+    .package-card--featured .pkg-selectors { border-top-color:rgba(242,238,228,.18); }
+
+    .pkg-sel-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .pkg-sel-label { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; white-space:nowrap; flex-shrink:0; }
+
+    /* Quantity stepper */
+    .pkg-qty { display:flex; align-items:center; border:1px solid var(--line); }
+    .package-card--featured .pkg-qty { border-color:rgba(242,238,228,.3); }
+    .pkg-qty-btn { background:transparent; border:none; width:28px; height:28px; font-size:17px; line-height:1; cursor:pointer; color:inherit; transition:background .1s; }
+    .pkg-qty-btn:hover { background:rgba(14,19,24,.07); }
+    .package-card--featured .pkg-qty-btn:hover { background:rgba(242,238,228,.1); }
+    .pkg-qty-val { font-family:var(--font-mono); font-size:14px; font-weight:700; min-width:28px; text-align:center; }
+
+    /* Section dropdown */
+    .pkg-sel-select { background:transparent; border:1px solid var(--line); padding:5px 8px; font-family:var(--font-body); font-size:11px; color:var(--ink); outline:none; cursor:pointer; flex:1; min-width:0; }
+    .package-card--featured .pkg-sel-select { border-color:rgba(242,238,228,.3); color:var(--bone); }
+    .package-card--featured .pkg-sel-select option,
+    .package-card--featured .pkg-sel-select optgroup { background:var(--ink); color:var(--bone); }
+
+    /* Split type toggle — 3 buttons */
+    .pkg-split { display:flex; flex:1; }
+    .pkg-split-btn { flex:1; background:transparent; border:1px solid var(--line); border-right:none; padding:5px 4px; font-family:var(--font-body); font-size:10px; font-weight:600; letter-spacing:.03em; cursor:pointer; color:var(--ink); transition:all .12s; text-align:center; white-space:nowrap; }
+    .pkg-split-btn:last-child { border-right:1px solid var(--line); }
+    .pkg-split-btn.active { background:var(--ink); color:var(--bone); border-color:var(--ink); }
+    .pkg-split-btn.active + .pkg-split-btn { border-left-color:var(--ink); }
+    .package-card--featured .pkg-split-btn { border-color:rgba(242,238,228,.3); color:var(--bone); }
+    .package-card--featured .pkg-split-btn:last-child { border-right-color:rgba(242,238,228,.3); }
+    .package-card--featured .pkg-split-btn.active { background:var(--accent); color:var(--ink); border-color:var(--accent); }
+    .package-card--featured .pkg-split-btn.active + .pkg-split-btn { border-left-color:var(--accent); }
+
+    /* Split breakdown info line */
+    .pkg-split-info { font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; color:var(--accent-deep); margin-top:2px; }
+    .package-card--featured .pkg-split-info { color:var(--accent); }
+
+    @media(max-width:720px) {
+      #related-grid, #recently-viewed-grid { grid-template-columns: 1fr !important; }
+      #sticky-cta { padding: 12px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="breadcrumb" id="breadcrumb">
+  <a href="index.html">Home</a><span>/</span>
+  <a href="browse.html">Football</a><span>/</span>
+  <span class="breadcrumb__current" id="bc-current">Loading…</span>
+</div>
+
+<!-- ── MATCH COUNTDOWN ─────────────────────────────────── -->
+<div id="match-countdown" style="display:none;background:var(--ink);color:var(--bone);padding:18px var(--gutter,40px);">
+  <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Match countdown</div>
+      <div style="font-family:var(--font-body);font-size:12px;color:rgba(242,238,228,.6);" id="cd-subtitle">Packages selling — secure your seats now</div>
+    </div>
+    <div style="display:flex;align-items:flex-start;gap:6px;">
+      <div style="text-align:center;min-width:52px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.04em;line-height:1;" id="cd-days">00</div>
+        <div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;opacity:.45;margin-top:2px;">Days</div>
+      </div>
+      <div style="font-family:var(--font-display);font-size:32px;opacity:.3;padding-top:2px;">:</div>
+      <div style="text-align:center;min-width:52px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.04em;line-height:1;" id="cd-hours">00</div>
+        <div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;opacity:.45;margin-top:2px;">Hours</div>
+      </div>
+      <div style="font-family:var(--font-display);font-size:32px;opacity:.3;padding-top:2px;">:</div>
+      <div style="text-align:center;min-width:52px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.04em;line-height:1;" id="cd-mins">00</div>
+        <div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;opacity:.45;margin-top:2px;">Mins</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PACKAGE COMPARISON ──────────────────────────── -->
+<section class="package-comparison">
+  <div id="pkg-match-label">
+    <div class="package-comparison__label">PREMIER LEAGUE · 2026/27</div>
+    <div class="package-comparison__match" id="pkg-match-name">—</div>
+    <div class="package-comparison__sub" id="pkg-match-sub">— · Date TBC</div>
+    <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates subject to change per the Premier League</p>
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+    <div id="pkg-urgency" style="display:none;flex:1;padding:12px 16px;background:rgba(232,97,46,.08);border:1px solid rgba(232,97,46,.25);border-left:3px solid var(--accent);">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);" id="pkg-urgency-msg">High demand</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);" id="pkg-viewers"></div>
+      </div>
+    </div>
+    <button onclick="shareEvent()" style="flex-shrink:0;padding:11px 18px;background:transparent;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background='transparent'" id="share-btn">Share &#8599;</button>
+  </div>
+  <div class="package-grid" id="package-grid"><!-- rendered by JS --></div>
+</section>
+
+<!-- ── MATCH HERO ──────────────────────────────────── -->
+<section class="match-hero">
+  <div class="match-hero__bg"></div>
+  <div class="match-hero__overlay"></div>
+  <div class="match-hero__content">
+    <div class="match-hero__eyebrow"><span class="live-dot"></span><span id="hero-tag">Premier League · 2026/27</span></div>
+    <div class="match-hero__teams" id="hero-teams">— <span class="match-hero__vs">vs</span><br>—</div>
+    <div class="match-meta-row">
+      <div class="match-meta-item"><div class="match-meta-item__label">Date</div><div class="match-meta-item__val" id="meta-date">TBC</div></div>
+      <div class="match-meta-item"><div class="match-meta-item__label">Kick-off</div><div class="match-meta-item__val" id="meta-kickoff">TBC</div></div>
+      <div class="match-meta-item"><div class="match-meta-item__label">Venue</div><div class="match-meta-item__val" id="meta-venue">—</div></div>
+      <div class="match-meta-item"><div class="match-meta-item__label">Hosted by</div><div class="match-meta-item__val match-meta-item__val--accent">Onera Hospitality</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TBC DRAW NOTICE (shown when opponent not yet confirmed) ── -->
+<div id="tbc-notice" style="display:none;background:rgba(232,97,46,.07);border-top:1px solid rgba(232,97,46,.25);border-bottom:1px solid rgba(232,97,46,.25);padding:14px var(--gutter,40px);">
+  <div style="max-width:780px;display:flex;align-items:flex-start;gap:12px;">
+    <span style="color:var(--accent);font-size:16px;line-height:1;flex-shrink:0;">⏳</span>
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Opponent TBC</div>
+      <div id="tbc-notice-text" style="font-size:13px;color:var(--muted);line-height:1.55;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BODY: TIMELINE + STADIUM ──────────────────────── -->
+<div class="event-body">
+  <div>
+    <div class="section-label" style="margin-bottom:14px;">01 — Matchday schedule</div>
+    <h2 class="display-md" style="text-transform:uppercase;margin-bottom:32px;">How matchday runs</h2>
+    <div class="timeline" id="timeline"></div>
+
+    <div style="margin-top:56px;">
+      <div class="section-label" style="margin-bottom:14px;">02 — Package detail</div>
+      <h2 class="display-md" style="text-transform:uppercase;margin-bottom:28px;">What's included</h2>
+      <div id="pkg-accordions"></div>
+    </div>
+  </div>
+
+  <div>
+    <!-- ── STADIUM MAP CARD ── -->
+    <div class="stadium-card" id="stadium-map-card">
+      <div class="stadium-card__head">
+        <span class="stadium-card__venue-label" id="stad-label">Stadium Plan</span>
+        <span class="stadium-card__seat-label" id="stad-seat-label">● Your seats</span>
+      </div>
+      <!-- Seating plan image (shown for venues with real plans) -->
+      <div id="stad-img-wrap" style="display:none;position:relative;overflow:hidden;">
+        <img id="stad-plan-img" src="" alt="Stadium seating plan" style="width:100%;display:block;object-fit:cover;" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,24,.6) 0%,transparent 60%);pointer-events:none;"></div>
+      </div>
+      <!-- Stadium SVG map (built by stadium-maps.js) -->
+      <div id="stad-svg-wrap"></div>
+      <!-- Tier legend -->
+      <div style="display:flex;gap:14px;padding:10px 0 6px;flex-wrap:wrap;" id="stad-legend">
+        <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
+          <span style="width:10px;height:10px;background:#3d8b60;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Standard Seat
+        </span>
+        <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
+          <span style="width:10px;height:10px;background:#c98020;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Away Section
+        </span>
+      </div>
+      <!-- Club Level context note -->
+      <p id="stad-desc" style="font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 4px;"></p>
+      <!-- Click a section to see details -->
+      <div id="stad-section-panel" style="display:none;align-items:flex-start;gap:16px;padding:14px;background:var(--bone-soft);border:1px solid var(--line);border-radius:2px;margin-top:4px;"></div>
+    </div>
+
+    <div style="margin-top:16px;border:1px solid var(--ink);padding:24px;">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:10px;">Quick enquiry</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">Tell us the package and number of guests. A host will come back with availability and pricing within 24–48 hours.</p>
+      <input type="text" id="quick-enquiry-text" placeholder="Package + guest count…" style="width:100%;background:transparent;border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;margin-bottom:10px;" />
+      <a id="quick-enquiry-link" href="enquiry.html" class="btn btn--ink btn--full">Send enquiry →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOST CARD ───────────────────────────────────── -->
+<section class="host-section">
+  <div class="host-portrait"><div class="host-portrait__label">HOST PORTRAIT</div></div>
+  <div>
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">● Your host</div>
+    <div class="host-name">DEDICATED HOST</div>
+    <p class="host-bio">Every booking gets a dedicated Onera host assigned at confirmation. Reachable on WhatsApp from booking to full time — arrival directions, seat queries, anything on the day.</p>
+  </div>
+  <div class="host-contact">
+    <div class="host-contact__label">Contact your host</div>
+    <div class="host-contact__item">WhatsApp · +44 7901 332 218</div>
+    <div class="host-contact__item">Email · hosts@onera.co.uk</div>
+    <div class="host-contact__item">Office · +44 20 4538 9100</div>
+  </div>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────── -->
+<section class="faq-section">
+  <div class="faq-grid">
+    <div>
+      <div class="section-label" style="margin-bottom:14px;">03 — Detail</div>
+      <h2 class="display-md" style="text-transform:uppercase;">The fine print,<br><span class="text-accent">upfront.</span></h2>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ── BOTTOM CTA ──────────────────────────────────── -->
+<section class="event-cta">
+  <div>
+    <h3 class="display-sm" style="text-transform:uppercase;">Still not sure?</h3>
+    <p style="font-size:15px;line-height:1.55;max-width:480px;margin-top:10px;">Tell us how many guests, what you want from the day and what you'd like to spend. We'll come back with three options.</p>
+  </div>
+  <a href="enquiry.html" class="btn btn--ink btn--lg">Talk to a host →</a>
+</section>
+
+<!-- ── RELATED FIXTURES ────────────────────────────── -->
+<section id="related-fixtures-section" style="background:var(--bone-soft);padding:56px var(--gutter,40px);display:none;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">More from this ground</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(24px,3.5vw,36px);letter-spacing:.02em;text-transform:uppercase;" id="related-heading">Other fixtures</h2>
+      </div>
+      <a href="browse.html" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;">Browse all →</a>
+    </div>
+    <div id="related-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"></div>
+  </div>
+</section>
+
+<!-- ── STICKY ENQUIRY CTA ─────────────────────────────── -->
+<div id="sticky-cta" style="position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--bone);padding:14px var(--gutter,40px);display:none;align-items:center;justify-content:space-between;gap:16px;z-index:901;box-shadow:0 -4px 32px rgba(0,0,0,.35);">
+  <div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.45);margin-bottom:2px;" id="sticky-teams">Loading…</div>
+    <div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;" id="sticky-price">from —</div>
+  </div>
+  <a href="#package-grid" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Select package &#8593;</a>
+</div>
+
+<!-- ── RECENTLY VIEWED ─────────────────────────────────── -->
+<section id="recently-viewed-section" style="display:none;padding:52px var(--gutter,40px);background:var(--bone-soft);border-top:1px solid var(--line);">
+  <div style="max-width:1040px;margin:0 auto;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);">Recently viewed</div>
+      <a href="browse.html" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;">Browse all →</a>
+    </div>
+    <div id="recently-viewed-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<noscript><meta http-equiv="refresh" content="0;url=browse.html" /><style>body{font-family:sans-serif;padding:80px 40px;text-align:center}</style><p>This page requires JavaScript. <a href="browse.html">Browse all fixtures →</a></p></noscript>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/stadium-maps.js"></script>
+<script src="js/intl-data.js"></script>
+<script>
+  initPage('football');
+
+  var urlParams   = new URLSearchParams(window.location.search);
+  var fixtureId   = urlParams.get('id') || 'fix-lfc-mci';
+  var f           = getFixtureById(fixtureId);
+  if (!f && typeof getIntlFixtureById === 'function') f = getIntlFixtureById(fixtureId);
+
+  if (!f) {
+    document.body.innerHTML = '<p style="padding:80px;font-family:sans-serif;">Fixture not found. <a href="browse.html">← Back to browse</a></p>';
+    throw new Error('Fixture not found: ' + fixtureId);
+  }
+
+  /* ── Stadium map — render SVG for home club ── */
+  var homeKey = fixtureId.split('-')[1] || '';
+  document.getElementById('stad-label').textContent = f.venue + ' · Seating Plan';
+  var stadWrap = document.getElementById('stad-svg-wrap');
+  stadWrap.innerHTML = buildStadiumSVG(homeKey);
+
+  /* ── Section options per fixture
+     Top-6 home fixtures → specific stand + block names for lower tiers.
+     Top-6 away fixtures → generic "Away Lower / Upper Tier" only.
+     standard sections use { home: [...], away: [...] } for optgroup rendering.
+     club/suite use flat arrays (venue hospitality, neutral).
+  ── */
+  /* Sections keyed by HOME VENUE (extracted from fixture ID part[1]).
+     Scales to all 114 fixtures without duplicating data per fixture. */
+  var VENUE_SECTIONS = {
+    'lfc': {
+      standard: {
+        home: [
+          'Best available',
+          'Shortside Upper — Kop Upper',
+          'Shortside Upper — Anfield Road Upper',
+          'Longside Upper — Main Stand Upper',
+          'Longside Upper Central — Main Stand Upper Central',
+          'Shortside Lower — Anfield Road End · Block AR-1',
+          'Shortside Lower — Anfield Road End · Block AR-2',
+          'Shortside Lower — Anfield Road End · Block AR-3',
+          'Longside Lower — Main Stand Lower · Block ML-101',
+          'Longside Lower — Main Stand Lower · Block ML-102',
+          'Longside Lower — Main Stand Lower · Block ML-103',
+          'Longside Lower — Main Stand Lower · Block ML-104',
+          'Longside Lower Central — Main Stand Lower · Block ML-102',
+          'Longside Lower Central — Main Stand Lower · Block ML-103'
+        ],
+        away: ['Away Lower Tier — Anfield Road Lower', 'Away Upper Tier — Anfield Road Upper']
+      }
+    },
+    'ars': {
+      standard: {
+        home: [
+          'Best available',
+          'Shortside Upper — North Bank Upper',
+          'Shortside Upper — Clock End Upper',
+          'Longside Upper — East Stand Upper',
+          'Longside Upper — West Stand Upper',
+          'Longside Upper Central — West Stand Upper Central',
+          'Shortside Lower — North Bank Lower · Block 22',
+          'Shortside Lower — North Bank Lower · Block 23',
+          'Shortside Lower — North Bank Lower · Block 24',
+          'Shortside Lower — North Bank Lower · Block 25',
+          'Shortside Lower — Clock End Lower · Block 101',
+          'Shortside Lower — Clock End Lower · Block 102',
+          'Longside Lower — East Stand Lower · Block 5',
+          'Longside Lower — East Stand Lower · Block 6',
+          'Longside Lower — East Stand Lower · Block 7',
+          'Longside Lower — West Stand Lower · Block 100',
+          'Longside Lower Central — West Stand Lower · Block 101',
+          'Longside Lower Central — West Stand Lower · Block 102'
+        ],
+        away: ['Away Lower Tier — Clock End Lower', 'Away Upper Tier — Clock End Upper']
+      }
+    },
+    'mci': {
+      standard: {
+        home: [
+          'Best available',
+          'Shortside Upper — Colin Bell Stand Upper',
+          'Longside Upper — Main Stand Upper',
+          'Longside Upper — Academy Stand Upper',
+          'Longside Upper Central — Main Stand Upper Central',
+          'Shortside Lower — Colin Bell Stand Lower · Block 113',
+          'Shortside Lower — Colin Bell Stand Lower · Block 114',
+          'Shortside Lower — Colin Bell Stand Lower · Block 115',
+          'Longside Lower — Main Stand Lower · Block 108',
+          'Longside Lower — Main Stand Lower · Block 109',
+          'Longside Lower — Main Stand Lower · Block 110',
+          'Longside Lower — Main Stand Lower · Block 111',
+          'Longside Lower Central — Main Stand Lower · Block 109',
+          'Longside Lower Central — Main Stand Lower · Block 110'
+        ],
+        away: ['Away Lower Tier — North Stand Lower', 'Away Upper Tier — North Stand Upper']
+      }
+    },
+    'che': {
+      standard: {
+        home: [
+          'Best available',
+          'Matthew Harding Lower · L08',
+          'Matthew Harding Lower · L09',
+          'Matthew Harding Lower · L10',
+          'Matthew Harding Lower · L11',
+          'Matthew Harding Lower · L12',
+          'Matthew Harding Lower · L13',
+          'Matthew Harding Lower · L14',
+          'Matthew Harding Lower · L15',
+          'Matthew Harding Lower · L16',
+          'Matthew Harding Upper · U08',
+          'Matthew Harding Upper · U09',
+          'Matthew Harding Upper · U10',
+          'Matthew Harding Upper · U11',
+          'Matthew Harding Upper · U12',
+          'Matthew Harding Upper · U13',
+          'Matthew Harding Upper · U14',
+          'Matthew Harding Upper · U15',
+          'Matthew Harding Upper · U16',
+          'Shed End Lower · SL4',
+          'Shed End Lower · SL5',
+          'Shed End Lower · SL6',
+          'Shed End Lower · SL7',
+          'Shed End Lower · SL8',
+          'Shed End Upper · SU4',
+          'Shed End Upper · SU5',
+          'Shed End Upper · SU6',
+          'Shed End Upper · SU7',
+          'Shed End Upper · SU8',
+          'East Stand Upper · EU1',
+          'East Stand Upper · EU3',
+          'East Stand Upper · EU5',
+          'East Stand Upper · EU7',
+          'West Lower · WL1',
+          'West Lower · WL2',
+          'West Lower · WL3',
+          'West Lower · WL4',
+          'West Lower · WL5',
+          'West Lower · WL6',
+          'West Lower · WL7',
+        ],
+        away: ['Away Lower Tier — Shed End Lower (SL1–SL3)', 'Away Upper Tier — Shed End Upper (SU1–SU3)']
+      }
+    },
+    'tot': {
+      standard: {
+        home: [
+          'Best available',
+          'Shortside Upper — South Stand Upper',
+          'Longside Upper — North Stand Upper',
+          'Longside Upper — West Stand Upper',
+          'Longside Upper Central — West Stand Upper Central',
+          'Shortside Lower — South Stand Lower · Block 117',
+          'Shortside Lower — South Stand Lower · Block 118',
+          'Shortside Lower — South Stand Lower · Block 119',
+          'Longside Lower — North Stand Lower · Block 101',
+          'Longside Lower — North Stand Lower · Block 102',
+          'Longside Lower — North Stand Lower · Block 103',
+          'Longside Lower — West Stand Lower · Block 120',
+          'Longside Lower — West Stand Lower · Block 121',
+          'Longside Lower Central — West Stand Lower · Block 124',
+          'Longside Lower Central — West Stand Lower · Block 125'
+        ],
+        away: ['Away Lower Tier — South Stand Lower', 'Away Upper Tier — South Stand Upper']
+      }
+    },
+    'mnu': {
+      standard: {
+        home: [
+          'Best available',
+          'Shortside Upper — Stretford End Upper',
+          'Shortside Upper — East Stand Upper',
+          'Longside Upper — North Stand Upper',
+          'Longside Upper Central — West Stand Upper Central',
+          'Shortside Lower — Stretford End Lower · Block K1',
+          'Shortside Lower — Stretford End Lower · Block K2',
+          'Shortside Lower — Stretford End Lower · Block K3',
+          'Shortside Lower — East Stand Lower · Block N1',
+          'Shortside Lower — East Stand Lower · Block N2',
+          'Longside Lower — North Stand Lower · Block 101',
+          'Longside Lower — North Stand Lower · Block 102',
+          'Longside Lower — North Stand Lower · Block 103',
+          'Longside Lower Central — West Stand Lower · Block L2',
+          'Longside Lower Central — West Stand Lower · Block L3'
+        ],
+        away: ['Away Lower Tier — East Stand Lower', 'Away Upper Tier — East Stand Upper']
+      }
+    }
+  };
+
+  /* ── Section options renderer — uses optgroups for home/away splits ── */
+  function buildSectionOptions(secData, homeTeam, awayTeam) {
+    if (secData && secData.home && secData.away) {
+      return '<optgroup label="' + homeTeam + ' · Home Sections">'
+        + secData.home.map(function(s) { return '<option>' + s + '</option>'; }).join('')
+        + '</optgroup>'
+        + '<optgroup label="' + awayTeam + ' · Away Allocation">'
+        + secData.away.map(function(s) { return '<option>' + s + '</option>'; }).join('')
+        + '</optgroup>';
+    }
+    var arr = Array.isArray(secData) ? secData : ['Best available'];
+    return arr.map(function(s) { return '<option>' + s + '</option>'; }).join('');
+  }
+
+  /* ── Split type logic ──
+     Singles: N × 1 seat (individual, no guarantee of adjacency)
+     Pairs:   guaranteed pairs of 2; odd seat = 1 single remainder
+     Up to 4: groups up to 4; e.g. 7 → 4 together + 3 together
+  ── */
+  function calcSplit(qty, splitType) {
+    qty = parseInt(qty) || 1;
+    if (splitType === 'singles') {
+      return qty + ' × 1 seat';
+    }
+    if (splitType === 'pairs') {
+      var pairs   = Math.floor(qty / 2);
+      var singles = qty % 2;
+      var parts   = [];
+      if (pairs === 1) parts.push('1 pair');
+      else if (pairs > 1) parts.push(pairs + ' pairs');
+      if (singles > 0) parts.push('1 single');
+      return parts.length ? parts.join(' + ') : '1 single';
+    }
+    if (splitType === 'upto4') {
+      var fours = Math.floor(qty / 4);
+      var rem   = qty % 4;
+      var parts = [];
+      if (fours === 1) parts.push('4 together');
+      else if (fours > 1) parts.push(fours + ' × 4 together');
+      if (rem > 0) parts.push(rem + ' together');
+      return parts.length ? parts.join(' + ') : '1 together';
+    }
+    return '';
+  }
+
+  function updateSplitInfo(key) {
+    var qtyEl  = document.getElementById('qty-' + key);
+    var infoEl = document.getElementById('split-info-' + key);
+    if (!qtyEl || !infoEl) return;
+    var qty       = parseInt(qtyEl.textContent) || 1;
+    var activeBtn = document.querySelector('.pkg-split-btn.active[data-key="' + key + '"]');
+    var splitType = activeBtn ? activeBtn.dataset.split : 'pairs';
+    infoEl.textContent = 'You’ll receive: ' + calcSplit(qty, splitType);
+  }
+
+  function adjQty(key, delta) {
+    var el = document.getElementById('qty-' + key);
+    var v  = parseInt(el.textContent) + delta;
+    if (v < 1)  v = 1;
+    if (v > 50) v = 50;
+    el.textContent = v;
+    updateSplitInfo(key);
+  }
+
+  function setSplit(key, splitType) {
+    document.querySelectorAll('.pkg-split-btn[data-key="' + key + '"]').forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.split === splitType);
+    });
+    updateSplitInfo(key);
+  }
+
+  function getSelections(fId, key) {
+    var qty       = document.getElementById('qty-' + key) ? document.getElementById('qty-' + key).textContent : '2';
+    var section   = document.getElementById('sec-' + key) ? document.getElementById('sec-' + key).value : 'Best available';
+    var activeBtn = document.querySelector('.pkg-split-btn.active[data-key="' + key + '"]');
+    var split     = activeBtn ? activeBtn.dataset.split : 'pairs';
+    return { fixture: fId, package: key, guests: qty, section: section, split: split };
+  }
+
+  function goEnquire(fId, key) {
+    var s  = getSelections(fId, key);
+    var qs = 'fixture=' + s.fixture + '&package=' + s.package + '&guests=' + s.guests
+           + '&section=' + encodeURIComponent(s.section) + '&split=' + s.split;
+    window.location.href = 'enquiry.html?' + qs;
+  }
+
+  /* ── Render package cards ── */
+  var pkgOrder        = ['standard'];
+  var homeKey = fixtureId.split('-')[1]; /* e.g. 'fix-ars-tot' → 'ars' */
+  var fixturesSections = VENUE_SECTIONS[homeKey] || {};
+
+  document.getElementById('package-grid').innerHTML = pkgOrder.map(function(key) {
+    var p        = f.packages[key];
+    var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
+    var price    = stored.standard != null ? stored.standard : p.defaultPrice;
+    var priceHtml = price != null
+      ? '<span class="package-card__from">From</span><span class="package-card__price">' + fmt(price) + '<span class="package-card__pp">pp</span></span>'
+      : '<span class="package-card__price" style="font-size:14px;letter-spacing:.05em;">Enquire for pricing</span>';
+    var av       = f.seatsDefault.standard;
+    var avLabel  = av <= 8 ? av + ' LEFT' : av + ' AVAIL';
+    var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
+    var featured = !!p.featured;
+    var secData  = fixturesSections[key] || ['Best available'];
+    var secOpts  = buildSectionOptions(secData, f.home, f.away);
+    var btnLabel = p.type === 'buy' ? 'Buy now →' : 'Enquire &amp; hold seats →';
+    var btnCls   = featured ? 'btn--accent' : 'btn--ink';
+
+    return '<div class="package-card ' + (featured ? 'package-card--featured' : '') + '">'
+      + (featured ? '<div class="package-card__badge">★ BEST SELLER</div>' : '')
+      + '<div class="package-card__tier">' + p.tag + '</div>'
+      + '<div class="package-card__name">' + p.name + '</div>'
+      + '<div class="package-card__includes">'
+      +   p.includes.map(function(inc) {
+            return '<div class="package-card__include"><span class="package-card__dash">—</span><span class="package-card__include-text">' + inc + '</span></div>';
+          }).join('')
+      + '</div>'
+      + '<div class="pkg-selectors">'
+        /* Qty */
+        + '<div class="pkg-sel-row">'
+          + '<span class="pkg-sel-label">Tickets</span>'
+          + '<div class="pkg-qty">'
+            + '<button class="pkg-qty-btn" onclick="adjQty(\'' + key + '\',-1)">−</button>'
+            + '<span class="pkg-qty-val" id="qty-' + key + '">2</span>'
+            + '<button class="pkg-qty-btn" onclick="adjQty(\'' + key + '\',1)">+</button>'
+          + '</div>'
+        + '</div>'
+        /* Section */
+        + '<div class="pkg-sel-row">'
+          + '<span class="pkg-sel-label">Section</span>'
+          + '<select class="pkg-sel-select" id="sec-' + key + '">' + secOpts + '</select>'
+        + '</div>'
+        /* Split type */
+        + '<div class="pkg-sel-row">'
+          + '<span class="pkg-sel-label">Seats</span>'
+          + '<div class="pkg-split">'
+            + '<button class="pkg-split-btn" data-key="' + key + '" data-split="singles" onclick="setSplit(\'' + key + '\',\'singles\')">Singles</button>'
+            + '<button class="pkg-split-btn active" data-key="' + key + '" data-split="pairs" onclick="setSplit(\'' + key + '\',\'pairs\')">Pairs</button>'
+            + '<button class="pkg-split-btn" data-key="' + key + '" data-split="upto4" onclick="setSplit(\'' + key + '\',\'upto4\')">Up to 4</button>'
+          + '</div>'
+        + '</div>'
+        /* Split breakdown */
+        + '<div class="pkg-split-info" id="split-info-' + key + '">You’ll receive: 1 pair</div>'
+      + '</div>'
+      + '<div class="package-card__footer">'
+        + '<div class="package-card__price-row">'
+          + '<div>'
+            + priceHtml
+          + '</div>'
+          + '<span class="avail-pill ' + avCls + '" style="font-size:9px;">● ' + avLabel + '</span>'
+        + '</div>'
+        + '<button class="btn ' + btnCls + ' btn--full" onclick="goEnquire(\'' + f.id + '\',\'' + key + '\')">' + btnLabel + '</button>'
+      + '</div>'
+    + '</div>';
+  }).join('');
+
+  /* ── Match hero ── */
+  function _logoTag(logo, name, size) {
+    if (!logo) return '';
+    return '<img src="' + logo + '" width="' + size + '" height="' + size + '" loading="lazy" style="object-fit:contain;display:inline-block;flex-shrink:0;margin-right:8px;" alt="' + name + '" onerror="this.remove()">';
+  }
+  document.getElementById('bc-current').textContent    = f.home + ' v ' + f.away + ' — 2026/27';
+  /* Update competition label from hardcoded "PREMIER LEAGUE · 2026/27" */
+  var _compLabelEl = document.querySelector('.package-comparison__label');
+  if (_compLabelEl) _compLabelEl.textContent = (f.tag || 'Premier League · 2026/27').toUpperCase();
+  document.getElementById('pkg-match-name').innerHTML  = _logoTag(f.homeLogo,f.home,22) + f.home + ' v ' + _logoTag(f.awayLogo,f.away,22) + f.away;
+  var _subDate = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Date TBC';
+  document.getElementById('pkg-match-sub').textContent  = f.venue + ' · ' + _subDate;
+  document.getElementById('hero-tag').textContent       = f.tag + ' · ' + f.narrative;
+  document.getElementById('hero-teams').innerHTML       = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">' + _logoTag(f.homeLogo,f.home,52) + f.home + '</div><span class="match-hero__vs">vs</span><div style="display:flex;align-items:center;gap:16px;margin-top:8px;">' + _logoTag(f.awayLogo,f.away,52) + f.away + '</div>';
+  var _metaDate = f.date && f.date !== ‘TBC’ ? new Date(f.date).toLocaleDateString(‘en-GB’,{weekday:’short’,day:’numeric’,month:’long’,year:’numeric’}) : ‘TBC’;
+  document.getElementById(‘meta-date’).textContent      = _metaDate;
+  document.getElementById(‘meta-kickoff’).textContent   = (f.kickoff && f.kickoff !== ‘TBC’) ? f.kickoff : ‘TBC’;
+  document.getElementById(‘meta-venue’).textContent     = f.country ? f.venue + ‘, ‘ + f.country : f.venue;
+  document.getElementById(‘stad-label’).textContent     = f.venue + ‘ · Seating Plan’;
+  /* ── TBC opponent notice ── */
+  if (!f.awayShort) {
+    var _drawMsg = ‘’;
+    var _hl = (f.hotLabel || ‘’).toUpperCase();
+    if (_hl === ‘UCL’)          _drawMsg = ‘Opponent confirmed after the UEFA Champions League draw on 27 Aug 2026. Prices and packages are set — your booking secures hospitality at this venue regardless of the opponent drawn.’;
+    else if (_hl === ‘UEL’)     _drawMsg = ‘Opponent confirmed after the UEFA Europa League draw on 28 Aug 2026.’;
+    else if (_hl === ‘UECL’)    _drawMsg = ‘Opponent confirmed after the UEFA Conference League draw on 28 Aug 2026.’;
+    else if (_hl === ‘FA CUP’)  _drawMsg = ‘Opponent confirmed after the FA Cup draw for this round. Check back once the draw is made.’;
+    else if (_hl === ‘CARABAO’) _drawMsg = ‘Opponent confirmed after the Carabao Cup draw for this round. Check back once the draw is made.’;
+    else _drawMsg = ‘Opponent to be confirmed once the draw for this competition is announced.’;
+    var _tbcNotice = document.getElementById(‘tbc-notice’);
+    if (_tbcNotice) {
+      _tbcNotice.style.display = ‘’;
+      document.getElementById(‘tbc-notice-text’).textContent = _drawMsg;
+    }
+  }
+
+  var _isIntl = !!f.country;
+  if (_isIntl && (!STADIUM_DEFS || !STADIUM_DEFS[homeKey])) {
+    document.getElementById(‘stadium-map-card’).style.display = ‘none’;
+  } else {
+    document.getElementById(‘stad-desc’).textContent = ‘Click any section on the map to see stand details and make an enquiry.’;
+  }
+
+  /* ── Timeline ── */
+  document.getElementById('timeline').innerHTML = f.timeline.map(function(t) {
+    return '<div class="timeline-item">'
+      + '<div class="timeline-item__time">' + t.time + '</div>'
+      + '<div><div class="timeline-item__label">' + t.label + '</div>'
+      + '<div class="timeline-item__body">' + t.body + '</div></div>'
+      + '</div>';
+  }).join('');
+
+  /* ── Package accordions ── */
+  document.getElementById('pkg-accordions').innerHTML = pkgOrder.map(function(key, idx) {
+    var p      = f.packages[key];
+    var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
+    var price  = stored.standard != null ? stored.standard : p.defaultPrice;
+    var cta = 'Enquire above to hold seats — a host will confirm availability and pricing.';
+    return '<div class="accordion-item">'
+      + '<button class="accordion-trigger" onclick="toggleAcc(' + idx + ')" data-acc-trigger="' + idx + '" aria-expanded="false" aria-controls="acc-' + idx + '">'
+      +   '<span>' + p.name + ' — what\'s included</span>'
+      +   '<span class="accordion-icon" id="acc-icon-' + idx + '" aria-hidden="true">+</span>'
+      + '</button>'
+      + '<div class="accordion-content" id="acc-' + idx + '">'
+      +   '<div class="accordion-body">'
+      +     '<ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">'
+      +       p.includes.map(function(i) { return '<li style="display:flex;gap:10px;"><span style="color:var(--accent);">—</span> ' + i + '</li>'; }).join('')
+      +     '</ul>'
+      +     '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bone-soft);">'
+      +       (price != null ? '<strong style="color:var(--ink);">From ' + fmt(price) + ' per person</strong> · ' : '') + cta
+      +     '</div>'
+      +   '</div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  function toggleAcc(idx) {
+    var c = document.getElementById('acc-' + idx), ic = document.getElementById('acc-icon-' + idx);
+    var open = c.classList.contains('open');
+    document.querySelectorAll('.accordion-content').forEach(function(el) { el.classList.remove('open'); });
+    document.querySelectorAll('.accordion-icon').forEach(function(el) { el.textContent = '+'; });
+    document.querySelectorAll('[data-acc-trigger]').forEach(function(el) { el.setAttribute('aria-expanded', 'false'); });
+    if (!open) {
+      c.classList.add('open'); ic.textContent = '−';
+      var trigger = document.querySelector('[data-acc-trigger="' + idx + '"]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  /* ── FAQ ── */
+  document.getElementById('faq-list').innerHTML = f.faqs.map(function(faq, i) {
+    return '<div class="accordion-item" style="border-top:' + (i === 0 ? '1px solid rgba(14,19,24,.2)' : 'none') + '">'
+      + '<button class="accordion-trigger" onclick="toggleFaq(' + i + ')" data-faq-trigger="' + i + '" aria-expanded="false" aria-controls="faq-' + i + '">'
+      +   '<span>' + faq.q + '</span>'
+      +   '<span class="accordion-icon" id="faq-icon-' + i + '" aria-hidden="true">+</span>'
+      + '</button>'
+      + '<div class="accordion-content" id="faq-' + i + '" role="region">'
+      +   '<div class="accordion-body">' + faq.a + '</div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  function toggleFaq(idx) {
+    var el = document.getElementById('faq-' + idx), ic = document.getElementById('faq-icon-' + idx);
+    var open = el.classList.contains('open');
+    document.querySelectorAll('[id^="faq-"]:not([id^="faq-icon"])').forEach(function(e) { e.classList.remove('open'); });
+    document.querySelectorAll('[id^="faq-icon"]').forEach(function(e) { e.textContent = '+'; });
+    document.querySelectorAll('[data-faq-trigger]').forEach(function(e) { e.setAttribute('aria-expanded', 'false'); });
+    if (!open) {
+      el.classList.add('open'); ic.textContent = '−';
+      var trigger = document.querySelector('[data-faq-trigger="' + idx + '"]');
+      if (trigger) trigger.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  /* ── Update OG title dynamically ── */
+  document.querySelector('meta[property="og:title"]') && (document.querySelector('meta[property="og:title"]').content = f.home + ' v ' + f.away + ' Hospitality — Onera');
+  document.querySelector('meta[property="og:description"]') && (document.querySelector('meta[property="og:description"]').content = 'Premium hospitality packages at ' + f.venue + ' — Standard seats with named Onera host. Enquire for pricing.');
+  document.title = f.home + ' v ' + f.away + ' Hospitality — Onera';
+
+  /* ── Schema.org Event markup ── */
+  (function() {
+    var schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      'name': f.home + ' v ' + f.away,
+      'description': 'Premium hospitality packages for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '. Standard seats with named Onera host.',
+      'location': {
+        '@type': 'Place',
+        'name': f.venue,
+        'address': { '@type': 'PostalAddress', 'addressCountry': 'GB' }
+      },
+      'organizer': {
+        '@type': 'Organization',
+        'name': 'Onera Hospitality',
+        'url': 'https://onera.co.uk'
+      },
+      'offers': [
+        { '@type': 'Offer', 'name': 'Standard Seat', 'price': f.packages.standard.defaultPrice != null ? String(f.packages.standard.defaultPrice) : '0', 'priceCurrency': 'GBP', 'availability': 'https://schema.org/InStock', 'url': window.location.href },
+      ],
+      'eventStatus': 'https://schema.org/EventScheduled',
+      'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+    };
+    if (f.date && f.date !== 'TBC') {
+      schema.startDate = f.date + (f.kickoff && f.kickoff !== 'TBC' ? 'T' + f.kickoff : '');
+    }
+    var tag = document.createElement('script');
+    tag.type = 'application/ld+json';
+    tag.textContent = JSON.stringify(schema);
+    document.head.appendChild(tag);
+  })();
+
+  /* ── Urgency + social proof ── */
+  (function() {
+    var h = 5381;
+    var src = f.id + 'evt';
+    for (var i = 0; i < src.length; i++) h = (h * 33 + src.charCodeAt(i)) | 0;
+    var seed = Math.abs(h);
+    var viewers = 12 + (seed % 61);
+    var urgEl  = document.getElementById('pkg-urgency');
+    var msgEl  = document.getElementById('pkg-urgency-msg');
+    var vwEl   = document.getElementById('pkg-viewers');
+    if (f.marquee) {
+      urgEl.style.display = '';
+      msgEl.textContent = 'Selling fast — limited packages remaining';
+    } else if (seed % 10 < 5) {
+      urgEl.style.display = '';
+      msgEl.textContent = 'High demand — packages going quickly';
+    }
+    if (vwEl) vwEl.textContent = viewers + ' people viewing this right now';
+  })();
+
+  /* ── Sticky CTA ── */
+  (function() {
+    var stickEl = document.getElementById('sticky-cta');
+    var teamsEl = document.getElementById('sticky-teams');
+    var priceEl = document.getElementById('sticky-price');
+    var pkgGrid = document.getElementById('package-grid');
+    if (!stickEl || !pkgGrid) return;
+    if (teamsEl) teamsEl.textContent = f.home + ' v ' + f.away + ' · ' + f.tag;
+    var _loPrice = getLowestPrice(f);
+    document.getElementById('sticky-price').textContent = _loPrice != null ? 'from ' + fmt(_loPrice) : 'Enquire for pricing';
+    var _triggered = false;
+    window.addEventListener('scroll', function() {
+      var gridBottom = pkgGrid.getBoundingClientRect().bottom;
+      var show = gridBottom < 0;
+      if (show !== _triggered) {
+        stickEl.style.display = show ? 'flex' : 'none';
+        _triggered = show;
+      }
+    }, { passive: true });
+  })();
+
+  /* ── Share button ── */
+  function shareEvent() {
+    var title = f.home + ' v ' + f.away + ' Hospitality — Onera';
+    var url   = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function(){});
+    } else {
+      navigator.clipboard ? navigator.clipboard.writeText(url).then(function() {
+        var btn = document.getElementById('share-btn');
+        if (btn) { btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Share ↗'; }, 2000); }
+      }) : prompt('Copy link:', url);
+    }
+  }
+
+  /* ── Recently viewed (localStorage) ── */
+  (function() {
+    var KEY = 'onera_recently_viewed';
+    var viewed = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (viewed.indexOf(f.id) === -1) {
+      viewed.unshift(f.id);
+      if (viewed.length > 6) viewed.pop();
+      localStorage.setItem(KEY, JSON.stringify(viewed));
+    }
+    /* Render recently viewed in the related section area */
+    var recent = viewed.filter(function(id) { return id !== f.id; }).slice(0, 3);
+    if (!recent.length) return;
+    var allF = getFixtures().concat(typeof getIntlFixtures === 'function' ? getIntlFixtures() : []);
+    var recentFixtures = recent.map(function(id) {
+      return allF.find(function(x) { return x.id === id; });
+    }).filter(Boolean);
+    if (!recentFixtures.length) return;
+    var rvSection = document.getElementById('recently-viewed-section');
+    if (rvSection) {
+      rvSection.style.display = '';
+      document.getElementById('recently-viewed-grid').innerHTML = recentFixtures.map(function(fix) {
+        var lo = getLowestPrice(fix);
+        var dateStr = fix.date && fix.date !== 'TBC' ? new Date(fix.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC';
+        return '<a href="event.html?id=' + fix.id + '" style="display:block;text-decoration:none;border:1px solid var(--line);background:var(--bone);padding:20px 22px;transition:background .15s;" onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'var(--bone)\'">'
+          + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;">' + fix.tag + '</div>'
+          + '<div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.2;margin-bottom:5px;">' + fix.home + '<br><span style="color:var(--muted);font-size:13px;font-family:var(--font-mono);letter-spacing:.08em;">v</span> ' + fix.away + '</div>'
+          + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">' + dateStr + (fix.country ? ' · ' + fix.country : '') + '</div>'
+          + '<div style="display:flex;align-items:center;justify-content:space-between;">'
+            + '<span style="font-family:var(--font-display);font-size:16px;color:var(--ink);">from ' + fmt(lo) + '</span>'
+            + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">View →</span>'
+          + '</div>'
+          + '</a>';
+      }).join('');
+    }
+  })();
+
+  /* ── Countdown timer ── */
+  (function() {
+    if (!f.date || f.date === 'TBC') return;
+    var kickoffStr = (f.kickoff && f.kickoff !== 'TBC') ? f.kickoff : '15:00';
+    var target = new Date(f.date + 'T' + kickoffStr + ':00');
+    var el = document.getElementById('match-countdown');
+    if (target <= new Date()) return;
+    el.style.display = '';
+    function tick() {
+      var diff = target - new Date();
+      if (diff <= 0) { el.style.display = 'none'; return; }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cd-days').textContent  = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent  = String(m).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
+
+  /* ── Related fixtures (UK + international) ── */
+  (function() {
+    var allPool = getFixtures().concat(typeof getIntlFixtures === 'function' ? getIntlFixtures() : []);
+    var related = allPool.filter(function(fix) {
+      return fix.id !== f.id && fix.homeShort === f.homeShort;
+    }).slice(0, 3);
+    if (!related.length) return;
+    document.getElementById('related-fixtures-section').style.display = '';
+    document.getElementById('related-heading').textContent = 'More at ' + f.venue;
+    document.getElementById('related-grid').innerHTML = related.map(function(fix) {
+      var dateStr = fix.date && fix.date !== 'TBC'
+        ? new Date(fix.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        : 'Date TBC';
+      return '<a href="event.html?id=' + fix.id + '" style="display:block;text-decoration:none;border:1px solid var(--line);background:var(--bone);padding:22px 24px;transition:background .15s,border-color .15s;" onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'var(--bone)\'">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">' + fix.tag + '</div>'
+        + '<div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.15;margin-bottom:6px;">' + fix.home + '<br><span style="color:var(--muted);font-size:14px;font-family:var(--font-mono);letter-spacing:.1em;">v</span> ' + fix.away + '</div>'
+        + '<div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">' + dateStr + '</div>'
+        + '<div style="display:flex;align-items:center;justify-content:space-between;">'
+          + '<span style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;color:var(--ink);">from ' + fmt(getLowestPrice(fix)) + '</span>'
+          + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);">View →</span>'
+        + '</div>'
+        + '</a>';
+    }).join('');
+  })();
+</script>
+</body>
+</html>
