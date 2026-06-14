@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026/27 Season Hospitality · Onera</title>
+  <meta name="description" content="Browse UK and international football hospitality for 2026/27 — Premier League, La Liga, Bundesliga, Serie A, UCL and more. Standard seats to executive suites at 18+ top clubs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Browse 2026/27 Fixtures — Onera Hospitality" />
+  <meta property="og:description" content="Standard seats, club level hospitality and executive suites at Arsenal, Chelsea, Liverpool, Man City, Man Utd and Tottenham across all competitions." />
+  <meta property="og:url" content="https://onera.co.uk/browse.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<!-- ── BREADCRUMB ───────────────────────────────────── -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <a href="browse.html">Football</a>
+  <span>/</span>
+  <span class="breadcrumb__current">All Competitions · 2026/27</span>
+</div>
+
+<!-- ── PAGE HEADER ──────────────────────────────────── -->
+<div class="browse-header">
+  <div class="browse-header__kicker">
+    <span class="live-dot"></span>
+    Football · UK &amp; International · Premier League, La Liga, Bundesliga, Serie A, UCL &amp; more
+  </div>
+  <h1 class="browse-header__title">FOOTBALL<br>2026/27</h1>
+  <p class="browse-header__subtitle">UK — Premier League · UCL · UEL · UECL · FA Cup · Carabao Cup &nbsp;|&nbsp; International — La Liga · Bundesliga · Serie A · Ligue 1 &amp; more</p>
+  <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ UK fixtures announced from June 2026 · International dates are estimated — confirmed when governing bodies publish · All subject to change</p>
+</div>
+
+<!-- ── REGION TABS ────────────────────────────────────── -->
+<div style="background:var(--bone);border-bottom:2px solid var(--ink);">
+  <div style="display:flex;padding:0 var(--gutter,40px);">
+    <button class="rtab" data-region="uk" style="padding:15px 26px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;border-bottom:2px solid var(--ink);margin-bottom:-2px;cursor:pointer;color:var(--ink);font-weight:700;transition:color .12s;">UK Fixtures</button>
+    <button class="rtab" data-region="international" style="padding:15px 26px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;color:var(--muted);font-weight:400;transition:color .12s;">International</button>
+  </div>
+</div>
+
+<!-- ── UK CATEGORY CHIPS ──────────────────────────────── -->
+<div class="chip-row" id="chip-row">
+  <button class="chip active" data-club="featured">Featured</button>
+  <button class="chip" data-club="ars">Arsenal</button>
+  <button class="chip" data-club="che">Chelsea</button>
+  <button class="chip" data-club="lfc">Liverpool</button>
+  <button class="chip" data-club="mci">Man City</button>
+  <button class="chip" data-club="mnu">Man Utd</button>
+  <button class="chip" data-club="tot">Tottenham</button>
+  <button class="chip" data-club="all">All</button>
+</div>
+
+<!-- ── INTERNATIONAL COUNTRY CHIPS ──────────────────────── -->
+<div class="chip-row" id="country-chip-row" style="display:none;">
+  <button class="chip active" data-country="all">All countries</button>
+  <button class="chip" data-country="Spain">Spain</button>
+  <button class="chip" data-country="Germany">Germany</button>
+  <button class="chip" data-country="Italy">Italy</button>
+  <button class="chip" data-country="France">France</button>
+  <button class="chip" data-country="Netherlands">Netherlands</button>
+  <button class="chip" data-country="Scotland">Scotland</button>
+  <button class="chip" data-country="Portugal">Portugal</button>
+</div>
+
+<!-- ── UK CLUB QUICK LINKS ───────────────────────────────── -->
+<div id="uk-club-links" style="background:var(--bone);border-bottom:1px solid var(--line);padding:18px var(--gutter,40px);overflow-x:auto;">
+  <div style="display:flex;gap:12px;align-items:center;min-width:max-content;">
+    <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Club pages:</span>
+    <a href="arsenal.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/57.png" width="32" height="32" style="object-fit:contain;" alt="Arsenal" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Arsenal</span>
+    </a>
+    <a href="chelsea.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/61.png" width="32" height="32" style="object-fit:contain;" alt="Chelsea" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Chelsea</span>
+    </a>
+    <a href="liverpool.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/64.png" width="32" height="32" style="object-fit:contain;" alt="Liverpool" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Liverpool</span>
+    </a>
+    <a href="mancity.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/65.png" width="32" height="32" style="object-fit:contain;" alt="Man City" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Man City</span>
+    </a>
+    <a href="manutd.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/66.png" width="32" height="32" style="object-fit:contain;" alt="Man Utd" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Man Utd</span>
+    </a>
+    <a href="tottenham.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;padding:10px 14px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'">
+      <img src="https://crests.football-data.org/73.png" width="32" height="32" style="object-fit:contain;" alt="Tottenham" />
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);">Tottenham</span>
+    </a>
+  </div>
+</div>
+
+<!-- ── INTERNATIONAL CLUB QUICK LINKS ────────────────────── -->
+<div id="intl-club-links" style="display:none;background:var(--bone);border-bottom:1px solid var(--line);padding:18px var(--gutter,40px);overflow-x:auto;">
+  <div style="display:flex;gap:10px;align-items:center;min-width:max-content;">
+    <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Club pages:</span>
+    <a href="real-madrid.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/86.png" width="28" height="28" style="object-fit:contain;" alt="Real Madrid" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Madrid</span></a>
+    <a href="barcelona.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/81.png" width="28" height="28" style="object-fit:contain;" alt="Barcelona" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Barça</span></a>
+    <a href="atletico.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/78.png" width="28" height="28" style="object-fit:contain;" alt="Atlético" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Atlético</span></a>
+    <a href="bayern.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/5.png" width="28" height="28" style="object-fit:contain;" alt="Bayern" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Bayern</span></a>
+    <a href="dortmund.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/4.png" width="28" height="28" style="object-fit:contain;" alt="Dortmund" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">BVB</span></a>
+    <a href="juventus.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/109.png" width="28" height="28" style="object-fit:contain;" alt="Juventus" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Juve</span></a>
+    <a href="acmilan.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/98.png" width="28" height="28" style="object-fit:contain;" alt="AC Milan" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Milan</span></a>
+    <a href="inter.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/108.png" width="28" height="28" style="object-fit:contain;" alt="Inter" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Inter</span></a>
+    <a href="psg.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/524.png" width="28" height="28" style="object-fit:contain;" alt="PSG" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">PSG</span></a>
+    <a href="ajax.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/674.png" width="28" height="28" style="object-fit:contain;" alt="Ajax" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Ajax</span></a>
+    <a href="celtic.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/732.png" width="28" height="28" style="object-fit:contain;" alt="Celtic" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Celtic</span></a>
+    <a href="porto.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/503.png" width="28" height="28" style="object-fit:contain;" alt="Porto" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Porto</span></a>
+  </div>
+</div>
+
+<!-- ── BEST SELLERS CAROUSEL ─────────────────────────── -->
+<div class="bsc-band" id="bsc-band">
+  <div class="bsc-inner">
+    <div class="bsc-head">
+      <div class="bsc-label"><span class="live-dot"></span> Best sellers · Most popular right now</div>
+      <div class="bsc-arrows">
+        <button class="bsc-arrow" onclick="bscNav(-1)" aria-label="Previous fixture">←</button>
+        <button class="bsc-arrow" onclick="bscNav(1)" aria-label="Next fixture">→</button>
+      </div>
+    </div>
+    <div class="bsc-viewport">
+      <div class="bsc-track" id="bsc-track">
+        <!-- Populated by JS after data.js loads -->
+      </div>
+    </div>
+    <div class="bsc-dots" id="bsc-dots"></div>
+  </div>
+</div>
+
+<!-- ── TRUST BAR ───────────────────────────────────────── -->
+<div style="background:var(--bone-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);">
+  <div style="max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;gap:2px;color:#00b67a;font-size:17px;line-height:1;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink);">4.9 / 5</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">312 verified reviews</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border:2px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700;">&#8635;</span>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Money-back if cancelled</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Full refund · No questions</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink);font-weight:700;">&#128274;</span>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Secure checkout</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">SSL encrypted · Stripe</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink);">&#9646;</span>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Named host from day one</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Confirmation to full time</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <span style="font-family:var(--font-mono);font-size:9px;color:var(--ink);font-weight:700;">VAT</span>
+      </div>
+      <div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">All-inclusive pricing</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">VAT included · No surcharges</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BROWSE LAYOUT ─────────────────────────────────── -->
+<div class="browse-layout">
+
+  <!-- Sidebar filters -->
+  <aside class="browse-sidebar">
+    <div class="browse-sidebar__head">
+      <span class="browse-sidebar__title">Filters</span>
+      <span class="browse-sidebar__clear" id="clear-all">Clear all</span>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__label">Stadium</div>
+      <div class="filter-options">
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-emirates">✓</span>Emirates Stadium</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-stamford">✓</span>Stamford Bridge</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-tottenham">✓</span>Tottenham Hotspur Stadium</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-etihad">✓</span>Etihad Stadium</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-oldtrafford">✓</span>Old Trafford</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="ven-anfield">✓</span>Anfield</label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__label">Price per person</div>
+      <div style="padding:8px 0 4px;">
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-bottom:6px;">
+          <span id="price-min-lbl">£80</span><span id="price-max-lbl">£2,500</span>
+        </div>
+        <div style="position:relative;height:28px;display:flex;align-items:center;">
+          <input type="range" id="price-min" min="80" max="2500" value="80" step="10"
+            style="position:absolute;width:100%;pointer-events:none;appearance:none;-webkit-appearance:none;background:transparent;z-index:2;" />
+          <input type="range" id="price-max" min="80" max="2500" value="2500" step="10"
+            style="position:absolute;width:100%;pointer-events:none;appearance:none;-webkit-appearance:none;background:transparent;z-index:3;" />
+          <div id="price-track" style="position:relative;width:100%;height:4px;background:var(--line);border-radius:2px;">
+            <div id="price-fill" style="position:absolute;height:100%;background:var(--accent);border-radius:2px;left:0%;right:0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__label">Package type</div>
+      <div class="filter-options">
+        <label class="filter-option"><span class="filter-checkbox" data-f="pkg-standard">✓</span>Standard Seat</label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-group__label">Competition</div>
+      <div class="filter-options">
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-pl">✓</span>Premier League</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-ucl">✓</span>Champions League</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-uel">✓</span>Europa League</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-fac">✓</span>FA Cup</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-cc">✓</span>Carabao Cup</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="comp-uecl">✓</span>Conference League</label>
+      </div>
+    </div>
+
+    <button class="btn btn--ink btn--full" style="margin-top:8px;" onclick="render()">Apply filters</button>
+
+    <!-- Trust assurance -->
+    <div style="margin-top:28px;padding:20px;background:var(--bone-soft);border:1px solid var(--line);">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;opacity:.65;">Onera guarantee</div>
+      <div style="font-size:13px;line-height:1.6;color:var(--muted);">
+        All prices are per person, VAT-inclusive. No surcharges at checkout. Named host from confirmation to full time.
+      </div>
+      <div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--accent-deep);letter-spacing:.12em;">
+        +44 20 4538 9100
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <div class="browse-main">
+
+    <!-- Search bar -->
+    <div style="position:relative;margin-bottom:16px;">
+      <input type="text" id="fixture-search" placeholder="Search fixtures — e.g. Arsenal, Liverpool, Wembley…" autocomplete="off"
+        style="width:100%;background:var(--bone);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:13px 16px 13px 40px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .15s;"
+        onfocus="this.style.borderBottomColor='var(--accent)'" onblur="this.style.borderBottomColor='var(--ink)'" oninput="onSearch(this.value)" />
+      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
+    </div>
+
+    <!-- Mobile filter toggle (hidden on desktop via CSS) -->
+    <button type="button" id="mobile-filter-toggle"
+      style="display:none;width:100%;margin-bottom:14px;padding:12px 16px;background:var(--bone-soft);border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-align:left;"
+      onclick="(function(){var sb=document.querySelector('.browse-sidebar');sb.classList.toggle('open');document.getElementById('mobile-filter-toggle').textContent=sb.classList.contains('open')?'— Hide filters':'+ Show filters';})()">
+      + Show filters
+    </button>
+
+    <!-- Package mode toggle (UK only) -->
+    <div id="mode-toggle" style="display:flex;gap:0;margin-bottom:14px;">
+      <button class="split-toggle-btn active" data-mode="all" id="mode-all">All packages</button>
+      <button class="split-toggle-btn" data-mode="hospitality" id="mode-hosp">Hospitality</button>
+      <button class="split-toggle-btn" data-mode="standard" id="mode-std">Standard Seats</button>
+    </div>
+
+    <!-- Sort bar + view toggle -->
+    <div class="sort-bar">
+      <span class="sort-bar__count" id="result-count">6 fixtures · 2026/27</span>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <div class="sort-options">
+          <span class="sort-opt active" data-sort="date">Date ↑</span>
+          <span class="sort-opt" data-sort="price-asc">Price ↑</span>
+          <span class="sort-opt" data-sort="price-desc">Price ↓</span>
+          <span class="sort-opt" data-sort="avail">Availability</span>
+        </div>
+        <div class="view-toggle">
+          <button class="view-btn" id="view-grid" title="Grid view">⊞</button>
+          <button class="view-btn active" id="view-list" title="List view">≡</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid view -->
+    <div id="grid-view" style="display:none;">
+      <div class="fixture-grid" id="fixture-skeleton" style="display:none;"></div>
+      <div class="fixture-grid" id="fixture-grid"></div>
+    </div>
+
+    <!-- List view (default) -->
+    <div id="list-view" style="overflow-x:auto;">
+      <div id="list-header" style="display:grid;grid-template-columns:1fr 150px 120px 160px;min-width:560px;gap:12px;padding:10px 16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);">
+        <span>Fixture</span>
+        <span>Venue</span>
+        <span>Date</span>
+        <span>From</span>
+      </div>
+      <div id="fixture-list"></div>
+    </div>
+
+    <!-- Infinite scroll sentinel -->
+    <div id="load-sentinel" style="display:none;height:1px;"></div>
+    <div id="load-spinner" style="display:none;padding:28px 0;text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);">Loading more…</div>
+
+  </div>
+</div>
+
+<!-- ── INTERNATIONAL FOOTBALL TEASER ─────────────────── -->
+<div style="background:var(--bone-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px var(--gutter,40px);">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">&#9679; Also available</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(24px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;">International<br>Football</h2>
+      <p style="font-size:14px;line-height:1.7;color:var(--muted);max-width:400px;margin-bottom:24px;">El Clásico at the Bernabéu. Der Klassiker at the Allianz Arena. The San Siro Derby. Onera arranges hospitality at Europe's greatest clubs — all prices in GBP, host assigned from booking.</p>
+      <a href="browse.html?region=international" class="btn btn--ink btn--sm">Browse international fixtures →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <a href="real-madrid.html" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/86.png" width="32" height="32" style="object-fit:contain;" alt="Real Madrid" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Madrid</span></a>
+      <a href="barcelona.html"   style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/81.png" width="32" height="32" style="object-fit:contain;" alt="Barcelona" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Barça</span></a>
+      <a href="bayern.html"      style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/5.png"  width="32" height="32" style="object-fit:contain;" alt="Bayern" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Bayern</span></a>
+      <a href="psg.html"         style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/524.png" width="32" height="32" style="object-fit:contain;" alt="PSG" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">PSG</span></a>
+      <a href="juventus.html"    style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/109.png" width="32" height="32" style="object-fit:contain;" alt="Juventus" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Juve</span></a>
+      <a href="browse.html?region=international" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><span style="font-family:var(--font-display);font-size:18px;color:var(--accent);">+7</span><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">More</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ── CORPORATE ENTERTAINMENT BAND ──────────────────── -->
+<div style="background:var(--ink);color:var(--bone);padding:52px var(--gutter,40px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+  <div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">● Corporate entertainment</div>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,48px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;">Entertaining<br>clients?</h2>
+    <p style="font-size:14px;line-height:1.7;color:rgba(242,238,228,.65);max-width:420px;">For groups of 6 or more, we build a bespoke matchday package — private dining area, reserved seating blocks, branded menu cards and a dedicated host for your party from arrival to debrief. Used by law firms, banks, PE houses and brands who want to leave a proper impression.</p>
+    <div style="display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;">
+      <a href="enquiry.html" class="btn btn--accent btn--lg">Enquire for groups →</a>
+      <a href="tel:+442045389100" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:rgba(242,238,228,.5);text-decoration:none;align-self:center;">+44 20 4538 9100</a>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div style="border:1px solid rgba(242,238,228,.1);padding:22px 24px;display:flex;align-items:flex-start;gap:16px;">
+      <span style="font-family:var(--font-display);font-size:24px;color:var(--accent);flex-shrink:0;line-height:1;">01</span>
+      <div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Dedicated group host</div>
+        <div style="font-size:12px;color:rgba(242,238,228,.5);line-height:1.5;">One named host manages your entire group — no handoffs, no call centres. They're reachable on WhatsApp from booking to final whistle.</div>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(242,238,228,.1);padding:22px 24px;display:flex;align-items:flex-start;gap:16px;">
+      <span style="font-family:var(--font-display);font-size:24px;color:var(--accent);flex-shrink:0;line-height:1;">02</span>
+      <div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Reserved seating block</div>
+        <div style="font-size:12px;color:rgba(242,238,228,.5);line-height:1.5;">Your group sits together. We hold the block from enquiry through to payment so your seats don't move.</div>
+      </div>
+    </div>
+    <div style="border:1px solid rgba(242,238,228,.1);padding:22px 24px;display:flex;align-items:flex-start;gap:16px;">
+      <span style="font-family:var(--font-display);font-size:24px;color:var(--accent);flex-shrink:0;line-height:1;">03</span>
+      <div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Bespoke invoice &amp; reporting</div>
+        <div style="font-size:12px;color:rgba(242,238,228,.5);line-height:1.5;">One line-itemised invoice for finance. Expense-friendly documentation provided as standard for all corporate bookings.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CAN'T FIND IT CTA ──────────────────────────────── -->
+<div class="no-more-cta">
+  <div>
+    <h3 class="display-sm" style="text-transform:uppercase;">Can't find what<br>you're looking for?</h3>
+    <p style="font-size:14px;color:#C8C5BE;margin-top:12px;max-width:480px;line-height:1.55;">If it's not listed, we probably still have access. Tell us which fixture, how many guests, and what kind of experience — a host will come back within 24–48 hours.</p>
+  </div>
+  <a href="enquiry.html" class="btn btn--accent btn--lg" style="white-space:nowrap;">Make a request →</a>
+</div>
+
+<div id="site-footer"></div>
+
+<style>
+  .split-toggle-btn { padding:9px 16px; border:1px solid var(--line); background:transparent; color:var(--ink); font-family:var(--font-body); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:all .15s; }
+  .split-toggle-btn.active { background:var(--ink); color:var(--bone); border-color:var(--ink); }
+  .pkg-mode-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; font-family:var(--font-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; }
+  .pkg-mode-badge--std { background:var(--bone-soft); color:var(--ink); border:1px solid var(--line); }
+  .pkg-mode-badge--hosp { background:var(--ink); color:var(--accent); border:1px solid var(--ink); }
+  /* ── Best sellers carousel ── */
+  .bsc-band { background:var(--ink); border-bottom:2px solid rgba(242,238,228,.06); padding:24px 0; }
+  .bsc-inner { max-width:1400px; margin:0 auto; padding:0 var(--gutter,40px); }
+  .bsc-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .bsc-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:rgba(242,238,228,.45); display:flex; align-items:center; gap:8px; }
+  .bsc-arrows { display:flex; gap:4px; }
+  .bsc-arrow { width:44px; height:44px; background:rgba(242,238,228,.05); border:1px solid rgba(242,238,228,.1); color:rgba(242,238,228,.55); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; transition:background .15s,color .15s,border-color .15s; }
+  .bsc-arrow:hover { background:rgba(242,238,228,.12); color:var(--bone); border-color:rgba(242,238,228,.2); }
+  .bsc-viewport { overflow:hidden; }
+  .bsc-track { display:flex; gap:16px; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+  .bsc-card { min-width:calc(33.333% - 11px); background:rgba(242,238,228,.04); border:1px solid rgba(242,238,228,.08); padding:20px 22px; display:flex; flex-direction:column; cursor:pointer; transition:background .2s,border-color .2s; text-decoration:none; flex-shrink:0; }
+  .bsc-card:hover { background:rgba(242,238,228,.09); border-color:rgba(242,238,228,.16); }
+  .bsc-card__comp { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:rgba(242,238,228,.3); margin-bottom:10px; }
+  .bsc-card__match { font-family:var(--font-display); font-size:17px; letter-spacing:.04em; text-transform:uppercase; color:var(--bone); line-height:1.15; margin-bottom:8px; }
+  .bsc-card__vs { color:rgba(242,238,228,.3); font-size:12px; font-family:var(--font-mono); letter-spacing:.1em; margin:2px 0; }
+  .bsc-card__meta { font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:rgba(242,238,228,.35); flex:1; line-height:1.5; }
+  .bsc-card__footer { display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid rgba(242,238,228,.08); }
+  .bsc-card__price { font-family:var(--font-mono); font-size:11px; color:rgba(242,238,228,.45); }
+  .bsc-card__price strong { color:var(--bone); font-size:15px; }
+  .bsc-card__cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+  .bsc-dots { display:flex; gap:6px; justify-content:center; margin-top:16px; }
+  .bsc-dot { width:6px; height:6px; border-radius:50%; background:rgba(242,238,228,.15); border:none; cursor:pointer; padding:0; transition:background .2s; }
+  .bsc-dot.active { background:var(--accent); }
+  @media(max-width:720px){ .bsc-card { min-width:100%; } }
+  /* Skeleton loader */
+  @keyframes shimmer { 0%{background-position:-600px 0} 100%{background-position:600px 0} }
+  .skel-card { background:var(--bone-soft); border:1px solid var(--line); padding:28px 24px; display:flex; flex-direction:column; gap:14px; }
+  .skel-badge,.skel-title,.skel-sub,.skel-price { background:linear-gradient(90deg,var(--line) 25%,var(--bone) 50%,var(--line) 75%); background-size:600px 100%; animation:shimmer 1.5s infinite linear; border-radius:2px; }
+  .skel-badge  { height:14px; width:90px; }
+  .skel-title  { height:28px; width:75%; }
+  .skel-sub    { height:14px; width:50%; }
+  .skel-price  { height:36px; width:100px; margin-top:12px; }
+</style>
+<script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('football');
+
+  const allFixtures = getFixtures();
+  let currentView = 'list';
+  let currentRegion = 'uk';
+  let currentClub = 'featured';
+  let currentCountry = 'all';
+  let currentMode = 'all';
+  let sortField = 'date';
+  let searchQuery = '';
+
+  function onSearch(val) {
+    searchQuery = val.trim().toLowerCase();
+    render();
+  }
+
+  /* Competition filter state — all on by default */
+  let compFilter = { pl: true, ucl: true, uel: true, fac: true, cc: true, uecl: true };
+
+  /* Sidebar filter state */
+  let filters = {
+    venue: { emirates: true, stamford: true, tottenham: true, etihad: true, oldtrafford: true, anfield: true },
+    priceMin: 80,
+    priceMax: 2500,
+    pkg:   { standard: true },
+  };
+
+  const VENUE_NAMES = {
+    emirates:    'Emirates Stadium',
+    stamford:    'Stamford Bridge',
+    tottenham:   'Tottenham Hotspur Stadium',
+    etihad:      'Etihad Stadium',
+    oldtrafford: 'Old Trafford',
+    anfield:     'Anfield',
+  };
+
+  /* Competition key detection from fixture tag */
+  function getCompKey(f) {
+    var tag = (f.tag || '').toLowerCase();
+    if (tag.indexOf('premier league') !== -1) return 'pl';
+    if (tag.indexOf('ucl') !== -1 || tag.indexOf('champions league') !== -1) return 'ucl';
+    if (tag.indexOf('uel') !== -1 || tag.indexOf('europa league') !== -1) return 'uel';
+    if (tag.indexOf('uecl') !== -1 || tag.indexOf('conference league') !== -1) return 'uecl';
+    if (tag.indexOf('fa cup') !== -1) return 'fac';
+    if (tag.indexOf('carabao') !== -1) return 'cc';
+    return 'pl';
+  }
+
+  const _clubShort = { ars: 'ARS', che: 'CHE', lfc: 'LFC', mci: 'MCI', mnu: 'MNU', tot: 'TOT' };
+
+  /* Update chip counts dynamically */
+  function updateChipCounts() {
+    Object.keys(_clubShort).forEach(function(key) {
+      var code = _clubShort[key];
+      var count = allFixtures.filter(function(f) { return f.homeShort === code || f.awayShort === code; }).length;
+      var chip = document.querySelector('.chip[data-club="' + key + '"]');
+      if (chip) chip.textContent = chip.textContent.split('·')[0].trim() + ' · ' + count;
+    });
+    var allChip = document.querySelector('.chip[data-club="all"]');
+    if (allChip) allChip.textContent = 'All · ' + allFixtures.length;
+  }
+
+  function logoImg(logo, name, size, style) {
+    if (!logo) return '';
+    return `<img src="${logo}" width="${size}" height="${size}" loading="lazy" style="object-fit:contain;flex-shrink:0;display:inline-block;${style||''}" alt="${name}" onerror="this.remove()">`;
+  }
+
+  function applyCompFilter(fixtures) {
+    return fixtures.filter(function(f) { return compFilter[getCompKey(f)] !== false; });
+  }
+
+  function applyFilters(fixtures) {
+    return fixtures.filter(function(f) {
+      /* Venue filter */
+      const vName = (f.venue || '').toLowerCase();
+      const allVenuesOff = !Object.values(filters.venue).some(Boolean);
+      if (!allVenuesOff) {
+        const venueOk = Object.entries(VENUE_NAMES).some(function(kv) {
+          return filters.venue[kv[0]] && vName === kv[1].toLowerCase();
+        });
+        if (!venueOk) return false;
+      }
+
+      /* Price slider — passes if standard price is within range, or if price is null (enquire) */
+      if (filters.pkg.standard) {
+        const lo = filters.priceMin, hi = filters.priceMax;
+        const p = f.packages && f.packages.standard && f.packages.standard.defaultPrice;
+        /* null price always passes the slider (it will show as Enquire) */
+        if (p != null && !(p >= lo && p <= hi)) return false;
+      }
+
+      return true;
+    });
+  }
+
+  function applySearch(fixtures) {
+    if (!searchQuery) return fixtures;
+    return fixtures.filter(function(f) {
+      var s = searchQuery;
+      return (f.home  || '').toLowerCase().indexOf(s) !== -1
+          || (f.away  || '').toLowerCase().indexOf(s) !== -1
+          || (f.venue || '').toLowerCase().indexOf(s) !== -1
+          || (f.tag   || '').toLowerCase().indexOf(s) !== -1
+          || (f.narrative || '').toLowerCase().indexOf(s) !== -1;
+    });
+  }
+
+  function visibleFixtures() {
+    if (currentRegion === 'international') {
+      var base = currentCountry === 'all' ? getIntlFixtures() : getIntlFixturesByCountry(currentCountry);
+      if (searchQuery) {
+        var s = searchQuery;
+        base = base.filter(function(f) {
+          return (f.home||'').toLowerCase().indexOf(s)!==-1||(f.away||'').toLowerCase().indexOf(s)!==-1
+              ||(f.venue||'').toLowerCase().indexOf(s)!==-1||(f.tag||'').toLowerCase().indexOf(s)!==-1
+              ||(f.country||'').toLowerCase().indexOf(s)!==-1;
+        });
+      }
+      if (sortField === 'price-asc')  base = base.slice().sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
+      if (sortField === 'price-desc') base = base.slice().sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
+      return base;
+    }
+    var base;
+    if (currentClub === 'featured') base = getFeaturedFixtures();
+    else if (currentClub === 'all') base = allFixtures;
+    else { var _code = _clubShort[currentClub]; base = allFixtures.filter(function(f) { return f.homeShort === _code || f.awayShort === _code; }); }
+    base = applySearch(applyFilters(applyCompFilter(base)));
+    if (sortField === 'price-asc')  base = base.slice().sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
+    if (sortField === 'price-desc') base = base.slice().sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
+    if (sortField === 'avail')      base = base.slice().sort(function(a,b){return (a.seatsDefault.standard||99)-(b.seatsDefault.standard||99);});
+    return base;
+  }
+
+  function intlRowHTML(f) {
+    var isTBC = !f.awayShort;
+    var lo = isTBC ? null : getLowestPrice(f);
+    var dateStr = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC';
+    var kickStr = f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '';
+    var _sc = _scarcity(f);
+    var sc = _sc ? '<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">&#9679; ' + _sc.label + '</span>' : '';
+    var vw = _viewers(f);
+    /* Days-away badge for near-term fixtures */
+    var daysAway = '';
+    if (f.date && f.date !== 'TBC') {
+      var diff = Math.ceil((new Date(f.date) - new Date(new Date().toDateString())) / 86400000);
+      if (diff >= 0 && diff <= 14) daysAway = '<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);">' + (diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff + ' days') + '</span> ';
+    }
+    return `<a href="event.html?id=${f.id}" style="display:grid;grid-template-columns:1.4fr 160px 140px 140px;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--bone-soft);text-decoration:none;color:var(--ink);transition:background .12s;min-width:580px;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background=''">
+      <div>
+        <div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,20)}${f.home}<span style="color:var(--muted);font-size:14px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 4px;">v</span>${logoImg(f.awayLogo,f.away,20)}${f.away}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">${f.narrative}</div>
+        <div style="margin-top:5px;display:flex;align-items:center;gap:8px;">${daysAway}${sc ? sc : ''}${vw ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">&#9673; ${vw} viewing</span>` : ''}</div>
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.5;">${f.venue}<br><span style="font-size:10px;opacity:.65;">${f.country||''}</span></div>
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--muted);">${dateStr}${kickStr}</div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;">${lo ? fmt(lo) : 'TBC'}</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">${lo ? 'per person' : 'prices TBC'}</div>
+      </div>
+    </a>`;
+  }
+
+  /* Scarcity + social proof helpers */
+  function _seed(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+  function _scarcity(f) {
+    /* No scarcity badge for away section tickets or TBC-opponent fixtures */
+    if (f.isAway || !f.awayShort) return null;
+    if (f.marquee) return { label: 'Selling Fast', cls: 'scarce-hot' };
+    var n = _seed(f.id) % 10;
+    if (n < 2) return { label: 'Limited', cls: 'scarce-limited' };
+    if (n < 5) return { label: 'Selling Fast', cls: 'scarce-hot' };
+    return null;
+  }
+  function _viewers(f) {
+    if (!f.awayShort || f.isAway) return null; /* no fake count for TBC or away section */
+    return 9 + (_seed(f.id + 'v') % 43);
+  }
+
+  /* Price to display per package mode */
+  function displayPrice(f, mode) {
+    var isTBC = !f.awayShort; /* catches UCL stubs, FA Cup, Carabao Cup — any fixture with no confirmed opponent */
+    if (isTBC) return { label: 'TBC', badge: 'PRICES TBC', badgeCls: 'pkg-mode-badge--std' };
+    var stdPrice = f.packages && f.packages.standard && f.packages.standard.defaultPrice;
+    if (stdPrice != null) {
+      return { label: fmt(stdPrice), badge: f.isAway ? 'AWAY SECTION' : 'FROM', badgeCls: 'pkg-mode-badge--std' };
+    }
+    return { label: 'Enquire', badge: f.isAway ? 'AWAY SECTION' : 'STANDARD', badgeCls: 'pkg-mode-badge--std' };
+  }
+
+  function cardHTML(f) {
+    const pr   = displayPrice(f, currentMode);
+    const sc   = _scarcity(f);
+    const vw   = _viewers(f);
+    const dark = false;
+    return `
+      <a href="event.html?id=${f.id}" class="fixture-card ${dark ? 'fixture-card--dark' : ''}">
+        <div class="fixture-card__body">
+          <div class="fixture-card__meta">
+            <span class="fixture-card__tag">${f.tag}</span>
+            <span style="opacity:.6;">${f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) + (f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '') : 'Date TBC'}</span>
+          </div>
+          <div class="fixture-card__teams" style="font-size:22px;">
+            <div style="display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,28,'vertical-align:middle;')}${f.home}</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">${logoImg(f.awayLogo,f.away,28,'vertical-align:middle;')}<span style="color:var(--muted);font-size:.45em;letter-spacing:.3em;">v</span> ${f.away}</div>
+          </div>
+          <div class="fixture-card__narrative">${f.narrative}</div>
+          <div class="fixture-card__venue">${f.venue}</div>
+          <div class="fixture-card__footer">
+            <div>
+              <span class="pkg-mode-badge ${pr.badgeCls}" style="margin-bottom:6px;display:inline-flex;">${pr.badge}</span><br>
+              ${pr.label === 'Enquire' || pr.label === 'TBC'
+                ? `<span class="fixture-card__price" style="font-size:12px;letter-spacing:.05em;">${pr.label}</span>`
+                : `<span class="fixture-card__price">${pr.label}<span class="fixture-card__price-pp"> pp</span></span>`}
+            </div>
+            <div style="text-align:right;">
+              ${sc ? `<div style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;margin-bottom:5px;display:inline-block;${sc.cls === 'scarce-hot' ? 'background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);' : 'background:rgba(14,19,24,.07);color:var(--ink);border:1px solid var(--line);'}">&#9679; ${sc.label}</div>` : ''}
+              ${vw ? `<div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">&#9673; ${vw} viewing</div>` : ''}
+            </div>
+          </div>
+        </div>
+      </a>`;
+  }
+
+  function rowHTML(f) {
+    const pr = displayPrice(f, currentMode);
+    const sc = _scarcity(f);
+    const vw = _viewers(f);
+    let daysAway = '';
+    if (f.date && f.date !== 'TBC') {
+      const diff = Math.ceil((new Date(f.date) - new Date(new Date().toDateString())) / 86400000);
+      if (diff >= 0 && diff <= 14) daysAway = `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);">${diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff + ' days'}</span> `;
+    }
+    return `
+      <a href="event.html?id=${f.id}" style="display:grid;grid-template-columns:1fr 150px 120px 160px;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--bone-soft);text-decoration:none;color:var(--ink);transition:background .12s;min-width:560px;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background=''">
+        <div>
+          <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,22)}${f.home} v ${logoImg(f.awayLogo,f.away,22)}${f.away}</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${f.narrative}</div>
+          <div style="margin-top:4px;display:flex;align-items:center;gap:8px;">${daysAway}${sc ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">&#9679; ${sc.label}</span>` : ''}${vw ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">&#9673; ${vw} viewing</span>` : ''}</div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);">${f.venue}</div>
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);">${f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC'}</div>
+        <div>
+          <span class="pkg-mode-badge ${pr.badgeCls}" style="margin-bottom:4px;font-size:8px;">${pr.badge}</span><br>
+          ${pr.label === 'Enquire' || pr.label === 'TBC'
+            ? `<span style="font-family:var(--font-display);font-size:16px;letter-spacing:.02em;">${pr.label}</span>`
+            : `<span style="font-family:var(--font-display);font-size:22px;letter-spacing:.02em;">${pr.label}</span><span style="font-family:var(--font-mono);font-size:9px;color:var(--muted);"> pp</span>`}
+        </div>
+      </a>`;
+  }
+
+  /* ── Infinite scroll state ─────────────────────────── */
+  var PAGE_SIZE = 15;
+  var _allVisible = [];
+  var _renderedCount = 0;
+  var _loading = false;
+
+  function _updateCount() {
+    var total = _allVisible.length;
+    var countEl = document.getElementById('result-count');
+    if (!countEl) return;
+    if (currentRegion === 'international') {
+      countEl.textContent = total + ' fixture' + (total !== 1 ? 's' : '') + ' · International · 2026/27';
+    } else {
+      var clubLabel = currentClub === 'featured' ? 'Featured' : currentClub === 'all' ? '' : _clubShort[currentClub];
+      var modeLabel = currentMode !== 'all' ? ' · ' + currentMode.charAt(0).toUpperCase() + currentMode.slice(1) : '';
+      countEl.textContent = total + ' fixture' + (total !== 1 ? 's' : '') + ' · UK · 2026/27' + (clubLabel ? ' · ' + clubLabel : '') + modeLabel;
+    }
+  }
+
+  function _renderBatch() {
+    if (_loading) return;
+    var batch = _allVisible.slice(_renderedCount, _renderedCount + PAGE_SIZE);
+    if (!batch.length) return;
+    _loading = true;
+
+    var grid     = document.getElementById('fixture-grid');
+    var listEl   = document.getElementById('fixture-list');
+    var listHeader = document.getElementById('list-header');
+    var sentinel = document.getElementById('load-sentinel');
+    var spinner  = document.getElementById('load-spinner');
+
+    if (currentRegion === 'international') {
+      if (listHeader && _renderedCount === 0) listHeader.style.gridTemplateColumns = '1.4fr 160px 140px 140px';
+      listEl.innerHTML += batch.map(intlRowHTML).join('');
+    } else {
+      if (listHeader && _renderedCount === 0) listHeader.style.gridTemplateColumns = '1fr 150px 120px 160px';
+      grid.innerHTML += batch.map(cardHTML).join('');
+      listEl.innerHTML += batch.map(rowHTML).join('');
+    }
+
+    _renderedCount += batch.length;
+    _loading = false;
+
+    var hasMore = _renderedCount < _allVisible.length;
+    if (sentinel) sentinel.style.display = hasMore ? 'block' : 'none';
+    if (spinner)  spinner.style.display  = 'none';
+  }
+
+  function render() {
+    _allVisible = visibleFixtures();
+    _renderedCount = 0;
+
+    var grid     = document.getElementById('fixture-grid');
+    var listEl   = document.getElementById('fixture-list');
+    var sentinel = document.getElementById('load-sentinel');
+    var spinner  = document.getElementById('load-spinner');
+
+    grid.innerHTML   = '';
+    listEl.innerHTML = '';
+    if (sentinel) sentinel.style.display = 'none';
+    if (spinner)  spinner.style.display  = 'none';
+
+    if (_allVisible.length === 0) {
+      listEl.innerHTML = '<div style="padding:40px 16px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;">No upcoming fixtures</div>';
+    } else {
+      _renderBatch();
+    }
+    _updateCount();
+  }
+
+  /* IntersectionObserver — load next batch when sentinel scrolls into view */
+  var _io = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting && _renderedCount < _allVisible.length) {
+      var spinner = document.getElementById('load-spinner');
+      if (spinner) spinner.style.display = 'block';
+      _renderBatch();
+    }
+  }, { rootMargin: '300px' });
+  _io.observe(document.getElementById('load-sentinel'));
+
+  /* Activate tab from URL param: browse.html?region=international */
+  var _urlRegion = new URLSearchParams(window.location.search).get('region');
+  if (_urlRegion === 'international') {
+    setRegion('international');
+  } else {
+    render();
+  }
+  updateChipCounts();
+
+  /* Club filter chips */
+  document.querySelectorAll('.chip[data-club]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-club]').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentClub = chip.dataset.club;
+      render();
+    });
+  });
+
+  /* Package mode toggle */
+  document.querySelectorAll('.split-toggle-btn[data-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.split-toggle-btn[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      render();
+    });
+  });
+
+  /* Region tab switcher */
+  function setRegion(region) {
+    currentRegion = region;
+    var tabs = document.querySelectorAll('.rtab');
+    tabs.forEach(function(t) {
+      var isActive = t.dataset.region === region;
+      t.style.borderBottomColor = isActive ? 'var(--ink)' : 'transparent';
+      t.style.color = isActive ? 'var(--ink)' : 'var(--muted)';
+      t.style.fontWeight = isActive ? '700' : '400';
+    });
+    /* Toggle UK vs International UI */
+    document.getElementById('chip-row').style.display       = region === 'uk' ? '' : 'none';
+    document.getElementById('country-chip-row').style.display = region === 'international' ? '' : 'none';
+    document.getElementById('uk-club-links').style.display  = region === 'uk' ? '' : 'none';
+    document.getElementById('intl-club-links').style.display= region === 'international' ? '' : 'none';
+    document.getElementById('bsc-band').style.display       = region === 'uk' ? '' : 'none';
+    /* Sidebar: show for UK, hide for international */
+    var sidebar = document.querySelector('.browse-sidebar');
+    var layout  = document.querySelector('.browse-layout');
+    if (sidebar) sidebar.style.display = region === 'uk' ? '' : 'none';
+    if (layout)  layout.style.gridTemplateColumns = region === 'international' ? '1fr' : '';
+    /* Mobile filter toggle + package mode toggle: UK only */
+    var mftBtn = document.getElementById('mobile-filter-toggle');
+    if (mftBtn) mftBtn.style.display = region === 'international' ? 'none' : '';
+    var modeToggle = document.getElementById('mode-toggle');
+    if (modeToggle) modeToggle.style.display = region === 'international' ? 'none' : '';
+    /* Search placeholder */
+    var srch = document.getElementById('fixture-search');
+    if (srch) srch.placeholder = region === 'international'
+      ? 'Search — e.g. Real Madrid, Bayern Munich, San Siro…'
+      : 'Search fixtures — e.g. Arsenal, Liverpool, Wembley…';
+    /* International always uses list view */
+    if (region === 'international') {
+      document.getElementById('grid-view').style.display = 'none';
+      document.getElementById('list-view').style.display = '';
+      document.getElementById('view-list').classList.add('active');
+      document.getElementById('view-grid').classList.remove('active');
+      currentCountry = 'all';
+      document.querySelectorAll('.chip[data-country]').forEach(function(c) {
+        c.classList.toggle('active', c.dataset.country === 'all');
+      });
+    } else {
+      currentClub = 'featured';
+      document.querySelectorAll('.chip[data-club]').forEach(function(c) {
+        c.classList.toggle('active', c.dataset.club === 'featured');
+      });
+    }
+    render();
+  }
+
+  document.querySelectorAll('.rtab').forEach(function(tab) {
+    tab.addEventListener('click', function() { setRegion(tab.dataset.region); });
+  });
+
+  /* Country filter chips (international) */
+  document.querySelectorAll('.chip[data-country]').forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.chip[data-country]').forEach(function(c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCountry = chip.dataset.country;
+      render();
+    });
+  });
+
+  /* View toggle */
+  document.getElementById('view-grid').addEventListener('click', () => {
+    document.getElementById('grid-view').style.display = '';
+    document.getElementById('list-view').style.display = 'none';
+    document.getElementById('view-grid').classList.add('active');
+    document.getElementById('view-list').classList.remove('active');
+    currentView = 'grid';
+  });
+
+  document.getElementById('view-list').addEventListener('click', () => {
+    document.getElementById('grid-view').style.display = 'none';
+    document.getElementById('list-view').style.display = '';
+    document.getElementById('view-list').classList.add('active');
+    document.getElementById('view-grid').classList.remove('active');
+    currentView = 'list';
+  });
+
+  /* Sort */
+  document.querySelectorAll('.sort-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sort-opt').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      sortField = btn.dataset.sort || 'date';
+      render();
+    });
+  });
+
+  /* Competition filter checkboxes */
+  const compMap = { 'comp-pl': 'pl', 'comp-ucl': 'ucl', 'comp-uel': 'uel', 'comp-fac': 'fac', 'comp-cc': 'cc', 'comp-uecl': 'uecl' };
+  document.querySelectorAll('.filter-checkbox[data-f^="comp-"]').forEach(cb => {
+    cb.classList.add('checked');
+    cb.addEventListener('click', function() {
+      cb.classList.toggle('checked');
+      var key = compMap[cb.dataset.f];
+      if (key) compFilter[key] = cb.classList.contains('checked');
+      render();
+    });
+  });
+
+  /* Venue checkboxes */
+  const venueFilterMap = {
+    'ven-emirates':    'emirates',
+    'ven-stamford':    'stamford',
+    'ven-tottenham':   'tottenham',
+    'ven-etihad':      'etihad',
+    'ven-oldtrafford': 'oldtrafford',
+    'ven-anfield':     'anfield',
+  };
+  /* Package checkboxes */
+  const pkgFilterMap = { 'pkg-standard': 'standard' };
+
+  document.querySelectorAll('.filter-checkbox:not([data-f^="comp-"])').forEach(cb => {
+    cb.classList.add('checked');
+    cb.addEventListener('click', function() {
+      cb.classList.toggle('checked');
+      const key = venueFilterMap[cb.dataset.f];
+      if (key) { filters.venue[key] = !filters.venue[key]; render(); return; }
+      const pkey = pkgFilterMap[cb.dataset.f];
+      if (pkey) { filters.pkg[pkey] = !filters.pkg[pkey]; render(); }
+    });
+  });
+
+  /* Price range slider */
+  function updatePriceSlider() {
+    const lo = parseInt(document.getElementById('price-min').value);
+    const hi = parseInt(document.getElementById('price-max').value);
+    filters.priceMin = Math.min(lo, hi);
+    filters.priceMax = Math.max(lo, hi);
+    const pct_lo = ((filters.priceMin - 80) / (2500 - 80)) * 100;
+    const pct_hi = ((filters.priceMax - 80) / (2500 - 80)) * 100;
+    document.getElementById('price-fill').style.left  = pct_lo + '%';
+    document.getElementById('price-fill').style.right = (100 - pct_hi) + '%';
+    document.getElementById('price-min-lbl').textContent = '£' + filters.priceMin.toLocaleString('en-GB');
+    document.getElementById('price-max-lbl').textContent = '£' + filters.priceMax.toLocaleString('en-GB');
+    render();
+  }
+  document.getElementById('price-min').addEventListener('input', updatePriceSlider);
+  document.getElementById('price-max').addEventListener('input', updatePriceSlider);
+
+  /* Add pointer-events back to range inputs via CSS */
+  (function() {
+    var st = document.createElement('style');
+    st.textContent = [
+      '#price-min,#price-max{pointer-events:none;}',
+      '#price-min::-webkit-slider-thumb,#price-max::-webkit-slider-thumb{',
+        '-webkit-appearance:none;width:18px;height:18px;border-radius:50%;',
+        'background:var(--ink);cursor:grab;border:2px solid var(--accent);',
+        'pointer-events:all;',
+      '}',
+      '#price-min::-moz-range-thumb,#price-max::-moz-range-thumb{',
+        'width:18px;height:18px;border-radius:50%;',
+        'background:var(--ink);cursor:grab;border:2px solid var(--accent);',
+        'pointer-events:all;border:none;',
+      '}',
+      '#price-min:active::-webkit-slider-thumb,#price-max:active::-webkit-slider-thumb{cursor:grabbing;background:var(--accent);}',
+    ].join('');
+    document.head.appendChild(st);
+  })();
+
+  /* Clear all */
+  document.getElementById('clear-all').addEventListener('click', () => {
+    filters.venue    = { emirates: true, stamford: true, tottenham: true, etihad: true, oldtrafford: true, anfield: true };
+    filters.priceMin = 80; filters.priceMax = 2500;
+    filters.pkg      = { standard: true };
+    compFilter       = { pl: true, ucl: true, uel: true, fac: true, cc: true, uecl: true };
+    document.getElementById('price-min').value = 80;
+    document.getElementById('price-max').value = 2500;
+    updatePriceSlider();
+    document.querySelectorAll('.filter-checkbox').forEach(cb => cb.classList.add('checked'));
+    render();
+  });
+
+  /* ── Best sellers carousel ─────────────────────────────── */
+  (function() {
+    var featured = getFeaturedFixtures();
+    if (!featured || !featured.length) {
+      var band = document.getElementById('bsc-band');
+      if (band) band.style.display = 'none';
+      return;
+    }
+
+    var track  = document.getElementById('bsc-track');
+    var dotsEl = document.getElementById('bsc-dots');
+    var idx = 0;
+    var autoTimer = null;
+    var GAP = 16;
+
+    function isMobile() { return window.innerWidth <= 720; }
+    function perPage()  { return isMobile() ? 1 : 3; }
+    function maxIdx()   { return Math.max(0, featured.length - perPage()); }
+
+    function compLabel(f) {
+      var t = (f.tag || '').toLowerCase();
+      if (t.indexOf('champions league') !== -1 || t.indexOf('ucl') !== -1) return 'UCL';
+      if (t.indexOf('europa league')    !== -1 || t.indexOf('uel') !== -1) return 'Europa League';
+      if (t.indexOf('conference league')!== -1 || t.indexOf('uecl')!== -1) return 'Conference League';
+      if (t.indexOf('fa cup')           !== -1) return 'FA Cup';
+      if (t.indexOf('carabao')          !== -1) return 'Carabao Cup';
+      return 'Premier League';
+    }
+
+    function buildCards() {
+      track.innerHTML = featured.map(function(f) {
+        var price  = getLowestPrice(f);
+        var dateStr = f.date && f.date !== 'TBC'
+          ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+          : 'Date TBC';
+        var kickoff = f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '';
+        return '<a href="event.html?id=' + f.id + '" class="bsc-card">'
+          + '<div class="bsc-card__comp">' + compLabel(f) + ' · ' + f.venue + '</div>'
+          + '<div class="bsc-card__match">' + f.home + '</div>'
+          + '<div class="bsc-card__vs">v</div>'
+          + '<div class="bsc-card__match">' + f.away + '</div>'
+          + '<div class="bsc-card__meta">' + dateStr + kickoff + '</div>'
+          + '<div class="bsc-card__footer">'
+            + (price != null
+              ? '<div class="bsc-card__price">from <strong>' + fmt(price) + '</strong> pp</div>'
+              : '<div class="bsc-card__price" style="font-size:11px;letter-spacing:.05em;">Enquire for pricing</div>')
+            + '<div class="bsc-card__cta">View →</div>'
+          + '</div>'
+          + '</a>';
+      }).join('');
+    }
+
+    function buildDots() {
+      var pages = Math.ceil(featured.length / perPage());
+      var activePage = Math.floor(idx / perPage());
+      dotsEl.innerHTML = '';
+      for (var i = 0; i < pages; i++) {
+        var btn = document.createElement('button');
+        btn.className = 'bsc-dot' + (i === activePage ? ' active' : '');
+        btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+        (function(pageIdx) {
+          btn.addEventListener('click', function() { goTo(pageIdx * perPage()); resetAuto(); });
+        })(i);
+        dotsEl.appendChild(btn);
+      }
+    }
+
+    function goTo(newIdx) {
+      idx = Math.min(Math.max(0, newIdx), maxIdx());
+      var cards = track.querySelectorAll('.bsc-card');
+      if (!cards.length) return;
+      var cardW = cards[0].offsetWidth;
+      track.style.transform = 'translateX(-' + (idx * (cardW + GAP)) + 'px)';
+      var activePage = Math.floor(idx / perPage());
+      document.querySelectorAll('.bsc-dot').forEach(function(d, i) {
+        d.classList.toggle('active', i === activePage);
+      });
+    }
+
+    window.bscNav = function(dir) {
+      var next = idx + dir;
+      if (next > maxIdx()) next = 0;
+      if (next < 0) next = maxIdx();
+      goTo(next);
+      resetAuto();
+    };
+
+    function resetAuto() {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = setInterval(function() {
+        var next = idx + 1;
+        if (next > maxIdx()) next = 0;
+        goTo(next);
+      }, 5000);
+    }
+
+    buildCards();
+    buildDots();
+    resetAuto();
+
+    var vp = document.querySelector('.bsc-viewport');
+    if (vp) {
+      vp.addEventListener('mouseenter', function() { if (autoTimer) clearInterval(autoTimer); autoTimer = null; });
+      vp.addEventListener('mouseleave', resetAuto);
+    }
+
+    window.addEventListener('resize', function() {
+      buildDots();
+      goTo(0);
+    });
+  })();
+</script>
+</body>
+</html>
