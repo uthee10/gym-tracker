@@ -168,9 +168,9 @@
         <img id="stad-plan-img" src="" alt="Stadium seating plan" style="width:100%;display:block;object-fit:cover;" />
         <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,24,.6) 0%,transparent 60%);pointer-events:none;"></div>
       </div>
-      <!-- Stadium SVG map (built by stadium-maps.js) -->
+      <!-- Stadium SVG map -->
       <div id="stad-svg-wrap"></div>
-      <!-- Tier legend -->
+      <!-- Tier legend (hidden for Chelsea by JS, shown for other clubs) -->
       <div style="display:flex;gap:14px;padding:10px 0 6px;flex-wrap:wrap;" id="stad-legend">
         <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
           <span style="width:10px;height:10px;background:#3d8b60;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Standard Seat
@@ -270,6 +270,7 @@
 <script src="js/data.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/stadium-maps.js"></script>
+<script src="js/stamford-bridge-map.js"></script>
 <script src="js/intl-data.js"></script>
 <script>
   initPage('football');
@@ -288,7 +289,14 @@
   var homeKey = fixtureId.split('-')[1] || '';
   document.getElementById('stad-label').textContent = f.venue + ' · Seating Plan';
   var stadWrap = document.getElementById('stad-svg-wrap');
-  stadWrap.innerHTML = buildStadiumSVG(homeKey);
+  if (homeKey === 'che' && typeof buildStamfordMap === 'function') {
+    stadWrap.innerHTML = buildStamfordMap(f);
+    sbInit();
+    var stadLegend = document.getElementById('stad-legend');
+    if (stadLegend) stadLegend.style.display = 'none';
+  } else {
+    stadWrap.innerHTML = buildStadiumSVG(homeKey);
+  }
 
   /* ── Section options per fixture
      Top-6 home fixtures → specific stand + block names for lower tiers.
