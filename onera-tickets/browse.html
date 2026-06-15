@@ -64,13 +64,14 @@
 <!-- ── INTERNATIONAL COUNTRY CHIPS ──────────────────────── -->
 <div class="chip-row" id="country-chip-row" style="display:none;">
   <button class="chip active" data-country="all">All countries</button>
-  <button class="chip" data-country="Spain">Spain</button>
-  <button class="chip" data-country="Germany">Germany</button>
-  <button class="chip" data-country="Italy">Italy</button>
-  <button class="chip" data-country="France">France</button>
-  <button class="chip" data-country="Netherlands">Netherlands</button>
-  <button class="chip" data-country="Scotland">Scotland</button>
-  <button class="chip" data-country="Portugal">Portugal</button>
+  <button class="chip" data-country="Spain">🇪🇸 Spain</button>
+  <button class="chip" data-country="Germany">🇩🇪 Germany</button>
+  <button class="chip" data-country="Italy">🇮🇹 Italy</button>
+  <button class="chip" data-country="France">🇫🇷 France</button>
+  <button class="chip" data-country="Netherlands">🇳🇱 Netherlands</button>
+  <button class="chip" data-country="Scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</button>
+  <button class="chip" data-country="Portugal">🇵🇹 Portugal</button>
+  <a href="enquiry.html?type=international&country=other" class="chip" style="text-decoration:none;background:transparent;border-style:dashed;">+ Other country</a>
 </div>
 
 <!-- ── UK CLUB QUICK LINKS ───────────────────────────────── -->
@@ -120,25 +121,6 @@
     <a href="ajax.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/674.png" width="28" height="28" style="object-fit:contain;" alt="Ajax" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Ajax</span></a>
     <a href="celtic.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/732.png" width="28" height="28" style="object-fit:contain;" alt="Celtic" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Celtic</span></a>
     <a href="porto.html" style="display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;padding:8px 12px;border:1px solid var(--line);transition:border-color .12s,background .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/503.png" width="28" height="28" style="object-fit:contain;" alt="Porto" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Porto</span></a>
-  </div>
-</div>
-
-<!-- ── BEST SELLERS CAROUSEL ─────────────────────────── -->
-<div class="bsc-band" id="bsc-band">
-  <div class="bsc-inner">
-    <div class="bsc-head">
-      <div class="bsc-label"><span class="live-dot"></span> Best sellers · Most popular right now</div>
-      <div class="bsc-arrows">
-        <button class="bsc-arrow" onclick="bscNav(-1)" aria-label="Previous fixture">←</button>
-        <button class="bsc-arrow" onclick="bscNav(1)" aria-label="Next fixture">→</button>
-      </div>
-    </div>
-    <div class="bsc-viewport">
-      <div class="bsc-track" id="bsc-track">
-        <!-- Populated by JS after data.js loads -->
-      </div>
-    </div>
-    <div class="bsc-dots" id="bsc-dots"></div>
   </div>
 </div>
 
@@ -300,20 +282,20 @@
           <span class="sort-opt" data-sort="avail">Availability</span>
         </div>
         <div class="view-toggle">
-          <button class="view-btn" id="view-grid" title="Grid view">⊞</button>
-          <button class="view-btn active" id="view-list" title="List view">≡</button>
+          <button class="view-btn active" id="view-grid" title="Grid view">⊞</button>
+          <button class="view-btn" id="view-list" title="List view">≡</button>
         </div>
       </div>
     </div>
 
-    <!-- Grid view -->
-    <div id="grid-view" style="display:none;">
+    <!-- Grid view (default) -->
+    <div id="grid-view">
       <div class="fixture-grid" id="fixture-skeleton" style="display:none;"></div>
       <div class="fixture-grid" id="fixture-grid"></div>
     </div>
 
-    <!-- List view (default) -->
-    <div id="list-view" style="overflow-x:auto;">
+    <!-- List view -->
+    <div id="list-view" style="overflow-x:auto;display:none;">
       <div id="list-header" style="display:grid;grid-template-columns:1fr 150px 120px 160px;min-width:560px;gap:12px;padding:10px 16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);">
         <span>Fixture</span>
         <span>Venue</span>
@@ -327,6 +309,25 @@
     <div id="load-sentinel" style="display:none;height:1px;"></div>
     <div id="load-spinner" style="display:none;padding:28px 0;text-align:center;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);">Loading more…</div>
 
+  </div>
+</div>
+
+<!-- ── BEST SELLERS CAROUSEL ─────────────────────────── -->
+<div class="bsc-band" id="bsc-band">
+  <div class="bsc-inner">
+    <div class="bsc-head">
+      <div class="bsc-label"><span class="live-dot"></span> Best sellers · Most popular right now</div>
+      <div class="bsc-arrows">
+        <button class="bsc-arrow" onclick="bscNav(-1)" aria-label="Previous fixture">←</button>
+        <button class="bsc-arrow" onclick="bscNav(1)" aria-label="Next fixture">→</button>
+      </div>
+    </div>
+    <div class="bsc-viewport">
+      <div class="bsc-track" id="bsc-track">
+        <!-- Populated by JS after data.js loads -->
+      </div>
+    </div>
+    <div class="bsc-dots" id="bsc-dots"></div>
   </div>
 </div>
 
@@ -443,7 +444,7 @@
   initPage('football');
 
   const allFixtures = getFixtures();
-  let currentView = 'list';
+  let currentView = 'grid';
   let currentRegion = 'uk';
   let currentClub = 'featured';
   let currentCountry = 'all';
@@ -726,8 +727,12 @@
     var spinner  = document.getElementById('load-spinner');
 
     if (currentRegion === 'international') {
-      if (listHeader && _renderedCount === 0) listHeader.style.gridTemplateColumns = '1.4fr 160px 140px 140px';
-      listEl.innerHTML += batch.map(intlRowHTML).join('');
+      if (currentView === 'grid') {
+        grid.innerHTML += batch.map(cardHTML).join('');
+      } else {
+        if (listHeader && _renderedCount === 0) listHeader.style.gridTemplateColumns = '1.4fr 160px 140px 140px';
+        listEl.innerHTML += batch.map(intlRowHTML).join('');
+      }
     } else {
       if (listHeader && _renderedCount === 0) listHeader.style.gridTemplateColumns = '1fr 150px 120px 160px';
       grid.innerHTML += batch.map(cardHTML).join('');
@@ -740,6 +745,17 @@
     var hasMore = _renderedCount < _allVisible.length;
     if (sentinel) sentinel.style.display = hasMore ? 'block' : 'none';
     if (spinner)  spinner.style.display  = 'none';
+
+    /* Append "Enquire for more" card once all fixtures are loaded */
+    if (!hasMore && currentView === 'grid') {
+      var enquireCard = '<a href="enquiry.html?type=' + (currentRegion === 'international' ? 'international' : 'uk') + (currentCountry && currentCountry !== 'all' ? '&country=' + encodeURIComponent(currentCountry) : '') + (currentClub && currentClub !== 'featured' && currentClub !== 'all' ? '&club=' + currentClub : '') + '" class="fixture-card" style="border:2px dashed var(--line);background:transparent;display:flex;align-items:center;justify-content:center;min-height:200px;text-align:center;">'
+        + '<div style="padding:32px 20px;">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Can\'t find what you\'re looking for?</div>'
+        + '<div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;text-transform:uppercase;margin-bottom:16px;">Enquire for<br>more fixtures</div>'
+        + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);">Speak to a host →</span>'
+        + '</div></a>';
+      grid.innerHTML += enquireCard;
+    }
   }
 
   function render() {
@@ -834,12 +850,13 @@
     if (srch) srch.placeholder = region === 'international'
       ? 'Search — e.g. Real Madrid, Bayern Munich, San Siro…'
       : 'Search fixtures — e.g. Arsenal, Liverpool, Wembley…';
-    /* International always uses list view */
+    /* International region setup */
     if (region === 'international') {
-      document.getElementById('grid-view').style.display = 'none';
-      document.getElementById('list-view').style.display = '';
-      document.getElementById('view-list').classList.add('active');
-      document.getElementById('view-grid').classList.remove('active');
+      document.getElementById('grid-view').style.display = '';
+      document.getElementById('list-view').style.display = 'none';
+      document.getElementById('view-grid').classList.add('active');
+      document.getElementById('view-list').classList.remove('active');
+      currentView = 'grid';
       currentCountry = 'all';
       document.querySelectorAll('.chip[data-country]').forEach(function(c) {
         c.classList.toggle('active', c.dataset.country === 'all');
