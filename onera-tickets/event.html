@@ -519,7 +519,7 @@
     var qty       = parseInt(qtyEl.textContent) || 1;
     var activeBtn = document.querySelector('.pkg-split-btn.active[data-key="' + key + '"]');
     var splitType = activeBtn ? activeBtn.dataset.split : 'pairs';
-    infoEl.textContent = 'You’ll receive: ' + calcSplit(qty, splitType);
+    infoEl.textContent = "You'll receive: " + calcSplit(qty, splitType);
   }
 
   function adjQty(key, delta) {
@@ -608,7 +608,7 @@
           + '</div>'
         + '</div>'
         /* Split breakdown */
-        + '<div class="pkg-split-info" id="split-info-' + key + '">You’ll receive: 1 pair</div>'
+        + '<div class="pkg-split-info" id="split-info-' + key + '">You\'ll receive: 1 pair</div>'
       + '</div>'
       + '<div class="package-card__footer">'
         + '<div class="package-card__price-row">'
@@ -636,33 +636,33 @@
   document.getElementById('pkg-match-sub').textContent  = f.venue + ' · ' + _subDate;
   document.getElementById('hero-tag').textContent       = f.tag + ' · ' + f.narrative;
   document.getElementById('hero-teams').innerHTML       = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">' + _logoTag(f.homeLogo,f.home,52) + f.home + '</div><span class="match-hero__vs">vs</span><div style="display:flex;align-items:center;gap:16px;margin-top:8px;">' + _logoTag(f.awayLogo,f.away,52) + f.away + '</div>';
-  var _metaDate = f.date && f.date !== ‘TBC’ ? new Date(f.date).toLocaleDateString(‘en-GB’,{weekday:’short’,day:’numeric’,month:’long’,year:’numeric’}) : ‘TBC’;
-  document.getElementById(‘meta-date’).textContent      = _metaDate;
-  document.getElementById(‘meta-kickoff’).textContent   = (f.kickoff && f.kickoff !== ‘TBC’) ? f.kickoff : ‘TBC’;
-  document.getElementById(‘meta-venue’).textContent     = f.country ? f.venue + ‘, ‘ + f.country : f.venue;
-  document.getElementById(‘stad-label’).textContent     = f.venue + ‘ · Seating Plan’;
+  var _metaDate = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : 'TBC';
+  document.getElementById('meta-date').textContent      = _metaDate;
+  document.getElementById('meta-kickoff').textContent   = (f.kickoff && f.kickoff !== 'TBC') ? f.kickoff : 'TBC';
+  document.getElementById('meta-venue').textContent     = f.country ? f.venue + ', ' + f.country : f.venue;
+  document.getElementById('stad-label').textContent     = f.venue + ' · Seating Plan';
   /* ── TBC opponent notice ── */
   if (!f.awayShort) {
-    var _drawMsg = ‘’;
-    var _hl = (f.hotLabel || ‘’).toUpperCase();
-    if (_hl === ‘UCL’)          _drawMsg = ‘Opponent confirmed after the UEFA Champions League draw on 27 Aug 2026. Prices and packages are set — your booking secures hospitality at this venue regardless of the opponent drawn.’;
-    else if (_hl === ‘UEL’)     _drawMsg = ‘Opponent confirmed after the UEFA Europa League draw on 28 Aug 2026.’;
-    else if (_hl === ‘UECL’)    _drawMsg = ‘Opponent confirmed after the UEFA Conference League draw on 28 Aug 2026.’;
-    else if (_hl === ‘FA CUP’)  _drawMsg = ‘Opponent confirmed after the FA Cup draw for this round. Check back once the draw is made.’;
-    else if (_hl === ‘CARABAO’) _drawMsg = ‘Opponent confirmed after the Carabao Cup draw for this round. Check back once the draw is made.’;
-    else _drawMsg = ‘Opponent to be confirmed once the draw for this competition is announced.’;
-    var _tbcNotice = document.getElementById(‘tbc-notice’);
+    var _drawMsg = '';
+    var _hl = (f.hotLabel || '').toUpperCase();
+    if (_hl === 'UCL')          _drawMsg = 'Opponent confirmed after the UEFA Champions League draw on 27 Aug 2026. Prices and packages are set — your booking secures hospitality at this venue regardless of the opponent drawn.';
+    else if (_hl === 'UEL')     _drawMsg = 'Opponent confirmed after the UEFA Europa League draw on 28 Aug 2026.';
+    else if (_hl === 'UECL')    _drawMsg = 'Opponent confirmed after the UEFA Conference League draw on 28 Aug 2026.';
+    else if (_hl === 'FA CUP')  _drawMsg = 'Opponent confirmed after the FA Cup draw for this round. Check back once the draw is made.';
+    else if (_hl === 'CARABAO') _drawMsg = 'Opponent confirmed after the Carabao Cup draw for this round. Check back once the draw is made.';
+    else _drawMsg = 'Opponent to be confirmed once the draw for this competition is announced.';
+    var _tbcNotice = document.getElementById('tbc-notice');
     if (_tbcNotice) {
-      _tbcNotice.style.display = ‘’;
-      document.getElementById(‘tbc-notice-text’).textContent = _drawMsg;
+      _tbcNotice.style.display = '';
+      document.getElementById('tbc-notice-text').textContent = _drawMsg;
     }
   }
 
   var _isIntl = !!f.country;
   if (_isIntl && (!STADIUM_DEFS || !STADIUM_DEFS[homeKey])) {
-    document.getElementById(‘stadium-map-card’).style.display = ‘none’;
+    document.getElementById('stadium-map-card').style.display = 'none';
   } else {
-    document.getElementById(‘stad-desc’).textContent = ‘Click any section on the map to see stand details and make an enquiry.’;
+    document.getElementById('stad-desc').textContent = 'Click any section on the map to see stand details and make an enquiry.';
   }
 
   /* ── Timeline ── */
