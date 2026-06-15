@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make an Enquiry · Onera Hospitality</title>
+  <meta name="description" content="Tell us your fixture, number of guests and preferred package. A named host will respond within 24–48 hours with availability, pricing and a formal seat hold." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Make an Enquiry · Onera Hospitality" />
+  <meta property="og:description" content="UK and international football hospitality enquiries — Premier League, La Liga, UCL and more. Named host responds within 24–48 hours." />
+  <meta property="og:url" content="https://onera.co.uk/enquiry.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+<style>
+  /* Sport type selector */
+  .sport-type-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sport-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .sport-btn:hover { border-color: var(--ink); }
+  .sport-btn.active { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+  .sport-btn__icon { font-size: 16px; }
+
+  /* Split type checkboxes */
+  .split-options { display: flex; flex-direction: column; gap: 10px; }
+  .split-option {
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer; padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: transparent;
+    transition: border-color .15s, background .15s;
+  }
+  .split-option:hover { border-color: var(--ink); background: var(--bone-soft); }
+  .split-option input[type=checkbox] { position: absolute; opacity: 0; width: 0; height: 0; }
+  .split-option__box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--line);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s, background .15s;
+  }
+  .split-option input:checked ~ .split-option__box {
+    background: var(--ink); border-color: var(--ink);
+  }
+  .split-option input:checked ~ .split-option__box::after {
+    content: '';
+    width: 5px; height: 9px;
+    border: 2px solid var(--bone);
+    border-top: none; border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+    display: block;
+  }
+  .split-option input:checked ~ div .split-option__label { font-weight: 600; }
+  .split-option__label { display: block; font-size: 14px; color: var(--ink); font-weight: 500; }
+  .split-option__desc { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <span class="breadcrumb__current">Enquiry</span>
+</div>
+
+<!-- ── PAGE HEADER ──────────────────────────────────── -->
+<div style="padding:52px var(--gutter) 40px;border-bottom:2px solid var(--ink);">
+  <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:7px;">
+    <span class="live-dot"></span>
+    Hosts available · Mon–Sun · 09:00–22:00
+  </div>
+  <h1 class="display-lg" style="text-transform:uppercase;">Make an<br>enquiry.</h1>
+  <p style="font-size:16px;color:var(--muted);margin-top:14px;max-width:580px;line-height:1.55;">
+    Tell us your fixture, number of guests and preferred package. A named host will respond within 24–48 hours with availability, pricing and a formal hold.
+  </p>
+</div>
+
+<!-- ── FORM + TRUST ──────────────────────────────────── -->
+<div class="enquiry-layout">
+
+  <!-- FORM -->
+  <div>
+    <form id="enquiry-form" onsubmit="handleSubmit(event)" method="POST">
+      <div class="form-stack">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="first-name">First name *</label>
+            <input class="form-input" id="first-name" name="First Name" type="text" placeholder="James" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="last-name">Last name *</label>
+            <input class="form-input" id="last-name" name="Last Name" type="text" placeholder="Pellow" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email">Email address *</label>
+            <input class="form-input" id="email" name="Email" type="email" placeholder="james@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone / WhatsApp *</label>
+            <input class="form-input" id="phone" name="Phone / WhatsApp" type="tel" placeholder="+44 7700 000000" required />
+          </div>
+        </div>
+
+        <!-- Step 1: Sport / event type -->
+        <div class="form-group">
+          <label class="form-label">Sport / event type *</label>
+          <div class="sport-type-row">
+            <button type="button" class="sport-btn active" data-sport="football" onclick="selectSport(this)">
+              <span class="sport-btn__icon">⚽</span> Football
+            </button>
+            <button type="button" class="sport-btn" data-sport="boxing" onclick="selectSport(this)">
+              <span class="sport-btn__icon">🥊</span> Boxing
+            </button>
+            <button type="button" class="sport-btn" data-sport="concerts" onclick="selectSport(this)">
+              <span class="sport-btn__icon">🎤</span> Concerts
+            </button>
+            <button type="button" class="sport-btn" data-sport="other" onclick="selectSport(this)">
+              <span class="sport-btn__icon">🎫</span> Other
+            </button>
+          </div>
+          <input type="hidden" id="sport-type" name="Sport / Event Type" value="football" />
+        </div>
+
+        <!-- FOOTBALL: Country → League → Fixture -->
+        <div class="form-group" id="football-country-group">
+          <label class="form-label" for="country">Country *</label>
+          <select class="form-select" id="country" name="Country" onchange="selectCountry(this)" required>
+            <option value="">Select a country…</option>
+            <option value="england">England</option>
+            <option value="spain">Spain</option>
+            <option value="germany">Germany</option>
+            <option value="italy">Italy</option>
+            <option value="france">France</option>
+            <option value="netherlands">Netherlands</option>
+            <option value="scotland">Scotland</option>
+            <option value="portugal">Portugal</option>
+          </select>
+        </div>
+        <div class="form-group" id="league-group" style="display:none;">
+          <label class="form-label" for="league">League *</label>
+          <select class="form-select" id="league" name="League" onchange="selectLeague(this)" required>
+            <option value="">Select a league…</option>
+          </select>
+        </div>
+        <div class="form-group" id="fixture-group" style="display:none;">
+          <label class="form-label" for="fixture">Fixture *</label>
+          <select class="form-select" id="fixture" name="Fixture" onchange="onFixtureChange(this)" required>
+            <option value="">Select a fixture…</option>
+          </select>
+        </div>
+        <div class="form-group" id="other-fixture-group" style="display:none;">
+          <label class="form-label" for="other-fixture">Describe your fixture *</label>
+          <input class="form-input" id="other-fixture" name="Fixture (Other)" type="text" placeholder="e.g. Champions League Final · Wembley, May 2027" />
+        </div>
+
+        <!-- BOXING: Event dropdown (no country) -->
+        <div class="form-group" id="boxing-event-group" style="display:none;">
+          <label class="form-label" for="boxing-event">Event *</label>
+          <select class="form-select" id="boxing-event" name="Boxing Event" onchange="onBoxingEventChange(this)">
+            <option value="">Select an event…</option>
+            <option value="other">Other / not listed</option>
+          </select>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;">Boxing events are added on announcement. If yours isn't listed, select "Other / not listed" below.</p>
+        </div>
+        <div class="form-group" id="boxing-other-group" style="display:none;">
+          <label class="form-label" for="boxing-other">Describe your event *</label>
+          <input class="form-input" id="boxing-other" name="Boxing Event (Other)" type="text" placeholder="e.g. Fury v Joshua · Wembley, Sept 2026" />
+        </div>
+
+        <!-- CONCERTS: Artist first, then city/country -->
+        <div class="form-group" id="concert-event-group" style="display:none;">
+          <label class="form-label" for="concert-event">Artist / event *</label>
+          <input class="form-input" id="concert-event" name="Artist / Event" type="text" placeholder="e.g. Coldplay · Music of the Spheres World Tour" />
+        </div>
+        <div class="form-group" id="concert-location-group" style="display:none;">
+          <label class="form-label" for="concert-location">City / country *</label>
+          <input class="form-input" id="concert-location" name="Concert Location" type="text" placeholder="e.g. London, UK · Wembley Stadium" />
+        </div>
+
+        <!-- OTHER: Free text description -->
+        <div class="form-group" id="other-event-group" style="display:none;">
+          <label class="form-label" for="other-event">Describe your event *</label>
+          <input class="form-input" id="other-event" name="Event Description" type="text" placeholder="e.g. Formula 1 · British Grand Prix · Silverstone, July 2026" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="event-date">Event date (if known)</label>
+          <input class="form-input" id="event-date" name="Event Date" type="date" style="background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);width:100%;box-sizing:border-box;" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="package">Package interest</label>
+          <select class="form-select" id="package" name="Package Interest">
+            <option value="">Select a package…</option>
+            <option value="standard">Standard / Premium seat (from £165 pp)</option>
+            <option value="club">Club Level hospitality (from £750 pp)</option>
+            <option value="suite">Private suite / executive box (from £1,750 pp)</option>
+            <option value="unsure">Unsure — send me options</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="guests">Number of guests *</label>
+            <input class="form-input" id="guests" name="Number of Guests" type="number" min="1" max="200" placeholder="2" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="budget">Budget per person</label>
+            <select class="form-select" id="budget" name="Budget Per Person">
+              <option value="">Flexible</option>
+              <option value="u300">Under £300</option>
+              <option value="300-1000">£300 – £1,000</option>
+              <option value="1000-2500">£1,000 – £2,500</option>
+              <option value="2500plus">£2,500+</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Split type preference (multi-select checkboxes) -->
+        <div class="form-group">
+          <label class="form-label">Seating split preference</label>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5;">Tick all arrangements you are happy with</p>
+          <div class="split-options">
+            <label class="split-option">
+              <input type="checkbox" name="split" value="together" class="split-checkbox" />
+              <span class="split-option__box"></span>
+              <div>
+                <span class="split-option__label">All together</span>
+                <span class="split-option__desc">Entire group in one block / row</span>
+              </div>
+            </label>
+            <label class="split-option">
+              <input type="checkbox" name="split" value="pairs" class="split-checkbox" />
+              <span class="split-option__box"></span>
+              <div>
+                <span class="split-option__label">Pairs</span>
+                <span class="split-option__desc">Group split into pairs of two</span>
+              </div>
+            </label>
+            <label class="split-option">
+              <input type="checkbox" name="split" value="singles" class="split-checkbox" />
+              <span class="split-option__box"></span>
+              <div>
+                <span class="split-option__label">Singles acceptable</span>
+                <span class="split-option__desc">Individual seats, may not be adjacent</span>
+              </div>
+            </label>
+            <label class="split-option">
+              <input type="checkbox" name="split" value="any" class="split-checkbox" />
+              <span class="split-option__box"></span>
+              <div>
+                <span class="split-option__label">No preference</span>
+                <span class="split-option__desc">Any arrangement is fine — best availability</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Additional notes</label>
+          <textarea class="form-textarea" id="message" name="Additional Notes" placeholder="Any special requirements, dietary needs, group composition or questions…"></textarea>
+        </div>
+
+        <!-- Consent -->
+        <label style="display:flex;align-items:flex-start;gap:12px;font-size:13px;color:var(--muted);cursor:pointer;">
+          <input type="checkbox" required style="margin-top:3px;accent-color:var(--accent);" />
+          I agree to Onera Hospitality contacting me about this enquiry. I've read the <a href="#" style="color:var(--ink);">Privacy Policy</a>.
+        </label>
+
+        <button type="submit" class="btn btn--accent btn--lg btn--full" style="margin-top:8px;">
+          Send enquiry →
+        </button>
+
+        <!-- Success state -->
+        <div id="form-success" style="display:none;background:var(--pitch);color:var(--bone);padding:24px;">
+          <div style="font-family:var(--font-display);font-size:32px;letter-spacing:.02em;margin-bottom:10px;">ENQUIRY SENT.</div>
+          <p style="font-size:14px;line-height:1.6;color:#C8C5BE;">A host will confirm your availability and pricing within 24–48 hours. Check your email and WhatsApp — we'll be in touch.</p>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <!-- TRUST ASIDE -->
+  <div class="trust-aside">
+    <div class="trust-badge">
+      <div class="trust-badge__title">RESPONSE<br>24–48 HRS.</div>
+      <p class="trust-badge__body">Every enquiry goes directly to a named host. They'll respond with availability, a formal price breakdown and an optional seat hold — no obligation. Events within 48 hours will be prioritised.</p>
+    </div>
+
+    <div style="margin-bottom:16px;">
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px;opacity:.6;">Why Onera</div>
+      <div class="trust-list">
+        <div class="trust-list__item">
+          <span class="trust-list__dot">●</span>
+          Tickets sourced directly from official club and venue allocations
+        </div>
+        <div class="trust-list__item">
+          <span class="trust-list__dot">●</span>
+          All prices are per person, VAT-inclusive — no surcharges at checkout
+        </div>
+        <div class="trust-list__item">
+          <span class="trust-list__dot">●</span>
+          Named host on WhatsApp from confirmation to full time
+        </div>
+        <div class="trust-list__item">
+          <span class="trust-list__dot">●</span>
+          Fully flexible if fixture changes — we rebook or refund, in writing
+        </div>
+        <div class="trust-list__item">
+          <span class="trust-list__dot">●</span>
+          Digital tickets delivered 48 hours before kick-off
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-block">
+      <div class="contact-block__label">Prefer to call or message</div>
+      <div class="contact-item">📞 +44 20 4538 9100</div>
+      <div class="contact-item">💬 WhatsApp · +44 7901 332 218</div>
+      <div class="contact-item">✉ hosts@onera.co.uk</div>
+      <div class="contact-item" style="margin-top:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Mon – Sun · 09:00 – 22:00 BST</div>
+    </div>
+
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('football');
+
+  var _currentSport = 'football';
+
+  var _allSportGroups = [
+    'football-country-group', 'league-group', 'fixture-group', 'other-fixture-group',
+    'boxing-event-group', 'boxing-other-group',
+    'concert-location-group', 'concert-event-group',
+    'other-event-group'
+  ];
+
+  function _hideAllSportGroups() {
+    _allSportGroups.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    /* clear required flags that may have been set */
+    ['country','league','fixture','other-fixture','boxing-event','boxing-other','concert-location','concert-event','other-event'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.required = false; el.value = ''; }
+    });
+  }
+
+  /* ── Sport type selector ── */
+  function selectSport(btn) {
+    document.querySelectorAll('.sport-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    _currentSport = btn.dataset.sport;
+    document.getElementById('sport-type').value = _currentSport;
+
+    _hideAllSportGroups();
+
+    if (_currentSport === 'football') {
+      document.getElementById('football-country-group').style.display = 'block';
+      document.getElementById('country').required = true;
+    } else if (_currentSport === 'boxing') {
+      document.getElementById('boxing-event-group').style.display = 'block';
+      document.getElementById('boxing-event').required = true;
+    } else if (_currentSport === 'concerts') {
+      document.getElementById('concert-location-group').style.display = 'block';
+      document.getElementById('concert-event-group').style.display = 'block';
+      document.getElementById('concert-location').required = true;
+      document.getElementById('concert-event').required = true;
+    } else {
+      document.getElementById('other-event-group').style.display = 'block';
+      document.getElementById('other-event').required = true;
+    }
+  }
+
+  /* ── Country selector (football only) ── */
+  var _leaguesByCountry = {
+    england:     '<option value="">Select a league…</option><option value="epl">Premier League</option>',
+    spain:       '<option value="">Select a league…</option><option value="laliga">La Liga</option>',
+    germany:     '<option value="">Select a league…</option><option value="bundesliga">Bundesliga</option>',
+    italy:       '<option value="">Select a league…</option><option value="seriea">Serie A</option>',
+    france:      '<option value="">Select a league…</option><option value="ligue1">Ligue 1</option>',
+    netherlands: '<option value="">Select a league…</option><option value="eredivisie">Eredivisie</option>',
+    scotland:    '<option value="">Select a league…</option><option value="spfl">Scottish Premiership</option>',
+    portugal:    '<option value="">Select a league…</option><option value="primeira">Primeira Liga</option>',
+  };
+
+  function selectCountry(sel) {
+    var leagueEl = document.getElementById('league');
+    var leagueGroup = document.getElementById('league-group');
+    document.getElementById('fixture-group').style.display = 'none';
+    document.getElementById('other-fixture-group').style.display = 'none';
+    leagueEl.value = '';
+    leagueEl.required = false;
+
+    if (!sel.value) { leagueGroup.style.display = 'none'; return; }
+
+    leagueGroup.style.display = 'block';
+    leagueEl.required = true;
+    leagueEl.innerHTML = _leaguesByCountry[sel.value] || '<option value="">Select a league…</option>';
+  }
+
+  /* ── Boxing event handler ── */
+  function onBoxingEventChange(sel) {
+    var otherGroup = document.getElementById('boxing-other-group');
+    var otherInput = document.getElementById('boxing-other');
+    if (sel.value === 'other') {
+      otherGroup.style.display = 'block';
+      otherInput.required = true;
+    } else {
+      otherGroup.style.display = 'none';
+      otherInput.required = false;
+      otherInput.value = '';
+    }
+  }
+
+  /* ── Static fixture lists for non-EPL leagues ── */
+  var _staticFixtures = {
+    laliga: [
+      ['Real Madrid v Barcelona', 'El Clásico · Santiago Bernabéu'],
+      ['Barcelona v Real Madrid', 'El Clásico · Spotify Camp Nou'],
+      ['Real Madrid v Atlético Madrid', 'Madrid Derby · Santiago Bernabéu'],
+      ['Atlético Madrid v Real Madrid', 'Madrid Derby · Metropolitano'],
+      ['Barcelona v Atlético Madrid', 'Spotify Camp Nou'],
+      ['Atlético Madrid v Barcelona', 'Metropolitano'],
+      ['Real Madrid v Sevilla', 'Santiago Bernabéu'],
+      ['Barcelona v Sevilla', 'Spotify Camp Nou'],
+      ['Real Madrid v Real Sociedad', 'Santiago Bernabéu'],
+      ['Barcelona v Athletic Bilbao', 'Spotify Camp Nou'],
+      ['Real Madrid v Villarreal', 'Santiago Bernabéu'],
+    ],
+    bundesliga: [
+      ['Bayern Munich v Borussia Dortmund', 'Der Klassiker · Allianz Arena'],
+      ['Borussia Dortmund v Bayern Munich', 'Der Klassiker · Signal Iduna Park'],
+      ['Bayern Munich v RB Leipzig', 'Allianz Arena'],
+      ['RB Leipzig v Bayern Munich', 'Red Bull Arena'],
+      ['Bayern Munich v Bayer Leverkusen', 'Allianz Arena'],
+      ['Bayer Leverkusen v Bayern Munich', 'BayArena'],
+      ['Borussia Dortmund v RB Leipzig', 'Signal Iduna Park'],
+      ['RB Leipzig v Borussia Dortmund', 'Red Bull Arena'],
+      ['Bayern Munich v Eintracht Frankfurt', 'Allianz Arena'],
+      ['Borussia Dortmund v Bayer Leverkusen', 'Signal Iduna Park'],
+    ],
+    seriea: [
+      ['AC Milan v Inter Milan', 'Derby della Madonnina · San Siro'],
+      ['Inter Milan v AC Milan', 'Derby della Madonnina · San Siro'],
+      ['Juventus v Inter Milan', 'Derby d\'Italia · Allianz Stadium'],
+      ['Inter Milan v Juventus', 'Derby d\'Italia · San Siro'],
+      ['Juventus v AC Milan', 'Allianz Stadium'],
+      ['AC Milan v Juventus', 'San Siro'],
+      ['Roma v Lazio', 'Derby della Capitale · Stadio Olimpico'],
+      ['Lazio v Roma', 'Derby della Capitale · Stadio Olimpico'],
+      ['Napoli v Juventus', 'Diego Armando Maradona Stadium'],
+      ['Juventus v Napoli', 'Allianz Stadium'],
+      ['Inter Milan v Roma', 'San Siro'],
+      ['Napoli v Roma', 'Diego Armando Maradona Stadium'],
+    ],
+    ligue1: [
+      ['PSG v Marseille', 'Le Classique · Parc des Princes'],
+      ['Marseille v PSG', 'Le Classique · Orange Vélodrome'],
+      ['PSG v Lyon', 'Parc des Princes'],
+      ['Lyon v PSG', 'Groupama Stadium'],
+      ['PSG v Monaco', 'Parc des Princes'],
+      ['Monaco v PSG', 'Stade Louis II'],
+      ['Marseille v Lyon', 'Orange Vélodrome'],
+      ['Lyon v Marseille', 'Groupama Stadium'],
+      ['PSG v Lille', 'Parc des Princes'],
+      ['PSG v Nice', 'Parc des Princes'],
+    ],
+    eredivisie: [
+      ['Ajax v Feyenoord', 'De Klassieker · Johan Cruyff Arena'],
+      ['Feyenoord v Ajax', 'De Klassieker · Stadion Feijenoord'],
+      ['Ajax v PSV Eindhoven', 'Johan Cruyff Arena'],
+      ['PSV Eindhoven v Ajax', 'Philips Stadion'],
+      ['Ajax v AZ Alkmaar', 'Johan Cruyff Arena'],
+    ],
+    spfl: [
+      ['Celtic v Rangers', 'Old Firm · Celtic Park'],
+      ['Rangers v Celtic', 'Old Firm · Ibrox Stadium'],
+      ['Celtic v Hearts', 'Celtic Park'],
+      ['Celtic v Aberdeen', 'Celtic Park'],
+    ],
+    primeira: [
+      ['Benfica v Porto', 'O Clássico · Estádio da Luz'],
+      ['Porto v Benfica', 'O Clássico · Estádio do Dragão'],
+      ['Porto v Sporting CP', 'Estádio do Dragão'],
+      ['Benfica v Sporting CP', 'Estádio da Luz'],
+    ],
+  };
+
+  /* ── League selector ── */
+  function selectLeague(sel) {
+    var fixtureGroup = document.getElementById('fixture-group');
+    var fixtureEl = document.getElementById('fixture');
+    document.getElementById('other-fixture-group').style.display = 'none';
+    fixtureEl.value = '';
+    fixtureEl.required = false;
+
+    if (!sel.value) { fixtureGroup.style.display = 'none'; return; }
+
+    fixtureGroup.style.display = 'block';
+    fixtureEl.required = true;
+
+    if (sel.value === 'epl') {
+      var all = getFixtures();
+      var groups = { ARS: [], CHE: [], LFC: [], MCI: [], MNU: [], TOT: [] };
+      var names  = { ARS: 'Arsenal', CHE: 'Chelsea', LFC: 'Liverpool', MCI: 'Man City', MNU: 'Man Utd', TOT: 'Tottenham' };
+      all.forEach(function(f) { if (groups[f.homeShort]) groups[f.homeShort].push(f); });
+      var html = '<option value="">Select a fixture…</option>';
+      Object.keys(groups).forEach(function(key) {
+        html += '<optgroup label="' + names[key] + ' Home">';
+        groups[key].forEach(function(f) {
+          html += '<option value="' + f.id + '">' + f.home + ' v ' + f.away + ' — ' + f.venue + ' · Date TBC</option>';
+        });
+        html += '</optgroup>';
+      });
+      html += '<option value="other">Other / not listed</option>';
+      fixtureEl.innerHTML = html;
+    } else if (_staticFixtures[sel.value]) {
+      var fixtures = _staticFixtures[sel.value];
+      var html = '<option value="">Select a fixture…</option>';
+      fixtures.forEach(function(pair) {
+        html += '<option value="' + pair[0] + '">' + pair[0] + ' — ' + pair[1] + ' · Date TBC</option>';
+      });
+      html += '<option value="other">Other / not listed</option>';
+      fixtureEl.innerHTML = html;
+    }
+  }
+
+  /* ── Fixture change handler ── */
+  function onFixtureChange(sel) {
+    var otherGroup = document.getElementById('other-fixture-group');
+    var otherInput = document.getElementById('other-fixture');
+    if (sel.value === 'other') {
+      otherGroup.style.display = 'block';
+      otherInput.required = true;
+    } else {
+      otherGroup.style.display = 'none';
+      otherInput.required = false;
+      otherInput.value = '';
+    }
+  }
+
+  /* Pre-fill from URL params */
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('fixture')) {
+    /* Auto-select football → England → Premier League → fixture */
+    document.querySelector('[data-sport="football"]').click();
+    document.getElementById('country').value = 'england';
+    selectCountry(document.getElementById('country'));
+    document.getElementById('league').value = 'epl';
+    selectLeague(document.getElementById('league'));
+    document.getElementById('fixture').value = params.get('fixture');
+  }
+  if (params.get('package')) document.getElementById('package').value = params.get('package');
+  if (params.get('guests'))  document.getElementById('guests').value  = params.get('guests');
+
+  /* International club pre-fill */
+  if (params.get('club') && !params.get('fixture')) {
+    var _intlClubNames = { rma:'Real Madrid', bar:'FC Barcelona', atm:'Atlético Madrid', bay:'Bayern Munich', bvb:'Borussia Dortmund', juv:'Juventus', mil:'AC Milan', int:'Inter Milan', psg:'Paris Saint-Germain', ajx:'Ajax', cel:'Celtic', por:'Porto' };
+    var _clubName = _intlClubNames[params.get('club')];
+    if (_clubName) {
+      var msgEl = document.getElementById('message');
+      if (msgEl && !msgEl.value) msgEl.value = 'I\'m interested in ' + _clubName + ' hospitality packages.';
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────
+     FORMSPREE CONFIGURATION
+     1. Sign up free at https://formspree.io
+     2. Create a new form → copy your Form ID (e.g. "xpwzjnkq")
+     3. Replace the placeholder below with your Form ID
+  ───────────────────────────────────────────────────── */
+  var FORMSPREE_ID = 'YOUR_FORM_ID';
+
+  /* Form submit */
+  function handleSubmit(e) {
+    e.preventDefault();
+    var form = document.getElementById('enquiry-form');
+    var btn  = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    /* Sync split checkboxes into a single hidden field for Formspree */
+    var splitVals = Array.from(form.querySelectorAll('input[name="split"]:checked')).map(function(cb){ return cb.value; });
+    var splitHidden = document.getElementById('split-summary');
+    if (!splitHidden) {
+      splitHidden = document.createElement('input');
+      splitHidden.type = 'hidden';
+      splitHidden.id = 'split-summary';
+      splitHidden.name = 'Seating Split Preference';
+      form.appendChild(splitHidden);
+    }
+    splitHidden.value = splitVals.length ? splitVals.join(', ') : 'No preference stated';
+
+    fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(res) {
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('form-success').offsetTop - 80, behavior: 'smooth' });
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Send enquiry →';
+        alert('Something went wrong. Please try again or email us at hosts@onera.co.uk');
+      }
+    }).catch(function() {
+      btn.disabled = false;
+      btn.textContent = 'Send enquiry →';
+      alert('Network error. Please try again or email us at hosts@onera.co.uk');
+    });
+  }
+</script>
+</body>
+</html>

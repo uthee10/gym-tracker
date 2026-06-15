@@ -38,7 +38,7 @@
   </div>
   <h1 class="browse-header__title">FOOTBALL<br>2026/27</h1>
   <p class="browse-header__subtitle">UK — Premier League · UCL · UEL · UECL · FA Cup · Carabao Cup &nbsp;|&nbsp; International — La Liga · Bundesliga · Serie A · Ligue 1 &amp; more</p>
-  <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ UK fixtures announced from June 2026 · International dates are estimated — confirmed when governing bodies publish · All subject to change</p>
+  <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ UK fixtures announced from June 2026 · All dates are subject to confirmation by event organisers</p>
 </div>
 
 <!-- ── REGION TABS ────────────────────────────────────── -->
@@ -167,7 +167,7 @@
       </div>
       <div>
         <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Secure checkout</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">SSL encrypted · Stripe</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">SSL encrypted</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -590,7 +590,7 @@
     return `<a href="event.html?id=${f.id}" style="display:grid;grid-template-columns:1.4fr 160px 140px 140px;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--bone-soft);text-decoration:none;color:var(--ink);transition:background .12s;min-width:580px;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background=''">
       <div>
         <div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,20)}${f.home}<span style="color:var(--muted);font-size:14px;font-family:var(--font-mono);letter-spacing:.1em;margin:0 4px;">v</span>${logoImg(f.awayLogo,f.away,20)}${f.away}</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:3px;">${f.narrative}</div>
+        
         <div style="margin-top:5px;display:flex;align-items:center;gap:8px;">${daysAway}${sc ? sc : ''}${vw ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">&#9673; ${vw} viewing</span>` : ''}</div>
       </div>
       <div style="font-size:12px;color:var(--muted);line-height:1.5;">${f.venue}<br><span style="font-size:10px;opacity:.65;">${f.country||''}</span></div>
@@ -649,7 +649,7 @@
             <div style="display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,28,'vertical-align:middle;')}${f.home}</div>
             <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">${logoImg(f.awayLogo,f.away,28,'vertical-align:middle;')}<span style="color:var(--muted);font-size:.45em;letter-spacing:.3em;">v</span> ${f.away}</div>
           </div>
-          <div class="fixture-card__narrative">${f.narrative}</div>
+          
           <div class="fixture-card__venue">${f.venue}</div>
           <div class="fixture-card__footer">
             <div>
@@ -680,7 +680,7 @@
       <a href="event.html?id=${f.id}" style="display:grid;grid-template-columns:1fr 150px 120px 160px;gap:12px;align-items:center;padding:18px 16px;border-bottom:1px solid var(--bone-soft);text-decoration:none;color:var(--ink);transition:background .12s;min-width:560px;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background=''">
         <div>
           <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;">${logoImg(f.homeLogo,f.home,22)}${f.home} v ${logoImg(f.awayLogo,f.away,22)}${f.away}</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:3px;">${f.narrative}</div>
+          
           <div style="margin-top:4px;display:flex;align-items:center;gap:8px;">${daysAway}${sc ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">&#9679; ${sc.label}</span>` : ''}${vw ? `<span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">&#9673; ${vw} viewing</span>` : ''}</div>
         </div>
         <div style="font-size:13px;color:var(--muted);">${f.venue}</div>

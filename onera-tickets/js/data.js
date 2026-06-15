@@ -513,7 +513,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. Your Onera host pre-loads them and confirms via WhatsApp.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp.' },
       { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
       { q: 'Is the price all-in?', a: 'Yes. The per-person price includes VAT, all hospitality, hosted bar and programme. No marketplace fees or surcharges.' },
       { q: 'Dress code?', a: 'Club Level & Suite: smart casual. No replica shirts or trainers in hospitality areas. Standard seats: no restrictions.' },
@@ -555,7 +555,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Hosted bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Arsenal FC official app, released 48 hours before kick-off.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Arsenal FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Full transfer or refund offered if date or kick-off changes.' },
       { q: 'Is the price all-in?', a: 'Yes. All prices include VAT, hospitality, hosted bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in Club Level and Suite. No replica shirts or trainers.' },
@@ -595,7 +595,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Man City official app, released 48 hours before kick-off.' },
+      { q: 'How are tickets delivered?', a: 'Digital via Man City official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
       { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual. No replica shirts or trainers in the Tunnel Club.' },
@@ -635,7 +635,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Hosted bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, released 48 hours before kick-off.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered up to 14 days prior.' },
       { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in hospitality. No replica shirts or trainers.' },
@@ -675,7 +675,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Tottenham Hotspur official app, released 48 hours before kick-off.' },
+      { q: 'How are tickets delivered?', a: 'Digital via Tottenham Hotspur official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
       { q: 'Is the price all-in?', a: 'Yes. All inclusive of VAT, dining, bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual. No replica shirts or trainers in Gold Premium or Suite.' },
@@ -715,7 +715,7 @@ var FIXTURES_DEFAULT = [
       { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
     ],
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Manchester United official app, released 48 hours before kick-off.' },
+      { q: 'How are tickets delivered?', a: 'Digital via Manchester United official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
       { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in Club Level and Suite.' },

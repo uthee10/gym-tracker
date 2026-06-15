@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onera Hospitality — UK & International Football 2026/27</title>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Onera Hospitality — UK & International Football 2026/27" />
+  <meta property="og:description" content="Premium hospitality at the Premier League, La Liga, Bundesliga, Serie A, UCL and more. Arsenal, Chelsea, Real Madrid, Bayern Munich and 18+ clubs." />
+  <meta property="og:url" content="https://onera.co.uk/" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Onera Hospitality — UK & International Football" />
+  <meta name="twitter:description" content="UK & international football hospitality — Premier League, La Liga, UCL and more. No hidden fees. Named host from confirmation." />
+  <!-- SEO -->
+  <meta name="description" content="Premium hospitality at UK and European football's biggest fixtures 2026/27. Premier League, La Liga, Bundesliga, UCL and more. Standard seats to executive suites, no hidden fees." />
+  <link rel="canonical" href="https://onera.co.uk/" />
+  <!-- JSON-LD Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Onera Hospitality",
+    "url": "https://onera.co.uk",
+    "logo": "https://onera.co.uk/brand_assets/og-image.jpg",
+    "description": "UK and international football hospitality — Premier League, La Liga, Bundesliga, Serie A, UCL and more. Standard seats to executive suites across 18+ top clubs.",
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+44-20-4538-9100",
+      "contactType": "customer service",
+      "availableLanguage": "English",
+      "hoursAvailable": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "09:00",
+        "closes": "22:00"
+      }
+    }],
+    "sameAs": [
+      "https://www.instagram.com/onerahospitality",
+      "https://twitter.com/onerahospitality",
+      "https://www.facebook.com/onerahospitality"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    @media (max-width: 768px) {
+      #top-row { grid-template-columns: 1fr !important; }
+      #bottom-row { grid-template-columns: 1fr 1fr !important; }
+      #testimonials-grid { grid-template-columns: 1fr !important; }
+      #testimonials-grid-2 { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 600px) {
+      #bottom-row { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="site-nav"></div>
+
+<!-- ── HERO ──────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <div>
+      <div class="hero__eyebrow">
+        <span class="live-dot"></span>
+        2026/27 · UK &amp; International · Premier League, UCL, La Liga, Bundesliga &amp; more
+      </div>
+      <h1 class="display-xl" style="text-transform:uppercase;">
+        Your<br>seat.<br>Any<br><span class="text-accent">ground.</span>
+      </h1>
+      <p class="hero__sub">
+        Premium hospitality at the Premier League's biggest fixtures, El Clásico, Der Klassiker, San Siro derbies and more. Standard seats to executive suites — we source it, you enjoy it.
+      </p>
+      <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,238,228,.5);margin-top:12px;">⚠ UK &amp; International fixtures · Prices in GBP · Travel not included for international</p>
+      <div class="hero__ctas">
+        <a href="browse.html" class="btn btn--accent btn--lg">Browse all fixtures ↗</a>
+        <a href="enquiry.html" class="btn btn--outline-bone btn--lg">Talk to a host</a>
+      </div>
+    </div>
+
+    <!-- Featured fixture card -->
+    <div class="hero-fixture-card" id="hero-card"></div>
+  </div>
+</section>
+
+<!-- ── TANGERINE TICKER ───────────────────────────────── -->
+<div class="ticker-strip">
+  <div class="ticker-strip__inner" id="ticker-inner"></div>
+</div>
+
+<!-- ── FEATURED FIXTURES ─────────────────────────────── -->
+<section class="section" id="fixtures-section">
+  <div class="section-head-row">
+    <div>
+      <div class="section-label">01 — 2026/27 Fixtures</div>
+      <h2 class="display-lg" style="text-transform:uppercase;">Football<br>2026/27</h2>
+      <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:8px;">UK &amp; International · Premier League · UCL · La Liga · Bundesliga · Serie A &amp; more</p>
+    </div>
+    <a href="browse.html" class="view-all">View all &amp; filter ↗</a>
+  </div>
+
+  <!-- Large + 2 medium -->
+  <div style="display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;" id="top-row"></div>
+
+  <!-- 3 smaller -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px;" id="bottom-row"></div>
+
+  <!-- Dates disclaimer -->
+  <p style="margin-top:20px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--bone-soft);padding-top:16px;">
+    ⚠ Fixture dates and kick-off times are subject to change. International prices are in GBP and cover matchday hospitality only — travel not included.
+  </p>
+</section>
+
+<!-- ── REQUEST PRICING ───────────────────────────────── -->
+<section class="section--soft section--sm">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;">
+    <div>
+      <div class="section-label">Request pricing</div>
+      <h2 class="display-md" style="text-transform:uppercase;margin-top:10px;">Tell us about<br>your <span class="text-accent">party.</span></h2>
+      <p class="body-md" style="margin-top:16px;">Football, boxing, concerts — tell us the event, your group size and budget and we'll come back with a tailored price breakdown. No commitment required.</p>
+    </div>
+    <form onsubmit="handlePriceRequest(event)">
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Event title</div>
+            <input type="text" placeholder="e.g. Arsenal v Chelsea, Tyson Fury…" style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;box-sizing:border-box;" />
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Party size</div>
+            <input type="number" min="1" placeholder="e.g. 4" style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Ticket type</div>
+            <select style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;appearance:none;">
+              <option value="">Any</option>
+              <option>Standard / Premium seat</option>
+              <option>Hospitality (Club Level)</option>
+              <option>Unsure — send options</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Budget per person</div>
+            <select style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;appearance:none;">
+              <option value="">Flexible</option>
+              <option>Under £300</option>
+              <option>£300 – £1,000</option>
+              <option>£1,000+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Split type preference</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="split-toggle-btn" onclick="toggleSplit(this)">All together</button>
+            <button type="button" class="split-toggle-btn" onclick="toggleSplit(this)">Pairs</button>
+            <button type="button" class="split-toggle-btn" onclick="toggleSplit(this)">Singles acceptable</button>
+            <button type="button" class="split-toggle-btn" onclick="toggleSplit(this)">No preference</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Email</div>
+            <input type="email" placeholder="your@email.com" style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;box-sizing:border-box;" required />
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;">Phone</div>
+            <input type="tel" placeholder="+44 7700 000000" style="width:100%;background:var(--bone);border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;box-sizing:border-box;" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn--ink btn--full" style="margin-top:4px;">Request pricing →</button>
+        <div id="price-req-success" style="display:none;background:var(--pitch);color:var(--bone);padding:16px;font-size:14px;line-height:1.5;">
+          Request sent. We'll be in touch shortly with availability and pricing.
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ── WHY ONERA ─────────────────────────────────────── -->
+<section class="section section--dark">
+  <div class="section-head-row" style="margin-bottom:40px;">
+    <div>
+      <div class="section-label">02 — Why Onera</div>
+      <h2 class="display-lg" style="text-transform:uppercase;">Your seat.<br>Our <span class="text-accent">expertise.</span></h2>
+    </div>
+    <p class="body-md text-bone-dim" style="max-width:400px;">
+      From sourcing your tickets to the moment you're seated, every step is handled by a named Onera host — so you focus on the match, not the admin.
+    </p>
+  </div>
+  <div class="trust-grid">
+    <div class="trust-item reveal reveal-delay-1">
+      <div class="trust-item__num">01</div>
+      <div class="trust-item__title">SOURCED<br>DIRECT</div>
+      <p class="trust-item__body">Long-standing allocations with clubs, venues and promoters. The seat you see is the seat you sit in.</p>
+    </div>
+    <div class="trust-item reveal reveal-delay-2">
+      <div class="trust-item__num">02</div>
+      <div class="trust-item__title">A REAL<br>PERSON</div>
+      <p class="trust-item__body">Every booking is managed by a named Onera host. Reach them on WhatsApp from confirmation to the final whistle.</p>
+    </div>
+    <div class="trust-item reveal reveal-delay-3">
+      <div class="trust-item__num">03</div>
+      <div class="trust-item__title">NO HIDDEN<br>FEES</div>
+      <p class="trust-item__body">The price shown is the price you pay. No marketplace surcharges, no "from" baiting, no booking fees tacked on at checkout.</p>
+    </div>
+    <div class="trust-item reveal reveal-delay-4">
+      <div class="trust-item__num">04</div>
+      <div class="trust-item__title">FULL<br>GUARANTEE</div>
+      <p class="trust-item__body">Fixture moved, travel disrupted — we rebook, refund or upgrade. In writing, not small print.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────── -->
+<section class="section">
+  <div class="section-head-row" style="margin-bottom:40px;">
+    <div>
+      <div class="section-label">03 — Process</div>
+      <h2 class="display-lg" style="text-transform:uppercase;">How it works</h2>
+    </div>
+  </div>
+  <div class="steps-row">
+    <div class="step reveal reveal-delay-1">
+      <div class="step__num">01</div>
+      <div class="step__title">Browse &amp; choose</div>
+      <p class="step__body">Find your fixture and select a package — Standard seat, Club Level hospitality or a Private Suite for groups. All prices shown per person, all-inclusive.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step__num">02</div>
+      <div class="step__title">Enquire or buy</div>
+      <p class="step__body">Select your preferred package and submit an enquiry with your party size, section preference and seating requirements. Our team will confirm availability and pricing — some tickets are ready to go, others require a brief hold while we check allocation.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step__num">03</div>
+      <div class="step__title">Attend</div>
+      <p class="step__body">Your tickets — digital or physical — are delivered ahead of the event. A host is available on WhatsApp throughout matchday for any questions or on-the-day assistance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────── -->
+<section class="section" style="background:var(--bone);">
+  <div class="section-head-row" style="margin-bottom:48px;">
+    <div>
+      <div class="section-label">04 — Client voices</div>
+      <h2 class="display-lg reveal" style="text-transform:uppercase;">What clients<br><span class="text-accent">say.</span></h2>
+    </div>
+    <p class="body-md reveal reveal-delay-1" style="max-width:360px;color:var(--muted);">Every review is from a verified booking. We don't edit or curate — you read what they wrote.</p>
+  </div>
+
+  <div id="testimonials-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+
+    <div class="reveal reveal-delay-1" style="border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:20px;background:var(--bone);">
+      <div style="display:flex;gap:3px;">
+        <span style="color:#E8612E;font-size:14px;">★★★★★</span>
+      </div>
+      <p style="font-size:15px;line-height:1.7;color:var(--ink);flex:1;">"Used them for the North London derby — club level, four of us. Process was straightforward, tickets came through on WhatsApp the evening before. Pre-match dining was genuinely good and the seats were exactly where they said. No stress on the day. Already looking at the return fixture."</p>
+      <div style="border-top:1px solid var(--bone-soft);padding-top:18px;">
+        <div style="font-weight:700;font-size:13px;letter-spacing:.03em;">Dan K.</div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px;">London · Arsenal v Tottenham</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2" style="border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:20px;background:var(--ink);color:var(--bone);">
+      <div style="display:flex;gap:3px;">
+        <span style="color:#E8612E;font-size:14px;">★★★★★</span>
+      </div>
+      <p style="font-size:15px;line-height:1.7;color:rgba(242,238,228,.85);flex:1;">"Organised hospitality for 10 clients at the Etihad. A few had done corporate events before and said this was a step above — food was good, bar open throughout, padded seats with a proper view. One minor thing: email responses are a bit slow, WhatsApp is where they're quickest. But the actual delivery was excellent."</p>
+      <div style="border-top:1px solid rgba(242,238,228,.12);padding-top:18px;">
+        <div style="font-weight:700;font-size:13px;letter-spacing:.03em;">Rachel B.</div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,238,228,.4);margin-top:3px;">Manchester · Etihad Stadium</div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-3" style="border:1px solid var(--line);padding:32px 28px;display:flex;flex-direction:column;gap:20px;background:var(--bone);">
+      <div style="display:flex;gap:3px;">
+        <span style="color:#E8612E;font-size:14px;">★★★★☆</span>
+      </div>
+      <p style="font-size:15px;line-height:1.7;color:var(--ink);flex:1;">"Match got postponed two days before. They sorted alternative tickets without me having to chase — just a message saying they'd moved us and the new details were confirmed. Four stars rather than five because it took about a day longer to resolve than I'd hoped. But they did sort it, which is more than I expected."</p>
+      <div style="border-top:1px solid var(--bone-soft);padding-top:18px;">
+        <div style="font-weight:700;font-size:13px;letter-spacing:.03em;">Tom H.</div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px;">Liverpool · Anfield</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Second row of testimonials -->
+  <div id="testimonials-grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
+
+    <div class="reveal reveal-delay-1" style="border:1px solid var(--line);padding:28px;display:flex;gap:24px;align-items:flex-start;background:var(--bone-soft);">
+      <div style="flex:1;">
+        <div style="display:flex;gap:3px;margin-bottom:14px;"><span style="color:#E8612E;font-size:13px;">★★★★★</span></div>
+        <p style="font-size:14px;line-height:1.65;color:var(--ink);">"Never done hospitality before. Me and a mate went for it at Old Trafford — three-course meal, then into our seats well before kick-off. Good view, good seats, did exactly what it said. Not complicated. We'd do it again."</p>
+        <div style="margin-top:16px;">
+          <div style="font-weight:700;font-size:13px;">Will S.</div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px;">Old Trafford · Premier League</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2" style="border:1px solid var(--line);padding:28px;display:flex;gap:24px;align-items:flex-start;background:var(--bone-soft);">
+      <div style="flex:1;">
+        <div style="display:flex;gap:3px;margin-bottom:14px;"><span style="color:#E8612E;font-size:13px;">★★★★★</span></div>
+        <p style="font-size:14px;line-height:1.65;color:var(--ink);">"Booked the executive suite at Stamford Bridge for my partner's birthday — he's a Chelsea fan and I wanted to do something different. They were helpful when I didn't know exactly what to ask for. Private suite, waiter service, brilliant view. He was made up. Already thinking about next season."</p>
+        <div style="margin-top:16px;">
+          <div style="font-weight:700;font-size:13px;">Karen M.</div>
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px;">London · Stamford Bridge</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── VENUE TRUST STRIP ─────────────────────────────── -->
+<div class="venue-strip">
+  <div class="venue-strip__label">Hospitality at</div>
+  <div class="venue-strip__row">
+    <span class="venue-strip__name">Emirates</span>
+    <span class="venue-strip__name">Anfield</span>
+    <span class="venue-strip__name">Etihad</span>
+    <span class="venue-strip__name">Old Trafford</span>
+    <span class="venue-strip__name">Stamford Bridge</span>
+    <span class="venue-strip__name">TH Stadium</span>
+    <span class="venue-strip__name">Santiago Bernabéu</span>
+    <span class="venue-strip__name">Allianz Arena</span>
+    <span class="venue-strip__name">San Siro</span>
+    <span class="venue-strip__name">Parc des Princes</span>
+    <span class="venue-strip__name">Signal Iduna Park</span>
+    <span class="venue-strip__name">Celtic Park</span>
+  </div>
+</div>
+
+<!-- ── CTA BAND ──────────────────────────────────────── -->
+<section class="cta-band">
+  <h2 class="display-lg" style="text-transform:uppercase;max-width:760px;margin:0 auto;">
+    Tell us where<br>you want to sit.
+  </h2>
+  <p class="body-md text-bone-dim" style="max-width:500px;margin:20px auto 0;">
+    Drop the fixture, your party size and preferred package. A host will be in touch to confirm availability and pricing.
+  </p>
+  <div class="cta-band__enquire-row">
+    <input class="cta-band__input" type="text" placeholder="e.g. Liverpool v Man City · 4 guests · hospitality" />
+    <a href="enquiry.html" class="btn btn--accent" style="white-space:nowrap;">Enquire →</a>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<style>
+  .split-toggle-btn {
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .split-toggle-btn.active { background: var(--ink); color: var(--bone); border-color: var(--ink); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Onera Hospitality",
+  "url": "https://onera.co.uk",
+  "description": "UK and international football hospitality — Premier League, La Liga, Bundesliga, Serie A, UCL, UEL and more. Standard seats to executive suites.",
+  "telephone": "+442045389100",
+  "email": "hosts@onera.co.uk",
+  "areaServed": ["GB", "ES", "DE", "IT", "FR", "NL", "PT"],
+  "sameAs": []
+}
+</script>
+<script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  function toggleSplit(btn) {
+    btn.classList.toggle('active');
+  }
+  function handlePriceRequest(e) {
+    e.preventDefault();
+    e.target.querySelectorAll('input,select,button[type=submit]').forEach(el => el.disabled = true);
+    document.getElementById('price-req-success').style.display = 'block';
+  }
+  initPage('football');
+
+  const fixtures = getFixtures();
+
+  /* Hero card: Liverpool v Man City */
+  const hero = fixtures.find(f => f.id === 'fix-lfc-mci');
+  if (hero) {
+    document.getElementById('hero-card').innerHTML = `
+      <div class="hero-fixture-card__meta">
+        <span>MARQUEE · 2026/27</span>
+        <span>${hero.date && hero.date !== 'TBC' ? new Date(hero.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC'}</span>
+      </div>
+      <div class="hero-fixture-card__teams">
+        <span style="display:flex;align-items:center;gap:10px;">${hero.homeLogo ? `<img src="${hero.homeLogo}" alt="${hero.home}" width="32" height="32" style="object-fit:contain;display:inline-block;" onerror="this.remove()"/>` : ''}${hero.home}</span>
+        <span class="hero-fixture-card__vs">vs</span>
+        <span style="display:flex;align-items:center;gap:10px;">${hero.awayLogo ? `<img src="${hero.awayLogo}" alt="${hero.away}" width="32" height="32" style="object-fit:contain;display:inline-block;" onerror="this.remove()"/>` : ''}${hero.away}</span>
+      </div>
+      <div class="hero-fixture-card__info">
+        ${hero.venue}${hero.kickoff && hero.kickoff !== 'TBC' ? ' · KO ' + hero.kickoff : ''}<br>
+        Standard · Club Level · Suite
+      </div>
+      <div class="hero-fixture-card__bottom">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:4px;">FROM</div>
+          <div class="hero-fixture-card__price">${fmt(getLowestPrice(hero))}<span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-left:5px;">pp</span></div>
+        </div>
+        <a href="event.html?id=${hero.id}" style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;">View packages ↗</a>
+      </div>`;
+  }
+
+  /* Ticker — mix UK + international */
+  const intlFix = typeof getIntlFixtures === 'function' ? getIntlFixtures() : [];
+  /* Only show confirmed matchups in ticker — skip TBC-opponent fixtures */
+  const allForTicker = [...fixtures, ...intlFix].filter(f => f.away !== 'TBC' && f.awayShort);
+  const tickerItems = [...allForTicker, ...allForTicker]
+    .map(f => {
+      var dateStr = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC';
+      var loc = f.country && f.country !== 'United Kingdom' ? f.venue + ', ' + f.country : f.venue;
+      return `<span>● ${f.home} v ${f.away} &nbsp;·&nbsp; ${loc} &nbsp;·&nbsp; ${dateStr}</span>`;
+    }).join('');
+  document.getElementById('ticker-inner').innerHTML = tickerItems;
+
+  /* Fixture card builder */
+  function teamCrestHTML(logo, name, size) {
+    if (!logo) return '';
+    return `<img src="${logo}" alt="${name}" width="${size}" height="${size}" loading="lazy" style="object-fit:contain;flex-shrink:0;display:inline-block;" onerror="this.remove()" />`;
+  }
+
+  function fixtureCardHTML(f, size) {
+    const titleSize = size === 'lg' ? '38px' : (size === 'md' ? '26px' : '20px');
+    const priceSize = size === 'lg' ? '28px' : '20px';
+    const crestSize = size === 'lg' ? 36 : (size === 'md' ? 28 : 22);
+    const isIntl = !!f.country;
+    const venueLine = isIntl ? f.venue + ', ' + f.country : f.venue;
+    const dateStr = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'TBC';
+    return `
+      <a href="event.html?id=${f.id}" class="fixture-card">
+        <div class="fixture-card__body">
+          <div class="fixture-card__meta">
+            <span class="fixture-card__tag">${f.tag}</span>
+            <span style="opacity:.6;">${dateStr}</span>
+          </div>
+          <div class="fixture-card__teams" style="font-size:${titleSize};">
+            <span style="display:flex;align-items:center;gap:8px;">${teamCrestHTML(f.homeLogo, f.home, crestSize)}${f.home}</span>
+            <span style="color:var(--muted);font-size:.45em;letter-spacing:.3em;display:block;margin:2px 0;">v</span>
+            <span style="display:flex;align-items:center;gap:8px;">${teamCrestHTML(f.awayLogo, f.away, crestSize)}${f.away}</span>
+          </div>
+          
+          <div class="fixture-card__venue">${venueLine}</div>
+          <div class="fixture-card__footer">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-bottom:3px;">From</div>
+              <span class="fixture-card__price" style="font-size:${priceSize};">${fmt(getLowestPrice(f))}<span class="fixture-card__price-pp">pp</span></span>
+            </div>
+            ${isIntl ? '<div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:2px 6px;">INTERNATIONAL</div>' : ''}
+          </div>
+        </div>
+      </a>`;
+  }
+
+  /* Lookup helper across both UK + international data */
+  function findFixture(id) {
+    return fixtures.find(x => x.id === id) || (typeof getIntlFixtureById === 'function' ? getIntlFixtureById(id) : null);
+  }
+
+  /* Top row: UK flagship + 2 international marquees */
+  const topFixtures = ['fix-lfc-mci', 'intl-rma-la1-1', 'intl-bay-bun-1'];
+  document.getElementById('top-row').innerHTML = topFixtures
+    .map((id, i) => {
+      const f = findFixture(id);
+      return f ? fixtureCardHTML(f, i === 0 ? 'lg' : 'md') : '';
+    }).join('');
+
+  /* Bottom row: mix UK + international */
+  const botFixtures = ['fix-ars-tot', 'intl-mil-sa-1', 'fix-mci-che'];
+  document.getElementById('bottom-row').innerHTML = botFixtures
+    .map(id => {
+      const f = findFixture(id);
+      return f ? fixtureCardHTML(f, 'sm') : '';
+    }).join('');
+</script>
+</body>
+</html>
