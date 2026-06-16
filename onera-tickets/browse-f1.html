@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formula 1 Tickets &amp; Paddock Hospitality 2026 — Onera</title>
+  <meta name="description" content="Grandstand seats, Paddock Club hospitality and race weekend packages for the 2026 F1 calendar — British GP, Italian GP, Abu Dhabi and more. Named host, no hidden fees." />
+  <meta property="og:title" content="Formula 1 Tickets &amp; Paddock Hospitality 2026 — Onera Hospitality" />
+  <meta property="og:description" content="Grandstand seats, Paddock Club hospitality, and race weekend packages for the 2026 F1 calendar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/browse-f1.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://onera.co.uk/browse-f1.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .sport-hero { padding:80px var(--gutter,40px) 56px; border-bottom:2px solid var(--ink); }
+    .sport-hero__kicker { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:18px; }
+    .sport-hero__title { font-family:var(--font-display); font-size:clamp(52px,11vw,96px); letter-spacing:.02em; text-transform:uppercase; line-height:1; margin-bottom:18px; }
+    .sport-hero__sub { font-size:16px; color:var(--muted); max-width:520px; line-height:1.7; margin-bottom:36px; }
+    .sport-hero__stats { display:flex; gap:48px; flex-wrap:wrap; }
+    .sport-stat__num { font-family:var(--font-display); font-size:28px; letter-spacing:.02em; color:var(--ink); line-height:1; }
+    .sport-stat__label { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+    /* Featured GP */
+    .featured-event { background:var(--ink); color:var(--bone); padding:48px var(--gutter,40px); border-bottom:1px solid rgba(242,238,228,.08); }
+    .featured-event__inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 320px; gap:48px; align-items:center; }
+    .featured-event__badge { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:inline-flex; align-items:center; gap:6px; margin-bottom:16px; }
+    .featured-event__round { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:rgba(242,238,228,.35); margin-bottom:8px; }
+    .featured-event__name { font-family:var(--font-display); font-size:clamp(28px,4vw,52px); letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-bottom:8px; }
+    .featured-event__venue { font-family:var(--font-mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:rgba(242,238,228,.45); margin-bottom:8px; }
+    .featured-event__date { font-family:var(--font-mono); font-size:13px; color:var(--accent); margin-bottom:20px; }
+    .featured-event__desc { font-size:14px; line-height:1.7; color:rgba(242,238,228,.65); max-width:480px; }
+    .featured-event__tiers { display:flex; flex-direction:column; gap:12px; }
+    .featured-event__tier { border:1px solid rgba(242,238,228,.18); padding:22px 24px; transition:background .15s,border-color .15s; cursor:pointer; text-decoration:none; display:block; }
+    .featured-event__tier:hover { background:rgba(242,238,228,.07); border-color:rgba(242,238,228,.32); }
+    .featured-event__tier-label { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:rgba(242,238,228,.35); margin-bottom:8px; }
+    .featured-event__tier-name { font-family:var(--font-display); font-size:18px; letter-spacing:.03em; text-transform:uppercase; color:var(--bone); margin-bottom:6px; }
+    .featured-event__tier-inc { font-size:12px; color:rgba(242,238,224,.5); line-height:1.5; margin-bottom:10px; }
+    .featured-event__tier-cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+    .featured-event__tier--hosp { border-color:var(--accent); }
+
+    /* Calendar roster */
+    .roster-section { max-width:1100px; margin:0 auto; padding:56px var(--gutter,40px) 24px; }
+    .roster-head { margin-bottom:36px; }
+    .roster-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .roster-title { font-family:var(--font-display); font-size:26px; letter-spacing:.02em; text-transform:uppercase; }
+
+    .gp-row { display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:16px 24px; padding:0; border-bottom:1px solid var(--line); }
+    .gp-row:first-child { border-top:1px solid var(--line); }
+    .gp-row__trigger { grid-column:1/-1; display:grid; grid-template-columns:52px 1fr auto; align-items:center; gap:16px 24px; padding:20px 0; background:transparent; border:none; cursor:pointer; text-align:left; width:100%; transition:background .1s; }
+    .gp-row__trigger:hover .gp-row__name { color:var(--accent-deep); }
+    .gp-row__round { font-family:var(--font-mono); font-size:11px; letter-spacing:.15em; color:var(--accent); font-weight:700; }
+    .gp-row__info { }
+    .gp-row__name { font-family:var(--font-display); font-size:clamp(16px,2vw,21px); letter-spacing:.02em; text-transform:uppercase; color:var(--ink); transition:color .12s; margin-bottom:3px; }
+    .gp-row__circuit { font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .gp-row__right { display:flex; align-items:center; gap:18px; flex-shrink:0; }
+    .gp-row__date { font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; color:var(--muted); white-space:nowrap; }
+    .gp-row__arrow { font-family:var(--font-mono); font-size:14px; color:var(--muted); transition:transform .25s; }
+    .event-item.open .gp-row__arrow { transform:rotate(180deg); }
+    .event-item { }
+    .event-item__body { display:none; padding:0 0 24px; padding-left:76px; }
+    .event-item.open .event-item__body { display:block; }
+    .event-item__desc { font-size:14px; line-height:1.7; color:var(--muted); max-width:600px; margin-bottom:20px; }
+
+    /* Pkg badges inside accordion */
+    .gp-pkgs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px; }
+    .gp-pkg { font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; padding:4px 10px; border:1px solid var(--line); color:var(--muted); }
+
+    .tier-options { display:inline-flex; border:1px solid var(--line); flex-wrap:wrap; }
+    .tier-option { display:flex; flex-direction:column; padding:14px 20px; text-decoration:none; border-right:1px solid var(--line); transition:background .15s; }
+    .tier-option:last-child { border-right:none; }
+    .tier-option:hover { background:var(--bone-soft); }
+    .tier-option__label { font-family:var(--font-mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+    .tier-option__name { font-family:var(--font-display); font-size:14px; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); margin-bottom:4px; }
+    .tier-option__cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
+
+    .enquiry-band { background:var(--ink); padding:60px var(--gutter,40px); }
+    .enquiry-band-inner { max-width:760px; margin:0 auto; text-align:center; }
+    .enquiry-band h2 { font-family:var(--font-display); font-size:clamp(26px,4vw,42px); text-transform:uppercase; letter-spacing:.02em; color:var(--bone); margin-bottom:12px; }
+    .enquiry-band p { font-size:15px; color:rgba(242,238,228,.55); max-width:460px; margin:0 auto 28px; line-height:1.7; }
+    .no-more-cta { background:var(--bone-soft); border-top:1px solid var(--line); padding:60px var(--gutter,40px); display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+    @media(max-width:640px){ .featured-event__inner { grid-template-columns:1fr; } .event-item__body { padding-left:0; } .gp-row__trigger { grid-template-columns:36px 1fr auto; } }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<div class="sport-hero">
+  <div class="sport-hero__kicker reveal"><span class="live-dot"></span>Formula 1 · 2026 World Championship</div>
+  <h1 class="sport-hero__title reveal reveal-delay-1">Formula 1</h1>
+  <p class="sport-hero__sub reveal reveal-delay-2">Grandstand seats, Paddock Club hospitality, and trackside corporate packages for Grand Prix weekends. Two tiers — standard grandstand or full hospitality access.</p>
+  <div class="sport-hero__stats reveal reveal-delay-3">
+    <div><div class="sport-stat__num">24</div><div class="sport-stat__label">Race weekends</div></div>
+    <div><div class="sport-stat__num">Paddock</div><div class="sport-stat__label">Club access</div></div>
+    <div><div class="sport-stat__num">Global</div><div class="sport-stat__label">Circuits</div></div>
+  </div>
+</div>
+
+<!-- FEATURED: BRITISH GP -->
+<div class="featured-event">
+  <div class="featured-event__inner">
+    <div>
+      <div class="featured-event__badge"><span class="live-dot"></span> Round 11 · Featured</div>
+      <div class="featured-event__name">British<br>Grand Prix</div>
+      <div class="featured-event__venue">Silverstone Circuit · Northamptonshire</div>
+      <div class="featured-event__date">3–5 July 2026 · Race Weekend</div>
+      <div class="featured-event__desc">The home of British motorsport. One of the most atmospheric rounds on the calendar — Copse, Maggots, Becketts in full song. Race-day grandstand, hospitality suites, and paddock access available across the full weekend.</div>
+    </div>
+    <div class="featured-event__tiers">
+      <a href="enquiry.html?event=british-gp-2026&tier=standard" class="featured-event__tier">
+        <div class="featured-event__tier-label">Tier 1</div>
+        <div class="featured-event__tier-name">Grandstand Seat</div>
+        <div class="featured-event__tier-inc">Named grandstand · Race-day seat · Official programme · Onera host contact</div>
+        <div class="featured-event__tier-cta">Enquire for availability →</div>
+      </a>
+      <a href="enquiry.html?event=british-gp-2026&tier=hospitality" class="featured-event__tier featured-event__tier--hosp">
+        <div class="featured-event__tier-label">Tier 2</div>
+        <div class="featured-event__tier-name">Paddock Club / Hospitality</div>
+        <div class="featured-event__tier-inc">Hospitality suite or Paddock Club · Pre-race dining · Pit lane walk access · Dedicated host</div>
+        <div class="featured-event__tier-cta">Enquire for availability →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- REMAINING 2026 CALENDAR -->
+<div class="roster-section">
+  <div class="roster-head reveal">
+    <div class="roster-label">Upcoming races</div>
+    <div class="roster-title">2026 F1 Calendar — remaining</div>
+  </div>
+
+  <!-- Belgian GP -->
+  <div class="event-item reveal">
+    <button class="gp-row__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="gp-row__round">R13</div>
+      <div class="gp-row__info">
+        <div class="gp-row__name">Belgian Grand Prix</div>
+        <div class="gp-row__circuit">Circuit de Spa-Francorchamps · Belgium</div>
+      </div>
+      <div class="gp-row__right">
+        <div class="gp-row__date">July 2026</div>
+        <div class="gp-row__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">Spa-Francorchamps — the greatest circuit in the world. Eau Rouge, Raidillon, Pouhon. Hospitality suites and named grandstand packages available for the full race weekend.</div>
+      <div class="gp-pkgs">
+        <span class="gp-pkg">Grandstand Seat</span>
+        <span class="gp-pkg">Hospitality Suite</span>
+        <span class="gp-pkg">Race Weekend</span>
+      </div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=belgian-gp-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Grandstand</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=belgian-gp-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Suite / Paddock Club</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Italian GP -->
+  <div class="event-item reveal">
+    <button class="gp-row__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="gp-row__round">R16</div>
+      <div class="gp-row__info">
+        <div class="gp-row__name">Italian Grand Prix</div>
+        <div class="gp-row__circuit">Autodromo Nazionale Monza · Italy</div>
+      </div>
+      <div class="gp-row__right">
+        <div class="gp-row__date">September 2026</div>
+        <div class="gp-row__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">Monza — the Temple of Speed. One of the fastest circuits on the calendar and the most passionate home crowd in motorsport. Grandstand and hospitality options for the full race weekend at Autodromo Nazionale.</div>
+      <div class="gp-pkgs">
+        <span class="gp-pkg">Curva Grande Grandstand</span>
+        <span class="gp-pkg">Paddock Club</span>
+        <span class="gp-pkg">Race Weekend</span>
+      </div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=italian-gp-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Grandstand</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=italian-gp-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Suite / Paddock Club</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- United States GP -->
+  <div class="event-item reveal">
+    <button class="gp-row__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="gp-row__round">R20</div>
+      <div class="gp-row__info">
+        <div class="gp-row__name">United States Grand Prix</div>
+        <div class="gp-row__circuit">Circuit of The Americas · Austin, Texas</div>
+      </div>
+      <div class="gp-row__right">
+        <div class="gp-row__date">October 2026</div>
+        <div class="gp-row__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">COTA — one of the most entertaining circuits on the F1 calendar, with a passionate American crowd and a dedicated race festival atmosphere. Grandstand, premium suite, and Paddock Club packages available.</div>
+      <div class="gp-pkgs">
+        <span class="gp-pkg">Turn 1 Grandstand</span>
+        <span class="gp-pkg">Main Straight Hospitality</span>
+        <span class="gp-pkg">Paddock Club</span>
+      </div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=usgp-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Grandstand</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=usgp-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Suite / Paddock Club</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Abu Dhabi GP -->
+  <div class="event-item reveal">
+    <button class="gp-row__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="gp-row__round">R24</div>
+      <div class="gp-row__info">
+        <div class="gp-row__name">Abu Dhabi Grand Prix</div>
+        <div class="gp-row__circuit">Yas Marina Circuit · Abu Dhabi</div>
+      </div>
+      <div class="gp-row__right">
+        <div class="gp-row__date">December 2026</div>
+        <div class="gp-row__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">The season finale under the lights at Yas Marina. One of the most glamorous race weekends on the calendar — rooftop hospitality, Yas Marina Club, and grandstand seats for the championship-deciding race.</div>
+      <div class="gp-pkgs">
+        <span class="gp-pkg">Yas Grandstand</span>
+        <span class="gp-pkg">Yas Marina Club</span>
+        <span class="gp-pkg">Paddock Club</span>
+        <span class="gp-pkg">Race Weekend</span>
+      </div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=abu-dhabi-gp-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Grandstand</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=abu-dhabi-gp-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Suite / Paddock Club</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="no-more-cta" style="max-width:100%;margin:0;">
+  <div>
+    <h3 class="display-sm" style="text-transform:uppercase;">Looking for a<br>specific race?</h3>
+    <p style="font-size:14px;color:#C8C5BE;margin-top:12px;max-width:420px;line-height:1.55;">We can source tickets and hospitality for any round on the 2026 F1 calendar. Tell us which race, what type of package, and how many guests — we'll respond within 24–48 hours.</p>
+  </div>
+  <a href="enquiry.html?sport=f1" class="btn btn--accent btn--lg" style="white-space:nowrap;">Make a request →</a>
+</div>
+
+<div class="enquiry-band">
+  <div class="enquiry-band-inner">
+    <h2>Paddock Club or<br>corporate packages?</h2>
+    <p>Paddock Club access, branded hospitality suites, and race weekend packages for groups and corporate clients. We build bespoke proposals — enquire and we'll come back with options.</p>
+    <a href="enquiry.html?sport=f1&type=group" class="btn btn--accent">Get in touch ↗</a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('f1');
+  function toggleEvent(btn) {
+    var item = btn.closest('.event-item');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

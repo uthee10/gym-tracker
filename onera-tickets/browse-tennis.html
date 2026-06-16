@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tennis Tickets &amp; Grand Slam Hospitality 2026 — Onera</title>
+  <meta name="description" content="Wimbledon debenture seats, Grand Slam hospitality and ATP/WTA tour packages 2026 — Wimbledon, US Open, ATP Finals and Australian Open. Named host, no hidden fees." />
+  <meta property="og:title" content="Tennis Tickets &amp; Grand Slam Hospitality 2026 — Onera Hospitality" />
+  <meta property="og:description" content="Wimbledon debenture seats, Grand Slam hospitality, and ATP/WTA tour packages worldwide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/browse-tennis.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://onera.co.uk/browse-tennis.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .sport-hero { padding:80px var(--gutter,40px) 56px; border-bottom:2px solid var(--ink); }
+    .sport-hero__kicker { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:18px; }
+    .sport-hero__title { font-family:var(--font-display); font-size:clamp(52px,11vw,96px); letter-spacing:.02em; text-transform:uppercase; line-height:1; margin-bottom:18px; }
+    .sport-hero__sub { font-size:16px; color:var(--muted); max-width:520px; line-height:1.7; margin-bottom:36px; }
+    .sport-hero__stats { display:flex; gap:48px; flex-wrap:wrap; }
+    .sport-stat__num { font-family:var(--font-display); font-size:28px; letter-spacing:.02em; color:var(--ink); line-height:1; }
+    .sport-stat__label { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+    /* Surface chip */
+    .surface-chip { display:inline-block; font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; padding:3px 9px; border-radius:2px; }
+    .surface-grass { background:rgba(34,139,34,.12); color:#1e7a1e; }
+    .surface-clay { background:rgba(185,90,50,.12); color:#B95A32; }
+    .surface-hard { background:rgba(30,90,180,.12); color:#1E5AB4; }
+
+    /* Featured slam */
+    .featured-event { background:var(--ink); color:var(--bone); padding:48px var(--gutter,40px); border-bottom:1px solid rgba(242,238,228,.08); }
+    .featured-event__inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 320px; gap:48px; align-items:center; }
+    .featured-event__badge { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:inline-flex; align-items:center; gap:6px; margin-bottom:16px; }
+    .featured-event__name { font-family:var(--font-display); font-size:clamp(28px,4vw,52px); letter-spacing:.02em; text-transform:uppercase; line-height:1.05; margin-bottom:8px; }
+    .featured-event__venue { font-family:var(--font-mono); font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:rgba(242,238,228,.45); margin-bottom:8px; }
+    .featured-event__date { font-family:var(--font-mono); font-size:13px; color:var(--accent); margin-bottom:20px; }
+    .featured-event__desc { font-size:14px; line-height:1.7; color:rgba(242,238,228,.65); max-width:480px; }
+    .featured-event__tiers { display:flex; flex-direction:column; gap:12px; }
+    .featured-event__tier { border:1px solid rgba(242,238,228,.18); padding:22px 24px; transition:background .15s,border-color .15s; cursor:pointer; text-decoration:none; display:block; }
+    .featured-event__tier:hover { background:rgba(242,238,228,.07); border-color:rgba(242,238,228,.32); }
+    .featured-event__tier-label { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:rgba(242,238,228,.35); margin-bottom:8px; }
+    .featured-event__tier-name { font-family:var(--font-display); font-size:18px; letter-spacing:.03em; text-transform:uppercase; color:var(--bone); margin-bottom:6px; }
+    .featured-event__tier-inc { font-size:12px; color:rgba(242,238,224,.5); line-height:1.5; margin-bottom:10px; }
+    .featured-event__tier-cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); }
+    .featured-event__tier--hosp { border-color:var(--accent); }
+
+    /* Slam grid for other majors */
+    .slam-section { max-width:1100px; margin:0 auto; padding:56px var(--gutter,40px) 36px; }
+    .slam-section-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .slam-section-title { font-family:var(--font-display); font-size:26px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:36px; }
+    .slam-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2px; }
+    .slam-card { padding:36px 32px; border:1px solid var(--line); background:var(--bone-soft); position:relative; }
+    .slam-card:hover { background:var(--bone); }
+    .slam-card__surface { margin-bottom:20px; }
+    .slam-card__name { font-family:var(--font-display); font-size:26px; letter-spacing:.03em; text-transform:uppercase; line-height:1.05; margin-bottom:6px; }
+    .slam-card__location { font-family:var(--font-mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    .slam-card__dates { font-family:var(--font-mono); font-size:11px; color:var(--accent); margin-bottom:16px; }
+    .slam-card__desc { font-size:13px; line-height:1.65; color:var(--muted); margin-bottom:24px; }
+    .slam-card__tiers { display:flex; gap:0; border:1px solid var(--line); }
+    .slam-tier { flex:1; display:flex; flex-direction:column; padding:12px 14px; text-decoration:none; border-right:1px solid var(--line); transition:background .15s; }
+    .slam-tier:last-child { border-right:none; }
+    .slam-tier:hover { background:var(--bone); }
+    .slam-tier__label { font-family:var(--font-mono); font-size:8px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+    .slam-tier__name { font-family:var(--font-display); font-size:13px; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); margin-bottom:3px; }
+    .slam-tier__cta { font-family:var(--font-mono); font-size:8px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
+
+    /* Tour events roster */
+    .roster-section { max-width:1100px; margin:0 auto; padding:24px var(--gutter,40px) 48px; }
+    .roster-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:32px; gap:24px; flex-wrap:wrap; }
+    .roster-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+    .roster-title { font-family:var(--font-display); font-size:26px; letter-spacing:.02em; text-transform:uppercase; margin-top:6px; }
+
+    .event-item { border-bottom:1px solid var(--line); }
+    .event-item:first-child { border-top:1px solid var(--line); }
+    .event-item__trigger { width:100%; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; padding:22px 0; background:transparent; border:none; cursor:pointer; text-align:left; }
+    .event-item__trigger:hover .event-item__name { color:var(--accent-deep); }
+    .event-item__left { display:flex; flex-direction:column; gap:6px; }
+    .event-item__sport { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+    .event-item__name { font-family:var(--font-display); font-size:clamp(17px,2.5vw,22px); letter-spacing:.02em; text-transform:uppercase; color:var(--ink); transition:color .12s; }
+    .event-item__tour { font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+    .event-item__right { display:flex; align-items:center; gap:18px; flex-shrink:0; }
+    .event-item__date { font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; color:var(--muted); white-space:nowrap; }
+    .event-item__arrow { font-family:var(--font-mono); font-size:14px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+    .event-item.open .event-item__arrow { transform:rotate(180deg); }
+    .event-item__body { display:none; padding:0 0 24px; }
+    .event-item.open .event-item__body { display:block; }
+    .event-item__desc { font-size:14px; line-height:1.7; color:var(--muted); max-width:640px; margin-bottom:16px; }
+    .tier-options { display:inline-flex; border:1px solid var(--line); }
+    .tier-option { display:flex; flex-direction:column; padding:14px 20px; text-decoration:none; border-right:1px solid var(--line); transition:background .15s; }
+    .tier-option:last-child { border-right:none; }
+    .tier-option:hover { background:var(--bone-soft); }
+    .tier-option__label { font-family:var(--font-mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+    .tier-option__name { font-family:var(--font-display); font-size:14px; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); margin-bottom:4px; }
+    .tier-option__cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
+
+    .enquiry-band { background:var(--ink); padding:60px var(--gutter,40px); }
+    .enquiry-band-inner { max-width:760px; margin:0 auto; text-align:center; }
+    .enquiry-band h2 { font-family:var(--font-display); font-size:clamp(26px,4vw,42px); text-transform:uppercase; letter-spacing:.02em; color:var(--bone); margin-bottom:12px; }
+    .enquiry-band p { font-size:15px; color:rgba(242,238,228,.55); max-width:460px; margin:0 auto 28px; line-height:1.7; }
+    .no-more-cta { background:var(--bone-soft); border-top:1px solid var(--line); padding:60px var(--gutter,40px); display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+    @media(max-width:640px){ .featured-event__inner { grid-template-columns:1fr; } .slam-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<!-- HERO -->
+<div class="sport-hero">
+  <div class="sport-hero__kicker reveal"><span class="live-dot"></span>Tennis · Grand Slams &amp; ATP/WTA Tour</div>
+  <h1 class="sport-hero__title reveal reveal-delay-1">Tennis</h1>
+  <p class="sport-hero__sub reveal reveal-delay-2">Debenture seats and hospitality packages for the Grand Slams, ATP &amp; WTA Tour events worldwide. Standard seating or full hospitality — we source across grass, clay, and hard court.</p>
+  <div class="sport-hero__stats reveal reveal-delay-3">
+    <div><div class="sport-stat__num">4</div><div class="sport-stat__label">Grand Slams</div></div>
+    <div><div class="sport-stat__num">Courtside</div><div class="sport-stat__label">To hospitality</div></div>
+    <div><div class="sport-stat__num">Global</div><div class="sport-stat__label">Coverage</div></div>
+  </div>
+</div>
+
+<!-- FEATURED: WIMBLEDON -->
+<div class="featured-event">
+  <div class="featured-event__inner">
+    <div>
+      <div class="featured-event__badge"><span class="live-dot"></span> Featured · Grass court</div>
+      <div class="featured-event__name">Wimbledon<br>2026</div>
+      <div class="featured-event__venue">All England Club · London SW19</div>
+      <div class="featured-event__date">29 June – 12 July 2026 · The Championships</div>
+      <div class="featured-event__desc">The world's most prestigious Grand Slam. Centre Court and No.1 Court debenture seats, hospitality packages and ground passes for The Championships 2026. Two package tiers — standard seating or full hospitality with pre-match access.</div>
+    </div>
+    <div class="featured-event__tiers">
+      <a href="enquiry.html?event=wimbledon-2026&tier=standard" class="featured-event__tier">
+        <div class="featured-event__tier-label">Tier 1</div>
+        <div class="featured-event__tier-name">Debenture / Standard Seat</div>
+        <div class="featured-event__tier-inc">Centre Court or No.1 Court debenture · Ground pass options · Onera host contact</div>
+        <div class="featured-event__tier-cta">Enquire for availability →</div>
+      </a>
+      <a href="enquiry.html?event=wimbledon-2026&tier=hospitality" class="featured-event__tier featured-event__tier--hosp">
+        <div class="featured-event__tier-label">Tier 2</div>
+        <div class="featured-event__tier-name">Hospitality Package</div>
+        <div class="featured-event__tier-inc">Hospitality suite access · Pre-match dining · Debenture seat · Dedicated Onera host</div>
+        <div class="featured-event__tier-cta">Enquire for availability →</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER GRAND SLAMS -->
+<div class="slam-section">
+  <div class="slam-section-label reveal">Major tournaments</div>
+  <div class="slam-section-title reveal reveal-delay-1">Grand Slams 2026/27</div>
+  <div class="slam-grid reveal">
+
+    <!-- US Open -->
+    <div class="slam-card">
+      <div class="slam-card__surface"><span class="surface-chip surface-hard">Hard</span></div>
+      <div class="slam-card__name">US Open</div>
+      <div class="slam-card__location">USTA Billie Jean King · New York</div>
+      <div class="slam-card__dates">31 Aug – 13 Sep 2026</div>
+      <div class="slam-card__desc">Arthur Ashe Stadium and Louis Armstrong seats, with hospitality packages for the final Grand Slam of the year in New York City.</div>
+      <div class="slam-card__tiers">
+        <a href="enquiry.html?event=us-open-2026&tier=standard" class="slam-tier">
+          <span class="slam-tier__label">Standard</span>
+          <span class="slam-tier__name">Court Seat</span>
+          <span class="slam-tier__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=us-open-2026&tier=hospitality" class="slam-tier">
+          <span class="slam-tier__label">Hospitality</span>
+          <span class="slam-tier__name">Full Package</span>
+          <span class="slam-tier__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Australian Open -->
+    <div class="slam-card">
+      <div class="slam-card__surface"><span class="surface-chip surface-hard">Hard</span></div>
+      <div class="slam-card__name">Australian Open</div>
+      <div class="slam-card__location">Melbourne Park · Melbourne</div>
+      <div class="slam-card__dates">19 Jan – 1 Feb 2027</div>
+      <div class="slam-card__desc">The first Grand Slam of the year. Rod Laver Arena corporate hospitality and standard seat packages — book early for the January 2027 season opener.</div>
+      <div class="slam-card__tiers">
+        <a href="enquiry.html?event=aus-open-2027&tier=standard" class="slam-tier">
+          <span class="slam-tier__label">Standard</span>
+          <span class="slam-tier__name">Court Seat</span>
+          <span class="slam-tier__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=aus-open-2027&tier=hospitality" class="slam-tier">
+          <span class="slam-tier__label">Hospitality</span>
+          <span class="slam-tier__name">Full Package</span>
+          <span class="slam-tier__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ATP/WTA TOUR -->
+<div class="roster-section">
+  <div class="roster-head reveal">
+    <div>
+      <div class="roster-label">Tour events</div>
+      <div class="roster-title">ATP &amp; WTA Tour 2026</div>
+    </div>
+  </div>
+
+  <!-- Cinch Championships Eastbourne -->
+  <div class="event-item reveal">
+    <button class="event-item__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="event-item__left">
+        <div class="event-item__sport">ATP 250 · Grass</div>
+        <div class="event-item__name">Cinch Championships</div>
+        <div class="event-item__tour">Devonshire Park · Eastbourne</div>
+      </div>
+      <div class="event-item__right">
+        <div class="event-item__date">16–21 Jun 2026</div>
+        <div class="event-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">The Eastbourne International — Wimbledon warm-up on the Sussex grass. Debenture-quality seats and hospitality packages available for centre and outside courts through the week.</div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=eastbourne-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Court Seat</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=eastbourne-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Hospitality Package</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nitto ATP Finals -->
+  <div class="event-item reveal">
+    <button class="event-item__trigger" onclick="toggleEvent(this)" aria-expanded="false">
+      <div class="event-item__left">
+        <div class="event-item__sport">ATP Finals · Hard</div>
+        <div class="event-item__name">Nitto ATP Finals</div>
+        <div class="event-item__tour">Pala Alpitour · Turin, Italy</div>
+      </div>
+      <div class="event-item__right">
+        <div class="event-item__date">November 2026</div>
+        <div class="event-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="event-item__body">
+      <div class="event-item__desc">The season-ending championship for the ATP's top eight players. Turin's Pala Alpitour is an intimate, electric venue — corporate hospitality and premium court-level seating available for the full week.</div>
+      <div class="tier-options">
+        <a href="enquiry.html?event=atp-finals-2026&tier=standard" class="tier-option">
+          <span class="tier-option__label">Standard</span>
+          <span class="tier-option__name">Court Seat</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+        <a href="enquiry.html?event=atp-finals-2026&tier=hospitality" class="tier-option">
+          <span class="tier-option__label">Hospitality</span>
+          <span class="tier-option__name">Hospitality Package</span>
+          <span class="tier-option__cta">Enquire →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="no-more-cta" style="max-width:100%;margin:0;">
+  <div>
+    <h3 class="display-sm" style="text-transform:uppercase;">Don't see<br>your tournament?</h3>
+    <p style="font-size:14px;color:#C8C5BE;margin-top:12px;max-width:420px;line-height:1.55;">We source tickets for tennis events globally. Tell us the tournament, round, or session and a host will check what's available within 24–48 hours.</p>
+  </div>
+  <a href="enquiry.html?sport=tennis" class="btn btn--accent btn--lg" style="white-space:nowrap;">Make a request →</a>
+</div>
+
+<div class="enquiry-band">
+  <div class="enquiry-band-inner">
+    <h2>Wimbledon debentures<br>&amp; hospitality?</h2>
+    <p>Debenture seats for Centre Court and No.1 Court, Wimbledon hospitality packages, and premium viewing for the full fortnight. Enquire early — allocation is limited.</p>
+    <a href="enquiry.html?event=wimbledon-2026&type=group" class="btn btn--accent">Get in touch ↗</a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('tennis');
+  function toggleEvent(btn) {
+    var item = btn.closest('.event-item');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

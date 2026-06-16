@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Onera | Premium Football &amp; Events Hospitality — Onera</title>
+  <meta name="description" content="Onera Hospitality specialises in premium football, boxing, concerts, tennis and F1 packages — confirmed before you pay, named host from day one, no hidden fees." />
+  <meta property="og:title" content="About Onera Hospitality — Onera" />
+  <meta property="og:description" content="Onera Hospitality specialises in premium tickets and hospitality for football, boxing, concerts, tennis and Formula 1 — confirmed before you pay, delivered digitally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/about.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About Onera Hospitality — Onera" />
+  <meta name="twitter:description" content="Onera Hospitality specialises in premium tickets and hospitality for football, boxing, concerts, tennis and Formula 1 — confirmed before you pay, delivered digitally." />
+  <link rel="canonical" href="https://onera.co.uk/about.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    /* ── Page layout ── */
+    .about-hero { padding: 80px var(--gutter) 60px; max-width: 900px; margin: 0 auto; }
+    .about-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .about-title { font-family: var(--font-display); font-size: clamp(48px, 10vw, 80px); letter-spacing: .02em; text-transform: uppercase; line-height: 1; margin-bottom: 32px; }
+    .about-lead { font-size: 20px; line-height: 1.65; color: var(--muted); max-width: 640px; }
+
+    /* ── Stats bar ── */
+    .stats-bar { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; padding: 40px var(--gutter); display: flex; gap: 0; }
+    .stat-item { flex: 1; padding: 0 32px; border-right: 1px solid var(--line); }
+    .stat-item:first-child { padding-left: 0; }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: var(--font-display); font-size: clamp(36px, 5vw, 52px); letter-spacing: .02em; color: var(--ink); line-height: 1; margin-bottom: 6px; }
+    .stat-num span { color: var(--accent); }
+    .stat-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+
+    /* ── Content sections ── */
+    .about-content { max-width: 900px; margin: 0 auto; padding: 80px var(--gutter); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; margin-bottom: 80px; }
+    .about-grid--reverse { direction: rtl; }
+    .about-grid--reverse > * { direction: ltr; }
+    .about-section-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .about-h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px); letter-spacing: .02em; text-transform: uppercase; line-height: 1.05; margin-bottom: 20px; }
+    .about-body { font-size: 15px; line-height: 1.8; color: var(--muted); }
+    .about-body p { margin-bottom: 16px; }
+
+    /* ── Sport cards ── */
+    .sports-section { background: var(--ink); padding: 80px var(--gutter); }
+    .sports-inner { max-width: 900px; margin: 0 auto; }
+    .sports-section .about-section-label { color: var(--accent); }
+    .sports-section .about-h2 { color: var(--bone); }
+    .sports-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin-top: 40px; }
+    @media(max-width:860px){ .sports-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(max-width:560px){ .sports-grid { grid-template-columns: 1fr 1fr; } }
+    .sport-card { background: rgba(242,238,228,.04); padding: 32px 24px; border: 1px solid rgba(242,238,228,.08); transition: background .2s; }
+    .sport-card:hover { background: rgba(242,238,228,.08); }
+    .sport-card__icon { font-size: 28px; margin-bottom: 16px; }
+    .sport-card__name { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px; }
+    .sport-card__desc { font-size: 13px; line-height: 1.6; color: rgba(242,238,228,.5); }
+    .sport-card__link { display: inline-block; margin-top: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+    .sport-card__link:hover { text-decoration: underline; }
+
+    /* ── Values ── */
+    .values-section { padding: 80px var(--gutter); max-width: 900px; margin: 0 auto; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 48px; }
+    .value-item { }
+    .value-num { font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em; color: var(--accent); margin-bottom: 12px; }
+    .value-title { font-family: var(--font-display); font-size: 20px; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 12px; }
+    .value-body { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+    /* ── CTA ── */
+    .about-cta { border-top: 1px solid var(--line); padding: 80px var(--gutter); text-align: center; }
+    .about-cta h2 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 16px; }
+    .about-cta p { font-size: 16px; color: var(--muted); max-width: 480px; margin: 0 auto 32px; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 640px) {
+      .stats-bar { flex-direction: column; gap: 32px; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--line); padding: 0 0 32px; }
+      .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<!-- ── HERO ── -->
+<div class="about-hero">
+  <div class="about-eyebrow reveal">About Onera</div>
+  <h1 class="about-title reveal reveal-delay-1">Every event,<br>handled.</h1>
+  <p class="about-lead reveal reveal-delay-2">Onera Hospitality is a premium ticket sourcing and live event service. From Premier League matchdays and El Clásico at the Bernabéu to world-championship boxing, we source the seats so you can focus on the experience.</p>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">1000<span>+</span></div>
+    <div class="stat-label">Tickets sourced</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <div class="stat-num">25<span>+</span></div>
+    <div class="stat-label">Countries served</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <div class="stat-num">4.9<span>★</span></div>
+    <div class="stat-label">Client rating</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <div class="stat-num">100<span>%</span></div>
+    <div class="stat-label">Confirmed before you pay</div>
+  </div>
+</div>
+
+<!-- ── CONTENT ── -->
+<div class="about-content">
+
+  <div class="about-grid">
+    <div>
+      <div class="about-section-label">Who we are</div>
+      <h2 class="about-h2">Specialists in live events</h2>
+      <div class="about-body">
+        <p>Onera Hospitality was built on a simple idea: getting a great seat at a big game shouldn't be complicated. We handle the sourcing, the communication, and the delivery — you just turn up and enjoy it. We work with individual supporters, corporate entertainment teams, and concierge services across Europe.</p>
+        <p>We work across Premier League football, world-class boxing events, major concerts, Grand Slam tennis, and Formula 1 — sourcing tickets and hospitality packages for events all around the world.</p>
+        <p>Est. 2023, we serve individual buyers, groups, and corporate clients across Europe and beyond — anyone who wants reliable access to the moments that matter.</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="background:var(--bone-soft);border:1px solid var(--line);padding:28px 28px 24px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;color:var(--ink);margin-bottom:4px;">24–48h</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Response time</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Every enquiry is handled by a named host, not a call centre. Most come back the same business day.</div>
+      </div>
+      <div style="background:var(--bone-soft);border:1px solid var(--line);padding:28px 28px 24px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;color:var(--ink);margin-bottom:4px;">100%</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Written confirmation first</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.6;">Your specific seats are confirmed in writing before payment is taken. No surprises — confirmed in writing first.</div>
+      </div>
+      <div style="background:var(--ink);border:1px solid var(--ink);padding:28px 28px 24px;">
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;color:var(--bone);margin-bottom:4px;">40+</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.4);margin-bottom:10px;">Stadiums &amp; venues</div>
+        <div style="font-size:13px;color:rgba(242,238,228,.6);line-height:1.6;">Premier League, La Liga, Bundesliga, Serie A, Ligue 1, UCL and more — across 40+ of Europe's top grounds.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-grid about-grid--reverse">
+    <div>
+      <div class="about-section-label">How it works</div>
+      <h2 class="about-h2">Simple from start<br>to finish</h2>
+      <div class="about-body">
+        <p>Browse our listed fixtures and packages.</p>
+        <p>WhatsApp or email us your preferred fixture, package and guest count.</p>
+        <p>We confirm availability and price in writing within 24–48 hours.</p>
+        <p>Tickets delivered digitally before the event — host available on WhatsApp throughout.</p>
+      </div>
+    </div>
+    <div style="background:var(--bone-soft);aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:32px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);">The process</div>
+        <div style="width:100%;max-width:240px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:white;flex-shrink:0;">1</div>
+            <div style="font-size:13px;color:var(--ink);">Browse &amp; select your fixture</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:white;flex-shrink:0;">2</div>
+            <div style="font-size:13px;color:var(--ink);">WhatsApp or email to enquire</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:white;flex-shrink:0;">3</div>
+            <div style="font-size:13px;color:var(--ink);">We confirm seats &amp; price in writing</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:10px;color:white;flex-shrink:0;">4</div>
+            <div style="font-size:13px;color:var(--ink);">Tickets delivered — host on WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── SPORTS WE COVER ── -->
+<div class="sports-section">
+  <div class="sports-inner">
+    <div class="about-section-label">What we cover</div>
+    <h2 class="about-h2">Every sport,<br>every stage</h2>
+    <div class="sports-grid">
+      <div class="sport-card">
+        <div class="sport-card__icon">⚽</div>
+        <div class="sport-card__name">Football</div>
+        <div class="sport-card__desc">Premier League, La Liga, Bundesliga, Serie A, Ligue 1 and UCL — UK and European hospitality across 18+ top clubs.</div>
+        <a href="browse.html" class="sport-card__link">Browse →</a>
+      </div>
+      <div class="sport-card">
+        <div class="sport-card__icon">🥊</div>
+        <div class="sport-card__name">Boxing</div>
+        <div class="sport-card__desc">World championship bouts at venues across the UK and internationally.</div>
+        <a href="browse-boxing.html" class="sport-card__link">Browse →</a>
+      </div>
+      <div class="sport-card">
+        <div class="sport-card__icon">🎵</div>
+        <div class="sport-card__name">Concerts</div>
+        <div class="sport-card__desc">Stadium and arena concerts — floor, seated, and VIP hospitality packages.</div>
+        <a href="browse-concerts.html" class="sport-card__link">Browse →</a>
+      </div>
+      <div class="sport-card">
+        <div class="sport-card__icon">🎾</div>
+        <div class="sport-card__name">Tennis</div>
+        <div class="sport-card__desc">Grand Slam and ATP/WTA tour events including Wimbledon, Roland Garros and the US Open.</div>
+        <a href="browse-tennis.html" class="sport-card__link">Browse →</a>
+      </div>
+      <div class="sport-card">
+        <div class="sport-card__icon">🏎️</div>
+        <div class="sport-card__name">Formula 1</div>
+        <div class="sport-card__desc">Grand Prix weekends across the world — grandstand, hospitality, and paddock packages.</div>
+        <a href="browse-f1.html" class="sport-card__link">Browse →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── VALUES ── -->
+<div class="values-section">
+  <div class="about-section-label">Our approach</div>
+  <h2 class="about-h2">What sets us apart</h2>
+  <div class="values-grid">
+    <div class="value-item reveal">
+      <div class="value-num">01</div>
+      <div class="value-title">Confirmed first</div>
+      <div class="value-body">No booking is charged until we've confirmed availability in writing. You won't be chasing a refund for a seat that didn't exist.</div>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">02</div>
+      <div class="value-title">Direct delivery</div>
+      <div class="value-body">Tickets are delivered digitally to your device, typically 24–72 hours before the event. No waiting on the post.</div>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">03</div>
+      <div class="value-title">One point of contact</div>
+      <div class="value-body">Your Onera host manages everything — sourcing, confirmation, delivery and any last-minute changes.</div>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">04</div>
+      <div class="value-title">Confirmed in writing</div>
+      <div class="value-body">We confirm your specific seats in writing before payment is taken. You know exactly what you're getting before you commit.</div>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">05</div>
+      <div class="value-title">Full fixture cover</div>
+      <div class="value-body">From a mid-week league game to a cup final — if there's a seat available, we can source it.</div>
+    </div>
+    <div class="value-item reveal">
+      <div class="value-num">06</div>
+      <div class="value-title">Rapid response</div>
+      <div class="value-body">All enquiries answered within 24–48 hours. Events within 48 hours are prioritised — same-day response guaranteed.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CORPORATE SECTION ── -->
+<div style="background:var(--ink);color:var(--bone);padding:80px var(--gutter);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">● Trade partners</div>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:20px;">Used by travel agencies,<br>tour operators &amp; concierge services</h2>
+    <p style="font-size:15px;line-height:1.75;color:rgba(242,238,228,.65);max-width:560px;margin-bottom:32px;">Group football hospitality for your clients — blocks of 6 to 50+, guaranteed seating, dedicated host, VAT invoice, and 30-day payment terms for established trade accounts. One contact from enquiry to full time.</p>
+    <a href="corporate.html" style="display:inline-block;padding:14px 28px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:opacity .15s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Corporate enquiry →</a>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="about-cta">
+  <h2>Ready to find<br>your seat?</h2>
+  <p>Browse our current fixtures or send us an enquiry and an Onera host will get back to you within 24–48 hours.</p>
+  <div class="cta-btns">
+    <a href="browse.html" class="btn btn--dark">Browse fixtures</a>
+    <a href="enquiry.html" class="btn btn--accent">Make an enquiry ↗</a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>initPage('about');</script>
+</body>
+</html>
