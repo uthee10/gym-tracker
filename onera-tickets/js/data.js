@@ -354,7 +354,7 @@ var _H = {
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. Every price shown is per person and includes VAT, your match ticket, pre-match dining, hosted bar, and the Onera service. Nothing is added at checkout. Gold Premium and Executive Box guests pay exactly what they see on the listing.' },
       { q: 'What is the dress code?', a: 'Smart casual throughout. In the Gold Premium and Executive Box areas, replica shirts and sports trainers are not permitted. Think collared shirts, smart trousers or a dress. If in doubt, your host is happy to advise before you travel.' },
       { q: 'Can I book for a group or corporate event?', a: 'Absolutely. Groups of six or more qualify for a dedicated Onera host, priority seating, and a group invoice for finance teams. Executive Boxes seat up to 12 and can be branded for corporate clients. Message us on WhatsApp or use the enquiry form and we\'ll put together a bespoke proposal.' },
-      { q: 'When do I pay?', a: 'Standard tickets require full payment at the time of booking. For Gold Premium and Executive Box hospitality, a written confirmation is issued first and payment follows within 24 hours of that confirmation. Corporate invoices can be arranged on 30-day terms for verified businesses.' }
+      { q: 'When do I pay?', a: 'Standard tickets require full payment at the time of booking. For Gold Premium and Executive Box hospitality, a written confirmation is issued first and payment follows within 24 hours of that confirmation.' }
     ]
   }
 };
