@@ -49,6 +49,16 @@ var FIXTURE_DATES = {
   */
 };
 
+/* Returns FIXTURE_DATES merged with any localStorage overrides written by
+   the admin Fixture Watch "Apply" button. localStorage wins on conflict. */
+function getFixtureDates() {
+  try {
+    var stored = localStorage.getItem('onera_fixture_dates');
+    if (stored) return Object.assign({}, FIXTURE_DATES, JSON.parse(stored));
+  } catch (e) {}
+  return FIXTURE_DATES;
+}
+
 /* ═══════════════════════════════════════════════════════
    CUP & EUROPEAN FIXTURES
    ───────────────────────────────────────────────────────
@@ -83,20 +93,20 @@ var CUP_FIXTURES = [
   /* ── CHAMPIONS LEAGUE 2026/27 — League Phase (4 home games each) ── */
   /* Opponents + dates confirmed after UCL draw on 27 Aug 2026 — all TBC until then */
   /* Arsenal UCL */
-  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Liverpool UCL */
-  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Man City UCL */
-  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Chelsea — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
   /* Tottenham — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
   /* 2025/26 final standings: 1-Arsenal, 2-Man City, 3-Man Utd, 4-Aston Villa, 5-Liverpool (UCL) */
@@ -110,10 +120,10 @@ var CUP_FIXTURES = [
   ── */
 
   /* ── CHAMPIONS LEAGUE 2026/27 — Man Utd (3rd place 2025/26) ── */
-  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'TBC', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
 
   /* ── FA CUP 2026/27 ─────────────────────────────────
      3rd Round: first weekend Jan 2027
@@ -217,17 +227,17 @@ var CUP_FIXTURES = [
 var _H = {
   ars: {
     name: 'ARSENAL', short: 'ARS', venue: 'Emirates Stadium', city: 'London',
-    stdTag: 'CATEGORY A · EMIRATES',
+    stdTag: 'Standard Seat · Emirates Stadium',
     stdIncludes: [
-      'Category A match ticket, Emirates Stadium',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off',
-      'Fan zone entry'
+      'Match ticket in your chosen stand, Emirates Stadium',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Arsenal FC app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'East Stand Club entrance. Greeted by your Onera host. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match meal, East Stand Club Lounge.',
-    seated: 'Club Level padded seats, halfway line.',
-    ft: 'Return to lounge. Hosted bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the turnstile for your stand.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining — kiosks open 90 minutes before kick-off.',
+    seated: 'Head to your stand when ready. Your row and seat number are in your digital ticket, confirmed by your host in advance.',
+    ft: 'Concourse open post-match. Exit via your stand\'s turnstiles as directed. Your host is available on WhatsApp throughout.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'All tickets are digital, sent via the Arsenal FC official app and confirmed via WhatsApp by your host 48–72 hours before kick-off. If it\'s your first time using the app, your host walks you through it.' },
       { q: 'What if the fixture is rescheduled?', a: 'It happens in the Premier League. Your booking transfers to the new date automatically at no charge. You can also request a full refund up to 14 days before the original date — no forms, just tell your host.' },
@@ -239,16 +249,17 @@ var _H = {
   },
   che: {
     name: 'CHELSEA', short: 'CHE', venue: 'Stamford Bridge', city: 'London',
-    stdTag: 'CATEGORY A · STAMFORD BRIDGE',
+    stdTag: 'Standard Seat · Stamford Bridge',
     stdIncludes: [
-      'Category A match ticket, Stamford Bridge',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off'
+      'Match ticket in your chosen stand, Stamford Bridge',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Chelsea FC app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'West Stand Club entrance. Greeted by your host. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match meal.',
-    seated: 'West Stand Club Level padded seats.',
-    ft: 'Lounge reopens. Hosted bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
+    ft: 'Concourse open post-match. Your host is reachable on WhatsApp throughout the day.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, confirmed by your Onera host on WhatsApp 48–72 hours before kick-off. Stamford Bridge hospitality includes a physical programme left on your seat.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days prior to the original date — your host handles it, no online forms required.' },
@@ -260,17 +271,17 @@ var _H = {
   },
   lfc: {
     name: 'LIVERPOOL', short: 'LFC', venue: 'Anfield', city: 'Liverpool',
-    stdTag: 'CATEGORY A · ANFIELD',
+    stdTag: 'Standard Seat · Anfield',
     stdIncludes: [
-      'Category A match ticket, Anfield',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off',
-      'Fan zone & pre-match atmosphere access'
+      'Match ticket in your chosen stand, Anfield',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Liverpool FC app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Main Stand Club entrance. Met by your named Onera host. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match menu. Hosted bar opens.',
-    seated: 'Walk to your Club Level padded seat. Halfway line.',
-    ft: 'Return to Club Lounge. Bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
+    ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, confirmed by your host on WhatsApp 48–72 hours before kick-off. Anfield is electric — your host will also give you the best entrance route for your specific stand.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the new date at no charge. Full refund available up to 14 days before the original date. Your host manages the change directly — no forms or hold music.' },
@@ -282,16 +293,17 @@ var _H = {
   },
   mci: {
     name: 'MAN CITY', short: 'MCI', venue: 'Etihad Stadium', city: 'Manchester',
-    stdTag: 'CATEGORY A · ETIHAD',
+    stdTag: 'Standard Seat · Etihad Stadium',
     stdIncludes: [
-      'Category A match ticket, Etihad Stadium',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off'
+      'Match ticket in your chosen stand, Etihad Stadium',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Man City app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Tunnel Club entrance. Host meets you on arrival. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match dining. Hosted bar opens.',
-    seated: 'Pitchside padded seats, halfway line.',
-    ft: 'Tunnel Club reopens. Bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
+    ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester City official app, confirmed by your Onera host on WhatsApp 48–72 hours before kick-off. The Etihad\'s Tunnel Club has its own entrance — your host will meet you at the gate.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the new date at no charge. Full refund available up to 14 days before the original date. Your host handles everything — one message is all it takes.' },
@@ -303,16 +315,17 @@ var _H = {
   },
   mnu: {
     name: 'MAN UTD', short: 'MNU', venue: 'Old Trafford', city: 'Manchester',
-    stdTag: 'CATEGORY A · OLD TRAFFORD',
+    stdTag: 'Standard Seat · Old Trafford',
     stdIncludes: [
-      'Category A match ticket, Old Trafford',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off'
+      'Match ticket in your chosen stand, Old Trafford',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Man Utd app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'North Stand Club entrance. Met by your Onera host. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match meal, North Stand Lounge.',
-    seated: 'Club Level padded seats.',
-    ft: 'Lounge reopens. Bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
+    ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester United official app, confirmed by your Onera host on WhatsApp 48–72 hours before kick-off. Old Trafford is a historic ground — your host will brief you on the best approach and arrival route.' },
       { q: 'What if the fixture is rescheduled?', a: 'Automatic transfer to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host notifies you the moment a change is confirmed and manages the rebooking.' },
@@ -324,16 +337,17 @@ var _H = {
   },
   tot: {
     name: 'TOTTENHAM', short: 'TOT', venue: 'Tottenham Hotspur Stadium', city: 'London',
-    stdTag: 'CATEGORY A · TH STADIUM',
+    stdTag: 'Standard Seat · Tottenham Hotspur Stadium',
     stdIncludes: [
-      'Category A match ticket, Tottenham Hotspur Stadium',
-      'Matchday programme',
-      'Stadium access 2.5 hours before kick-off'
+      'Match ticket in your chosen stand, Tottenham Hotspur Stadium',
+      'Section confirmed before matchday — specify preference at enquiry',
+      'Digital ticket delivery via the Spurs app',
+      'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'West Stand, Gold Premium entrance. Greeted by host. Times indicative for a 15:00 kick-off.',
-    dining: '3-course pre-match dining, hosted bar.',
-    seated: 'Gold Premium padded seats.',
-    ft: 'Lounge reopens. Bar open post-match.',
+    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
+    ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Tottenham Hotspur official app, confirmed by your Onera host on WhatsApp 48–72 hours before kick-off. The stadium is fully cashless and app-only — your host will walk you through entry in advance so there are no surprises on the day.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the rescheduled date at no charge. Full refund is available up to 14 days before the original date if the new date no longer works for you. No forms, no back-and-forth — your host sorts it.' },
@@ -395,7 +409,7 @@ function _fix(hKey, aKey) {
   var price = _P[hKey][tier];
   var seats = _S[tier];
   var id = 'fix-' + hKey + '-' + aKey;
-  var sched = FIXTURE_DATES[id] || null;
+  var sched = getFixtureDates()[id] || null;
   return {
     id: id,
     home: h.name, away: a.name,
@@ -414,7 +428,7 @@ function _fix(hKey, aKey) {
     seatsDefault: { standard: seats.standard },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: null,
+        name: 'STANDARD SEAT', tag: h.stdTag, defaultPrice: null,
         includes: h.stdIncludes, type: 'enquire', featured: true,
         stripeLink: ''
       }
@@ -460,7 +474,7 @@ function _fixCup(entry) {
     seatsDefault: { standard: seats.standard },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: h.stdTag, defaultPrice: null,
+        name: 'STANDARD SEAT', tag: h.stdTag, defaultPrice: null,
         includes: h.stdIncludes, type: 'enquire', featured: true, stripeLink: ''
       }
     },
@@ -478,6 +492,17 @@ function _fixCup(entry) {
 /* ═══════════════════════════════════════════════════════
    MARQUEE FIXTURES — 6 featured Big Six clashes
 ═══════════════════════════════════════════════════════ */
+/* Shared standard seat data — referenced by all FIXTURES_DEFAULT entries */
+var _stdTL = function(home, away, ko, venue) {
+  var koStr = (ko && ko !== 'TBC') ? ko : '15:00';
+  return [
+    { time: '−90 MIN', label: 'GATES OPEN', body: 'Stadium gates open 90 minutes before kick-off. Your digital ticket is scanned at the turnstile. Times shown are indicative for a ' + koStr + ' kick-off and confirmed on fixture announcement.' },
+    { time: 'PRE-MATCH', label: 'CONCOURSE', body: 'Concourse food and drink available to purchase. Head to your stand when ready. Your seat and row are in your digital ticket, confirmed by your host in advance.' },
+    { time: koStr, label: 'KICK-OFF', body: home + ' v ' + away + ' — Premier League 2026/27.' },
+    { time: 'FT +', label: 'FULL TIME', body: 'Concourse open post-match. Exit via your stand as directed by stadium announcements. Your Onera host is available on WhatsApp throughout the day.' }
+  ];
+};
+
 var FIXTURES_DEFAULT = [
   {
     id: 'fix-lfc-mci',
@@ -494,24 +519,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 8 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · ANFIELD',
+        name: 'STANDARD SEAT', tag: _H.lfc.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Anfield',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-          'Fan zone & pre-match atmosphere access',
-        ],
+        includes: _H.lfc.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Main Stand, Onera hospitality area. Met by your named Onera host. Times shown are indicative for a 15:00 kick-off and confirmed on fixture announcement.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
-      { time: '14:30', label: 'SEATED', body: 'Walk to your seat. Halfway line.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Liverpool v Man City — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Bar open post-match.' },
-    ],
+    timeline: _stdTL('Liverpool', 'Man City', 'TBC', 'Anfield'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp.' },
       { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
@@ -536,24 +550,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 12 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · EMIRATES',
+        name: 'STANDARD SEAT', tag: _H.ars.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Emirates Stadium',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-          'Fan zone entry',
-        ],
+        includes: _H.ars.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Emirates Stadium, Onera hospitality area. Greeted by your Onera host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
-      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Arsenal v Tottenham — North London Derby · 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Return to Onera hospitality area. Hosted bar open post-match.' },
-    ],
+    timeline: _stdTL('Arsenal', 'Tottenham', 'TBC', 'Emirates Stadium'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Arsenal FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Full transfer or refund offered if date or kick-off changes.' },
@@ -577,23 +580,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 16 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · ETIHAD',
+        name: 'STANDARD SEAT', tag: _H.mci.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Etihad Stadium',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-        ],
+        includes: _H.mci.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Etihad Stadium, Onera hospitality area. Host meets you on arrival. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
-      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Man City v Chelsea — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
-    ],
+    timeline: _stdTL('Man City', 'Chelsea', 'TBC', 'Etihad Stadium'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Man City official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
@@ -617,23 +610,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 14 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · STAMFORD BRIDGE',
+        name: 'STANDARD SEAT', tag: _H.che.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Stamford Bridge',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-        ],
+        includes: _H.che.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Stamford Bridge, Onera hospitality area. Greeted by your host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
-      { time: '14:30', label: 'SEATED', body: 'Padded seats, West Stand.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Chelsea v Liverpool — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Hosted bar open post-match.' },
-    ],
+    timeline: _stdTL('Chelsea', 'Liverpool', 'TBC', 'Stamford Bridge'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered up to 14 days prior.' },
@@ -657,23 +640,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 18 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · TH STADIUM',
+        name: 'STANDARD SEAT', tag: _H.tot.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Tottenham Hotspur Stadium',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-        ],
+        includes: _H.tot.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Tottenham Hotspur Stadium, Onera hospitality area. Greeted by host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area. Hosted bar opens.' },
-      { time: '14:30', label: 'SEATED', body: 'Padded seats, halfway line.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Tottenham v Man Utd — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
-    ],
+    timeline: _stdTL('Tottenham', 'Man Utd', 'TBC', 'Tottenham Hotspur Stadium'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Tottenham Hotspur official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
@@ -697,23 +670,13 @@ var FIXTURES_DEFAULT = [
     seatsDefault: { standard: 22 },
     packages: {
       standard: {
-        name: 'PREMIUM SEAT', tag: 'CATEGORY A · OLD TRAFFORD',
+        name: 'STANDARD SEAT', tag: _H.mnu.stdTag,
         defaultPrice: null,
-        includes: [
-          'Category A match ticket, Old Trafford',
-          'Matchday programme',
-          'Stadium access 2.5 hours before kick-off',
-        ],
+        includes: _H.mnu.stdIncludes,
         type: 'enquire', featured: true,
       },
     },
-    timeline: [
-      { time: '12:00', label: 'ARRIVAL', body: 'Old Trafford, Onera hospitality area. Met by your Onera host. Times indicative for a 15:00 kick-off.' },
-      { time: '12:30', label: 'DINING', body: 'Pre-match dining in the Onera hospitality area.' },
-      { time: '14:30', label: 'SEATED', body: 'Padded seats.' },
-      { time: 'KO', label: 'KICK-OFF', body: 'Man Utd v Arsenal — Premier League 2026/27.' },
-      { time: 'FT +', label: 'FULL TIME', body: 'Onera hospitality area reopens. Bar open post-match.' },
-    ],
+    timeline: _stdTL('Man Utd', 'Arsenal', 'TBC', 'Old Trafford'),
     faqs: [
       { q: 'How are tickets delivered?', a: 'Digital via Manchester United official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
@@ -865,7 +828,7 @@ function getFixtures() {
   return allRaw.map(function(f) {
     var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || 'null');
     /* FIXTURE_DATES can override dates for any fixture (PL or cup) */
-    var sched  = FIXTURE_DATES[f.id] || null;
+    var sched  = getFixtureDates()[f.id] || null;
 
     var base = Object.assign({}, f, {
       date:    sched ? sched.date    : (f.date    || 'TBC'),
@@ -920,7 +883,8 @@ function getFixtureById(id) {
 
 function getLowestPrice(fixture) {
   if (!fixture || !fixture.packages || !fixture.packages.standard) return null;
-  return fixture.packages.standard.defaultPrice;
+  var p = fixture.packages.standard.defaultPrice;
+  return (p != null && p > 0) ? p : null;
 }
 
 function fmt(p) {
