@@ -17,42 +17,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/onera.css" />
   <style>
-    /* ── Selector controls on package cards ── */
-    .pkg-selectors { padding:14px 0 4px; border-top:1px solid rgba(14,19,24,.12); display:flex; flex-direction:column; gap:11px; }
-    .package-card--featured .pkg-selectors { border-top-color:rgba(242,238,228,.18); }
-
-    .pkg-sel-row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .pkg-sel-label { font-family:var(--font-mono); font-size:9px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; white-space:nowrap; flex-shrink:0; }
-
-    /* Quantity stepper */
-    .pkg-qty { display:flex; align-items:center; border:1px solid var(--line); }
-    .package-card--featured .pkg-qty { border-color:rgba(242,238,228,.3); }
-    .pkg-qty-btn { background:transparent; border:none; width:28px; height:28px; font-size:17px; line-height:1; cursor:pointer; color:inherit; transition:background .1s; }
-    .pkg-qty-btn:hover { background:rgba(14,19,24,.07); }
-    .package-card--featured .pkg-qty-btn:hover { background:rgba(242,238,228,.1); }
-    .pkg-qty-val { font-family:var(--font-mono); font-size:14px; font-weight:700; min-width:28px; text-align:center; }
-
-    /* Section dropdown */
-    .pkg-sel-select { background:transparent; border:1px solid var(--line); padding:5px 8px; font-family:var(--font-body); font-size:11px; color:var(--ink); outline:none; cursor:pointer; flex:1; min-width:0; }
-    .package-card--featured .pkg-sel-select { border-color:rgba(242,238,228,.3); color:var(--bone); }
-    .package-card--featured .pkg-sel-select option,
-    .package-card--featured .pkg-sel-select optgroup { background:var(--ink); color:var(--bone); }
-
-    /* Split type toggle — 3 buttons */
-    .pkg-split { display:flex; flex:1; }
-    .pkg-split-btn { flex:1; background:transparent; border:1px solid var(--line); border-right:none; padding:5px 4px; font-family:var(--font-body); font-size:10px; font-weight:600; letter-spacing:.03em; cursor:pointer; color:var(--ink); transition:all .12s; text-align:center; white-space:nowrap; }
-    .pkg-split-btn:last-child { border-right:1px solid var(--line); }
-    .pkg-split-btn.active { background:var(--ink); color:var(--bone); border-color:var(--ink); }
-    .pkg-split-btn.active + .pkg-split-btn { border-left-color:var(--ink); }
-    .package-card--featured .pkg-split-btn { border-color:rgba(242,238,228,.3); color:var(--bone); }
-    .package-card--featured .pkg-split-btn:last-child { border-right-color:rgba(242,238,228,.3); }
-    .package-card--featured .pkg-split-btn.active { background:var(--accent); color:var(--ink); border-color:var(--accent); }
-    .package-card--featured .pkg-split-btn.active + .pkg-split-btn { border-left-color:var(--accent); }
-
-    /* Split breakdown info line */
-    .pkg-split-info { font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; color:var(--accent-deep); margin-top:2px; }
-    .package-card--featured .pkg-split-info { color:var(--accent); }
-
     @media(max-width:720px) {
       #related-grid, #recently-viewed-grid { grid-template-columns: 1fr !important; }
       #sticky-cta { padding: 12px 20px; }
@@ -101,7 +65,7 @@
     <div class="package-comparison__label">PREMIER LEAGUE · 2026/27</div>
     <div class="package-comparison__match" id="pkg-match-name">—</div>
     <div class="package-comparison__sub" id="pkg-match-sub">— · Date TBC</div>
-    <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates are subject to confirmation by the Premier League</p>
+    <p id="dates-notice" style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates are subject to confirmation by the relevant competition organiser</p>
   </div>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
     <div id="pkg-urgency" style="display:none;flex:1;padding:12px 16px;background:rgba(232,97,46,.08);border:1px solid rgba(232,97,46,.25);border-left:3px solid var(--accent);">
@@ -186,10 +150,10 @@
     </div>
 
     <div style="margin-top:16px;border:1px solid var(--ink);padding:24px;">
-      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:10px;">Quick enquiry</div>
-      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">Tell us the package and number of guests. A host will come back with availability and pricing within 24–48 hours.</p>
-      <input type="text" id="quick-enquiry-text" placeholder="Package + guest count…" style="width:100%;background:transparent;border:1px solid var(--line);padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;margin-bottom:10px;" />
-      <a id="quick-enquiry-link" href="enquiry.html" class="btn btn--ink btn--full">Send enquiry →</a>
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:10px;">Enquire about this fixture</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">Speak directly with a host for availability and guide pricing. We typically respond within a few hours.</p>
+      <a id="sidebar-wa-link" href="https://wa.me/447901332218" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="display:block;text-align:center;margin-bottom:10px;">WhatsApp a host →</a>
+      <a id="sidebar-email-link" href="mailto:hosts@onera.co.uk" class="btn btn--ink btn--full" style="display:block;text-align:center;">Email hosts@onera.co.uk →</a>
     </div>
   </div>
 </div>
@@ -250,7 +214,7 @@
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.45);margin-bottom:2px;" id="sticky-teams">Loading…</div>
     <div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;" id="sticky-price">from —</div>
   </div>
-  <a href="#package-grid" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Select package &#8593;</a>
+  <a id="sticky-wa-btn" href="https://wa.me/447901332218" target="_blank" rel="noopener" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Enquire via WhatsApp →</a>
 </div>
 
 <!-- ── RECENTLY VIEWED ─────────────────────────────────── -->
@@ -324,166 +288,48 @@
   ── */
   /* Sections keyed by HOME VENUE (extracted from fixture ID part[1]).
      Scales to all 114 fixtures without duplicating data per fixture. */
-  var VENUE_SECTIONS = {
-    'lfc': {
-      standard: {
-        home: [
-          'Best available',
-          'Shortside Upper — Kop Upper',
-          'Shortside Upper — Anfield Road Upper',
-          'Longside Upper — Main Stand Upper',
-          'Longside Upper Central — Main Stand Upper Central',
-          'Shortside Lower — Anfield Road End · Block AR-1',
-          'Shortside Lower — Anfield Road End · Block AR-2',
-          'Shortside Lower — Anfield Road End · Block AR-3',
-          'Longside Lower — Main Stand Lower · Block ML-101',
-          'Longside Lower — Main Stand Lower · Block ML-102',
-          'Longside Lower — Main Stand Lower · Block ML-103',
-          'Longside Lower — Main Stand Lower · Block ML-104',
-          'Longside Lower Central — Main Stand Lower · Block ML-102',
-          'Longside Lower Central — Main Stand Lower · Block ML-103'
-        ],
-        away: ['Away Lower Tier — Anfield Road Lower', 'Away Upper Tier — Anfield Road Upper']
-      }
-    },
-    'ars': {
-      standard: {
-        home: [
-          'Best available',
-          'Shortside Upper — North Bank Upper',
-          'Shortside Upper — Clock End Upper',
-          'Longside Upper — East Stand Upper',
-          'Longside Upper — West Stand Upper',
-          'Longside Upper Central — West Stand Upper Central',
-          'Shortside Lower — North Bank Lower · Block 22',
-          'Shortside Lower — North Bank Lower · Block 23',
-          'Shortside Lower — North Bank Lower · Block 24',
-          'Shortside Lower — North Bank Lower · Block 25',
-          'Shortside Lower — Clock End Lower · Block 101',
-          'Shortside Lower — Clock End Lower · Block 102',
-          'Longside Lower — East Stand Lower · Block 5',
-          'Longside Lower — East Stand Lower · Block 6',
-          'Longside Lower — East Stand Lower · Block 7',
-          'Longside Lower — West Stand Lower · Block 100',
-          'Longside Lower Central — West Stand Lower · Block 101',
-          'Longside Lower Central — West Stand Lower · Block 102'
-        ],
-        away: ['Away Lower Tier — Clock End Lower', 'Away Upper Tier — Clock End Upper']
-      }
-    },
-    'mci': {
-      standard: {
-        home: [
-          'Best available',
-          'Shortside Upper — Colin Bell Stand Upper',
-          'Longside Upper — Main Stand Upper',
-          'Longside Upper — Academy Stand Upper',
-          'Longside Upper Central — Main Stand Upper Central',
-          'Shortside Lower — Colin Bell Stand Lower · Block 113',
-          'Shortside Lower — Colin Bell Stand Lower · Block 114',
-          'Shortside Lower — Colin Bell Stand Lower · Block 115',
-          'Longside Lower — Main Stand Lower · Block 108',
-          'Longside Lower — Main Stand Lower · Block 109',
-          'Longside Lower — Main Stand Lower · Block 110',
-          'Longside Lower — Main Stand Lower · Block 111',
-          'Longside Lower Central — Main Stand Lower · Block 109',
-          'Longside Lower Central — Main Stand Lower · Block 110'
-        ],
-        away: ['Away Lower Tier — North Stand Lower', 'Away Upper Tier — North Stand Upper']
-      }
-    },
-    'che': {
-      standard: {
-        home: [
-          'Best available',
-          'Matthew Harding Lower · L08',
-          'Matthew Harding Lower · L09',
-          'Matthew Harding Lower · L10',
-          'Matthew Harding Lower · L11',
-          'Matthew Harding Lower · L12',
-          'Matthew Harding Lower · L13',
-          'Matthew Harding Lower · L14',
-          'Matthew Harding Lower · L15',
-          'Matthew Harding Lower · L16',
-          'Matthew Harding Upper · U08',
-          'Matthew Harding Upper · U09',
-          'Matthew Harding Upper · U10',
-          'Matthew Harding Upper · U11',
-          'Matthew Harding Upper · U12',
-          'Matthew Harding Upper · U13',
-          'Matthew Harding Upper · U14',
-          'Matthew Harding Upper · U15',
-          'Matthew Harding Upper · U16',
-          'Shed End Lower · SL4',
-          'Shed End Lower · SL5',
-          'Shed End Lower · SL6',
-          'Shed End Lower · SL7',
-          'Shed End Lower · SL8',
-          'Shed End Upper · SU4',
-          'Shed End Upper · SU5',
-          'Shed End Upper · SU6',
-          'Shed End Upper · SU7',
-          'Shed End Upper · SU8',
-          'East Stand Upper · EU1',
-          'East Stand Upper · EU3',
-          'East Stand Upper · EU5',
-          'East Stand Upper · EU7',
-          'West Lower · WL1',
-          'West Lower · WL2',
-          'West Lower · WL3',
-          'West Lower · WL4',
-          'West Lower · WL5',
-          'West Lower · WL6',
-          'West Lower · WL7',
-        ],
-        away: ['Away Lower Tier — Shed End Lower (SL1–SL3)', 'Away Upper Tier — Shed End Upper (SU1–SU3)']
-      }
-    },
-    'tot': {
-      standard: {
-        home: [
-          'Best available',
-          'Shortside Upper — South Stand Upper',
-          'Longside Upper — North Stand Upper',
-          'Longside Upper — West Stand Upper',
-          'Longside Upper Central — West Stand Upper Central',
-          'Shortside Lower — South Stand Lower · Block 117',
-          'Shortside Lower — South Stand Lower · Block 118',
-          'Shortside Lower — South Stand Lower · Block 119',
-          'Longside Lower — North Stand Lower · Block 101',
-          'Longside Lower — North Stand Lower · Block 102',
-          'Longside Lower — North Stand Lower · Block 103',
-          'Longside Lower — West Stand Lower · Block 120',
-          'Longside Lower — West Stand Lower · Block 121',
-          'Longside Lower Central — West Stand Lower · Block 124',
-          'Longside Lower Central — West Stand Lower · Block 125'
-        ],
-        away: ['Away Lower Tier — South Stand Lower', 'Away Upper Tier — South Stand Upper']
-      }
-    },
-    'mnu': {
-      standard: {
-        home: [
-          'Best available',
-          'Shortside Upper — Stretford End Upper',
-          'Shortside Upper — East Stand Upper',
-          'Longside Upper — North Stand Upper',
-          'Longside Upper Central — West Stand Upper Central',
-          'Shortside Lower — Stretford End Lower · Block K1',
-          'Shortside Lower — Stretford End Lower · Block K2',
-          'Shortside Lower — Stretford End Lower · Block K3',
-          'Shortside Lower — East Stand Lower · Block N1',
-          'Shortside Lower — East Stand Lower · Block N2',
-          'Longside Lower — North Stand Lower · Block 101',
-          'Longside Lower — North Stand Lower · Block 102',
-          'Longside Lower — North Stand Lower · Block 103',
-          'Longside Lower Central — West Stand Lower · Block L2',
-          'Longside Lower Central — West Stand Lower · Block L3'
-        ],
-        away: ['Away Lower Tier — East Stand Lower', 'Away Upper Tier — East Stand Upper']
-      }
-    }
+  var _genericSections = {
+    home: ['Shortside Upper', 'Longside Upper', 'Longside Upper Central', 'Shortside Lower', 'Longside Lower', 'Longside Lower Central', 'Hospitality'],
+    away: ['Away Section']
   };
+  var _arsenalSections = {
+    home: ['Shortside Upper', 'Longside Upper', 'Longside Upper Central', 'Shortside Lower', 'Longside Lower', 'Longside Lower Central', 'Club Level Shortside', 'Club Level Longside', 'Hospitality'],
+    away: ['Away Section']
+  };
+  var VENUE_SECTIONS = {
+    /* UK clubs */
+    'lfc': { standard: _genericSections }, 'ars': { standard: _arsenalSections },
+    'mci': { standard: _genericSections }, 'che': { standard: _genericSections },
+    'tot': { standard: _genericSections }, 'mnu': { standard: _genericSections },
+    /* International clubs */
+    'RMA': { standard: _genericSections }, 'BAR': { standard: _genericSections },
+    'ATM': { standard: _genericSections }, 'BAY': { standard: _genericSections },
+    'BVB': { standard: _genericSections }, 'JUV': { standard: _genericSections },
+    'MIL': { standard: _genericSections }, 'INT': { standard: _genericSections },
+    'PSG': { standard: _genericSections }, 'AJX': { standard: _genericSections },
+    'CEL': { standard: _genericSections }, 'POR': { standard: _genericSections },
+    'RBL': { standard: _genericSections }, 'NAP': { standard: _genericSections },
+    'ROM': { standard: _genericSections }, 'ATA': { standard: _genericSections },
+    'MON': { standard: _genericSections }, 'PSV': { standard: _genericSections },
+    'RAN': { standard: _genericSections }, 'SCP': { standard: _genericSections },
+    'BEN': { standard: _genericSections }, 'ALN': { standard: _genericSections },
+    'ALH': { standard: _genericSections }
+  };
+
+  function buildSectionTags(secData, isAway) {
+    if (!secData) return '';
+    var sections = isAway ? (secData.away || []) : (secData.home || []);
+    if (!sections.length) return '';
+    return '<div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(14,19,24,.1);">'
+      + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Available areas</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:5px;">'
+      + sections.map(function(s) {
+          return '<span style="padding:3px 8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);">' + s + '</span>';
+        }).join('')
+      + '</div>'
+      + '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--muted);opacity:.65;">Mention your preferred area when you enquire</div>'
+      + '</div>';
+  }
 
   /* ── Section options renderer — uses optgroups for home/away splits ── */
   function buildSectionOptions(secData, homeTeam, awayTeam) {
@@ -530,45 +376,15 @@
     return '';
   }
 
-  function updateSplitInfo(key) {
-    var qtyEl  = document.getElementById('qty-' + key);
-    var infoEl = document.getElementById('split-info-' + key);
-    if (!qtyEl || !infoEl) return;
-    var qty       = parseInt(qtyEl.textContent) || 1;
-    var activeBtn = document.querySelector('.pkg-split-btn.active[data-key="' + key + '"]');
-    var splitType = activeBtn ? activeBtn.dataset.split : 'pairs';
-    infoEl.textContent = "You'll receive: " + calcSplit(qty, splitType);
+  function buildWaLink(pkgName) {
+    var msg = 'Hi Onera, I\'m interested in the ' + pkgName + ' package for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '. Could you let me know availability and pricing?';
+    return 'https://wa.me/447901332218?text=' + encodeURIComponent(msg);
   }
 
-  function adjQty(key, delta) {
-    var el = document.getElementById('qty-' + key);
-    var v  = parseInt(el.textContent) + delta;
-    if (v < 1)  v = 1;
-    if (v > 50) v = 50;
-    el.textContent = v;
-    updateSplitInfo(key);
-  }
-
-  function setSplit(key, splitType) {
-    document.querySelectorAll('.pkg-split-btn[data-key="' + key + '"]').forEach(function(btn) {
-      btn.classList.toggle('active', btn.dataset.split === splitType);
-    });
-    updateSplitInfo(key);
-  }
-
-  function getSelections(fId, key) {
-    var qty       = document.getElementById('qty-' + key) ? document.getElementById('qty-' + key).textContent : '2';
-    var section   = document.getElementById('sec-' + key) ? document.getElementById('sec-' + key).value : 'Best available';
-    var activeBtn = document.querySelector('.pkg-split-btn.active[data-key="' + key + '"]');
-    var split     = activeBtn ? activeBtn.dataset.split : 'pairs';
-    return { fixture: fId, package: key, guests: qty, section: section, split: split };
-  }
-
-  function goEnquire(fId, key) {
-    var s  = getSelections(fId, key);
-    var qs = 'fixture=' + s.fixture + '&package=' + s.package + '&guests=' + s.guests
-           + '&section=' + encodeURIComponent(s.section) + '&split=' + s.split;
-    window.location.href = 'enquiry.html?' + qs;
+  function buildEmailLink(pkgName) {
+    var subj = f.home + ' v ' + f.away + ' — ' + pkgName + ' Enquiry';
+    var body = 'Hi Onera,\n\nI\'m interested in the ' + pkgName + ' package for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '.\n\nCould you please let me know availability and current pricing?\n\nThanks';
+    return 'mailto:hosts@onera.co.uk?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
   }
 
   /* ── Render package cards ── */
@@ -580,7 +396,7 @@
     var p        = f.packages[key];
     var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
     var price    = stored.standard != null ? stored.standard : p.defaultPrice;
-    var priceHtml = price != null
+    var priceHtml = (price != null && price > 0)
       ? '<span class="package-card__from">From</span><span class="package-card__price">' + fmt(price) + '<span class="package-card__pp">pp</span></span>'
       : '<span class="package-card__price" style="font-size:14px;letter-spacing:.05em;">Enquire for pricing</span>';
     var av       = f.seatsDefault.standard;
@@ -592,6 +408,9 @@
     var btnLabel = p.type === 'buy' ? 'Buy now →' : 'Enquire &amp; hold seats →';
     var btnCls   = featured ? 'btn--accent' : 'btn--ink';
 
+    var waLink    = buildWaLink(p.name);
+    var emailLink = buildEmailLink(p.name);
+
     return '<div class="package-card ' + (featured ? 'package-card--featured' : '') + '">'
       + (featured ? '<div class="package-card__badge">★ BEST SELLER</div>' : '')
       + '<div class="package-card__tier">' + p.tag + '</div>'
@@ -601,44 +420,20 @@
             return '<div class="package-card__include"><span class="package-card__dash">—</span><span class="package-card__include-text">' + inc + '</span></div>';
           }).join('')
       + '</div>'
-      + '<div class="pkg-selectors">'
-        /* Qty */
-        + '<div class="pkg-sel-row">'
-          + '<span class="pkg-sel-label">Tickets</span>'
-          + '<div class="pkg-qty">'
-            + '<button class="pkg-qty-btn" onclick="adjQty(\'' + key + '\',-1)">−</button>'
-            + '<span class="pkg-qty-val" id="qty-' + key + '">2</span>'
-            + '<button class="pkg-qty-btn" onclick="adjQty(\'' + key + '\',1)">+</button>'
-          + '</div>'
-        + '</div>'
-        /* Section */
-        + '<div class="pkg-sel-row">'
-          + '<span class="pkg-sel-label">Section</span>'
-          + '<select class="pkg-sel-select" id="sec-' + key + '">' + secOpts + '</select>'
-        + '</div>'
-        /* Split type */
-        + '<div class="pkg-sel-row">'
-          + '<span class="pkg-sel-label">Seats</span>'
-          + '<div class="pkg-split">'
-            + '<button class="pkg-split-btn" data-key="' + key + '" data-split="singles" onclick="setSplit(\'' + key + '\',\'singles\')">Singles</button>'
-            + '<button class="pkg-split-btn active" data-key="' + key + '" data-split="pairs" onclick="setSplit(\'' + key + '\',\'pairs\')">Pairs</button>'
-            + '<button class="pkg-split-btn" data-key="' + key + '" data-split="upto4" onclick="setSplit(\'' + key + '\',\'upto4\')">Up to 4</button>'
-          + '</div>'
-        + '</div>'
-        /* Split breakdown */
-        + '<div class="pkg-split-info" id="split-info-' + key + '">You\'ll receive: 1 pair</div>'
-      + '</div>'
+      + buildSectionTags(fixturesSections[key], f.isAway)
       + '<div class="package-card__footer">'
         + '<div class="package-card__price-row">'
-          + '<div>'
-            + priceHtml
-          + '</div>'
+          + '<div>' + priceHtml + '</div>'
           + '<span class="avail-pill ' + avCls + '" style="font-size:9px;">● ' + avLabel + '</span>'
         + '</div>'
-        + '<button class="btn ' + btnCls + ' btn--full" onclick="goEnquire(\'' + f.id + '\',\'' + key + '\')">' + btnLabel + '</button>'
+        + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">'
+          + '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="text-align:center;">WhatsApp a host →</a>'
+          + '<a href="' + emailLink + '" class="btn ' + (featured ? 'btn--outline-bone' : 'btn--ink') + ' btn--full" style="text-align:center;">Email enquiry →</a>'
+        + '</div>'
       + '</div>'
     + '</div>';
   }).join('');
+
 
   /* ── Match hero ── */
   function _logoTag(logo, name, size) {
@@ -709,7 +504,7 @@
       +       p.includes.map(function(i) { return '<li style="display:flex;gap:10px;"><span style="color:var(--accent);">—</span> ' + i + '</li>'; }).join('')
       +     '</ul>'
       +     '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bone-soft);">'
-      +       (price != null ? '<strong style="color:var(--ink);">From ' + fmt(price) + ' per person</strong> · ' : '') + cta
+      +       ((price != null && price > 0) ? '<strong style="color:var(--ink);">From ' + fmt(price) + ' per person</strong> · ' : '') + cta
       +     '</div>'
       +   '</div>'
       + '</div>'
@@ -755,9 +550,37 @@
     }
   }
 
+  /* ── Dates notice — update organiser name per competition ── */
+  (function() {
+    var el = document.getElementById('dates-notice');
+    if (!el) return;
+    var tag = (f.tag || '').toLowerCase();
+    if (!f.country) {
+      if (tag.indexOf('premier league') !== -1) el.textContent = '⚠ All dates are subject to confirmation by the Premier League';
+      else if (tag.indexOf('fa cup') !== -1)    el.textContent = '⚠ All dates are subject to confirmation by the Football Association';
+      else if (tag.indexOf('carabao') !== -1)   el.textContent = '⚠ All dates are subject to confirmation by the EFL';
+      else if (tag.indexOf('ucl') !== -1 || tag.indexOf('champions') !== -1) el.textContent = '⚠ All dates are subject to confirmation by UEFA';
+    } else {
+      var comp = f.competition || '';
+      if (comp === 'Champions League' || comp === 'Europa League' || comp === 'Conference League') {
+        el.textContent = '⚠ All dates are subject to confirmation by UEFA';
+      } else {
+        el.textContent = '⚠ All dates are subject to confirmation by the relevant competition organiser';
+      }
+    }
+  })();
+
+  /* ── Wire sidebar + sticky WhatsApp links with fixture-specific messages ── */
+  var _sidebarWa = document.getElementById('sidebar-wa-link');
+  var _sidebarEmail = document.getElementById('sidebar-email-link');
+  var _stickyWa = document.getElementById('sticky-wa-btn');
+  if (_sidebarWa)  _sidebarWa.href  = buildWaLink('hospitality enquiry');
+  if (_sidebarEmail) _sidebarEmail.href = buildEmailLink('hospitality enquiry');
+  if (_stickyWa)   _stickyWa.href   = buildWaLink('hospitality enquiry');
+
   /* ── Update OG title dynamically ── */
   document.querySelector('meta[property="og:title"]') && (document.querySelector('meta[property="og:title"]').content = f.home + ' v ' + f.away + ' Hospitality — Onera');
-  document.querySelector('meta[property="og:description"]') && (document.querySelector('meta[property="og:description"]').content = 'Premium hospitality packages at ' + f.venue + ' — Standard seats with named Onera host. Enquire for pricing.');
+  document.querySelector('meta[property="og:description"]') && (document.querySelector('meta[property="og:description"]').content = 'Premium hospitality packages at ' + f.venue + ' — Standard seats with Onera host. Enquire for pricing.');
   document.title = f.home + ' v ' + f.away + ' Hospitality — Onera';
 
   /* ── Schema.org Event markup ── */
@@ -766,7 +589,7 @@
       '@context': 'https://schema.org',
       '@type': 'Event',
       'name': f.home + ' v ' + f.away,
-      'description': 'Premium hospitality packages for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '. Standard seats with named Onera host.',
+      'description': 'Premium hospitality packages for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '. Standard seats with Onera host.',
       'location': {
         '@type': 'Place',
         'name': f.venue,
@@ -812,16 +635,16 @@
     if (vwEl) vwEl.textContent = viewers + ' people viewing this right now';
   })();
 
-  /* ── Sticky CTA ── */
+  /* ── Sticky CTA — appears after scrolling past packages ── */
   (function() {
     var stickEl = document.getElementById('sticky-cta');
     var teamsEl = document.getElementById('sticky-teams');
-    var priceEl = document.getElementById('sticky-price');
     var pkgGrid = document.getElementById('package-grid');
     if (!stickEl || !pkgGrid) return;
     if (teamsEl) teamsEl.textContent = f.home + ' v ' + f.away + ' · ' + f.tag;
     var _loPrice = getLowestPrice(f);
-    document.getElementById('sticky-price').textContent = _loPrice != null ? 'from ' + fmt(_loPrice) : 'Enquire for pricing';
+    var priceEl = document.getElementById('sticky-price');
+    if (priceEl) priceEl.textContent = _loPrice != null ? 'from ' + fmt(_loPrice) : 'Enquire for pricing';
     var _triggered = false;
     window.addEventListener('scroll', function() {
       var gridBottom = pkgGrid.getBoundingClientRect().bottom;
@@ -880,7 +703,7 @@
           + '<div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.2;margin-bottom:5px;">' + fix.home + '<br><span style="color:var(--muted);font-size:13px;font-family:var(--font-mono);letter-spacing:.08em;">v</span> ' + fix.away + '</div>'
           + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">' + dateStr + (fix.country ? ' · ' + fix.country : '') + '</div>'
           + '<div style="display:flex;align-items:center;justify-content:space-between;">'
-            + '<span style="font-family:var(--font-display);font-size:16px;color:var(--ink);">from ' + fmt(lo) + '</span>'
+            + '<span style="font-family:var(--font-display);font-size:16px;color:var(--ink);">' + (lo != null ? 'from ' + fmt(lo) : 'Enquire') + '</span>'
             + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">View →</span>'
           + '</div>'
           + '</a>';
@@ -928,7 +751,7 @@
         + '<div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.15;margin-bottom:6px;">' + fix.home + '<br><span style="color:var(--muted);font-size:14px;font-family:var(--font-mono);letter-spacing:.1em;">v</span> ' + fix.away + '</div>'
         + '<div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">' + dateStr + '</div>'
         + '<div style="display:flex;align-items:center;justify-content:space-between;">'
-          + '<span style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;color:var(--ink);">from ' + fmt(getLowestPrice(fix)) + '</span>'
+          + '<span style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;color:var(--ink);">' + (getLowestPrice(fix) != null ? 'from ' + fmt(getLowestPrice(fix)) : 'Enquire') + '</span>'
           + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);">View →</span>'
         + '</div>'
         + '</a>';

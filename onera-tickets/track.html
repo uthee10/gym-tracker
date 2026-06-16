@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Contact Your Host · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .contact-host-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 80px var(--gutter) 120px;
+    }
+    .contact-host-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .contact-host-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 7vw, 56px);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .contact-host-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    /* ── Contact option cards ── */
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 48px;
+    }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      padding: 28px 28px;
+      background: var(--bone-soft);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s, border-color .15s;
+    }
+    .contact-card:hover {
+      background: var(--bone);
+      border-color: var(--ink);
+    }
+    .contact-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .contact-card:active {
+      background: rgba(232,97,46,.06);
+    }
+    .contact-card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-card__icon svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--bone);
+    }
+    .contact-card__icon--accent {
+      background: var(--accent);
+    }
+    .contact-card__body {
+      flex: 1;
+    }
+    .contact-card__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .contact-card__heading {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .contact-card__desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .contact-card__arrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      color: var(--muted);
+      align-self: center;
+      flex-shrink: 0;
+      transition: transform .15s, color .15s;
+    }
+    .contact-card:hover .contact-card__arrow {
+      transform: translateX(4px);
+      color: var(--ink);
+    }
+
+    /* ── Footer nudge ── */
+    .contact-host-nudge {
+      padding: 24px 28px;
+      background: var(--bone-soft);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .contact-host-nudge strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .contact-host-nudge a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact-host-nudge a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<div class="contact-host-wrap">
+  <div class="contact-host-eyebrow">Your booking</div>
+  <h1 class="contact-host-title">Already booked?<br>Contact your<br>host directly.</h1>
+  <p class="contact-host-sub">Your Onera host manages everything from confirmation to delivery. Reach out on any of the channels below.</p>
+
+  <div class="contact-cards">
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/447901332218" class="contact-card" target="_blank" rel="noopener">
+      <div class="contact-card__icon contact-card__icon--accent">
+        <!-- WhatsApp icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="fill:white;">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.562 4.14 1.541 5.875L0 24l6.29-1.516A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.37l-.36-.212-3.732.899.944-3.638-.234-.374A9.786 9.786 0 012.182 12C2.182 6.584 6.584 2.182 12 2.182c5.416 0 9.818 4.402 9.818 9.818 0 5.416-4.402 9.818-9.818 9.818z"/>
+        </svg>
+      </div>
+      <div class="contact-card__body">
+        <div class="contact-card__label">Fastest response</div>
+        <div class="contact-card__heading">WhatsApp</div>
+        <div class="contact-card__desc">Available 9am–10pm, 7 days a week. Message us directly for the quickest reply.</div>
+      </div>
+      <div class="contact-card__arrow">→</div>
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:hosts@onera.co.uk" class="contact-card">
+      <div class="contact-card__icon">
+        <!-- Email icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </div>
+      <div class="contact-card__body">
+        <div class="contact-card__label">Response within a few hours</div>
+        <div class="contact-card__heading">hosts@onera.co.uk</div>
+        <div class="contact-card__desc">Include your booking reference if you have one. We aim to respond within a few hours on business days.</div>
+      </div>
+      <div class="contact-card__arrow">→</div>
+    </a>
+
+    <!-- Phone -->
+    <a href="tel:+442045389100" class="contact-card">
+      <div class="contact-card__icon">
+        <!-- Phone icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+      </div>
+      <div class="contact-card__body">
+        <div class="contact-card__label">Monday–Friday, 9am–6pm</div>
+        <div class="contact-card__heading">+44 20 4538 9100</div>
+        <div class="contact-card__desc">Speak directly with a member of the Onera team. Available office hours Monday to Friday.</div>
+      </div>
+      <div class="contact-card__arrow">→</div>
+    </a>
+
+  </div>
+
+  <div class="contact-host-nudge">
+    <strong>Don't have a booking yet?</strong> <a href="browse.html">Browse fixtures</a> or <a href="enquiry.html">make an enquiry</a> — an Onera host will come back to you within 24–48 hours.
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>initPage('');</script>
+</body>
+</html>

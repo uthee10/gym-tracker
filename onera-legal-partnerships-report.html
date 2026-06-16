@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Onera — Legal & Partnerships Research Report · June 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap');
+
+    :root {
+      --ink:       #0E1318;
+      --bone:      #F2EEE4;
+      --bone-soft: #E8E3D8;
+      --accent:    #E8612E;
+      --muted:     #6B6560;
+      --line:      rgba(14,19,24,.12);
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-brand:'Sora', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bone);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 15px;
+      padding: 0;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 72px 64px 56px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .cover-logo {
+      font-family: var(--font-brand);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+      margin-bottom: 48px;
+    }
+    .cover-logo span { color: var(--accent); }
+    .cover-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .cover-title {
+      font-family: var(--font-brand);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .cover-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(242,238,228,.1);
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--bone-soft);
+      border-bottom: 1px solid var(--line);
+      padding: 40px 64px;
+    }
+    .toc-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .toc-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 40px;
+    }
+    .toc-list a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .toc-list a:hover { color: var(--accent); }
+    .toc-list a::before {
+      content: attr(data-n);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--accent);
+      letter-spacing: .1em;
+      flex-shrink: 0;
+    }
+
+    /* ── BODY ── */
+    .doc-body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 64px 80px;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 56px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section:last-child { border-bottom: none; }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-brand);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1.1;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    /* ── ITEMS ── */
+    .item {
+      margin-bottom: 36px;
+    }
+    .item-num {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .item-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .item-body p {
+      margin-bottom: 10px;
+      color: #2A2F36;
+    }
+    .item-body p:last-child { margin-bottom: 0; }
+
+    /* ── ACTION BOX ── */
+    .action-box {
+      background: rgba(232,97,46,.07);
+      border-left: 3px solid var(--accent);
+      padding: 14px 18px;
+      margin-top: 14px;
+      border-radius: 0 2px 2px 0;
+    }
+    .action-box strong {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .action-box ul {
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .action-box ul li { margin-bottom: 4px; }
+
+    /* ── TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 20px 0;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--bone-soft);
+      border-bottom: 2px solid var(--ink);
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bone-soft); }
+
+    /* ── PRIORITY BANNER ── */
+    .priority-banner {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 28px 32px;
+      margin: 32px 0;
+    }
+    .priority-banner h3 {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .priority-banner ol {
+      padding-left: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: rgba(242,238,228,.8);
+    }
+    .priority-banner ol li { margin-bottom: 4px; }
+    .priority-banner ol strong { color: var(--bone); }
+
+    /* ── CHANNEL CARD ── */
+    .channel-card {
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      transition: border-color .15s;
+    }
+    .channel-card:hover { border-color: var(--accent); }
+    .channel-name {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .channel-meta {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .channel-body { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+    .channel-action {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .channel-action span { color: var(--accent); margin-right: 6px; }
+
+    /* ── TAG ── */
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .tag--urgent { border-color: var(--accent); color: var(--accent); background: rgba(232,97,46,.07); }
+
+    /* ── PRINT ── */
+    @media print {
+      body { font-size: 13px; }
+      .cover { padding: 48px; }
+      .doc-body { padding: 40px 48px; max-width: none; }
+      .toc { padding: 32px 48px; }
+      .section { page-break-inside: avoid; }
+      .channel-card { page-break-inside: avoid; }
+      a { color: var(--ink) !important; }
+    }
+
+    @media (max-width: 700px) {
+      .cover { padding: 40px 24px 36px; }
+      .toc { padding: 32px 24px; }
+      .toc-list { grid-template-columns: 1fr; }
+      .doc-body { padding: 40px 24px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">ONERA<span>.</span></div>
+  <div class="cover-kicker">● Internal research report</div>
+  <h1 class="cover-title">Legal Requirements<br>&amp; Partnership Channels</h1>
+  <div class="cover-meta">
+    <span>Date: 15 June 2026</span>
+    <span>Prepared by: Claude (Anthropic) via Onera admin</span>
+    <span>Status: For action</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <div class="toc-label">Contents</div>
+  <ul class="toc-list">
+    <li><a href="#legal" data-n="A">UK Legal Requirements</a></li>
+    <li><a href="#concierge" data-n="B1">Luxury Concierge Clubs</a></li>
+    <li><a href="#ccr" data-n="A1">Consumer Contracts Regulations 2013</a></li>
+    <li><a href="#tmc" data-n="B2">Corporate Travel Agents (TMCs)</a></li>
+    <li><a href="#cra" data-n="A2">Consumer Rights Act 2015</a></li>
+    <li><a href="#trade" data-n="B3">Football Trade Channels</a></li>
+    <li><a href="#pricing" data-n="A3">Pricing Transparency</a></li>
+    <li><a href="#hotels" data-n="B4">Hotel Concierge Desks</a></li>
+    <li><a href="#resale" data-n="A4">Ticket Resale Rules</a></li>
+    <li><a href="#wealth" data-n="B5">Wealth Managers & Private Banks</a></li>
+    <li><a href="#fca" data-n="A5">FCA / Payment Handling</a></li>
+    <li><a href="#priorities" data-n="→">Priority Action List</a></li>
+    <li><a href="#gdpr" data-n="A6">UK GDPR & Cookie Consent</a></li>
+    <li><a href="#ico" data-n="A7">ICO Registration</a></li>
+    <li><a href="#tcs" data-n="A8">Terms & Conditions Checklist</a></li>
+    <li><a href="#wcag" data-n="A9">Accessibility (WCAG / Equality Act)</a></li>
+  </ul>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <!-- ── SECTION A: LEGAL ── -->
+  <div class="section" id="legal">
+    <div class="section-kicker">● Part A</div>
+    <h2 class="section-title">UK Legal Requirements for a Hospitality &amp; Ticketing Website</h2>
+
+    <!-- A1 -->
+    <div class="item" id="ccr">
+      <div class="item-num">A · 01</div>
+      <h3 class="item-title">Consumer Contracts Regulations 2013 — Right to Cancel</h3>
+      <div class="item-body">
+        <p>The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 (SI 2013/3134) give consumers a standard 14-day cooling-off right for distance contracts concluded online. For services, the 14 days runs from the day the contract is entered into.</p>
+        <p><strong>The key exception — Regulation 28(1)(h):</strong> There is an explicit carve-out for contracts for leisure activities where the contract provides for a specific date or period of performance. Match-day hospitality packages tied to a specific fixture on a specific date almost certainly fall within this exception.</p>
+        <p>However, the exception must be <em>actively invoked</em>: Onera must clearly disclose before the customer completes purchase that the right to cancel does not apply. Without this disclosure, the exception may not be enforceable.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Add a pre-purchase disclosure above the Pay button at checkout: the right to cancel under CCR 2013 does not apply because the package is for leisure services on a specific date.</li>
+          <li>Mirror this in the T&amp;Cs page.</li>
+          <li>Do not promise a cancellation right elsewhere on the site (e.g. in FAQ copy) and then exclude it in small print — this creates a legal contradiction.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A2 -->
+    <div class="item" id="cra">
+      <div class="item-num">A · 02</div>
+      <h3 class="item-title">Consumer Rights Act 2015 — Service Guarantees</h3>
+      <div class="item-body">
+        <p>Under Part 1, Chapter 4 of the CRA 2015, any contract for services carries three implied terms that cannot be excluded: the service will be performed with <strong>reasonable care and skill</strong> (s.49), at a <strong>reasonable price</strong> if not fixed by the contract (s.51), and within a <strong>reasonable time</strong> if no time is fixed (s.52).</p>
+        <p>Additionally, any pre-contractual representations made on the website about a package are incorporated into the contract (s.50). Whatever Onera's website says about a package — "premium seating", "dedicated host", "complimentary drinks" — is legally binding. If the club changes the seating allocation and the customer receives something lesser, that is a breach of contract.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Every package description must be accurate and deliverable. Do not use superlatives that cannot be substantiated.</li>
+          <li>Add a T&amp;Cs clause acknowledging that the club retains the right to change seating allocation, and that Onera will offer an equivalent alternative or proportionate refund — this manages CRA risk without excluding statutory rights.</li>
+          <li>Never use a clause that attempts to exclude liability for breach of the implied service terms; such clauses are void under s.57.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A3 -->
+    <div class="item" id="pricing">
+      <div class="item-num">A · 03</div>
+      <h3 class="item-title">Pricing Transparency — CAP/ASA Rules &amp; VAT</h3>
+      <div class="item-body">
+        <p><strong>CAP Code Rule 3.18:</strong> Quoted prices must include all non-optional taxes, duties, fees, and charges. A "from £X" price is permitted but must represent a genuine, available entry point — not a bait price for a configuration that barely exists.</p>
+        <p><strong>Price Marking Order 2004:</strong> All selling prices displayed to consumers must include VAT.</p>
+        <p><strong>ASA enforcement on ticketing:</strong> The ASA has specifically targeted secondary ticketing platforms for drip pricing (showing a base price and revealing fees at checkout). All mandatory costs must be shown upfront at the start of the customer journey. No hidden booking fees, card surcharges, or admin fees can appear at checkout that were not visible from the first price shown.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Audit every price on the site — all must be VAT-inclusive (if Onera is VAT-registered).</li>
+          <li>If a booking/admin fee is charged, roll it into the headline price or show it alongside every price.</li>
+          <li>Ensure every "from £X" price corresponds to a real product a customer can actually buy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A4 -->
+    <div class="item" id="resale">
+      <div class="item-num">A · 04</div>
+      <h3 class="item-title">Ticket Resale / Secondary Ticketing Rules</h3>
+      <div class="item-body">
+        <p>Whether Onera is a "secondary ticketing" business depends on how it acquires its tickets:</p>
+        <p><strong>Scenario A — Official partner:</strong> Onera has contracted directly with clubs as an approved hospitality partner. Onera is a primary seller. Consumer Rights Act 2015 Schedule 2A secondary ticketing disclosures do not apply.</p>
+        <p><strong>Scenario B — Secondary market:</strong> Onera acquires hospitality from a third party and resells it. Onera is acting through an "online secondary ticketing facility" and must make Schedule 2A disclosures on every listing: face value, seat/area details, restrictions, and any connection to the event organiser.</p>
+        <p><strong>Emerging legislation:</strong> The government announced in the May 2026 King's Speech a draft Ticket Tout Ban Bill for consultation. If enacted, resale above face value would be banned. The treatment of bundled hospitality packages is not yet determined — monitor this closely.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li><strong>Confirm Onera's legal relationship with the clubs.</strong> This is the single most important legal question for the business.</li>
+          <li>If Scenario A applies, state "Official hospitality partner" on the site — a powerful trust signal.</li>
+          <li>If Scenario B applies, add full Schedule 2A disclosures to every listing.</li>
+          <li>Register for DCMS / CMA updates on the Ticket Tout Ban Bill consultation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A5 -->
+    <div class="item" id="fca">
+      <div class="item-num">A · 05</div>
+      <h3 class="item-title">FCA / Payment Handling</h3>
+      <div class="item-body">
+        <p>Onera does not need FCA authorisation simply to take card payments via Stripe. Stripe Payments UK Ltd is itself authorised as an Electronic Money Institution by the FCA (reference 900461). The regulatory burden falls on Stripe, not the merchant.</p>
+        <p>Caveats: if Onera were to hold client funds for extended periods, or offer any form of credit or buy-now-pay-later, FCA consumer credit authorisation would be required. Do not do this without specific legal advice.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>No FCA authorisation required under the current model.</li>
+          <li>Mention Stripe in T&amp;Cs as the payment processor; note that card data is handled by a PCI DSS-compliant, FCA-authorised provider.</li>
+          <li>Do not offer credit or instalment plans without separate legal advice.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A6 -->
+    <div class="item" id="gdpr">
+      <div class="item-num">A · 06</div>
+      <h3 class="item-title">UK GDPR — Privacy Policy, Cookie Consent, Data Retention</h3>
+      <div class="item-body">
+        <p>UK GDPR (Data Protection Act 2018) and the Privacy and Electronic Communications Regulations 2003 (PECR) both apply.</p>
+        <p><strong>Privacy Policy — required content under UK GDPR Article 13:</strong> identity of the data controller; what personal data is collected and why; lawful basis for each processing activity; how long data is retained; whether data leaves the UK and under what safeguards; individual rights (access, erasure, rectification, portability, objection); right to complain to the ICO.</p>
+        <p><strong>Cookie consent (PECR):</strong> Informed opt-in consent is required before setting any non-essential cookie or tracking technology. This covers Google Analytics / GA4, Meta Pixel, Hotjar, and any retargeting scripts. A "reject all" option must be as prominent as "accept all." Consent cannot be made a condition of site access. The ICO's 2025 guidance broadened scope to all storage/access technologies, not just cookies.</p>
+        <p><strong>Data retention:</strong> Keep booking data for 7 years (HMRC requirement). Delete marketing consents if not re-confirmed after 2 years of inactivity.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Write a standalone Privacy Policy page covering all Article 13 points (separate from T&amp;Cs).</li>
+          <li>Implement a cookie consent banner with granular controls (Necessary / Analytics / Marketing). Block all non-essential scripts until consent is given.</li>
+          <li>Audit every third-party script on the site.</li>
+          <li>Add data retention periods to the privacy policy.</li>
+          <li>Ensure every marketing email has a clear unsubscribe mechanism.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A7 -->
+    <div class="item" id="ico">
+      <div class="item-num">A · 07</div>
+      <h3 class="item-title">ICO Registration</h3>
+      <div class="item-body">
+        <p>Any UK organisation that processes personal data as a data controller must pay the ICO data protection fee and appear on the public register. Failure to register is a <strong>criminal offence</strong>. Exemptions are narrow and do not apply to a business collecting customer names, emails, and payment data.</p>
+        <p><strong>Cost:</strong> Tier 1 (turnover under £632k, fewer than 10 employees) — <strong>£40/year</strong>, or £35 by direct debit.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Register at ico.org.uk/registration immediately if not already done. Cost: £40, takes 10 minutes.</li>
+          <li>Display the ICO registration number in the Privacy Policy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A8 -->
+    <div class="item" id="tcs">
+      <div class="item-num">A · 08</div>
+      <h3 class="item-title">Terms &amp; Conditions — Required Clauses</h3>
+      <div class="item-body">
+        <p>A UK-compliant T&amp;C document for an online hospitality/ticketing business must include:</p>
+        <table>
+          <thead>
+            <tr><th>Clause</th><th>Why required</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Full legal identity of seller (name, address, company number)</td><td>Consumer Contracts Regulations 2013, Reg. 13</td></tr>
+            <tr><td>Description of what is included in each package</td><td>CRA 2015 s.50 — pre-contractual info becomes contractual</td></tr>
+            <tr><td>Total price including VAT and all fees</td><td>Consumer Contracts Regulations 2013</td></tr>
+            <tr><td>Payment terms and accepted methods</td><td>Consumer Contracts Regulations 2013</td></tr>
+            <tr><td>Cooling-off exclusion notice (leisure event exception)</td><td>CCR 2013 Reg. 28(1)(h) — must be communicated pre-purchase</td></tr>
+            <tr><td>Cancellation and refund policy (Onera's own commercial terms)</td><td>Good practice; if no statutory right exists, state what you do offer</td></tr>
+            <tr><td>Force majeure / event cancellation by club</td><td>Protects Onera if a fixture is postponed or cancelled</td></tr>
+            <tr><td>What happens if the club changes seating allocation</td><td>Manages CRA 2015 s.49 risk</td></tr>
+            <tr><td>Ticket transfer and re-entry restrictions</td><td>Pass-through of clubs' ground regulations</td></tr>
+            <tr><td>Behaviour and ground regulations</td><td>Pass-through of clubs' ground regulations</td></tr>
+            <tr><td>Governing law (England and Wales)</td><td>Standard for UK business</td></tr>
+            <tr><td>Dispute resolution / ADR signposting</td><td>Small Business, Enterprise and Employment Act 2015</td></tr>
+            <tr><td>No-exclusion-of-statutory-rights clause</td><td>CRA 2015 s.57 — exclusion clauses are void; better to state this explicitly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Review current legal pages against this list. Priority gaps: the pre-contractual cooling-off notice at checkout, and force majeure language covering club-initiated fixture changes.</li>
+          <li>Version-date the T&amp;Cs so there is a clear record of what terms applied at each booking.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- A9 -->
+    <div class="item" id="wcag">
+      <div class="item-num">A · 09</div>
+      <h3 class="item-title">Accessibility — WCAG &amp; Equality Act 2010</h3>
+      <div class="item-body">
+        <p>The Equality Act 2010 s.29 requires service providers to make "reasonable adjustments" to ensure disabled people are not put at a substantial disadvantage. Courts use WCAG conformance as the benchmark. WCAG 2.2 Level AA is the current recommended standard.</p>
+        <p>Enforcement is via the courts, not a regulator — there is no statutory fine for non-compliance, but a disabled user could bring an Equality Act discrimination claim if they cannot use the site.</p>
+      </div>
+      <div class="action-box">
+        <strong>Action required</strong>
+        <ul>
+          <li>Conduct a basic WCAG 2.2 Level AA audit. Key items: colour contrast ratios, keyboard navigability, alt text on images, form labels, readable font sizes.</li>
+          <li>Prioritise: missing alt text on match images, poor contrast on price text, inaccessible dropdown menus.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION B: PARTNERSHIPS ── -->
+  <div class="section">
+    <div class="section-kicker">● Part B</div>
+    <h2 class="section-title">How to Contact Hospitality &amp; Concierge Channels</h2>
+
+    <!-- B1: Concierge clubs -->
+    <div class="item" id="concierge">
+      <div class="item-num">B · 01</div>
+      <h3 class="item-title">Luxury &amp; Lifestyle Concierge Clubs</h3>
+      <div class="item-body"><p>The highest-leverage channel. Their members are exactly the target demographic — HNWIs spending £500–£2,500+ on premium experiences. A single referral relationship can generate consistent repeat business.</p></div>
+
+      <div class="channel-card">
+        <div class="channel-name">Quintessentially Experiences</div>
+        <div class="channel-meta">29 Portland Place, London W1B 1QB · B2B division of Quintessentially Group</div>
+        <div class="channel-body">Global lifestyle concierge with 35 offices. Their Experiences arm delivers corporate events, sports hospitality and branded experiences. The B2B division is distinct from the consumer membership side.</div>
+        <div class="channel-action"><span>→</span>Submit a partnership enquiry at quintessentially.com/contact (select "Partnerships"). Follow up on LinkedIn: search "Quintessentially Experiences Head of Partnerships." Offer a complimentary match experience to their team before pitching commercially — they are highly selective and need to verify quality first.</div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-name">Ten Lifestyle Group</div>
+        <div class="channel-meta">AIM-listed (TENG) · Powers membership benefits for major banks and credit card issuers</div>
+        <div class="channel-body">B2B lifestyle concierge that services financial institutions whose clients expect access to premium sporting events. Their model relies on curated supplier networks that lifestyle managers can draw from.</div>
+        <div class="channel-action"><span>→</span>Contact their "Supplier Partnerships" team on LinkedIn or via tenlifestylegroup.com. Frame pitch around their corporate client base needing reliable PL hospitality for client entertainment. A warm intro from a shared contact is more effective than cold approach.</div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-name">Velocity Black</div>
+        <div class="channel-meta">Acquired by Capital One in 2023 · Digital concierge for HNWIs</div>
+        <div class="channel-body">Velocity Black sources tickets and hospitality from partner suppliers to fulfil member requests. They have formal supplier relationships (their AMF1 F1 partnership is the model to reference).</div>
+        <div class="channel-action"><span>→</span>Apply via velocity.black or direct LinkedIn contact with their Experiences/Partnerships director. Pitch: "We can fulfil Premier League and UCL hospitality requests for your members on short notice." Capital One ownership means procurement can be formalised with a supplier agreement.</div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-name">Knightsbridge Circle</div>
+        <div class="channel-meta">Ultra-exclusive (~150 members) · Founded by Stuart McNeill</div>
+        <div class="channel-body">A personal relationship business at a small, high-value scale. Best approached with a very specific pitch — not a general hospitality supplier, but "we can secure Wembley executive suites for Champions League finals."</div>
+        <div class="channel-action"><span>→</span>Contact Stuart McNeill directly via LinkedIn or knightsbridgecircle.com. A warm introduction is preferred. Low cost, high relationship requirement.</div>
+      </div>
+    </div>
+
+    <!-- B2: TMCs -->
+    <div class="item" id="tmc">
+      <div class="item-num">B · 02</div>
+      <h3 class="item-title">Corporate Travel Agents (TMCs)</h3>
+      <div class="item-body">
+        <p>Travel Management Companies handle corporate travel for large organisations. Many corporate clients book hospitality for client entertainment as part of their travel programmes.</p>
+        <p>Major UK TMCs: American Express GBT, BCD Travel, CWT, FCM Travel, Clarity, Reed &amp; Mackay, and Focus Travel Partnership (the leading consortium of independent TMCs).</p>
+      </div>
+      <div class="action-box">
+        <strong>How to approach</strong>
+        <ul>
+          <li>Contact the MICE (Meetings, Incentives, Conferencing &amp; Exhibitions) team at 3–4 mid-sized TMCs rather than trying to break into GBT or CWT cold.</li>
+          <li>Prepare a one-page supplier fact sheet: clubs, products, price ranges, booking lead times, group booking capacity, commission structure (10–15% is standard).</li>
+          <li>Register on the Focus Travel Partnership supplier directory at focustravel.uk — this gives Onera access to multiple agencies in one listing.</li>
+          <li>TMCs will ask: are you insured, are you bonded, what is your cancellation policy? Having clear T&amp;Cs and a professional website is the first credibility hurdle.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- B3: Trade channels -->
+    <div class="item" id="trade">
+      <div class="item-num">B · 03</div>
+      <h3 class="item-title">Football &amp; Sports Business Trade Channels</h3>
+
+      <div class="channel-card">
+        <div class="channel-name">Leaders Week London 2026</div>
+        <div class="channel-meta">5–8 October 2026 · Stamford Bridge, London</div>
+        <div class="channel-body">The flagship global sports business conference; 3,000 senior executives including club commercial directors, hospitality providers, media rights holders, and brand sponsors. This is where Onera meets hospitality procurement leads from clubs and concierge companies in one room. The venue — Stamford Bridge — is a natural conversation hook for Onera's Chelsea offering.</div>
+        <div class="channel-action"><span>→</span>Register as a delegate at leadersinsport.com. Standard delegate passes run to a few hundred pounds; roundtable/partner tiers are higher. Prioritise networking with club commercial teams (can formalise Onera's official partner status) and concierge company representatives.</div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-name">Football Trade Directory &amp; Football Business Network</div>
+        <div class="channel-meta">footballtradedirectory.com · Smaller, accessible networking events at grounds</div>
+        <div class="channel-body">Runs networking events at venues including Hampden Park. Lower barrier than Leaders Week — these are peer-level events where supplier relationships are formed informally.</div>
+        <div class="channel-action"><span>→</span>Typical cost £100–£300 per event. Good early-stage networking before investing in Leaders Week.</div>
+      </div>
+    </div>
+
+    <!-- B4: Hotels -->
+    <div class="item" id="hotels">
+      <div class="item-num">B · 04</div>
+      <h3 class="item-title">Hotel Concierge Desks</h3>
+      <div class="item-body">
+        <p>One of the best referral channels for Onera. A guest arrives for a long weekend, asks the concierge for "Premier League hospitality this weekend" — if the concierge has a reliable supplier relationship, they call Onera. The relationship works on trust and reciprocity, not formal commission (which would conflict with Les Clefs d'Or ethics).</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Hotel</th><th>Who to contact</th><th>Number</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>The Connaught</strong></td><td>Head Concierge / Guest Experience Manager</td><td>+44 20 7499 7070</td></tr>
+          <tr><td><strong>Claridge's</strong></td><td>Chief Concierge / Head of Guest Services</td><td>claridges.co.uk/contact-us</td></tr>
+          <tr><td><strong>The Dorchester</strong></td><td>Head Concierge (Petar Yordanov)</td><td>+44 20 7629 8888</td></tr>
+          <tr><td><strong>The Savoy</strong></td><td>Head Concierge / Guest Experience</td><td>via thesavoy.com</td></tr>
+          <tr><td><strong>Bvlgari Hotel London</strong></td><td>Head Concierge</td><td>via bulgarihotels.com</td></tr>
+          <tr><td><strong>Rosewood London</strong></td><td>Head Concierge / Guest Relations</td><td>via rosewoodhotels.com</td></tr>
+        </tbody>
+      </table>
+
+      <div class="action-box">
+        <strong>How to approach (in order)</strong>
+        <ul>
+          <li>Write a concise one-page "Concierge Information Sheet" — packages, prices, availability, booking number, 2-hour confirmation guarantee.</li>
+          <li>Call the hotel and ask for the Head Concierge or Guest Experience Manager directly — not the front desk.</li>
+          <li>Request a 10–15 minute introductory meeting.</li>
+          <li>Offer a complimentary match experience for the Head Concierge and a guest. This is how these relationships are built.</li>
+          <li>Follow up with a physical leave-behind card. Concierges still use physical cards, not URLs.</li>
+          <li><strong>Les Clefs d'Or UK</strong> (lesclefsdor.co.uk): Sponsoring a member dinner reaches 20+ hotel concierge desks simultaneously — the most efficient way to open multiple relationships at once.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- B5: Wealth managers -->
+    <div class="item" id="wealth">
+      <div class="item-num">B · 05</div>
+      <h3 class="item-title">Wealth Managers &amp; Private Banks</h3>
+      <div class="item-body">
+        <p>UK private banks serve clients with investable assets from £500k to hundreds of millions. Client entertainment at premium sporting events is a core relationship management tool. A single institutional relationship here is high-value and recurring.</p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Institution</th><th>Who to target</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Coutts</strong></td><td>Sport, Media &amp; Entertainment (SM&amp;E) team; Head of Client Events</td><td>Has a dedicated SM&amp;E proposition; "Thank You From Coutts" experiences programme curates sporting events for clients. Procurement-style vetted supplier relationship.</td></tr>
+          <tr><td><strong>Barclays Private Bank</strong></td><td>Head of Client Experience / Barclays Premier Events team</td><td>Has existing partnership with Seat Unique for PL hospitality — may have room for additional suppliers on specific fixtures.</td></tr>
+          <tr><td><strong>Goldman Sachs / JP Morgan / UBS Private Wealth</strong></td><td>Head of Client Events, London office</td><td>Relationship managers entertain clients at sporting events. Warm intro is 10x more effective than cold outreach here.</td></tr>
+          <tr><td><strong>Evelyn Partners (Smith &amp; Williamson) / Cazenove / Brewin Dolphin (RBC)</strong></td><td>Head of Client Experience or Head of Marketing</td><td>Mid-tier managers; more accessible than bulge bracket. Good target for initial outreach.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="action-box">
+        <strong>How to approach</strong>
+        <ul>
+          <li>Pitch: "We provide official Premier League and Champions League hospitality. We handle group bookings for client entertainment at 5–7 days' notice, with dedicated hosting."</li>
+          <li>Private banks require: registered business details, insurance certificates, hospitality accreditation evidence, GDPR compliance, and references. Have your legal house in order first.</li>
+          <li><strong>Spear's WMS</strong> (spearswms.com): Advertising or editorial coverage in this trade publication puts Onera in front of wealth managers actively looking for premium experience suppliers.</li>
+          <li>Consider sponsoring a wealth management industry dinner (Spear's Awards, or a STEP Society of Trust and Estate Practitioners event) for direct access to the private client advisory community.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRIORITY ACTION LIST ── -->
+  <div class="section" id="priorities">
+    <div class="section-kicker">● Summary</div>
+    <h2 class="section-title">Priority Action List</h2>
+
+    <div class="priority-banner">
+      <h3>● Legal — do immediately, in order</h3>
+      <ol>
+        <li><strong>ICO registration</strong> — £40 at ico.org.uk/registration. 10 minutes. Criminal offence not to.</li>
+        <li><strong>Cookie consent banner</strong> — block all non-essential scripts (GA4, Meta Pixel, etc.) until opt-in. Reject All must be as prominent as Accept All.</li>
+        <li><strong>Cooling-off exclusion notice at checkout</strong> — add above Pay button; without it the CCR Reg. 28(1)(h) exception may not be enforceable.</li>
+        <li><strong>Privacy Policy page</strong> — standalone page covering all UK GDPR Article 13 requirements; display ICO registration number.</li>
+        <li><strong>VAT audit</strong> — every price on the site must be VAT-inclusive. No fees may appear at checkout that weren't in the headline price.</li>
+        <li><strong>T&amp;Cs review</strong> — priority gaps: force majeure clause for fixture cancellations; CRA implied terms acknowledgment; Onera's own refund policy.</li>
+        <li><strong>Confirm supplier relationship with clubs</strong> — primary partner or secondary seller? This is the single most important legal question and determines the entire compliance posture.</li>
+        <li><strong>Monitor Ticket Tout Ban Bill</strong> — in consultation post King's Speech May 2026. Register for DCMS / CMA updates.</li>
+      </ol>
+    </div>
+
+    <div class="priority-banner" style="margin-top:20px;">
+      <h3>● Partnerships — do in parallel, prioritised by yield</h3>
+      <ol>
+        <li><strong>Les Clefs d'Or UK dinner sponsorship</strong> — one event opens 20+ hotel concierge relationships simultaneously.</li>
+        <li><strong>Quintessentially Experiences</strong> — highest-volume referral potential from a single relationship. Offer a comp match experience first.</li>
+        <li><strong>Ten Lifestyle Group</strong> — B2B supplier registration to access their bank and card-issuer client base.</li>
+        <li><strong>Leaders Week London</strong> — 5–8 Oct 2026 at Stamford Bridge. Attend as delegate; meet club commercial teams and concierge companies.</li>
+        <li><strong>Focus Travel Partnership</strong> — TMC supplier listing; reaches multiple agencies in one registration.</li>
+        <li><strong>Hotel concierge relationships</strong> — Connaught, Claridge's, Dorchester. Complimentary match day is the opening move.</li>
+        <li><strong>Velocity Black</strong> — formal supplier application for HNW member hospitality fulfilment.</li>
+        <li><strong>Coutts SM&amp;E team</strong> — private bank with dedicated sports/entertainment proposition.</li>
+        <li><strong>Spear's WMS</strong> — advertising or editorial to reach wealth managers looking for premium suppliers.</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div style="background:var(--ink);color:rgba(242,238,228,.35);padding:28px 64px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+  <span>Onera Hospitality · Internal use only</span>
+  <span>Generated 15 June 2026 · Not legal advice — consult a solicitor before acting</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etihad Stadium — Interactive Seat Map · Onera</title>
+  <meta name="description" content="Interactive seat map for the Etihad Stadium, Manchester City. Explore hospitality sections, stands, and seating tiers for Premier League and European fixtures." />
+  <meta property="og:title" content="Etihad Stadium Seat Map · Onera Hospitality" />
+  <meta property="og:description" content="Interactive seat map for the Etihad Stadium, Manchester City. Explore hospitality sections, stands, and seating tiers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/stadium-etihad.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <link rel="canonical" href="https://onera.co.uk/stadium-etihad.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0E1318" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--ink:#0E1318;--bone:#F2EEE4;--accent:#E8612E;--font-display:'Anton',sans-serif;--font-body:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--font-body);background:var(--ink);color:var(--bone);min-height:100vh;}
+    .map-header{padding:20px 32px;border-bottom:1px solid rgba(242,238,228,.1);display:flex;align-items:center;justify-content:space-between;}
+    .map-logo{font-family:'Sora',sans-serif;text-decoration:none;display:flex;flex-direction:column;line-height:1;gap:3px;} .map-logo__wordmark{font-size:18px;font-weight:800;color:var(--bone);letter-spacing:-.04em;} .map-logo__dot{color:var(--accent);} .map-logo__sub{font-size:8px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(242,238,228,.45);}
+    .map-title{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,238,228,.4);}
+    .map-layout{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 61px);}
+    @media(max-width:900px){.map-layout{grid-template-columns:1fr;}}
+    .map-area{padding:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .map-filter-bar{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+    .filter-chip{padding:7px 16px;border:1px solid rgba(242,238,228,.18);background:transparent;color:rgba(242,238,228,.55);font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:all .12s;}
+    .filter-chip:hover{border-color:rgba(242,238,228,.4);color:var(--bone);} .filter-chip.active{background:var(--accent);border-color:var(--accent);color:var(--ink);}
+    .map-svg-wrap{width:100%;max-width:760px;} .map-svg-wrap svg{width:100%;height:auto;display:block;}
+    .sb-section{cursor:pointer;transition:opacity .1s;} .sb-section:hover{opacity:.85;} .sb-section.dimmed{opacity:.25;}
+    .clr-upper{fill:#2A3A52;stroke:rgba(242,238,228,.15);stroke-width:.5;} .clr-upper-cnt{fill:#1E4A7A;stroke:rgba(242,238,228,.15);stroke-width:.5;}
+    .clr-lower{fill:#2D4A38;stroke:rgba(242,238,228,.15);stroke-width:.5;} .clr-lower-cnt{fill:#1A5C30;stroke:rgba(242,238,228,.15);stroke-width:.5;}
+    .clr-family{fill:#4A3050;stroke:rgba(242,238,228,.15);stroke-width:.5;} .clr-club{fill:#7A5A0E;stroke:rgba(242,238,228,.15);stroke-width:.5;}
+    .clr-suite{fill:#8C3000;stroke:rgba(242,238,228,.15);stroke-width:.5;} .clr-away{fill:#3A3A3A;stroke:rgba(242,238,228,.15);stroke-width:.5;}
+    .clr-pitch{fill:#1E3A2A;}
+    .sb-section.active .clr-upper,.sb-section.active .clr-upper-cnt,.sb-section.active .clr-lower,.sb-section.active .clr-lower-cnt,
+    .sb-section.active .clr-family,.sb-section.active .clr-club,.sb-section.active .clr-suite,.sb-section.active .clr-away{fill:var(--accent);stroke:#fff;stroke-width:1;}
+    .map-panel{border-left:1px solid rgba(242,238,228,.1);display:flex;flex-direction:column;}
+    .map-panel__head{padding:28px 28px 20px;border-bottom:1px solid rgba(242,238,228,.08);}
+    .map-panel__eyebrow{font-family:var(--font-mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(242,238,228,.35);margin-bottom:10px;}
+    .map-panel__stadium{font-family:var(--font-display);font-size:28px;letter-spacing:.02em;text-transform:uppercase;line-height:1;}
+    .map-panel__instruction{margin-top:10px;font-size:13px;color:rgba(242,238,228,.4);line-height:1.5;}
+    .map-panel__selection{padding:28px;flex:1;}
+    .sel-none{display:flex;flex-direction:column;align-items:center;justify-content:center;height:220px;text-align:center;color:rgba(242,238,228,.25);}
+    .sel-none__icon{font-size:40px;margin-bottom:12px;opacity:.4;} .sel-none__text{font-size:13px;line-height:1.5;}
+    .sel-info{display:none;} .sel-info.visible{display:block;}
+    .sel-section-type{font-family:var(--font-mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+    .sel-section-name{font-family:var(--font-display);font-size:30px;letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;}
+    .sel-pkg-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:20px;}
+    .sel-pkg-badge--std{background:rgba(242,238,228,.1);color:var(--bone);} .sel-pkg-badge--club{background:rgba(232,97,46,.2);color:var(--accent);}
+    .sel-pkg-badge--suite{background:rgba(200,60,0,.3);color:#FFB899;} .sel-pkg-badge--away{background:rgba(255,255,255,.06);color:rgba(242,238,228,.5);}
+    .sel-blocks{display:flex;flex-direction:column;gap:4px;margin-bottom:20px;}
+    .sel-block{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(242,238,228,.05);border:1px solid rgba(242,238,228,.08);font-size:13px;cursor:pointer;transition:background .1s;}
+    .sel-block:hover{background:rgba(232,97,46,.12);border-color:rgba(232,97,46,.3);} .sel-block.chosen{background:var(--accent);color:var(--ink);border-color:var(--accent);}
+    .sel-block__dot{width:6px;height:6px;border-radius:50%;background:rgba(242,238,228,.3);flex-shrink:0;} .sel-block.chosen .sel-block__dot{background:var(--ink);}
+    .sel-price-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;padding:14px 0;border-top:1px solid rgba(242,238,228,.08);}
+    .sel-price-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.35);}
+    .sel-price-val{font-family:var(--font-display);font-size:28px;letter-spacing:.02em;} .sel-price-pp{font-family:var(--font-mono);font-size:11px;color:rgba(242,238,228,.4);margin-left:4px;}
+    .btn-enquire{display:block;width:100%;padding:16px;background:var(--accent);color:var(--ink);border:none;font-family:var(--font-display);font-size:20px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;transition:background .12s;}
+    .btn-enquire:hover{background:#F0722F;}
+    .map-legend{padding:20px 28px;border-top:1px solid rgba(242,238,228,.08);}
+    .legend-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.3);margin-bottom:12px;}
+    .legend-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(242,238,228,.5);cursor:pointer;padding:4px;transition:color .1s;} .legend-item:hover{color:var(--bone);}
+    .legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+  </style>
+</head>
+<body>
+<header class="map-header">
+  <a href="index.html" class="map-logo"><span class="map-logo__wordmark">onera<span class="map-logo__dot">.</span></span><span class="map-logo__sub">Hospitality</span></a>
+  <span class="map-title">Etihad Stadium · Interactive Map</span>
+</header>
+<div class="map-layout">
+  <div class="map-area">
+    <div class="map-filter-bar">
+      <button class="filter-chip active" data-cat="all" onclick="filterCat(this)">All sections</button>
+      <button class="filter-chip" data-cat="upper" onclick="filterCat(this)">Upper tier</button>
+      <button class="filter-chip" data-cat="lower" onclick="filterCat(this)">Lower tier</button>
+      <button class="filter-chip" data-cat="club" onclick="filterCat(this)">Hospitality &amp; Suites</button>
+      <button class="filter-chip" data-cat="away" onclick="filterCat(this)">Away</button>
+    </div>
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg">
+        <rect width="720" height="500" fill="#0A0D12"/>
+        <!-- PITCH -->
+        <rect x="116" y="78" width="488" height="344" rx="3" class="clr-pitch"/>
+        <!-- Onera watermark -->
+        <text x="360" y="258" text-anchor="middle" dominant-baseline="middle" font-family="'Sora',sans-serif" font-weight="800" font-size="28" letter-spacing="6" fill="rgba(242,238,228,0.07)" transform="rotate(-20,360,250)">ONERA</text>
+        <text x="360" y="242" text-anchor="middle" dominant-baseline="middle" font-family="'Sora',sans-serif" font-weight="400" font-size="9" letter-spacing="5" fill="rgba(242,238,228,0.05)" transform="rotate(-20,360,250)">HOSPITALITY</text>
+        <!-- pitch markings -->
+        <line x1="116" y1="250" x2="604" y2="250" stroke="rgba(242,238,228,.1)" stroke-width=".6"/>
+        <circle cx="360" cy="250" r="34" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".6"/>
+        <rect x="208" y="78" width="152" height="38" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="234" y="78" width="100" height="19" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="208" y="384" width="152" height="38" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="234" y="403" width="100" height="19" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <circle cx="360" cy="108" r="2.5" fill="rgba(242,238,228,.2)"/>
+        <circle cx="360" cy="392" r="2.5" fill="rgba(242,238,228,.2)"/>
+        <text x="360" y="253" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="rgba(242,238,228,.12)" letter-spacing="3">PITCH</text>
+
+        <!-- EAST STAND (TOP) -->
+        <text x="360" y="2" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="3">EAST STAND</text>
+        <!-- Upper 301-308 -->
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="116" y="4" width="61" height="34" rx="2" class="clr-upper"/><text x="146" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">301</text></g>
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="177" y="4" width="61" height="34" rx="2" class="clr-upper"/><text x="207" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">302</text></g>
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="238" y="4" width="61" height="34" rx="2" class="clr-upper"/><text x="268" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">303</text></g>
+        <g class="sb-section" data-section="east_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="299" y="4" width="61" height="34" rx="2" class="clr-upper-cnt"/><text x="329" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">304</text></g>
+        <g class="sb-section" data-section="east_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="360" y="4" width="61" height="34" rx="2" class="clr-upper-cnt"/><text x="390" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">305</text></g>
+        <g class="sb-section" data-section="east_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="421" y="4" width="61" height="34" rx="2" class="clr-upper-cnt"/><text x="451" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">306</text></g>
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="482" y="4" width="61" height="34" rx="2" class="clr-upper"/><text x="512" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">307</text></g>
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="543" y="4" width="61" height="34" rx="2" class="clr-upper"/><text x="573" y="25" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">308</text></g>
+        <!-- Club level 201-208 -->
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="116" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="151" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">ETIHAD</text></g>
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="186" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="221" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">TUNNEL</text></g>
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="256" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="291" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">1894 CLUB</text></g>
+        <g class="sb-section" data-section="east_suite" data-cat="suite" onclick="selectSection(this)"><rect x="326" y="42" width="68" height="16" rx="1" class="clr-suite"/><text x="360" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(242,238,228,.85)">EXEC BOXES</text></g>
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="394" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="429" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">PLATINUM</text></g>
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="464" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="499" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">DIAMOND</text></g>
+        <g class="sb-section" data-section="east_club" data-cat="club" onclick="selectSection(this)"><rect x="534" y="42" width="70" height="16" rx="1" class="clr-club"/><text x="569" y="53" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">GOLD CLUB</text></g>
+        <!-- Lower 101-108 -->
+        <g class="sb-section" data-section="east_lower" data-cat="lower" onclick="selectSection(this)"><rect x="116" y="62" width="61" height="14" rx="1" class="clr-lower"/><text x="146" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">101</text></g>
+        <g class="sb-section" data-section="east_lower" data-cat="lower" onclick="selectSection(this)"><rect x="177" y="62" width="61" height="14" rx="1" class="clr-lower"/><text x="207" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">102</text></g>
+        <g class="sb-section" data-section="east_lower" data-cat="lower" onclick="selectSection(this)"><rect x="238" y="62" width="61" height="14" rx="1" class="clr-lower"/><text x="268" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">103</text></g>
+        <g class="sb-section" data-section="east_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="299" y="62" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="329" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">104</text></g>
+        <g class="sb-section" data-section="east_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="360" y="62" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="390" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">105</text></g>
+        <g class="sb-section" data-section="east_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="421" y="62" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="451" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">106</text></g>
+        <g class="sb-section" data-section="east_lower" data-cat="lower" onclick="selectSection(this)"><rect x="482" y="62" width="61" height="14" rx="1" class="clr-lower"/><text x="512" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">107</text></g>
+        <g class="sb-section" data-section="east_lower" data-cat="lower" onclick="selectSection(this)"><rect x="543" y="62" width="61" height="14" rx="1" class="clr-lower"/><text x="573" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">108</text></g>
+
+        <!-- NORTH STAND (LEFT / HOME) -->
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="78" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 102)">232</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="118" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 142)">233</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="158" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 182)">234</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="198" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 222)">235</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="238" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 262)">236</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="278" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="302" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 302)">237</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="318" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="342" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 342)">238</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="358" width="44" height="38" rx="2" class="clr-upper"/><text x="28" y="382" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 382)">239</text></g>
+        <g class="sb-section" data-section="north_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="398" width="44" height="24" rx="2" class="clr-upper"/><text x="28" y="414" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 414)">240</text></g>
+        <!-- North lower 132-140 -->
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="78" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 102)">132</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="118" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 142)">133</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="158" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 182)">134</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="198" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 222)">135</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="238" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 262)">136</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="278" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="302" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 302)">137</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="318" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="342" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 342)">138</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="358" width="44" height="38" rx="2" class="clr-lower-cnt"/><text x="76" y="382" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 382)">139</text></g>
+        <g class="sb-section" data-section="north_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="398" width="44" height="24" rx="2" class="clr-lower-cnt"/><text x="76" y="414" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(-90 76 414)">140</text></g>
+        <text x="28" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="1.5" transform="rotate(-90 28 250)">NORTH STAND</text>
+
+        <!-- SOUTH STAND (RIGHT / AWAY IN 113-115, 213-215) -->
+        <!-- Inner lower 111-119 -->
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="78" width="44" height="38" rx="2" class="clr-lower"/><text x="630" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 102)">111</text></g>
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="118" width="44" height="38" rx="2" class="clr-lower"/><text x="630" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 142)">112</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="608" y="158" width="44" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="630" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 630 182)">113</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="608" y="198" width="44" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="630" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 630 222)">114</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="608" y="238" width="44" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="630" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 630 262)">115</text></g>
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="278" width="44" height="38" rx="2" class="clr-lower"/><text x="630" y="302" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 302)">116</text></g>
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="318" width="44" height="38" rx="2" class="clr-lower"/><text x="630" y="342" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 342)">117</text></g>
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="358" width="44" height="38" rx="2" class="clr-lower"/><text x="630" y="382" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 382)">118</text></g>
+        <g class="sb-section" data-section="south_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="398" width="44" height="24" rx="2" class="clr-lower"/><text x="630" y="414" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 630 414)">119</text></g>
+        <!-- Outer upper 211-219 -->
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="78" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 102)">211</text></g>
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="118" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="142" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 142)">212</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="656" y="158" width="46" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="679" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 679 182)">213</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="656" y="198" width="46" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="679" y="222" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 679 222)">214</text></g>
+        <g class="sb-section" data-section="south_away" data-cat="away" onclick="selectSection(this)"><rect x="656" y="238" width="46" height="38" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="679" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.75)" transform="rotate(90 679 262)">215</text></g>
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="278" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="302" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 302)">216</text></g>
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="318" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="342" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 342)">217</text></g>
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="358" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="382" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 382)">218</text></g>
+        <g class="sb-section" data-section="south_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="398" width="46" height="24" rx="2" class="clr-upper"/><text x="679" y="414" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)" transform="rotate(90 679 414)">219</text></g>
+        <text x="696" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" fill="rgba(242,238,228,.18)" letter-spacing="1.5" transform="rotate(90 696 250)">SOUTH STAND · AWAY 113–115</text>
+
+        <!-- COLIN BELL STAND (BOTTOM) -->
+        <text x="360" y="499" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="3">COLIN BELL STAND</text>
+        <!-- Lower 121-128 (closest to pitch) -->
+        <g class="sb-section" data-section="cb_lower" data-cat="lower" onclick="selectSection(this)"><rect x="116" y="424" width="61" height="14" rx="1" class="clr-lower"/><text x="146" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">121</text></g>
+        <g class="sb-section" data-section="cb_lower" data-cat="lower" onclick="selectSection(this)"><rect x="177" y="424" width="61" height="14" rx="1" class="clr-lower"/><text x="207" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">122</text></g>
+        <g class="sb-section" data-section="cb_lower" data-cat="lower" onclick="selectSection(this)"><rect x="238" y="424" width="61" height="14" rx="1" class="clr-lower"/><text x="268" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">123</text></g>
+        <g class="sb-section" data-section="cb_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="299" y="424" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="329" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">124</text></g>
+        <g class="sb-section" data-section="cb_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="360" y="424" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="390" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">125</text></g>
+        <g class="sb-section" data-section="cb_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="421" y="424" width="61" height="14" rx="1" class="clr-lower-cnt"/><text x="451" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">126</text></g>
+        <g class="sb-section" data-section="cb_lower" data-cat="lower" onclick="selectSection(this)"><rect x="482" y="424" width="61" height="14" rx="1" class="clr-lower"/><text x="512" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">127</text></g>
+        <g class="sb-section" data-section="cb_lower" data-cat="lower" onclick="selectSection(this)"><rect x="543" y="424" width="61" height="14" rx="1" class="clr-lower"/><text x="573" y="434" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="rgba(242,238,228,.8)">128</text></g>
+        <!-- Club level 221-228 -->
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="116" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="151" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">COLIN BELL</text></g>
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="186" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="221" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">LEGENDS</text></g>
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="256" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="291" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">CHAMPIONS</text></g>
+        <g class="sb-section" data-section="cb_suite" data-cat="suite" onclick="selectSection(this)"><rect x="326" y="440" width="68" height="16" rx="1" class="clr-suite"/><text x="360" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="rgba(242,238,228,.85)">EXEC BOXES</text></g>
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="394" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="429" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">CITY SUITE</text></g>
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="464" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="499" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">BLOCK G</text></g>
+        <g class="sb-section" data-section="cb_club" data-cat="club" onclick="selectSection(this)"><rect x="534" y="440" width="70" height="16" rx="1" class="clr-club"/><text x="569" y="451" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="rgba(242,238,228,.85)">BLOCK H</text></g>
+        <!-- Upper 321-328 -->
+        <g class="sb-section" data-section="cb_upper" data-cat="upper" onclick="selectSection(this)"><rect x="116" y="458" width="61" height="36" rx="2" class="clr-upper"/><text x="146" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">321</text></g>
+        <g class="sb-section" data-section="cb_upper" data-cat="upper" onclick="selectSection(this)"><rect x="177" y="458" width="61" height="36" rx="2" class="clr-upper"/><text x="207" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">322</text></g>
+        <g class="sb-section" data-section="cb_upper" data-cat="upper" onclick="selectSection(this)"><rect x="238" y="458" width="61" height="36" rx="2" class="clr-upper"/><text x="268" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">323</text></g>
+        <g class="sb-section" data-section="cb_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="299" y="458" width="61" height="36" rx="2" class="clr-upper-cnt"/><text x="329" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">324</text></g>
+        <g class="sb-section" data-section="cb_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="360" y="458" width="61" height="36" rx="2" class="clr-upper-cnt"/><text x="390" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">325</text></g>
+        <g class="sb-section" data-section="cb_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="421" y="458" width="61" height="36" rx="2" class="clr-upper-cnt"/><text x="451" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">326</text></g>
+        <g class="sb-section" data-section="cb_upper" data-cat="upper" onclick="selectSection(this)"><rect x="482" y="458" width="61" height="36" rx="2" class="clr-upper"/><text x="512" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">327</text></g>
+        <g class="sb-section" data-section="cb_upper" data-cat="upper" onclick="selectSection(this)"><rect x="543" y="458" width="61" height="36" rx="2" class="clr-upper"/><text x="573" y="480" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="rgba(242,238,228,.8)">328</text></g>
+
+        <!-- CORNERS -->
+        <polygon points="6,4 116,4 116,40 6,78" fill="#2A3A52" opacity="0.4"/>
+        <rect x="6" y="40" width="110" height="38" fill="#1A2535" opacity="0.45"/>
+        <polygon points="604,4 702,4 702,78 604,40" fill="#2A3A52" opacity="0.4"/>
+        <rect x="604" y="40" width="98" height="38" fill="#1A2535" opacity="0.45"/>
+        <polygon points="6,422 116,422 116,460 6,496" fill="#2A3A52" opacity="0.4"/>
+        <rect x="6" y="460" width="110" height="36" fill="#1A2535" opacity="0.4"/>
+        <polygon points="604,422 702,422 702,496 604,460" fill="#2A3A52" opacity="0.4"/>
+        <rect x="604" y="460" width="98" height="36" fill="#1A2535" opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="map-panel">
+    <div class="map-panel__head">
+      <div class="map-panel__eyebrow">Manchester City FC</div>
+      <div class="map-panel__stadium">ETIHAD<br>STADIUM</div>
+      <p class="map-panel__instruction">Click any section on the map to see block details and pricing. Use the filter chips to highlight a tier.</p>
+    </div>
+    <div class="map-panel__selection">
+      <div class="sel-none" id="sel-none"><div class="sel-none__icon">◎</div><div class="sel-none__text">Select a section on the map<br>to see available blocks and pricing</div></div>
+      <div class="sel-info" id="sel-info">
+        <div class="sel-section-type" id="sel-type-label"></div>
+        <div class="sel-section-name" id="sel-name"></div>
+        <div id="sel-pkg-badge"></div>
+        <div class="sel-blocks" id="sel-blocks"></div>
+        <div class="sel-price-row"><span class="sel-price-label">From</span><span><span class="sel-price-val" id="sel-price">£195</span><span class="sel-price-pp">pp</span></span></div>
+        <a href="#" class="btn-enquire" id="sel-enquire-btn">Enquire for this section →</a>
+      </div>
+    </div>
+    <div class="map-legend">
+      <div class="legend-label">Colour key</div>
+      <div class="legend-items">
+        <div class="legend-item" onclick="filterCat(this)" data-cat="upper"><div class="legend-dot" style="background:#2A3A52;"></div>Upper Tier</div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="lower"><div class="legend-dot" style="background:#2D4A38;"></div>Lower Tier</div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="lower"><div class="legend-dot" style="background:#1A5C30;"></div>North Lower</div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="club"><div class="legend-dot" style="background:#7A5A0E;"></div>Hospitality</div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="away"><div class="legend-dot" style="background:#3A3A3A;"></div>Away End</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var SECTION_DATA = {
+    'east_upper':     {name:'East Stand Upper',          type:'Longside Upper',         pkg:'standard',price:210, blocks:['301','302','303','307','308'],                                            badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'east_upper_cnt': {name:'East Stand Upper Central',  type:'Longside Upper Central', pkg:'standard',price:245, blocks:['304','305','306'],                                                        badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'east_club':      {name:'East Stand Club Level',     type:'Club Hospitality',       pkg:'club',    price:950, blocks:['Etihad Club','Tunnel Club','1894 Club','Platinum Suite','Diamond Suite','Gold Club'], badge:'CLUB HOSPITALITY', badgeCls:'sel-pkg-badge--club'},
+    'east_suite':     {name:'East Stand Exec Boxes',     type:'Private Suite',          pkg:'suite',   price:2800,blocks:['Exec Box 201','Exec Box 202','Exec Box 203'],                             badge:'PRIVATE SUITE',    badgeCls:'sel-pkg-badge--suite'},
+    'east_lower':     {name:'East Stand Lower',          type:'Longside Lower',         pkg:'standard',price:210, blocks:['101','102','103','107','108'],                                            badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'east_lower_cnt': {name:'East Stand Lower Central',  type:'Longside Lower Central', pkg:'standard',price:245, blocks:['104','105','106'],                                                        badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'north_upper':    {name:'North Stand Upper',         type:'Shortside Upper',        pkg:'standard',price:210, blocks:['232','233','234','235','236','237','238','239','240'],                    badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'north_lower':    {name:'North Stand Lower',         type:'Shortside Lower',        pkg:'standard',price:210, blocks:['132','133','134','135','136','137','138','139','140'],                    badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'south_upper':    {name:'South Stand Upper — Home',  type:'Shortside Upper',        pkg:'standard',price:210, blocks:['211','212','216','217','218','219'],                                      badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'south_lower':    {name:'South Stand Lower — Home',  type:'Shortside Lower',        pkg:'standard',price:210, blocks:['111','112','116','117','118','119'],                                      badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'south_away':     {name:'South Stand — Away',        type:'Away Allocation',        pkg:'away',    price:0,   blocks:['113 · Away Lower','114 · Away Lower','115 · Away Lower','213 · Away Upper','214 · Away Upper','215 · Away Upper'], badge:'AWAY ALLOCATION', badgeCls:'sel-pkg-badge--away'},
+    'cb_upper':       {name:'Colin Bell Stand Upper',    type:'Longside Upper',         pkg:'standard',price:210, blocks:['321','322','323','327','328'],                                            badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'cb_upper_cnt':   {name:'Colin Bell Upper Central',  type:'Longside Upper Central', pkg:'standard',price:245, blocks:['324','325','326'],                                                        badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'cb_club':        {name:'Colin Bell Club Level',     type:'Club Hospitality',       pkg:'club',    price:900, blocks:['Colin Bell Club','Legends Lounge','Champions Suite','City Suite','Block G','Block H'], badge:'CLUB HOSPITALITY', badgeCls:'sel-pkg-badge--club'},
+    'cb_suite':       {name:'Colin Bell Exec Boxes',     type:'Private Suite',          pkg:'suite',   price:2600,blocks:['Exec Box 221','Exec Box 222','Exec Box 223'],                             badge:'PRIVATE SUITE',    badgeCls:'sel-pkg-badge--suite'},
+    'cb_lower':       {name:'Colin Bell Stand Lower',    type:'Longside Lower',         pkg:'standard',price:210, blocks:['121','122','123','127','128'],                                            badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+    'cb_lower_cnt':   {name:'Colin Bell Lower Central',  type:'Longside Lower Central', pkg:'standard',price:245, blocks:['124','125','126'],                                                        badge:'STANDARD SEAT',    badgeCls:'sel-pkg-badge--std'},
+  };
+
+  var activeSectionKey=null,currentFilter='all',chosenBlock=null;
+  function selectSection(el){
+    var key=el.dataset.section;
+    document.querySelectorAll('.sb-section.active').forEach(function(s){s.classList.remove('active');});
+    document.querySelectorAll('.sb-section[data-section="'+key+'"]').forEach(function(s){s.classList.add('active');});
+    activeSectionKey=key; var data=SECTION_DATA[key]; if(!data)return;
+    chosenBlock=null;
+    document.getElementById('sel-none').style.display='none';
+    document.getElementById('sel-info').classList.add('visible');
+    document.getElementById('sel-type-label').textContent=data.type;
+    document.getElementById('sel-name').textContent=data.name;
+    document.getElementById('sel-price').textContent=data.price>0?'£'+Number(data.price).toLocaleString('en-GB'):'N/A';
+    document.getElementById('sel-pkg-badge').innerHTML='<span class="sel-pkg-badge '+data.badgeCls+'">'+data.badge+'</span>';
+    document.getElementById('sel-blocks').innerHTML=data.blocks.map(function(b,i){return'<div class="sel-block" onclick="chooseBlock('+i+',this)"><span class="sel-block__dot"></span>'+b+'</div>';}).join('');
+    document.getElementById('sel-enquire-btn').href='enquiry.html?fixture=fix-mci&package='+data.pkg+'&section='+encodeURIComponent(data.name);
+  }
+  function chooseBlock(idx,el){
+    document.querySelectorAll('.sel-block').forEach(function(b){b.classList.remove('chosen');}); el.classList.add('chosen'); chosenBlock=idx;
+    var dat=SECTION_DATA[activeSectionKey];
+    if(dat)document.getElementById('sel-enquire-btn').href='enquiry.html?fixture=fix-mci&package='+dat.pkg+'&section='+encodeURIComponent(dat.blocks[idx]);
+  }
+  function filterCat(btn){
+    document.querySelectorAll('.filter-chip').forEach(function(c){c.classList.remove('active');});
+    if(btn.classList.contains('filter-chip'))btn.classList.add('active');
+    currentFilter=btn.dataset.cat;
+    document.querySelectorAll('.sb-section').forEach(function(sec){
+      if(currentFilter==='all'){sec.classList.remove('dimmed');}
+      else{var cat=sec.dataset.cat;var matches=cat===currentFilter||(currentFilter==='club'&&cat==='suite');sec.classList.toggle('dimmed',!matches);}
+    });
+  }
+</script>
+</body>
+</html>

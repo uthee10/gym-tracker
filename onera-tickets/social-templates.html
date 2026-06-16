@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Social Templates · Onera Internal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:       #0E1318;
+      --bone:      #F2EEE4;
+      --bone-soft: #E8E3D8;
+      --accent:    #E8612E;
+      --muted:     #6B6560;
+      --pitch:     #080B0E;
+      --line:      rgba(14,19,24,.12);
+      --font-display: 'Anton', sans-serif;
+      --font-body:    'Space Grotesk', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: #1A1F26; color: var(--bone); min-height: 100vh; display: flex; }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background: var(--pitch);
+      border-right: 1px solid rgba(242,238,228,.07);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      font-family: 'Sora', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      border-bottom: 1px solid rgba(242,238,228,.07);
+    }
+    .sidebar-logo span { color: var(--accent); }
+    .sidebar-section {
+      padding: 16px 20px 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.3);
+    }
+    .tpl-btn {
+      display: block;
+      width: 100%;
+      padding: 10px 20px;
+      text-align: left;
+      background: none;
+      border: none;
+      color: rgba(242,238,228,.55);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color .15s, background .15s;
+      border-left: 2px solid transparent;
+    }
+    .tpl-btn:hover { color: var(--bone); background: rgba(242,238,228,.04); }
+    .tpl-btn.active { color: var(--bone); border-left-color: var(--accent); background: rgba(232,97,46,.08); }
+    .tpl-btn small { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; opacity: .45; margin-top: 2px; }
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 16px 20px;
+      border-top: 1px solid rgba(242,238,228,.07);
+      font-size: 11px;
+      color: rgba(242,238,228,.3);
+      line-height: 1.5;
+    }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .topbar {
+      padding: 16px 32px;
+      border-bottom: 1px solid rgba(242,238,228,.07);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(8,11,14,.6);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.5);
+    }
+    .topbar-title strong { color: var(--bone); }
+    .topbar-hint {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.3);
+    }
+    .btn-export {
+      padding: 8px 18px;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .btn-export:hover { opacity: .85; }
+
+    /* ── CANVAS AREA ── */
+    .canvas-area {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 32px;
+      gap: 40px;
+    }
+
+    /* ── TEMPLATE WRAPPER ── */
+    .tpl-frame {
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 32px 80px rgba(0,0,0,.6);
+    }
+    .tpl-frame.sq { width: 540px; height: 540px; }
+    .tpl-frame.story { width: 304px; height: 540px; }
+
+    /* ── CONTROLS PANEL ── */
+    .controls {
+      width: 260px;
+      flex-shrink: 0;
+    }
+    .ctrl-section {
+      margin-bottom: 24px;
+    }
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      margin-bottom: 10px;
+    }
+    .ctrl-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ctrl-field label {
+      font-size: 11px;
+      color: rgba(242,238,228,.5);
+      font-family: var(--font-mono);
+      letter-spacing: .1em;
+    }
+    .ctrl-field input, .ctrl-field select {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(242,238,228,.06);
+      border: 1px solid rgba(242,238,228,.1);
+      color: var(--bone);
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    .ctrl-field input:focus, .ctrl-field select:focus { border-color: var(--accent); }
+    .ctrl-field select option { background: var(--pitch); }
+    .ctrl-apply {
+      width: 100%;
+      padding: 9px;
+      background: rgba(232,97,46,.15);
+      border: 1px solid rgba(232,97,46,.3);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .ctrl-apply:hover { background: rgba(232,97,46,.25); }
+
+    /* ── IMAGE SLOT ── */
+    .img-slot {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      transition: outline .15s;
+      outline: 2px dashed transparent;
+    }
+    .img-slot:hover { outline: 2px dashed rgba(232,97,46,.5); }
+    .img-slot.has-image .slot-inner { display: none; }
+    .img-slot input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .slot-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .slot-inner svg { opacity: .35; }
+    .slot-inner span {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      opacity: .4;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    /* ── TEMPLATE: FB STADIUM ── */
+    #tpl-stadium {
+      width: 100%; height: 100%;
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--bone);
+    }
+    #tpl-stadium .bg-slot {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(135deg, #1B2230 0 14px, #222B3C 14px 28px);
+    }
+    #tpl-stadium .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,19,24,.4) 0%, rgba(14,19,24,.15) 35%, rgba(14,19,24,.95) 100%);
+      pointer-events: none;
+    }
+    #tpl-stadium .content {
+      position: absolute; inset: 0;
+      padding: 40px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none;
+    }
+
+    /* ── TEMPLATE: FB CLEAN ── */
+    #tpl-clean {
+      width: 100%; height: 100%;
+      background: var(--bone);
+      color: var(--ink);
+      padding: 42px;
+      font-family: var(--font-body);
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+
+    /* ── TEMPLATE: STORY ── */
+    #tpl-story {
+      width: 100%; height: 100%;
+      position: relative; overflow: hidden;
+      font-family: var(--font-body); color: var(--bone);
+    }
+    #tpl-story .bg-slot {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(135deg, #1B2230 0 14px, #222B3C 14px 28px);
+    }
+    #tpl-story .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(14,19,24,.55) 0%, rgba(14,19,24,.1) 35%, rgba(14,19,24,.95) 100%);
+      pointer-events: none;
+    }
+
+    /* ── TEMPLATE: BOXING ── */
+    #tpl-boxing {
+      width: 100%; height: 100%;
+      background: var(--ink);
+      color: var(--bone);
+      position: relative; overflow: hidden;
+      font-family: var(--font-body);
+    }
+
+    /* ── CREST SLOT (circle) ── */
+    .crest-slot {
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── LOGO ── */
+    .onera-logo {
+      font-family: 'Sora', sans-serif;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .onera-logo .dot { color: var(--accent); }
+
+    /* ── EXPORT MODAL ── */
+    .modal-bg {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(8,11,14,.85);
+      z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--pitch);
+      border: 1px solid rgba(242,238,228,.1);
+      padding: 36px;
+      max-width: 480px;
+      width: 90%;
+    }
+    .modal h2 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: .02em;
+      margin-bottom: 12px;
+    }
+    .modal p { font-size: 14px; color: rgba(242,238,228,.6); line-height: 1.6; margin-bottom: 16px; }
+    .modal ol { font-size: 14px; color: rgba(242,238,228,.6); line-height: 1.8; padding-left: 18px; margin-bottom: 24px; }
+    .modal-close {
+      padding: 10px 24px;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">ONERA<span>.</span></div>
+  <div class="sidebar-section">Football</div>
+  <button class="tpl-btn active" onclick="showTpl('stadium')">
+    IG Post — Stadium
+    <small>1080 × 1080 · dark</small>
+  </button>
+  <button class="tpl-btn" onclick="showTpl('clean')">
+    IG Post — Clean
+    <small>1080 × 1080 · light</small>
+  </button>
+  <button class="tpl-btn" onclick="showTpl('story')">
+    IG Story — Stadium
+    <small>1080 × 1920 · dark</small>
+  </button>
+  <div class="sidebar-section" style="margin-top:8px;">Boxing</div>
+  <button class="tpl-btn" onclick="showTpl('boxing')">
+    IG Post — Boxing
+    <small>1080 × 1080 · dark</small>
+  </button>
+  <div class="sidebar-section" style="margin-top:8px;">Concerts</div>
+  <button class="tpl-btn" onclick="showTpl('concerts')">
+    IG Post — Concert
+    <small>1080 × 1080 · dark</small>
+  </button>
+  <button class="tpl-btn" onclick="showTpl('concerts-story')">
+    IG Story — Concert
+    <small>1080 × 1920 · dark</small>
+  </button>
+  <div class="sidebar-bottom">
+    Drag any image file onto the striped zones to fill them.<br><br>
+    Use browser Print → Save as PDF or a screenshot tool to export.
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title"><strong id="tpl-name">IG Post — Stadium</strong></div>
+    <div class="topbar-hint">Drag images onto zones · Edit fields → Apply</div>
+    <button class="btn-export" onclick="openModal()">Export guide →</button>
+  </div>
+
+  <div class="canvas-area">
+
+    <!-- TEMPLATE FRAMES -->
+    <div id="frame-stadium" class="tpl-frame sq" style="display:block;">
+      <div id="tpl-stadium">
+        <!-- BG image slot -->
+        <div class="img-slot bg-slot" id="slot-stadium-bg" style="inset:0;width:100%;height:100%;" title="Drop stadium photo">
+          <input type="file" accept="image/*" onchange="loadSlot(this,'slot-stadium-bg')" />
+          <div class="slot-inner">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Drop stadium photo</span>
+          </div>
+        </div>
+        <div class="overlay"></div>
+        <div class="content">
+          <!-- Top row -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);">● <span id="s-league">PREMIER LEAGUE · MD30</span></div>
+            <div class="onera-logo" style="font-size:13px;">ONERA<span class="dot">.</span></div>
+          </div>
+          <!-- Mid — crests -->
+          <div style="display:flex;align-items:center;justify-content:center;gap:32px;pointer-events:auto;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <div class="img-slot crest-slot" id="slot-stadium-home" style="width:120px;height:120px;background:#1B2230;" title="Drop home crest">
+                <input type="file" accept="image/*" onchange="loadSlot(this,'slot-stadium-home')" />
+                <div class="slot-inner">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+                  <span>Home crest</span>
+                </div>
+              </div>
+              <div class="onera-logo" style="font-size:28px;letter-spacing:.02em;" id="s-home-name">ARSENAL</div>
+            </div>
+            <div style="font-family:var(--font-display);font-size:72px;color:rgba(242,238,228,.35);letter-spacing:.04em;">v</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <div class="img-slot crest-slot" id="slot-stadium-away" style="width:120px;height:120px;background:#1B2230;" title="Drop away crest">
+                <input type="file" accept="image/*" onchange="loadSlot(this,'slot-stadium-away')" />
+                <div class="slot-inner">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+                  <span>Away crest</span>
+                </div>
+              </div>
+              <div class="onera-logo" style="font-size:28px;letter-spacing:.02em;" id="s-away-name">CHELSEA</div>
+            </div>
+          </div>
+          <!-- Bottom -->
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:4px;" id="s-meta">SAT 28 MAR · 17:30 · EMIRATES</div>
+              <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;line-height:1;">From <span id="s-price">£1,450</span> <span style="font-size:14px;color:var(--muted);font-family:var(--font-body);">pp</span></div>
+            </div>
+            <div style="background:var(--accent);color:var(--ink);padding:12px 20px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;">Enquire →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="frame-clean" class="tpl-frame sq" style="display:none;">
+      <div id="tpl-clean">
+        <!-- Top -->
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0;">
+          <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);">● <span id="c-league">PREMIER LEAGUE · MD30</span></div>
+          <div class="onera-logo" style="font-size:13px;color:var(--ink);">ONERA<span class="dot">.</span></div>
+        </div>
+        <!-- Mid -->
+        <div style="flex:1;display:flex;align-items:center;justify-content:space-between;padding:24px 0;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="img-slot crest-slot" id="slot-clean-home" style="width:160px;height:160px;background:var(--bone-soft);" title="Drop home crest">
+              <input type="file" accept="image/*" onchange="loadSlot(this,'slot-clean-home')" />
+              <div class="slot-inner">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1318" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg>
+                <span style="color:var(--muted);">Home crest</span>
+              </div>
+            </div>
+            <div style="font-family:var(--font-display);font-size:24px;letter-spacing:.02em;color:var(--ink);" id="c-home-name">ARSENAL</div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);" id="c-home-rank">HOME · 3RD</div>
+          </div>
+          <!-- VS divider -->
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <div style="width:4px;height:28px;background:var(--ink);"></div>
+            <div style="font-family:var(--font-display);font-size:44px;color:var(--accent);letter-spacing:.02em;line-height:1;">vs</div>
+            <div style="width:4px;height:28px;background:var(--ink);"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <div class="img-slot crest-slot" id="slot-clean-away" style="width:160px;height:160px;background:var(--bone-soft);" title="Drop away crest">
+              <input type="file" accept="image/*" onchange="loadSlot(this,'slot-clean-away')" />
+              <div class="slot-inner">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E1318" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg>
+                <span style="color:var(--muted);">Away crest</span>
+              </div>
+            </div>
+            <div style="font-family:var(--font-display);font-size:24px;letter-spacing:.02em;color:var(--ink);" id="c-away-name">CHELSEA</div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);" id="c-away-rank">AWAY · 5TH</div>
+          </div>
+        </div>
+        <!-- Bottom strip -->
+        <div style="background:var(--ink);color:var(--bone);margin:-42px -42px -42px;padding:20px 42px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;opacity:.7;margin-bottom:4px;" id="c-meta">SAT 28 MAR · 17:30 · EMIRATES STADIUM</div>
+            <div style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;">From <span id="c-price">£1,450</span> <span style="font-size:12px;color:var(--muted);font-family:var(--font-body);">pp · diamond club</span></div>
+          </div>
+          <div style="background:var(--accent);color:var(--ink);padding:10px 18px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;">Enquire →</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="frame-story" class="tpl-frame story" style="display:none;">
+      <div id="tpl-story">
+        <div class="img-slot bg-slot" id="slot-story-bg" style="inset:0;width:100%;height:100%;" title="Drop stadium photo">
+          <input type="file" accept="image/*" onchange="loadSlot(this,'slot-story-bg')" />
+          <div class="slot-inner">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Drop stadium photo</span>
+          </div>
+        </div>
+        <div class="overlay"></div>
+        <!-- Mid content -->
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:auto;">
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);">● <span id="st-label">THIS SATURDAY</span></div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div class="img-slot crest-slot" id="slot-story-home" style="width:88px;height:88px;background:#1B2230;" title="Drop home crest">
+              <input type="file" accept="image/*" onchange="loadSlot(this,'slot-story-home')" />
+              <div class="slot-inner"><span>Home</span></div>
+            </div>
+            <div style="font-family:var(--font-display);font-size:44px;color:rgba(242,238,228,.35);line-height:1;">v</div>
+            <div class="img-slot crest-slot" id="slot-story-away" style="width:88px;height:88px;background:#1B2230;" title="Drop away crest">
+              <input type="file" accept="image/*" onchange="loadSlot(this,'slot-story-away')" />
+              <div class="slot-inner"><span>Away</span></div>
+            </div>
+          </div>
+          <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;line-height:1.05;text-align:center;" id="st-matchup">ARSENAL<br><span style="color:rgba(242,238,228,.35);font-size:18px;letter-spacing:.2em;">v</span><br>CHELSEA</div>
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;" id="st-meta">17:30 · EMIRATES · FROM £1,450</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="frame-boxing" class="tpl-frame sq" style="display:none;">
+      <div id="tpl-boxing">
+        <!-- Split fighter slots -->
+        <div style="position:absolute;inset:0;display:flex;">
+          <div class="img-slot" id="slot-boxing-a" style="width:50%;height:100%;background:repeating-linear-gradient(135deg,#1B2230 0 14px,#222B3C 14px 28px);" title="Drop fighter A portrait">
+            <input type="file" accept="image/*" onchange="loadSlot(this,'slot-boxing-a')" />
+            <div class="slot-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Fighter A</span>
+            </div>
+          </div>
+          <div class="img-slot" id="slot-boxing-b" style="width:50%;height:100%;background:repeating-linear-gradient(45deg,#1B2230 0 14px,#222B3C 14px 28px);" title="Drop fighter B portrait">
+            <input type="file" accept="image/*" onchange="loadSlot(this,'slot-boxing-b')" />
+            <div class="slot-inner">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Fighter B</span>
+            </div>
+          </div>
+        </div>
+        <!-- Vignette -->
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,24,.5) 0%,rgba(14,19,24,.1) 30%,rgba(14,19,24,.9) 100%);pointer-events:none;"></div>
+        <!-- Center line -->
+        <div style="position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);transform:translateX(-1px);pointer-events:none;"></div>
+        <!-- Content -->
+        <div style="position:absolute;inset:0;padding:36px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);">● <span id="b-label">HEAVYWEIGHT TITLE</span></div>
+            <div class="onera-logo" style="font-size:12px;">ONERA<span class="dot">.</span></div>
+          </div>
+          <div style="text-align:center;pointer-events:none;">
+            <div style="font-family:var(--font-display);font-size:100px;letter-spacing:.01em;line-height:.88;text-transform:uppercase;" id="b-matchup">FURY<br><span style="color:var(--accent);font-size:64px;">v</span><br>JOSHUA</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto;">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;opacity:.7;" id="b-meta">SAT 12 APR · TOTTENHAM</div>
+              <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.02em;color:var(--accent);">Enquire →</div>
+            </div>
+            <div style="background:var(--accent);color:var(--ink);padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;">Waitlist →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCERTS POST TEMPLATE -->
+    <div id="frame-concerts" class="tpl-frame sq" style="display:none;">
+      <div style="width:100%;height:100%;background:var(--ink);color:var(--bone);position:relative;overflow:hidden;font-family:var(--font-body);">
+        <!-- Background image slot -->
+        <div class="img-slot" id="slot-concert-bg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141A22 0 12px,#1C2330 12px 24px);" title="Drop venue/artist image here">
+          <input type="file" accept="image/*" onchange="loadSlot(this,'slot-concert-bg')" />
+          <div class="slot-inner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Drop concert image</span></div>
+        </div>
+        <!-- Gradient overlay -->
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,24,.3) 0%,rgba(14,19,24,.05) 30%,rgba(14,19,24,.95) 100%);pointer-events:none;"></div>
+        <!-- Orange accent bar -->
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);pointer-events:none;"></div>
+        <!-- Content -->
+        <div style="position:absolute;inset:0;padding:36px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);">● <span id="co-category">CONCERT · WEMBLEY STADIUM</span></div>
+            <div class="onera-logo" style="font-size:11px;font-family:Sora,sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;">ONERA<span class="dot" style="color:var(--accent);">.</span></div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:clamp(48px,9vw,86px);letter-spacing:.01em;line-height:.92;text-transform:uppercase;margin-bottom:10px;" id="co-artist">LADY GAGA</div>
+            <div style="font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.55);margin-bottom:20px;" id="co-tour">THE MAYHEM BALL TOUR</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,238,228,.6);margin-bottom:4px;" id="co-meta">18–22 JUL · WEMBLEY STADIUM</div>
+                <div style="font-family:var(--font-display);font-size:22px;letter-spacing:.02em;color:var(--accent);">Enquire →</div>
+              </div>
+              <div style="background:var(--accent);color:var(--ink);padding:12px 18px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;pointer-events:auto;">onera.co.uk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCERTS STORY TEMPLATE -->
+    <div id="frame-concerts-story" class="tpl-frame story" style="display:none;">
+      <div style="width:100%;height:100%;background:var(--ink);color:var(--bone);position:relative;overflow:hidden;font-family:var(--font-body);">
+        <div class="img-slot" id="slot-cs-bg" style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#141A22 0 12px,#1C2330 12px 24px);" title="Drop concert image here">
+          <input type="file" accept="image/*" onchange="loadSlot(this,'slot-cs-bg')" />
+          <div class="slot-inner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2EEE4" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>Drop image</span></div>
+        </div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,24,.5) 0%,rgba(14,19,24,.05) 35%,rgba(14,19,24,.98) 100%);pointer-events:none;"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);pointer-events:none;"></div>
+        <div style="position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="onera-logo" style="font-size:12px;font-family:Sora,sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;">ONERA<span class="dot" style="color:var(--accent);">.</span></div>
+            <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);">● CONCERT</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,238,228,.5);margin-bottom:10px;" id="cs-category">NOW AVAILABLE</div>
+            <div style="font-family:var(--font-display);font-size:52px;letter-spacing:.01em;line-height:.9;text-transform:uppercase;margin-bottom:12px;" id="cs-artist">LADY<br>GAGA</div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.55);margin-bottom:6px;" id="cs-tour">THE MAYHEM BALL TOUR</div>
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,238,228,.45);margin-bottom:24px;" id="cs-meta">18–22 JULY · WEMBLEY STADIUM</div>
+            <div style="background:var(--accent);color:var(--ink);padding:14px 20px;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;display:inline-block;">Enquire — onera.co.uk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls" id="controls-stadium">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Quick-load club crests</div>
+        <div class="ctrl-field">
+          <label>Home club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-stadium-home','inp-s-home')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label>Away club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-stadium-away','inp-s-away')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-label">Match details</div>
+        <div class="ctrl-field"><label>Home team</label><input id="inp-s-home" value="ARSENAL" /></div>
+        <div class="ctrl-field"><label>Away team</label><input id="inp-s-away" value="CHELSEA" /></div>
+        <div class="ctrl-field"><label>League / round</label><input id="inp-s-league" value="PREMIER LEAGUE · MD30" /></div>
+        <div class="ctrl-field"><label>Meta line</label><input id="inp-s-meta" value="SAT 28 MAR · 17:30 · EMIRATES" /></div>
+        <div class="ctrl-field"><label>Price</label><input id="inp-s-price" value="£1,450" /></div>
+        <button class="ctrl-apply" onclick="applyStadium()">Apply changes →</button>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-label">Image slots</div>
+        <p style="font-size:12px;color:rgba(242,238,228,.4);line-height:1.6;">Click or drag image files directly onto the striped zones in the template to fill them. Supported: PNG, JPG, SVG, WEBP.</p>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-clean" style="display:none;">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Quick-load club crests</div>
+        <div class="ctrl-field">
+          <label>Home club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-clean-home','inp-c-home')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label>Away club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-clean-away','inp-c-away')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-label">Match details</div>
+        <div class="ctrl-field"><label>Home team</label><input id="inp-c-home" value="ARSENAL" /></div>
+        <div class="ctrl-field"><label>Home rank</label><input id="inp-c-home-rank" value="HOME · 3RD" /></div>
+        <div class="ctrl-field"><label>Away team</label><input id="inp-c-away" value="CHELSEA" /></div>
+        <div class="ctrl-field"><label>Away rank</label><input id="inp-c-away-rank" value="AWAY · 5TH" /></div>
+        <div class="ctrl-field"><label>League / round</label><input id="inp-c-league" value="PREMIER LEAGUE · MD30" /></div>
+        <div class="ctrl-field"><label>Meta line</label><input id="inp-c-meta" value="SAT 28 MAR · 17:30 · EMIRATES STADIUM" /></div>
+        <div class="ctrl-field"><label>Price</label><input id="inp-c-price" value="£1,450" /></div>
+        <button class="ctrl-apply" onclick="applyClean()">Apply changes →</button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-story" style="display:none;">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Quick-load club crests</div>
+        <div class="ctrl-field">
+          <label>Home club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-story-home','inp-st-home')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="ctrl-field">
+          <label>Away club</label>
+          <select onchange="loadCrestFromSelect(this,'slot-story-away','inp-st-away')">
+            <option value="">Choose club…</option>
+            <option value="https://crests.football-data.org/57.png"   data-name="ARSENAL">Arsenal</option>
+            <option value="https://crests.football-data.org/58.png"   data-name="ASTON VILLA">Aston Villa</option>
+            <option value="https://crests.football-data.org/1044.png" data-name="BOURNEMOUTH">Bournemouth</option>
+            <option value="https://crests.football-data.org/402.png"  data-name="BRENTFORD">Brentford</option>
+            <option value="https://crests.football-data.org/397.png"  data-name="BRIGHTON">Brighton</option>
+            <option value="https://crests.football-data.org/61.png"   data-name="CHELSEA">Chelsea</option>
+            <option value="https://crests.football-data.org/1076.png" data-name="COVENTRY CITY">Coventry City</option>
+            <option value="https://crests.football-data.org/354.png"  data-name="CRYSTAL PALACE">Crystal Palace</option>
+            <option value="https://crests.football-data.org/62.png"   data-name="EVERTON">Everton</option>
+            <option value="https://crests.football-data.org/63.png"   data-name="FULHAM">Fulham</option>
+            <option value="https://crests.football-data.org/387.png"  data-name="HULL CITY">Hull City</option>
+            <option value="https://crests.football-data.org/349.png"  data-name="IPSWICH TOWN">Ipswich Town</option>
+            <option value="https://crests.football-data.org/341.png"  data-name="LEEDS UNITED">Leeds United</option>
+            <option value="https://crests.football-data.org/64.png"   data-name="LIVERPOOL">Liverpool</option>
+            <option value="https://crests.football-data.org/65.png"   data-name="MAN CITY">Man City</option>
+            <option value="https://crests.football-data.org/66.png"   data-name="MAN UTD">Man Utd</option>
+            <option value="https://crests.football-data.org/67.png"   data-name="NEWCASTLE">Newcastle</option>
+            <option value="https://crests.football-data.org/351.png"  data-name="NOTTM FOREST">Nottm Forest</option>
+            <option value="https://crests.football-data.org/56.png"   data-name="SUNDERLAND">Sunderland</option>
+            <option value="https://crests.football-data.org/73.png"   data-name="TOTTENHAM">Tottenham</option>
+            <optgroup label="International">
+              <option value="https://crests.football-data.org/86.png"  data-name="REAL MADRID">Real Madrid</option>
+              <option value="https://crests.football-data.org/81.png"  data-name="FC BARCELONA">FC Barcelona</option>
+              <option value="https://crests.football-data.org/78.png"  data-name="ATLÉTICO MADRID">Atlético Madrid</option>
+              <option value="https://crests.football-data.org/5.png"   data-name="BAYERN MUNICH">Bayern Munich</option>
+              <option value="https://crests.football-data.org/4.png"   data-name="BORUSSIA DORTMUND">Borussia Dortmund</option>
+              <option value="https://crests.football-data.org/109.png" data-name="JUVENTUS">Juventus</option>
+              <option value="https://crests.football-data.org/98.png"  data-name="AC MILAN">AC Milan</option>
+              <option value="https://crests.football-data.org/108.png" data-name="INTER MILAN">Inter Milan</option>
+              <option value="https://crests.football-data.org/524.png" data-name="PARIS SAINT-GERMAIN">PSG</option>
+              <option value="https://crests.football-data.org/674.png" data-name="AJAX">Ajax</option>
+              <option value="https://crests.football-data.org/732.png" data-name="CELTIC">Celtic</option>
+              <option value="https://crests.football-data.org/503.png" data-name="FC PORTO">Porto</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="ctrl-section">
+        <div class="ctrl-label">Story details</div>
+        <div class="ctrl-field"><label>Label (e.g. THIS SATURDAY)</label><input id="inp-st-label" value="THIS SATURDAY" /></div>
+        <div class="ctrl-field"><label>Home team</label><input id="inp-st-home" value="ARSENAL" /></div>
+        <div class="ctrl-field"><label>Away team</label><input id="inp-st-away" value="CHELSEA" /></div>
+        <div class="ctrl-field"><label>Meta line</label><input id="inp-st-meta" value="17:30 · EMIRATES · FROM £1,450" /></div>
+        <button class="ctrl-apply" onclick="applyStory()">Apply changes →</button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-boxing" style="display:none;">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Fight details</div>
+        <div class="ctrl-field"><label>Fighter A</label><input id="inp-b-fa" value="FURY" /></div>
+        <div class="ctrl-field"><label>Fighter B</label><input id="inp-b-fb" value="JOSHUA" /></div>
+        <div class="ctrl-field"><label>Label</label><input id="inp-b-label" value="HEAVYWEIGHT TITLE" /></div>
+        <div class="ctrl-field"><label>Meta line</label><input id="inp-b-meta" value="SAT 12 APR · WEMBLEY STADIUM" /></div>
+        <button class="ctrl-apply" onclick="applyBoxing()">Apply changes →</button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-concerts" style="display:none;">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Concert details</div>
+        <div class="ctrl-field"><label>Artist name</label><input id="inp-co-artist" value="LADY GAGA" /></div>
+        <div class="ctrl-field"><label>Tour name</label><input id="inp-co-tour" value="THE MAYHEM BALL TOUR" /></div>
+        <div class="ctrl-field"><label>Category / venue tag</label><input id="inp-co-category" value="CONCERT · WEMBLEY STADIUM" /></div>
+        <div class="ctrl-field"><label>Meta line (dates · venue)</label><input id="inp-co-meta" value="18–22 JUL · WEMBLEY STADIUM" /></div>
+        <button class="ctrl-apply" onclick="applyConcerts()">Apply changes →</button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls-concerts-story" style="display:none;">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Story details</div>
+        <div class="ctrl-field"><label>Artist name</label><input id="inp-cs-artist" value="LADY GAGA" /></div>
+        <div class="ctrl-field"><label>Tour name</label><input id="inp-cs-tour" value="THE MAYHEM BALL TOUR" /></div>
+        <div class="ctrl-field"><label>Status label</label><input id="inp-cs-category" value="NOW AVAILABLE" /></div>
+        <div class="ctrl-field"><label>Meta line</label><input id="inp-cs-meta" value="18–22 JULY · WEMBLEY STADIUM" /></div>
+        <button class="ctrl-apply" onclick="applyConcertStory()">Apply changes →</button>
+      </div>
+    </div>
+
+  </div><!-- /canvas-area -->
+</div><!-- /main -->
+
+<!-- EXPORT MODAL -->
+<div class="modal-bg" id="export-modal">
+  <div class="modal">
+    <h2>EXPORT YOUR POST.</h2>
+    <p>These templates are designed at Instagram's native resolution (1080×1080 for posts, 1080×1920 for stories). To export:</p>
+    <ol>
+      <li>Fill in your team names and drag in your images</li>
+      <li>Right-click the template → <strong>Inspect</strong> → find the template div</li>
+      <li>Or use a browser extension like <strong>GoFullPage</strong> or <strong>FireShot</strong></li>
+      <li>Alternatively: <strong>Windows Snipping Tool</strong> (Win + Shift + S) to capture just the template area</li>
+      <li>For pixel-perfect export: use <strong>Figma</strong> — the design tokens are identical</li>
+    </ol>
+    <p>The templates use your Onera brand fonts (Anton, Space Grotesk, JetBrains Mono) loaded from Google Fonts — ensure you're online when exporting.</p>
+    <button class="modal-close" onclick="closeModal()">Got it →</button>
+  </div>
+</div>
+
+<script>
+  var currentTpl = 'stadium';
+  var tpls = ['stadium','clean','story','boxing','concerts','concerts-story'];
+  var names = { stadium:'IG Post — Stadium', clean:'IG Post — Clean', story:'IG Story — Stadium', boxing:'IG Post — Boxing', concerts:'IG Post — Concert', 'concerts-story':'IG Story — Concert' };
+
+  function showTpl(id) {
+    currentTpl = id;
+    document.getElementById('tpl-name').textContent = names[id];
+    tpls.forEach(function(t) {
+      document.getElementById('frame-'+t).style.display = t===id ? 'block' : 'none';
+      var ctrl = document.getElementById('controls-'+t);
+      if (ctrl) ctrl.style.display = t===id ? 'block' : 'none';
+    });
+    document.querySelectorAll('.tpl-btn').forEach(function(b,i) {
+      b.classList.toggle('active', tpls[i]===id);
+    });
+  }
+
+  function loadSlot(input, slotId) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var el = document.getElementById(slotId);
+      el.style.backgroundImage = 'url(' + e.target.result + ')';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+      el.classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function loadCrestFromSelect(sel, slotId, nameInputId) {
+    var src = sel.value;
+    var teamName = sel.options[sel.selectedIndex].dataset.name || '';
+
+    if (nameInputId && teamName) {
+      var ni = document.getElementById(nameInputId);
+      if (ni) ni.value = teamName;
+    }
+
+    var el = document.getElementById(slotId);
+    if (src) {
+      el.style.backgroundImage = 'url(' + src + ')';
+      el.style.backgroundSize = 'contain';
+      el.style.backgroundRepeat = 'no-repeat';
+      el.style.backgroundPosition = 'center';
+      el.classList.add('has-image');
+    }
+
+    /* Auto-apply name to canvas when a club is selected */
+    if (teamName) {
+      if (currentTpl === 'stadium') applyStadium();
+      else if (currentTpl === 'clean') applyClean();
+      else if (currentTpl === 'story') applyStory();
+    }
+  }
+
+  /* Drag-drop onto slots */
+  document.addEventListener('dragover', function(e) { e.preventDefault(); });
+  document.addEventListener('drop', function(e) {
+    e.preventDefault();
+    var el = e.target.closest('.img-slot');
+    if (!el || !e.dataTransfer.files[0]) return;
+    var file = e.dataTransfer.files[0];
+    if (!file.type.startsWith('image/')) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      el.style.backgroundImage = 'url(' + ev.target.result + ')';
+      el.style.backgroundSize = 'cover';
+      el.style.backgroundPosition = 'center';
+      el.classList.add('has-image');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* Apply functions */
+  function applyStadium() {
+    document.getElementById('s-home-name').textContent = document.getElementById('inp-s-home').value.toUpperCase();
+    document.getElementById('s-away-name').textContent = document.getElementById('inp-s-away').value.toUpperCase();
+    document.getElementById('s-league').textContent = document.getElementById('inp-s-league').value.toUpperCase();
+    document.getElementById('s-meta').textContent = document.getElementById('inp-s-meta').value.toUpperCase();
+    document.getElementById('s-price').textContent = document.getElementById('inp-s-price').value;
+  }
+
+  function applyClean() {
+    document.getElementById('c-home-name').textContent = document.getElementById('inp-c-home').value.toUpperCase();
+    document.getElementById('c-away-name').textContent = document.getElementById('inp-c-away').value.toUpperCase();
+    document.getElementById('c-home-rank').textContent = document.getElementById('inp-c-home-rank').value.toUpperCase();
+    document.getElementById('c-away-rank').textContent = document.getElementById('inp-c-away-rank').value.toUpperCase();
+    document.getElementById('c-league').textContent = document.getElementById('inp-c-league').value.toUpperCase();
+    document.getElementById('c-meta').textContent = document.getElementById('inp-c-meta').value.toUpperCase();
+    document.getElementById('c-price').textContent = document.getElementById('inp-c-price').value;
+  }
+
+  function applyStory() {
+    var home = document.getElementById('inp-st-home').value.toUpperCase();
+    var away = document.getElementById('inp-st-away').value.toUpperCase();
+    document.getElementById('st-label').textContent = document.getElementById('inp-st-label').value.toUpperCase();
+    document.getElementById('st-matchup').innerHTML = home + '<br><span style="color:rgba(242,238,228,.35);font-size:18px;letter-spacing:.2em;">v</span><br>' + away;
+    document.getElementById('st-meta').textContent = document.getElementById('inp-st-meta').value.toUpperCase();
+  }
+
+  function applyBoxing() {
+    var fa = document.getElementById('inp-b-fa').value.toUpperCase();
+    var fb = document.getElementById('inp-b-fb').value.toUpperCase();
+    document.getElementById('b-matchup').innerHTML = fa + '<br><span style="color:var(--accent);font-size:64px;">v</span><br>' + fb;
+    document.getElementById('b-label').textContent = document.getElementById('inp-b-label').value.toUpperCase();
+    document.getElementById('b-meta').textContent = document.getElementById('inp-b-meta').value.toUpperCase();
+    var bp = document.getElementById('b-price');
+    if (bp) bp.textContent = '';
+  }
+
+  function applyConcerts() {
+    document.getElementById('co-artist').textContent = document.getElementById('inp-co-artist').value.toUpperCase();
+    document.getElementById('co-tour').textContent = document.getElementById('inp-co-tour').value.toUpperCase();
+    document.getElementById('co-category').textContent = document.getElementById('inp-co-category').value.toUpperCase();
+    document.getElementById('co-meta').textContent = document.getElementById('inp-co-meta').value.toUpperCase();
+  }
+
+  function applyConcertStory() {
+    document.getElementById('cs-artist').innerHTML = document.getElementById('inp-cs-artist').value.toUpperCase().replace(' ', '<br>');
+    document.getElementById('cs-tour').textContent = document.getElementById('inp-cs-tour').value.toUpperCase();
+    document.getElementById('cs-category').textContent = document.getElementById('inp-cs-category').value.toUpperCase();
+    document.getElementById('cs-meta').textContent = document.getElementById('inp-cs-meta').value.toUpperCase();
+  }
+
+  function openModal() { document.getElementById('export-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('export-modal').classList.remove('open'); }
+  document.getElementById('export-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>

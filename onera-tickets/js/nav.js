@@ -1,0 +1,436 @@
+/* ═══════════════════════════════════════════════════════
+   ONERA HOSPITALITY — Shared Nav & Footer injection
+═══════════════════════════════════════════════════════ */
+
+function renderUtilBar() {
+  return '';
+}
+
+function renderNav(active) {
+  const links = [
+    { href: 'browse.html',         label: 'Football',   key: 'football' },
+    { href: 'browse-boxing.html',  label: 'Boxing',     key: 'boxing' },
+    { href: 'browse-concerts.html',label: 'Concerts',   key: 'concerts' },
+    { href: 'browse-tennis.html',  label: 'Tennis',     key: 'tennis' },
+    { href: 'browse-f1.html',      label: 'F1',         key: 'f1' },
+    { href: 'corporate.html',      label: 'Corporate',  key: 'corporate' },
+    { href: 'about.html',          label: 'About',      key: 'about' },
+  ];
+  return `
+    ${renderUtilBar()}
+    <nav class="main-nav">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo__wordmark">onera<span class="nav-logo__dot">.</span></span>
+        <span class="nav-logo__sub">Hospitality</span>
+      </a>
+      <ul class="nav-links">
+        ${links.map(l => `<li><a href="${l.href}"${active === l.key ? ' class="active"' : ''}>${l.label}</a></li>`).join('')}
+      </ul>
+      <div class="nav-actions">
+        <a href="tel:+442045389100" class="nav-phone" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-decoration:none;display:none;" id="nav-phone-link">+44 20 4538 9100</a>
+        <a href="track.html" class="btn btn--outline btn--sm">Track order</a>
+        <a href="enquiry.html" class="btn btn--accent btn--sm">Enquire ↗</a>
+      </div>
+      <button class="nav-burger" id="nav-burger" aria-label="Open navigation menu" onclick="_toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>`;
+}
+
+function renderFooter() {
+  return `
+    <style>@media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr 1fr!important;}.footer-grid>div:first-child{grid-column:1/-1;}}@media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr!important;}}</style>
+    <footer class="site-footer">
+      <div class="footer-grid" style="display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr 1fr;gap:32px 40px;align-items:start;">
+        <div>
+          <a href="index.html" class="nav-logo" style="display:inline-flex;">
+            <span class="nav-logo__wordmark" style="font-size:22px;">onera<span class="nav-logo__dot">.</span></span>
+            <span class="nav-logo__sub">Hospitality</span>
+          </a>
+          <p style="font-size:12px;line-height:1.6;color:var(--muted);margin-top:16px;">
+            Football, boxing, tennis, F1 &amp; concerts hospitality worldwide. Premium seats, named host, no hidden fees.
+          </p>
+          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,238,228,.25);margin-top:14px;">Est. 2023</p>
+        </div>
+        <div>
+          <div class="footer-col__head">Events</div>
+          <div class="footer-col__links">
+            <a href="browse.html">Football</a>
+            <a href="browse-boxing.html">Boxing</a>
+            <a href="browse-concerts.html">Concerts</a>
+            <a href="browse-tennis.html">Tennis</a>
+            <a href="browse-f1.html">Formula 1</a>
+            <a href="gift-vouchers.html">Gift Vouchers</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__head">Premier League</div>
+          <div class="footer-col__links">
+            <a href="arsenal.html">Arsenal</a>
+            <a href="chelsea.html">Chelsea</a>
+            <a href="liverpool.html">Liverpool</a>
+            <a href="mancity.html">Man City</a>
+            <a href="manutd.html">Man Utd</a>
+            <a href="tottenham.html">Tottenham</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__head">International</div>
+          <div class="footer-col__links">
+            <a href="real-madrid.html">Real Madrid</a>
+            <a href="barcelona.html">Barcelona</a>
+            <a href="bayern.html">Bayern Munich</a>
+            <a href="psg.html">PSG</a>
+            <a href="juventus.html">Juventus</a>
+            <a href="browse.html?region=international">All clubs →</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__head">Company</div>
+          <div class="footer-col__links">
+            <a href="about.html">About Onera</a>
+            <a href="corporate.html">Corporate</a>
+            <a href="enquiry.html">Contact us</a>
+            <a href="faq.html">FAQs</a>
+            <a href="legal-terms.html">Terms</a>
+            <a href="legal-privacy.html">Privacy</a>
+            <a href="legal-refund.html">Refunds</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__head">Get in touch</div>
+          <div class="footer-col__links">
+            <a href="tel:+442045389100">+44 20 4538 9100</a>
+            <a href="mailto:hosts@onera.co.uk">hosts@onera.co.uk</a>
+            <a href="enquiry.html">Make an enquiry →</a>
+            <a href="https://wa.me/447901332218" target="_blank" rel="noopener">WhatsApp us →</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Onera Hospitality 2023 · Every event, handled.</span>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <a href="https://instagram.com/onera.hospitality" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://x.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://facebook.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://wa.me/447901332218" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>`;
+}
+
+function initPage(active) {
+  const navEl = document.getElementById('site-nav');
+  const footEl = document.getElementById('site-footer');
+  if (navEl) navEl.innerHTML = renderNav(active);
+  if (footEl) footEl.innerHTML = renderFooter();
+
+  /* Show phone on wider screens */
+  var phoneLink = document.getElementById('nav-phone-link');
+  if (phoneLink && window.innerWidth >= 1080) phoneLink.style.display = 'inline';
+
+  _injectFavicon();
+  _injectThemeMeta();
+  _injectCanonical();
+  _injectSkipLink();
+  _injectMobileNav(active);
+  _injectWhatsApp();
+  _injectCookieConsent();
+
+  /* ── Back to top button ── */
+  var btt = document.createElement('button');
+  btt.id = 'back-to-top';
+  btt.setAttribute('aria-label', 'Back to top');
+  btt.innerHTML = '&#8679;';
+  btt.onclick = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  document.body.appendChild(btt);
+  window.addEventListener('scroll', function() {
+    btt.classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+  _injectScrollAnimations();
+}
+
+function _injectFavicon() {
+  if (document.querySelector('link[rel="icon"]')) return;
+  var link = document.createElement('link');
+  link.rel = 'icon';
+  link.href = 'favicon.svg';
+  link.type = 'image/svg+xml';
+  document.head.appendChild(link);
+}
+
+function _injectThemeMeta() {
+  if (document.querySelector('meta[name="theme-color"]')) return;
+  var meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = '#0E1318';
+  document.head.appendChild(meta);
+}
+
+function _injectCanonical() {
+  if (document.querySelector('link[rel="canonical"]')) return;
+  var page = window.location.pathname.split('/').pop() || 'index.html';
+  if (!page) page = 'index.html';
+  var link = document.createElement('link');
+  link.rel = 'canonical';
+  link.href = 'https://onera.co.uk/' + page;
+  document.head.appendChild(link);
+}
+
+function _injectSkipLink() {
+  if (document.getElementById('onera-skip-link')) return;
+  var style = document.createElement('style');
+  style.textContent = '#onera-skip-link{position:fixed;top:-100%;left:24px;z-index:99999;background:var(--accent);color:var(--ink);padding:10px 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:top .2s;}#onera-skip-link:focus{top:12px;}';
+  document.head.appendChild(style);
+  var a = document.createElement('a');
+  a.id = 'onera-skip-link';
+  a.href = '#';
+  a.textContent = 'Skip to content';
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector('h1') || document.querySelector('[role="main"]');
+    if (target) { target.setAttribute('tabindex', '-1'); target.focus(); }
+  });
+  document.body.insertBefore(a, document.body.firstChild);
+}
+
+function _injectMobileNav(active) {
+  if (document.getElementById('mob-nav-style')) return;
+
+  var style = document.createElement('style');
+  style.id = 'mob-nav-style';
+  style.textContent = [
+    /* Hamburger button */
+    '.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:1px solid transparent;cursor:pointer;padding:9px;margin-right:-9px;transition:border-color .15s;}',
+    '.nav-burger:hover{border-color:var(--line);}',
+    '.nav-burger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s cubic-bezier(.16,1,.3,1),opacity .2s;}',
+    '.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}',
+    '.nav-burger.open span:nth-child(2){opacity:0;transform:scaleX(0);}',
+    '.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}',
+    '@media(max-width:960px){',
+      '.nav-links,.nav-actions{display:none!important;}',
+      '.nav-burger{display:flex;}',
+    '}',
+    /* Overlay */
+    '#mob-nav-overlay{position:fixed;inset:0;z-index:9800;background:var(--ink);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);visibility:hidden;}',
+    '#mob-nav-overlay.open{transform:translateX(0);visibility:visible;}',
+    '.mob-head{padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(242,238,228,.1);flex-shrink:0;}',
+    '.mob-logo{font-family:var(--font-logo);font-size:22px;font-weight:800;letter-spacing:-.045em;color:var(--bone);text-decoration:none;}',
+    '.mob-logo span{color:var(--accent);}',
+    '.mob-close{background:none;border:1px solid rgba(242,238,228,.15);color:rgba(242,238,228,.7);font-size:18px;line-height:1;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,color .15s;}',
+    '.mob-close:hover{border-color:rgba(242,238,228,.4);color:var(--bone);}',
+    '.mob-links{flex:1;overflow-y:auto;padding:8px 0;}',
+    '.mob-link{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid rgba(242,238,228,.06);font-family:var(--font-display);font-size:32px;letter-spacing:.04em;text-transform:uppercase;color:rgba(242,238,228,.45);text-decoration:none;transition:color .15s,background .15s;}',
+    '.mob-link:hover{color:var(--bone);background:rgba(242,238,228,.04);}',
+    '.mob-link.active{color:var(--accent);}',
+    '.mob-link__arrow{font-family:var(--font-body);font-size:18px;color:rgba(242,238,228,.2);}',
+    '.mob-actions{padding:20px 24px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(242,238,228,.1);flex-shrink:0;}',
+    '.mob-contact{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,238,228,.3);text-align:center;padding-top:4px;line-height:1.8;}',
+  ].join('');
+  document.head.appendChild(style);
+
+  var navItems = [
+    { href: 'browse.html',          label: 'Football',  key: 'football' },
+    { href: 'browse-boxing.html',   label: 'Boxing',    key: 'boxing' },
+    { href: 'browse-concerts.html', label: 'Concerts',  key: 'concerts' },
+    { href: 'browse-tennis.html',   label: 'Tennis',    key: 'tennis' },
+    { href: 'browse-f1.html',       label: 'Formula 1', key: 'f1' },
+    { href: 'about.html',           label: 'About',     key: 'about' },
+  ];
+
+  var overlay = document.createElement('div');
+  overlay.id = 'mob-nav-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Navigation menu');
+  overlay.innerHTML = [
+    '<div class="mob-head">',
+      '<a href="index.html" class="mob-logo">onera<span>.</span></a>',
+      '<button class="mob-close" onclick="_toggleMobileNav()" aria-label="Close menu">✕</button>',
+    '</div>',
+    '<nav class="mob-links">',
+      [
+      { href: 'browse.html',          label: 'Football',   key: 'football' },
+      { href: 'browse-boxing.html',   label: 'Boxing',     key: 'boxing' },
+      { href: 'browse-concerts.html', label: 'Concerts',   key: 'concerts' },
+      { href: 'browse-tennis.html',   label: 'Tennis',     key: 'tennis' },
+      { href: 'browse-f1.html',       label: 'Formula 1',  key: 'f1' },
+      { href: 'corporate.html',       label: 'Corporate',  key: 'corporate' },
+      { href: 'about.html',           label: 'About',      key: 'about' },
+    ].map(function(item) {
+        var cls = 'mob-link' + (active === item.key ? ' active' : '');
+        return '<a href="' + item.href + '" class="' + cls + '">' + item.label + '<span class="mob-link__arrow">→</span></a>';
+      }).join(''),
+    '</nav>',
+    '<div class="mob-actions">',
+      '<a href="enquiry.html" class="btn btn--accent btn--full">Enquire ↗</a>',
+      '<a href="track.html" class="btn btn--outline-bone btn--full">Track order</a>',
+      '<div class="mob-contact">+44 20 4538 9100<br>hosts@onera.co.uk</div>',
+    '</div>',
+  ].join('');
+  document.body.appendChild(overlay);
+}
+
+function _toggleMobileNav() {
+  var overlay = document.getElementById('mob-nav-overlay');
+  if (!overlay) return;
+  var burger  = document.getElementById('nav-burger');
+  var isOpen  = overlay.classList.contains('open');
+  overlay.classList.toggle('open', !isOpen);
+  if (burger) {
+    burger.classList.toggle('open', !isOpen);
+    burger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+  }
+  document.body.style.overflow = isOpen ? '' : 'hidden';
+  if (!isOpen) {
+    /* Opening: move focus into overlay */
+    var firstFocusable = overlay.querySelector('a, button');
+    if (firstFocusable) firstFocusable.focus();
+    /* Trap focus within overlay */
+    overlay._trapFn = function(e) {
+      if (e.key !== 'Tab') {
+        if (e.key === 'Escape') { _toggleMobileNav(); return; }
+        return;
+      }
+      var focusable = Array.from(overlay.querySelectorAll('a, button')).filter(function(el) { return !el.disabled && el.offsetParent !== null; });
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    overlay.addEventListener('keydown', overlay._trapFn);
+  } else {
+    /* Closing: remove trap, return focus to burger */
+    if (overlay._trapFn) { overlay.removeEventListener('keydown', overlay._trapFn); overlay._trapFn = null; }
+    if (burger) burger.focus();
+  }
+}
+
+function _injectWhatsApp() {
+  if (document.getElementById('wa-fab')) return;
+  var style = document.createElement('style');
+  style.textContent = [
+    '#wa-fab{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1);}',
+    '#wa-fab:hover{transform:scale(1.06);}',
+    '#wa-fab__btn{width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35),0 2px 6px rgba(0,0,0,.18);}',
+    '#wa-fab__btn svg{width:28px;height:28px;fill:#fff;}',
+    '#wa-fab__label{background:var(--ink);color:var(--bone);padding:8px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;box-shadow:0 4px 16px rgba(14,19,24,.22);opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap;}',
+    '#wa-fab:hover #wa-fab__label{opacity:1;transform:translateX(0);}',
+    '#wa-fab__pulse{position:absolute;top:0;right:0;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bone);animation:waPulse 2.4s infinite;}',
+    '@keyframes waPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:.6;}}',
+    '@media(prefers-reduced-motion:reduce){#wa-fab__pulse{animation:none;}#wa-fab{transition:none;}}',
+  ].join('');
+  document.head.appendChild(style);
+
+  var fab = document.createElement('a');
+  fab.id = 'wa-fab';
+  fab.href = 'https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27m%20interested%20in%20hospitality%20tickets.';
+  fab.target = '_blank';
+  fab.rel = 'noopener noreferrer';
+  fab.setAttribute('aria-label', 'Chat on WhatsApp');
+  fab.innerHTML = [
+    '<span id="wa-fab__label">Chat with a host</span>',
+    '<div id="wa-fab__btn" style="position:relative;">',
+      '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.122 1.522 5.854L.057 23.885a.5.5 0 0 0 .606.62l6.198-1.453A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.001-1.371l-.36-.213-3.724.873.914-3.613-.232-.371A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.569 2.182 12 2.182S21.818 6.57 21.818 12 17.431 21.818 12 21.818z"/></svg>',
+      '<span id="wa-fab__pulse"></span>',
+    '</div>',
+  ].join('');
+  document.body.appendChild(fab);
+}
+
+function _injectCookieConsent() {
+  try { if (localStorage.getItem('onera_cookie_consent')) return; } catch(e) {}
+  if (document.getElementById('cookie-banner')) return;
+
+  var style = document.createElement('style');
+  style.textContent = [
+    '#cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:8900;background:var(--ink);color:var(--bone);padding:20px var(--gutter,40px);display:flex;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:0 -4px 32px rgba(14,19,24,.35);transform:translateY(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);}',
+    '#cookie-banner.show{transform:translateY(0);}',
+    '#cookie-banner p{font-size:13px;line-height:1.55;color:rgba(242,238,228,.75);flex:1;min-width:220px;margin:0;}',
+    '#cookie-banner a{color:var(--accent);text-decoration:underline;}',
+    '.cookie-btn{padding:9px 20px;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:opacity .15s;white-space:nowrap;}',
+    '.cookie-btn--accept{background:var(--accent);color:var(--bone);}',
+    '.cookie-btn--essential{background:transparent;color:rgba(242,238,228,.55);border:1px solid rgba(242,238,228,.2);}',
+    '.cookie-btn--essential:hover{color:var(--bone);border-color:rgba(242,238,228,.5);}',
+  ].join('');
+  document.head.appendChild(style);
+
+  var banner = document.createElement('div');
+  banner.id = 'cookie-banner';
+  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-label', 'Cookie consent');
+  banner.innerHTML = [
+    '<p>We use cookies to improve your experience and understand how you use our site.',
+      ' See our <a href="legal-cookies.html">Cookie Policy</a> and <a href="legal-privacy.html">Privacy Policy</a>.</p>',
+    '<div style="display:flex;gap:10px;flex-shrink:0;">',
+      '<button class="cookie-btn cookie-btn--essential" onclick="_cookieChoice(\'essential\')">Essential only</button>',
+      '<button class="cookie-btn cookie-btn--accept" onclick="_cookieChoice(\'all\')">Accept all</button>',
+    '</div>',
+  ].join('');
+  document.body.appendChild(banner);
+  setTimeout(function() {
+    banner.classList.add('show');
+    /* Push WAB FAB above the cookie banner so it doesn't cover the buttons */
+    var fab = document.getElementById('wa-fab');
+    if (fab) fab.style.bottom = '110px';
+  }, 600);
+}
+
+function _cookieChoice(level) {
+  try { localStorage.setItem('onera_cookie_consent', level); localStorage.setItem('onera_cookie_date', new Date().toISOString()); } catch(e) {}
+  var banner = document.getElementById('cookie-banner');
+  if (banner) {
+    banner.style.transform = 'translateY(100%)';
+    /* Restore WAB FAB to original position */
+    var fab = document.getElementById('wa-fab');
+    if (fab) fab.style.bottom = '28px';
+    setTimeout(function() { banner.remove(); }, 420);
+  }
+}
+
+function _injectScrollAnimations() {
+  if (document.getElementById('onera-scroll-anim-style')) return;
+  var style = document.createElement('style');
+  style.id = 'onera-scroll-anim-style';
+  style.textContent = [
+    '.reveal{opacity:0;transform:translateY(28px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1);}',
+    '.reveal.revealed{opacity:1;transform:none;}',
+    '.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .55s cubic-bezier(.16,1,.3,1),transform .55s cubic-bezier(.16,1,.3,1);}',
+    '.reveal-left.revealed{opacity:1;transform:none;}',
+    '.reveal-scale{opacity:0;transform:scale(.97);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.16,1,.3,1);}',
+    '.reveal-scale.revealed{opacity:1;transform:none;}',
+    '.reveal-delay-1{transition-delay:.08s!important;}',
+    '.reveal-delay-2{transition-delay:.16s!important;}',
+    '.reveal-delay-3{transition-delay:.24s!important;}',
+    '.reveal-delay-4{transition-delay:.32s!important;}',
+    '@media(prefers-reduced-motion:reduce){.reveal,.reveal-left,.reveal-scale{opacity:1!important;transform:none!important;transition:none!important;}.reveal-delay-1,.reveal-delay-2,.reveal-delay-3,.reveal-delay-4{transition-delay:0s!important;}}',
+  ].join('');
+  document.head.appendChild(style);
+
+  function runObserver() {
+    var els = document.querySelectorAll('.reveal,.reveal-left,.reveal-scale');
+    if (!els.length) return;
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(function(el) { obs.observe(el); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runObserver);
+  } else {
+    setTimeout(runObserver, 100);
+  }
+}

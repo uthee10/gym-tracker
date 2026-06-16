@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Section Editor · Onera Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Anton&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0E1318;
+      --bone:   #F2EEE4;
+      --soft:   #E8E3D8;
+      --accent: #E8612E;
+      --muted:  #6B6560;
+      --line:   rgba(14,19,24,.12);
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-disp: 'Anton', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--bone); color: var(--ink); }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--bone);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar__logo {
+      font-family: var(--font-disp);
+      font-size: 20px;
+      letter-spacing: .04em;
+    }
+    .topbar__logo span { color: var(--accent); }
+    .topbar__title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      opacity: .5;
+    }
+    .topbar__actions { display: flex; gap: 10px; }
+    .btn-sm {
+      padding: 8px 18px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .btn-sm--bone { background: var(--bone); color: var(--ink); }
+    .btn-sm--bone:hover { background: var(--soft); }
+    .btn-sm--accent { background: var(--accent); color: var(--bone); }
+    .btn-sm--accent:hover { background: #C44E20; }
+
+    /* ── LAYOUT ── */
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 57px);
+    }
+
+    /* ── LEFT SIDEBAR: VENUE SELECTOR ── */
+    .venue-nav {
+      border-right: 2px solid var(--ink);
+      padding: 0;
+    }
+    .venue-nav__label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      padding: 16px 20px 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .venue-btn {
+      display: block;
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .venue-btn:hover { background: var(--soft); }
+    .venue-btn.active { background: var(--ink); color: var(--bone); }
+    .venue-btn__name {
+      font-weight: 700;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .venue-btn__venue {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .1em;
+      opacity: .55;
+    }
+
+    /* ── MAIN EDITOR AREA ── */
+    .editor-main {
+      padding: 32px 40px;
+    }
+    .editor-header {
+      margin-bottom: 32px;
+    }
+    .editor-header__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .editor-header__title {
+      font-family: var(--font-disp);
+      font-size: 36px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTION TABS ── */
+    .section-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .section-tab {
+      padding: 10px 20px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--muted);
+      margin-bottom: -2px;
+      transition: all .12s;
+    }
+    .section-tab:hover { color: var(--ink); }
+    .section-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ── SECTION CATEGORIES GRID ── */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .category-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .category-card__head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .category-card__head-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .category-card__count {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      color: var(--muted);
+      background: var(--bone);
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+    }
+    .category-card__blocks {
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 60px;
+    }
+    .block-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--bone);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      cursor: default;
+      transition: opacity .15s, background .1s;
+      gap: 6px;
+    }
+    .block-item.dnd-dragging { opacity: .35; }
+    .block-item.dnd-over { background: var(--soft); border-color: var(--accent); }
+    .block-item__handle {
+      cursor: grab;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+      padding: 0 2px;
+    }
+    .block-item__handle:active { cursor: grabbing; }
+    .block-item__name { flex: 1; }
+    .block-item__del {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 0 4px;
+      transition: color .1s;
+    }
+    .block-item__del:hover { color: #c0392b; }
+    .category-card__add {
+      padding: 10px 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+    }
+    .add-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--bone);
+      outline: none;
+    }
+    .add-input:focus { border-color: var(--ink); }
+    .add-btn {
+      background: var(--ink);
+      color: var(--bone);
+      border: none;
+      padding: 7px 14px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .add-btn:hover { background: var(--accent); }
+
+    /* ── OUTPUT PANEL ── */
+    .output-panel {
+      margin-top: 40px;
+      border: 2px solid var(--ink);
+    }
+    .output-panel__head {
+      padding: 12px 20px;
+      background: var(--ink);
+      color: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .output-panel__title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .output-panel__body {
+      padding: 20px;
+      background: #1a1a1a;
+      overflow-x: auto;
+    }
+    .output-panel__body pre {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #a8d8a8;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bone);
+      padding: 14px 20px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar__logo">ONERA<span>.</span></span>
+  <span class="topbar__title">Section Editor · Admin Tool</span>
+  <div class="topbar__actions">
+    <button class="btn-sm btn-sm--bone" onclick="exportCode()">Export JS</button>
+    <button class="btn-sm btn-sm--accent" onclick="saveAll()">Save All</button>
+  </div>
+</div>
+
+<div class="editor-layout">
+
+  <!-- Venue selector -->
+  <nav class="venue-nav">
+    <div class="venue-nav__label">Select Venue</div>
+    <button class="venue-btn active" data-venue="ars" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Arsenal</span>
+      <span class="venue-btn__venue">Emirates Stadium</span>
+    </button>
+    <button class="venue-btn" data-venue="che" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Chelsea</span>
+      <span class="venue-btn__venue">Stamford Bridge</span>
+    </button>
+    <button class="venue-btn" data-venue="lfc" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Liverpool</span>
+      <span class="venue-btn__venue">Anfield</span>
+    </button>
+    <button class="venue-btn" data-venue="mci" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Man City</span>
+      <span class="venue-btn__venue">Etihad Stadium</span>
+    </button>
+    <button class="venue-btn" data-venue="mnu" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Man Utd</span>
+      <span class="venue-btn__venue">Old Trafford</span>
+    </button>
+    <button class="venue-btn" data-venue="tot" onclick="selectVenue(this)">
+      <span class="venue-btn__name">Tottenham</span>
+      <span class="venue-btn__venue">TH Stadium</span>
+    </button>
+  </nav>
+
+  <!-- Main editor -->
+  <div class="editor-main">
+    <div class="editor-header">
+      <div class="editor-header__label">Editing sections for</div>
+      <div class="editor-header__title" id="editor-title">Arsenal · Emirates Stadium</div>
+    </div>
+
+    <!-- Package type tabs -->
+    <div class="section-tabs">
+      <button class="section-tab active" data-pkg="standard" onclick="selectPkg(this)">Standard Seats</button>
+      <button class="section-tab" data-pkg="club" onclick="selectPkg(this)">Club Hospitality</button>
+      <button class="section-tab" data-pkg="suite" onclick="selectPkg(this)">Suites</button>
+      <button class="section-tab" data-pkg="away" onclick="selectPkg(this)">Away Allocation</button>
+    </div>
+
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;">
+      Click a section category, then type a block name and press <strong>+</strong> to add it. Drag the ≡ handle to reorder. Changes are saved to browser storage and exported as JavaScript for event.html.
+    </p>
+
+    <!-- Categories grid -->
+    <div class="categories-grid" id="categories-grid"></div>
+
+    <!-- Code output -->
+    <div class="output-panel" id="output-panel" style="display:none;">
+      <div class="output-panel__head">
+        <span class="output-panel__title">Generated JavaScript — paste into event.html VENUE_SECTIONS</span>
+        <button class="btn-sm btn-sm--bone" onclick="copyCode()" style="font-size:11px;padding:5px 12px;">Copy</button>
+      </div>
+      <div class="output-panel__body">
+        <pre id="code-output"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+  /* ── DATA SCHEMA ─────────────────────────────────────────
+     sectionData[venue][pkg] = {
+       home: { [categoryKey]: string[] },
+       away: string[]
+     }
+  ─────────────────────────────────────────────────────── */
+
+  var VENUES = {
+    ars: { name: 'Arsenal', venue: 'Emirates Stadium' },
+    che: { name: 'Chelsea', venue: 'Stamford Bridge' },
+    lfc: { name: 'Liverpool', venue: 'Anfield' },
+    mci: { name: 'Man City', venue: 'Etihad Stadium' },
+    mnu: { name: 'Man Utd', venue: 'Old Trafford' },
+    tot: { name: 'Tottenham', venue: 'TH Stadium' },
+  };
+
+  /* Standard section categories (Shortside Upper Central removed) */
+  var HOME_CATS = [
+    { key: 'shortside_upper',        label: 'Shortside Upper' },
+    { key: 'longside_upper',         label: 'Longside Upper' },
+    { key: 'longside_upper_central', label: 'Longside Upper Central' },
+    { key: 'shortside_lower',        label: 'Shortside Lower' },
+    { key: 'longside_lower',         label: 'Longside Lower' },
+    { key: 'longside_lower_central', label: 'Longside Lower Central' },
+  ];
+
+  /* Chelsea-specific extra categories */
+  var CHELSEA_EXTRA_CATS = [
+    { key: 'shortside_upper',           label: 'Shortside Upper' },
+    { key: 'longside_upper',            label: 'Longside Upper' },
+    { key: 'longside_upper_central',    label: 'Longside Upper Central' },
+    { key: 'shortside_lower',           label: 'Shortside Lower' },
+    { key: 'mhl_lower',                 label: 'Matthew Harding Lower' },
+    { key: 'longside_lower',            label: 'Longside Lower' },
+    { key: 'family_section',            label: 'Family Section' },
+    { key: 'longside_lower_central',    label: 'Longside Lower Central' },
+  ];
+
+  var CLUB_CATS = [
+    { key: 'club_best',      label: 'Best Available' },
+    { key: 'club_halfway',   label: 'Halfway Line' },
+    { key: 'club_north',     label: 'North End' },
+    { key: 'club_south',     label: 'South End' },
+    { key: 'club_directors', label: 'Directors Area' },
+  ];
+
+  var SUITE_CATS = [
+    { key: 'suite_best',    label: 'Best Available' },
+    { key: 'suite_central', label: 'Central / Halfway' },
+    { key: 'suite_north',   label: 'North Suite' },
+    { key: 'suite_south',   label: 'South Suite' },
+    { key: 'suite_other',   label: 'Other Suites' },
+  ];
+
+  var AWAY_CATS = [
+    { key: 'away_lower', label: 'Away Lower Tier' },
+    { key: 'away_upper', label: 'Away Upper Tier' },
+    { key: 'away_other', label: 'Away (Other / Single Tier)' },
+  ];
+
+  var currentVenue = 'ars';
+  var currentPkg   = 'standard';
+
+  /* Load all saved data from localStorage */
+  function loadData(venue, pkg, catKey) {
+    var key = 'onera_sec_' + venue + '_' + pkg + '_' + catKey;
+    return JSON.parse(localStorage.getItem(key) || '[]');
+  }
+
+  function saveData(venue, pkg, catKey, blocks) {
+    var key = 'onera_sec_' + venue + '_' + pkg + '_' + catKey;
+    localStorage.setItem(key, JSON.stringify(blocks));
+  }
+
+  function getCats() {
+    if (currentPkg === 'standard') return currentVenue === 'che' ? CHELSEA_EXTRA_CATS : HOME_CATS;
+    if (currentPkg === 'club')     return CLUB_CATS;
+    if (currentPkg === 'suite')    return SUITE_CATS;
+    return AWAY_CATS;
+  }
+
+  function renderGrid() {
+    var cats = getCats();
+    var html = cats.map(function(cat) {
+      var blocks = loadData(currentVenue, currentPkg, cat.key);
+      var blockHtml = blocks.map(function(b, i) {
+        return '<div class="block-item" draggable="true"'
+          + ' data-cat="' + cat.key + '" data-idx="' + i + '"'
+          + ' ondragstart="_dndStart(event)" ondragover="_dndOver(event)" ondrop="_dndDrop(event)" ondragend="_dndEnd(event)">'
+          + '<span class="block-item__handle" title="Drag to reorder">≡</span>'
+          + '<span class="block-item__name">' + escHtml(b) + '</span>'
+          + '<button class="block-item__del" onclick="deleteBlock(\'' + cat.key + '\',' + i + ')" title="Remove">×</button>'
+          + '</div>';
+      }).join('');
+      if (!blockHtml) blockHtml = '<div style="font-size:12px;color:var(--muted);padding:4px 0;">No blocks added yet</div>';
+      return '<div class="category-card" id="cat-' + cat.key + '">'
+        + '<div class="category-card__head" onclick="focusAdd(\'' + cat.key + '\')">'
+        +   '<span class="category-card__head-title">' + cat.label + '</span>'
+        +   '<span class="category-card__count">' + blocks.length + ' block' + (blocks.length !== 1 ? 's' : '') + '</span>'
+        + '</div>'
+        + '<div class="category-card__blocks">' + blockHtml + '</div>'
+        + '<div class="category-card__add">'
+        +   '<input class="add-input" id="inp-' + cat.key + '" placeholder="Block name (e.g. Block 22)" onkeydown="addOnEnter(event,\'' + cat.key + '\')" />'
+        +   '<button class="add-btn" onclick="addBlock(\'' + cat.key + '\')">+</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+    document.getElementById('categories-grid').innerHTML = html;
+    document.getElementById('output-panel').style.display = 'none';
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function focusAdd(catKey) {
+    var inp = document.getElementById('inp-' + catKey);
+    if (inp) inp.focus();
+    /* highlight card */
+    document.querySelectorAll('.category-card').forEach(function(c) { c.classList.remove('is-selected'); });
+    var card = document.getElementById('cat-' + catKey);
+    if (card) card.classList.add('is-selected');
+  }
+
+  function addOnEnter(e, catKey) {
+    if (e.key === 'Enter') addBlock(catKey);
+  }
+
+  function addBlock(catKey) {
+    var inp = document.getElementById('inp-' + catKey);
+    var val = inp.value.trim();
+    if (!val) return;
+    var blocks = loadData(currentVenue, currentPkg, catKey);
+    blocks.push(val);
+    saveData(currentVenue, currentPkg, catKey, blocks);
+    inp.value = '';
+    renderGrid();
+    document.getElementById('cat-' + catKey).querySelector('.add-input').focus();
+    document.getElementById('cat-' + catKey).classList.add('is-selected');
+  }
+
+  function deleteBlock(catKey, idx) {
+    var blocks = loadData(currentVenue, currentPkg, catKey);
+    blocks.splice(idx, 1);
+    saveData(currentVenue, currentPkg, catKey, blocks);
+    renderGrid();
+  }
+
+  function selectVenue(btn) {
+    document.querySelectorAll('.venue-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentVenue = btn.dataset.venue;
+    var v = VENUES[currentVenue];
+    document.getElementById('editor-title').textContent = v.name + ' · ' + v.venue;
+    renderGrid();
+  }
+
+  function selectPkg(btn) {
+    document.querySelectorAll('.section-tab').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentPkg = btn.dataset.pkg;
+    renderGrid();
+  }
+
+  function saveAll() {
+    showToast('All saved to browser');
+  }
+
+  function exportCode() {
+    /* Generate the full VENUE_SECTIONS object as JavaScript */
+    var lines = ['var VENUE_SECTIONS = {'];
+    Object.keys(VENUES).forEach(function(vKey) {
+      lines.push('  ' + JSON.stringify(vKey) + ': {');
+
+      /* Standard — use Chelsea-specific cats for 'che' */
+      var stdCats = vKey === 'che' ? CHELSEA_EXTRA_CATS : HOME_CATS;
+      lines.push('    standard: {');
+      lines.push('      home: [');
+      lines.push("        'Best available',");
+      stdCats.forEach(function(cat) {
+        var blocks = loadData(vKey, 'standard', cat.key);
+        blocks.forEach(function(b) {
+          lines.push("        '" + cat.label + ' — ' + b.replace(/'/g, "\\'") + "',");
+        });
+      });
+      lines.push('      ],');
+      var awayBlocks = [];
+      AWAY_CATS.forEach(function(cat) {
+        loadData(vKey, 'away', cat.key).forEach(function(b) {
+          awayBlocks.push(cat.label + ' — ' + b);
+        });
+      });
+      if (!awayBlocks.length) awayBlocks = ['Away Lower Tier', 'Away Upper Tier'];
+      lines.push('      away: [' + awayBlocks.map(function(b) { return "'" + b.replace(/'/g,"\\'") + "'"; }).join(', ') + ']');
+      lines.push('    },');
+
+      /* Club */
+      lines.push('    club: [');
+      CLUB_CATS.forEach(function(cat) {
+        loadData(vKey, 'club', cat.key).forEach(function(b) {
+          lines.push("      '" + cat.label + ' — ' + b.replace(/'/g, "\\'") + "',");
+        });
+      });
+      lines.push('    ],');
+
+      /* Suite */
+      lines.push('    suite: [');
+      SUITE_CATS.forEach(function(cat) {
+        loadData(vKey, 'suite', cat.key).forEach(function(b) {
+          lines.push("      '" + cat.label + ' — ' + b.replace(/'/g, "\\'") + "',");
+        });
+      });
+      lines.push('    ]');
+
+      lines.push('  }' + (Object.keys(VENUES).indexOf(vKey) < Object.keys(VENUES).length - 1 ? ',' : ''));
+    });
+    lines.push('};');
+
+    var code = lines.join('\n');
+    document.getElementById('code-output').textContent = code;
+    document.getElementById('output-panel').style.display = 'block';
+    document.getElementById('output-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function copyCode() {
+    var text = document.getElementById('code-output').textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      showToast('Copied to clipboard');
+    });
+  }
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ── Drag-to-reorder ───────────────────────────────── */
+  var _dnd = { catKey: null, fromIdx: null, el: null };
+
+  function _dndStart(e) {
+    _dnd.catKey  = e.currentTarget.dataset.cat;
+    _dnd.fromIdx = parseInt(e.currentTarget.dataset.idx, 10);
+    _dnd.el      = e.currentTarget;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', '');
+    setTimeout(function() { _dnd.el.classList.add('dnd-dragging'); }, 0);
+  }
+
+  function _dndOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    /* Highlight the target if it's in the same category */
+    var el = e.currentTarget;
+    if (el.dataset.cat !== _dnd.catKey) return;
+    document.querySelectorAll('.block-item').forEach(function(b) { b.classList.remove('dnd-over'); });
+    if (el !== _dnd.el) el.classList.add('dnd-over');
+  }
+
+  function _dndDrop(e) {
+    e.preventDefault();
+    var toEl  = e.currentTarget;
+    var toIdx = parseInt(toEl.dataset.idx, 10);
+    if (toEl.dataset.cat !== _dnd.catKey || toIdx === _dnd.fromIdx) return;
+
+    var blocks = loadData(currentVenue, currentPkg, _dnd.catKey);
+    var moved  = blocks.splice(_dnd.fromIdx, 1)[0];
+    blocks.splice(toIdx, 0, moved);
+    saveData(currentVenue, currentPkg, _dnd.catKey, blocks);
+    renderGrid();
+    showToast('Reordered');
+  }
+
+  function _dndEnd(e) {
+    document.querySelectorAll('.block-item').forEach(function(b) {
+      b.classList.remove('dnd-dragging', 'dnd-over');
+    });
+  }
+
+  /* Init */
+  renderGrid();
+</script>
+</body>
+</html>

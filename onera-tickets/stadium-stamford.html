@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stamford Bridge — Interactive Seat Map · Onera</title>
+  <meta name="description" content="Interactive seat map for Stamford Bridge, Chelsea FC. Explore hospitality sections, stands, and seating tiers for Premier League and Europa League fixtures." />
+  <meta property="og:title" content="Stamford Bridge Seat Map · Onera Hospitality" />
+  <meta property="og:description" content="Interactive seat map for Stamford Bridge, Chelsea FC. Explore hospitality sections, stands, and seating tiers." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/stadium-stamford.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <link rel="canonical" href="https://onera.co.uk/stadium-stamford.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0E1318" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0E1318;
+      --bone:   #F2EEE4;
+      --soft:   #E8E3D8;
+      --accent: #E8612E;
+      --muted:  #6B6560;
+      --line:   rgba(14,19,24,.12);
+      --pitch:  #080B0E;
+      --font-display: 'Anton', sans-serif;
+      --font-body:    'Space Grotesk', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--ink); color: var(--bone); min-height: 100vh; }
+
+    /* ── PAGE HEADER ── */
+    .map-header {
+      padding: 20px 32px;
+      border-bottom: 1px solid rgba(242,238,228,.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .map-logo { font-family:'Sora',sans-serif; text-decoration:none; display:flex; flex-direction:column; line-height:1; gap:3px; }
+    .map-logo__wordmark { font-size:18px; font-weight:800; color:var(--bone); letter-spacing:-.04em; }
+    .map-logo__dot { color:var(--accent); }
+    .map-logo__sub { font-size:8px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:rgba(242,238,228,.45); }
+    .map-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+    }
+
+    /* ── LAYOUT: MAP + SIDEBAR ── */
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 0;
+      min-height: calc(100vh - 61px);
+    }
+    @media (max-width: 900px) {
+      .map-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── MAP AREA ── */
+    .map-area {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Filter bar */
+    .map-filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 7px 16px;
+      border: 1px solid rgba(242,238,228,.18);
+      background: transparent;
+      color: rgba(242,238,228,.55);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .12s;
+    }
+    .filter-chip:hover { border-color: rgba(242,238,228,.4); color: var(--bone); }
+    .filter-chip.active { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+    /* SVG container */
+    .map-svg-wrap {
+      width: 100%;
+      max-width: 760px;
+      position: relative;
+    }
+    .map-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* SVG section styles */
+    .sb-section {
+      cursor: pointer;
+      transition: opacity .1s;
+    }
+    .sb-section:hover { opacity: .85; }
+    .sb-section.active { filter: drop-shadow(0 0 8px var(--accent)); }
+    .sb-section.dimmed { opacity: .25; }
+
+    /* Category colors */
+    .clr-upper        { fill: #2A3A52; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-upper-cnt    { fill: #1E4A7A; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-lower        { fill: #2D4A38; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-lower-cnt    { fill: #1A5C30; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-mhl          { fill: #4A3828; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-family       { fill: #4A3050; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-club         { fill: #7A5A0E; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-suite        { fill: #8C3000; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-away         { fill: #3A3A3A; stroke: rgba(242,238,228,.15); stroke-width: .5; }
+    .clr-pitch        { fill: #1E3A2A; }
+
+    /* Active section glow */
+    .sb-section.active .clr-upper,
+    .sb-section.active .clr-upper-cnt,
+    .sb-section.active .clr-lower,
+    .sb-section.active .clr-lower-cnt,
+    .sb-section.active .clr-mhl,
+    .sb-section.active .clr-family,
+    .sb-section.active .clr-club,
+    .sb-section.active .clr-suite,
+    .sb-section.active .clr-away {
+      fill: var(--accent);
+      stroke: #fff;
+      stroke-width: 1;
+    }
+
+    /* ── RIGHT PANEL ── */
+    .map-panel {
+      border-left: 1px solid rgba(242,238,228,.1);
+      display: flex;
+      flex-direction: column;
+    }
+    .map-panel__head {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid rgba(242,238,228,.08);
+    }
+    .map-panel__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      margin-bottom: 10px;
+    }
+    .map-panel__stadium {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .map-panel__instruction {
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(242,238,228,.4);
+      line-height: 1.5;
+    }
+
+    /* Selected section info */
+    .map-panel__selection {
+      padding: 28px;
+      flex: 1;
+    }
+    .sel-none {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 220px;
+      text-align: center;
+      color: rgba(242,238,228,.25);
+    }
+    .sel-none__icon { font-size: 40px; margin-bottom: 12px; opacity: .4; }
+    .sel-none__text { font-size: 13px; line-height: 1.5; }
+
+    .sel-info { display: none; }
+    .sel-info.visible { display: block; }
+
+    .sel-section-type {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .sel-section-name {
+      font-family: var(--font-display);
+      font-size: 30px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .sel-pkg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .sel-pkg-badge--std  { background: rgba(242,238,228,.1); color: var(--bone); }
+    .sel-pkg-badge--club { background: rgba(232,97,46,.2); color: var(--accent); }
+    .sel-pkg-badge--suite { background: rgba(200,60,0,.3); color: #FFB899; }
+    .sel-pkg-badge--away { background: rgba(255,255,255,.06); color: rgba(242,238,228,.5); }
+
+    .sel-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .sel-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: rgba(242,238,228,.05);
+      border: 1px solid rgba(242,238,228,.08);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .sel-block:hover { background: rgba(232,97,46,.12); border-color: rgba(232,97,46,.3); }
+    .sel-block.chosen { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+    .sel-block__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(242,238,228,.3); flex-shrink: 0; }
+    .sel-block.chosen .sel-block__dot { background: var(--ink); }
+
+    .sel-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(242,238,228,.08);
+    }
+    .sel-price-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+    }
+    .sel-price-val {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: .02em;
+    }
+    .sel-price-pp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(242,238,228,.4);
+      margin-left: 4px;
+    }
+
+    .btn-enquire {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background .12s;
+    }
+    .btn-enquire:hover { background: #F0722F; }
+
+    /* Legend */
+    .map-legend {
+      padding: 20px 28px;
+      border-top: 1px solid rgba(242,238,228,.08);
+    }
+    .legend-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.3);
+      margin-bottom: 12px;
+    }
+    .legend-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: rgba(242,238,228,.5);
+      cursor: pointer;
+      padding: 4px;
+      transition: color .1s;
+    }
+    .legend-item:hover { color: var(--bone); }
+    .legend-item.active { color: var(--bone); }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="map-header">
+  <a href="index.html" class="map-logo"><span class="map-logo__wordmark">onera<span class="map-logo__dot">.</span></span><span class="map-logo__sub">Hospitality</span></a>
+  <span class="map-title">Stamford Bridge · Interactive Map</span>
+</header>
+
+<div class="map-layout">
+
+  <!-- Map area -->
+  <div class="map-area">
+
+    <!-- Filter chips -->
+    <div class="map-filter-bar">
+      <button class="filter-chip active" data-cat="all" onclick="filterCat(this)">All sections</button>
+      <button class="filter-chip" data-cat="upper" onclick="filterCat(this)">Upper tier</button>
+      <button class="filter-chip" data-cat="lower" onclick="filterCat(this)">Lower tier</button>
+      <button class="filter-chip" data-cat="club" onclick="filterCat(this)">Hospitality & Suites</button>
+      <button class="filter-chip" data-cat="away" onclick="filterCat(this)">Away</button>
+    </div>
+
+    <!-- Stamford Bridge SVG plan view -->
+    <!--
+      Layout (plan view, north = top):
+      North: Matthew Harding Stand (home end, Shortside Upper/Lower)
+      East:  East Stand (Longside Upper/Lower — right side)
+      South: Shed End (away allocation, Shortside Upper/Lower)
+      West:  West Stand / WestView (Longside Upper/Lower + Club Level)
+    -->
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" id="map-svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <rect width="720" height="500" fill="#0A0D12"/>
+
+        <!-- PITCH (landscape) -->
+        <rect x="116" y="78" width="488" height="344" rx="3" class="clr-pitch"/>
+        <!-- Onera watermark -->
+        <text x="360" y="258" text-anchor="middle" dominant-baseline="middle" font-family="'Sora',sans-serif" font-weight="800" font-size="28" letter-spacing="6" fill="rgba(242,238,228,0.07)" transform="rotate(-20,360,250)">ONERA</text>
+        <text x="360" y="242" text-anchor="middle" dominant-baseline="middle" font-family="'Sora',sans-serif" font-weight="400" font-size="9" letter-spacing="5" fill="rgba(242,238,228,0.05)" transform="rotate(-20,360,250)">HOSPITALITY</text>
+        <line x1="116" y1="250" x2="604" y2="250" stroke="rgba(242,238,228,.1)" stroke-width=".6"/>
+        <circle cx="360" cy="250" r="34" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".6"/>
+        <rect x="208" y="78" width="152" height="38" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="234" y="78" width="100" height="19" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="208" y="384" width="152" height="38" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <rect x="234" y="403" width="100" height="19" fill="none" stroke="rgba(242,238,228,.1)" stroke-width=".5"/>
+        <circle cx="360" cy="108" r="2.5" fill="rgba(242,238,228,.2)"/>
+        <circle cx="360" cy="392" r="2.5" fill="rgba(242,238,228,.2)"/>
+        <text x="360" y="253" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,228,.12)" letter-spacing="3">PITCH</text>
+
+        <!-- ═══ WEST STAND (TOP) ═══ -->
+        <!-- WU1–WU8 (Upper tier) -->
+        <g class="sb-section" data-section="west_upper" data-cat="upper" onclick="selectSection(this)"><rect x="116" y="4" width="59" height="34" rx="2" class="clr-upper"/><text x="145" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU1</text></g>
+        <g class="sb-section" data-section="west_upper" data-cat="upper" onclick="selectSection(this)"><rect x="177" y="4" width="59" height="34" rx="2" class="clr-upper"/><text x="206" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU2</text></g>
+        <g class="sb-section" data-section="west_upper" data-cat="upper" onclick="selectSection(this)"><rect x="238" y="4" width="59" height="34" rx="2" class="clr-upper"/><text x="267" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU3</text></g>
+        <g class="sb-section" data-section="west_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="299" y="4" width="59" height="34" rx="2" class="clr-upper-cnt"/><text x="328" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU4</text></g>
+        <g class="sb-section" data-section="west_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="360" y="4" width="59" height="34" rx="2" class="clr-upper-cnt"/><text x="389" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU5</text></g>
+        <g class="sb-section" data-section="west_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="421" y="4" width="59" height="34" rx="2" class="clr-upper-cnt"/><text x="450" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU6</text></g>
+        <g class="sb-section" data-section="west_upper" data-cat="upper" onclick="selectSection(this)"><rect x="482" y="4" width="59" height="34" rx="2" class="clr-upper"/><text x="511" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU7</text></g>
+        <g class="sb-section" data-section="west_upper" data-cat="upper" onclick="selectSection(this)"><rect x="543" y="4" width="59" height="34" rx="2" class="clr-upper"/><text x="572" y="25" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="rgba(242,238,228,.8)">WU8</text></g>
+        <!-- Millennium Suites -->
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="116" y="42" width="68" height="16" rx="1" class="clr-club"/><text x="150" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">TAMBLING</text></g>
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="186" y="42" width="68" height="16" rx="1" class="clr-club"/><text x="220" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">CLARKE</text></g>
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="256" y="42" width="68" height="16" rx="1" class="clr-club"/><text x="290" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">HARRIS</text></g>
+        <g class="sb-section" data-section="west_suite" data-cat="suite" onclick="selectSection(this)"><rect x="326" y="42" width="68" height="16" rx="1" class="clr-suite"/><text x="360" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="rgba(242,238,228,.85)">DIRECTORS</text></g>
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="396" y="42" width="68" height="16" rx="1" class="clr-club"/><text x="430" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">DRAKES</text></g>
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="466" y="42" width="68" height="16" rx="1" class="clr-club"/><text x="500" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">SONETTI</text></g>
+        <g class="sb-section" data-section="west_club" data-cat="club" onclick="selectSection(this)"><rect x="536" y="42" width="66" height="16" rx="1" class="clr-club"/><text x="569" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6.5" fill="rgba(242,238,228,.85)">HOLLINS</text></g>
+        <!-- WL1–WL8 (Lower tier) -->
+        <g class="sb-section" data-section="west_lower" data-cat="lower" onclick="selectSection(this)"><rect x="116" y="62" width="59" height="14" rx="1" class="clr-lower"/><text x="145" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL1</text></g>
+        <g class="sb-section" data-section="west_lower" data-cat="lower" onclick="selectSection(this)"><rect x="177" y="62" width="59" height="14" rx="1" class="clr-lower"/><text x="206" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL2</text></g>
+        <g class="sb-section" data-section="west_lower" data-cat="lower" onclick="selectSection(this)"><rect x="238" y="62" width="59" height="14" rx="1" class="clr-lower"/><text x="267" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL3</text></g>
+        <g class="sb-section" data-section="west_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="299" y="62" width="59" height="14" rx="1" class="clr-lower-cnt"/><text x="328" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL4</text></g>
+        <g class="sb-section" data-section="west_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="360" y="62" width="59" height="14" rx="1" class="clr-lower-cnt"/><text x="389" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL5</text></g>
+        <g class="sb-section" data-section="west_lower_cnt" data-cat="lower" onclick="selectSection(this)"><rect x="421" y="62" width="59" height="14" rx="1" class="clr-lower-cnt"/><text x="450" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL6</text></g>
+        <g class="sb-section" data-section="west_lower" data-cat="lower" onclick="selectSection(this)"><rect x="482" y="62" width="59" height="14" rx="1" class="clr-lower"/><text x="511" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL7</text></g>
+        <g class="sb-section" data-section="west_lower" data-cat="lower" onclick="selectSection(this)"><rect x="543" y="62" width="59" height="14" rx="1" class="clr-lower"/><text x="572" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">WL8</text></g>
+        <text x="360" y="2" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="3">WEST STAND</text>
+
+        <!-- ═══ SHED END (LEFT / AWAY) ═══ -->
+        <!-- SU column (outer-left) SU7 top → SU1 bottom -->
+        <g class="sb-section" data-section="shed_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="78" width="44" height="46" rx="2" class="clr-upper"/><text x="28" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 106)">SU7</text></g>
+        <g class="sb-section" data-section="shed_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="128" width="44" height="46" rx="2" class="clr-upper"/><text x="28" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 156)">SU6</text></g>
+        <g class="sb-section" data-section="shed_upper" data-cat="upper" onclick="selectSection(this)"><rect x="6" y="178" width="44" height="46" rx="2" class="clr-upper"/><text x="28" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 206)">SU5</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="6" y="228" width="44" height="46" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="28" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 256)">SU4</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="6" y="278" width="44" height="46" rx="2" class="clr-away" stroke-dasharray="3,2" stroke="rgba(242,238,228,.3)" stroke-width="1"/><text x="28" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 306)">SU3</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="6" y="328" width="44" height="46" rx="2" class="clr-away"/><text x="28" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 356)">SU2</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="6" y="378" width="44" height="44" rx="2" class="clr-family"/><text x="28" y="404" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 28 404)">SU1</text></g>
+        <!-- SL column (inner) -->
+        <g class="sb-section" data-section="shed_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="78" width="44" height="46" rx="2" class="clr-lower"/><text x="76" y="106" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 106)">SL7</text></g>
+        <g class="sb-section" data-section="shed_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="128" width="44" height="46" rx="2" class="clr-lower"/><text x="76" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 156)">SL6</text></g>
+        <g class="sb-section" data-section="shed_lower" data-cat="lower" onclick="selectSection(this)"><rect x="54" y="178" width="44" height="46" rx="2" class="clr-lower"/><text x="76" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 206)">SL5</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="54" y="228" width="44" height="46" rx="2" class="clr-away"/><text x="76" y="256" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 256)">SL4</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="54" y="278" width="44" height="46" rx="2" class="clr-away"/><text x="76" y="306" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 306)">SL3</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="54" y="328" width="44" height="46" rx="2" class="clr-away"/><text x="76" y="356" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 356)">SL2</text></g>
+        <g class="sb-section" data-section="shed_away" data-cat="away" onclick="selectSection(this)"><rect x="54" y="378" width="44" height="44" rx="2" class="clr-family"/><text x="76" y="404" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="rgba(242,238,228,.75)" transform="rotate(-90 76 404)">SL1</text></g>
+        <text x="28" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="1.5" transform="rotate(-90 28 250)">SHED END · AWAY</text>
+
+        <!-- ═══ MATTHEW HARDING STAND (RIGHT / NORTH) ═══ -->
+        <!-- MHL column (inner) MHL08 top → MHL16 bottom -->
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="78" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 102)">MHL08</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="118" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 142)">MHL09</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="158" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 182)">MHL10</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="198" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 222)">MHL11</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="238" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 262)">MHL12</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="278" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 302)">MHL13</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="318" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="342" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 342)">MHL14</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="358" width="44" height="38" rx="2" class="clr-mhl"/><text x="630" y="382" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 382)">MHL15</text></g>
+        <g class="sb-section" data-section="mh_lower" data-cat="lower" onclick="selectSection(this)"><rect x="608" y="398" width="44" height="24" rx="2" class="clr-mhl"/><text x="630" y="414" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 630 414)">MHL16</text></g>
+        <!-- U column (outer-right) U08 top → U16 bottom -->
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="78" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 102)">U08</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="118" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 142)">U09</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="158" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 182)">U10</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="198" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 222)">U11</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="238" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 262)">U12</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="278" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="302" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 302)">U13</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="318" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="342" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 342)">U14</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="358" width="46" height="38" rx="2" class="clr-upper"/><text x="679" y="382" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 382)">U15</text></g>
+        <g class="sb-section" data-section="mh_upper" data-cat="upper" onclick="selectSection(this)"><rect x="656" y="398" width="46" height="24" rx="2" class="clr-upper"/><text x="679" y="414" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="rgba(242,238,228,.8)" transform="rotate(90 679 414)">U16</text></g>
+        <text x="692" y="250" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="rgba(242,238,228,.18)" letter-spacing="1.5" transform="rotate(90 692 250)">MATTHEW HARDING STAND</text>
+
+        <!-- ═══ EAST STAND (BOTTOM) ═══ -->
+        <!-- ELS4 ×4 blocks (shortside lower, Shed End corner) -->
+        <g class="sb-section" data-section="east_lower_els" data-cat="lower" onclick="selectSection(this)"><rect x="116" y="426" width="38" height="28" rx="2" class="clr-lower"/><text x="135" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELS4</text></g>
+        <g class="sb-section" data-section="east_lower_els" data-cat="lower" onclick="selectSection(this)"><rect x="156" y="426" width="38" height="28" rx="2" class="clr-lower"/><text x="175" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELS4</text></g>
+        <g class="sb-section" data-section="east_lower_els" data-cat="lower" onclick="selectSection(this)"><rect x="196" y="426" width="38" height="28" rx="2" class="clr-lower"/><text x="215" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELS4</text></g>
+        <g class="sb-section" data-section="east_lower_els" data-cat="lower" onclick="selectSection(this)"><rect x="236" y="426" width="38" height="28" rx="2" class="clr-lower"/><text x="255" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELS4</text></g>
+        <!-- East Hospitality Suites (centre strip) -->
+        <g class="sb-section" data-section="east_suites" data-cat="club" onclick="selectSection(this)">
+          <rect x="278" y="426" width="36" height="28" rx="1" class="clr-club"/><text x="296" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="rgba(242,238,228,.85)">CAPTS</text></g>
+        <g class="sb-section" data-section="east_suites" data-cat="club" onclick="selectSection(this)">
+          <rect x="316" y="426" width="36" height="28" rx="1" class="clr-club"/><text x="334" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="rgba(242,238,228,.85)">CENT</text></g>
+        <g class="sb-section" data-section="east_suites" data-cat="club" onclick="selectSection(this)">
+          <rect x="354" y="426" width="36" height="28" rx="1" class="clr-club"/><text x="372" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="rgba(242,238,228,.85)">CANAL</text></g>
+        <g class="sb-section" data-section="east_suites" data-cat="suite" onclick="selectSection(this)">
+          <rect x="392" y="426" width="36" height="28" rx="1" class="clr-suite"/><text x="410" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="rgba(242,238,228,.85)">EX.CLUB</text></g>
+        <g class="sb-section" data-section="east_suites" data-cat="club" onclick="selectSection(this)">
+          <rect x="430" y="426" width="36" height="28" rx="1" class="clr-club"/><text x="448" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5.5" fill="rgba(242,238,228,.85)">OSSES</text></g>
+        <g class="sb-section" data-section="east_suites" data-cat="club" onclick="selectSection(this)">
+          <rect x="468" y="426" width="36" height="28" rx="1" class="clr-club"/><text x="486" y="439" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="rgba(242,238,228,.85)">CHAMPS</text></g>
+        <!-- ELN6 ×2 blocks (shortside lower, MH corner) -->
+        <g class="sb-section" data-section="east_lower_eln" data-cat="lower" onclick="selectSection(this)"><rect x="508" y="426" width="44" height="28" rx="2" class="clr-lower"/><text x="530" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELN6</text></g>
+        <g class="sb-section" data-section="east_lower_eln" data-cat="lower" onclick="selectSection(this)"><rect x="556" y="426" width="46" height="28" rx="2" class="clr-lower"/><text x="579" y="444" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="rgba(242,238,228,.8)">ELN6</text></g>
+        <!-- EU main blocks (upper tier, outermost) EU1 EU3 EU5 EU7 -->
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="116" y="458" width="110" height="36" rx="2" class="clr-upper"/><text x="171" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,228,.85)">EU1</text></g>
+        <g class="sb-section" data-section="east_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="230" y="458" width="120" height="36" rx="2" class="clr-upper-cnt"/><text x="290" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,228,.85)">EU3</text></g>
+        <g class="sb-section" data-section="east_upper_cnt" data-cat="upper" onclick="selectSection(this)"><rect x="354" y="458" width="120" height="36" rx="2" class="clr-upper-cnt"/><text x="414" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,228,.85)">EU5</text></g>
+        <g class="sb-section" data-section="east_upper" data-cat="upper" onclick="selectSection(this)"><rect x="478" y="458" width="124" height="36" rx="2" class="clr-upper"/><text x="540" y="480" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="rgba(242,238,228,.85)">EU7</text></g>
+        <text x="360" y="498" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="6" fill="rgba(242,238,228,.18)" letter-spacing="3">EAST STAND</text>
+
+        <!-- Corner fills -->
+        <rect x="54" y="62" width="60" height="14" rx="1" fill="#1A2535" opacity=".7"/>
+        <rect x="608" y="62" width="46" height="14" rx="1" fill="#1A2535" opacity=".7"/>
+        <rect x="54" y="424" width="60" height="60" rx="1" fill="#1A2535" opacity=".5"/>
+        <rect x="608" y="424" width="46" height="60" rx="1" fill="#1A2535" opacity=".5"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- Right panel -->
+  <div class="map-panel">
+    <div class="map-panel__head">
+      <div class="map-panel__eyebrow">Chelsea FC</div>
+      <div class="map-panel__stadium">STAMFORD<br>BRIDGE</div>
+      <p class="map-panel__instruction">Click any section on the map to see block details and pricing. Use the filter chips to highlight a tier.</p>
+    </div>
+
+    <div class="map-panel__selection">
+      <!-- Nothing selected -->
+      <div class="sel-none" id="sel-none">
+        <div class="sel-none__icon">◎</div>
+        <div class="sel-none__text">Select a section on the map<br>to see available blocks and pricing</div>
+      </div>
+
+      <!-- Section selected -->
+      <div class="sel-info" id="sel-info">
+        <div class="sel-section-type" id="sel-type-label">Longside Upper</div>
+        <div class="sel-section-name" id="sel-name">WestView Upper</div>
+        <div id="sel-pkg-badge"></div>
+        <div class="sel-blocks" id="sel-blocks"><!-- blocks --></div>
+        <div class="sel-price-row">
+          <span class="sel-price-label">From</span>
+          <span>
+            <span class="sel-price-val" id="sel-price">£195</span>
+            <span class="sel-price-pp">pp</span>
+          </span>
+        </div>
+        <a href="#" class="btn-enquire" id="sel-enquire-btn">Enquire for this section →</a>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+      <div class="legend-label">Colour key</div>
+      <div class="legend-items">
+        <div class="legend-item" onclick="filterCat(this)" data-cat="upper">
+          <div class="legend-dot" style="background:#2A3A52;"></div>Upper Tier
+        </div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="lower">
+          <div class="legend-dot" style="background:#2D4A38;"></div>Lower Tier
+        </div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="lower">
+          <div class="legend-dot" style="background:#4A3828;"></div>MH Lower
+        </div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="lower">
+          <div class="legend-dot" style="background:#4A3050;"></div>Family Section
+        </div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="club">
+          <div class="legend-dot" style="background:#7A5A0E;"></div>Club Level
+        </div>
+        <div class="legend-item" onclick="filterCat(this)" data-cat="away">
+          <div class="legend-dot" style="background:#3A3A3A;"></div>Away End
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  var SECTION_DATA = {
+    'west_upper': {
+      name: 'West Stand Upper',
+      type: 'Longside Upper',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['WU1', 'WU2', 'WU3', 'WU7', 'WU8'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'west_upper_cnt': {
+      name: 'West Stand Upper Central',
+      type: 'Longside Upper Central',
+      pkg: 'standard',
+      price: 225,
+      blocks: ['WU4', 'WU5', 'WU6'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'west_club': {
+      name: 'Millennium Club Level',
+      type: 'Club Hospitality',
+      pkg: 'club',
+      price: 880,
+      blocks: ['Tambling Lounge', 'Clarke Lounge', 'Harris Lounge', 'Drakes Lounge', 'Sonetti Lounge', 'Hollins Lounge'],
+      badge: 'CLUB HOSPITALITY', badgeCls: 'sel-pkg-badge--club',
+    },
+    'west_suite': {
+      name: "Directors' Suite",
+      type: 'Private Suite',
+      pkg: 'suite',
+      price: 2500,
+      blocks: ["Directors' Suite — Centre Stand"],
+      badge: 'PRIVATE SUITE', badgeCls: 'sel-pkg-badge--suite',
+    },
+    'west_lower': {
+      name: 'West Stand Lower',
+      type: 'Longside Lower',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['WL1', 'WL2', 'WL3', 'WL7', 'WL8'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'west_lower_cnt': {
+      name: 'West Stand Lower Central',
+      type: 'Longside Lower Central',
+      pkg: 'standard',
+      price: 225,
+      blocks: ['WL4', 'WL5', 'WL6'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'mh_lower': {
+      name: 'Matthew Harding Lower',
+      type: 'Shortside Lower',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['MHL08', 'MHL09', 'MHL10', 'MHL11', 'MHL12', 'MHL13', 'MHL14', 'MHL15', 'MHL16'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'mh_upper': {
+      name: 'Matthew Harding Upper',
+      type: 'Shortside Upper',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['U08', 'U09', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'east_upper': {
+      name: 'East Stand Upper',
+      type: 'Longside Upper',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['EU1', 'EU7'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'east_upper_cnt': {
+      name: 'East Stand Upper Central',
+      type: 'Longside Upper Central',
+      pkg: 'standard',
+      price: 225,
+      blocks: ['EU3', 'EU5'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'east_lower_els': {
+      name: 'East Lower — Shed End',
+      type: 'Longside Lower',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['ELS4 — Block 1', 'ELS4 — Block 2', 'ELS4 — Block 3', 'ELS4 — Block 4'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'east_lower_eln': {
+      name: 'East Lower — MH End',
+      type: 'Longside Lower',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['ELN6 — Block 1', 'ELN6 — Block 2'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'east_suites': {
+      name: 'East Stand Hospitality',
+      type: 'Club Hospitality',
+      pkg: 'club',
+      price: 750,
+      blocks: ['Captains Lounge', 'Centenary Lounge', 'Canaletto Restaurant', 'Exec Club', 'Osses Lounge', 'Champions Suite'],
+      badge: 'CLUB HOSPITALITY', badgeCls: 'sel-pkg-badge--club',
+    },
+    'shed_upper': {
+      name: 'Shed End Upper — Home',
+      type: 'Shortside Upper',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['SU5', 'SU6', 'SU7'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'shed_lower': {
+      name: 'Shed End Lower — Home',
+      type: 'Shortside Lower',
+      pkg: 'standard',
+      price: 195,
+      blocks: ['SL5', 'SL6', 'SL7'],
+      badge: 'STANDARD SEAT', badgeCls: 'sel-pkg-badge--std',
+    },
+    'shed_away': {
+      name: 'Shed End — Away Allocation',
+      type: 'Away Section',
+      pkg: 'away',
+      price: 0,
+      blocks: ['SU1 · Main Away', 'SU2 · Away Upper', 'SU3 · Extended Away', 'SU4 · Extended Away', 'SL1 · Main Away Lower', 'SL2 · Away Lower', 'SL3 · Away Lower', 'SL4 · Away Lower'],
+      badge: 'AWAY ALLOCATION', badgeCls: 'sel-pkg-badge--away',
+    },
+  };
+
+  var activeSectionKey = null;
+  var currentFilter    = 'all';
+  var chosenBlock      = null;
+
+  function selectSection(el) {
+    var key = el.dataset.section;
+
+    document.querySelectorAll('.sb-section.active').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    document.querySelectorAll('.sb-section[data-section="' + key + '"]').forEach(function(s) {
+      s.classList.add('active');
+    });
+
+    activeSectionKey = key;
+    var data = SECTION_DATA[key];
+    if (!data) return;
+
+    chosenBlock = null;
+
+    document.getElementById('sel-none').style.display = 'none';
+    document.getElementById('sel-info').classList.add('visible');
+    document.getElementById('sel-type-label').textContent = data.type;
+    document.getElementById('sel-name').textContent = data.name;
+    document.getElementById('sel-price').textContent =
+      data.price > 0 ? '£' + Number(data.price).toLocaleString('en-GB') : 'N/A';
+
+    document.getElementById('sel-pkg-badge').innerHTML =
+      '<span class="sel-pkg-badge ' + data.badgeCls + '">' + data.badge + '</span>';
+
+    document.getElementById('sel-blocks').innerHTML = data.blocks.map(function(b, i) {
+      return '<div class="sel-block" onclick="chooseBlock(' + i + ',this)">'
+        + '<span class="sel-block__dot"></span>' + b + '</div>';
+    }).join('');
+
+    document.getElementById('sel-enquire-btn').href =
+      'enquiry.html?fixture=fix-che-lfc&package=' + data.pkg + '&section=' + encodeURIComponent(data.name);
+  }
+
+  function chooseBlock(idx, el) {
+    document.querySelectorAll('.sel-block').forEach(function(b) { b.classList.remove('chosen'); });
+    el.classList.add('chosen');
+    chosenBlock = idx;
+    var dat = SECTION_DATA[activeSectionKey];
+    if (dat) {
+      var blk = dat.blocks[idx];
+      document.getElementById('sel-enquire-btn').href =
+        'enquiry.html?fixture=fix-che-lfc&package=' + dat.pkg + '&section=' + encodeURIComponent(blk);
+    }
+  }
+
+  function filterCat(btn) {
+    document.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+    if (btn.classList.contains('filter-chip')) btn.classList.add('active');
+    currentFilter = btn.dataset.cat;
+
+    document.querySelectorAll('.sb-section').forEach(function(sec) {
+      if (currentFilter === 'all') {
+        sec.classList.remove('dimmed');
+      } else {
+        var cat = sec.dataset.cat;
+        var matches = cat === currentFilter || (currentFilter === 'club' && cat === 'suite');
+        sec.classList.toggle('dimmed', !matches);
+      }
+    });
+  }
+</script>
+</body>
+</html>

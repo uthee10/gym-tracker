@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#080B0E" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Order Received · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:       #0E1318;
+      --bone:      #F2EEE4;
+      --bone-soft: #E8E3D8;
+      --accent:    #E8612E;
+      --muted:     #6B6560;
+      --line:      rgba(14,19,24,.12);
+      --pitch:     #080B0E;
+      --font-display: 'Anton', sans-serif;
+      --font-body:    'Space Grotesk', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--pitch); color: var(--bone); min-height: 100vh; }
+
+    .pnd-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+    .pnd-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+      margin-bottom: 60px;
+    }
+    .pnd-logo span { color: var(--accent); }
+
+    /* Status badge */
+    .pnd-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid rgba(232,97,46,.4);
+      background: rgba(232,97,46,.08);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    .pnd-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 1.8s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .2; }
+    }
+
+    .pnd-headline {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 12vw, 88px);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: .95;
+      margin-bottom: 20px;
+    }
+    .pnd-sub {
+      font-size: 15px;
+      color: rgba(242,238,228,.5);
+      line-height: 1.6;
+      margin-bottom: 48px;
+      max-width: 480px;
+    }
+
+    .pnd-divider {
+      height: 1px;
+      background: rgba(242,238,228,.1);
+      margin: 40px 0;
+    }
+
+    /* Booking summary */
+    .pnd-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+    .pnd-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(242,238,228,.08);
+      font-size: 14px;
+    }
+    .pnd-row:first-child { border-top: 1px solid rgba(242,238,228,.08); }
+    .pnd-row-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+    }
+    .pnd-row-val {
+      color: var(--bone);
+      font-weight: 600;
+      text-align: right;
+    }
+    .pnd-ref-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: .06em;
+      color: var(--accent);
+    }
+
+    /* What happens next */
+    .pnd-next-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      margin-bottom: 24px;
+    }
+    .pnd-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .pnd-step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(242,238,228,.07);
+      align-items: start;
+    }
+    .pnd-step:first-child { border-top: 1px solid rgba(242,238,228,.07); }
+    .pnd-step-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+    .pnd-step-title {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .pnd-step-body {
+      font-size: 13px;
+      color: rgba(242,238,228,.5);
+      line-height: 1.55;
+    }
+
+    /* Contact block */
+    .pnd-contact {
+      margin-top: 40px;
+      padding: 28px 28px;
+      border: 1px solid rgba(242,238,228,.1);
+    }
+    .pnd-contact-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      margin-bottom: 16px;
+    }
+    .pnd-contact-item {
+      font-size: 14px;
+      color: rgba(242,238,228,.7);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pnd-contact-item:last-child { margin-bottom: 0; }
+
+    /* Back link */
+    .pnd-back {
+      display: inline-block;
+      margin-top: 48px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .pnd-back:hover { color: var(--bone); }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .pnd-logo { color: #000; }
+      .pnd-logo span { color: #E8612E; }
+      .pnd-status { border-color: #E8612E; background: transparent; }
+      .pnd-status-dot { animation: none; }
+      .pnd-headline { color: #000; font-size: 48px; }
+      .pnd-sub { color: #444; }
+      .pnd-row-label { color: #666; }
+      .pnd-row-val { color: #000; }
+      .pnd-ref-val { color: #E8612E; }
+      .pnd-divider { background: #ddd; }
+      .pnd-step-time { color: #E8612E; }
+      .pnd-step-body { color: #555; }
+      .pnd-next-label { color: #888; }
+      .pnd-contact { border-color: #ccc; }
+      .pnd-contact-label { color: #888; }
+      .pnd-contact-item { color: #333; }
+      .pnd-back { display: none; }
+      #wa-fab, #cookie-banner, #site-nav, #site-footer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="pnd-wrap">
+
+  <div class="pnd-logo">ONERA<span>.</span> HOSPITALITY</div>
+
+  <div class="pnd-status">
+    <span class="pnd-status-dot"></span>
+    Booking received · Pending confirmation
+  </div>
+
+  <div class="pnd-headline">ORDER<br>RECEIVED.</div>
+  <p class="pnd-sub">
+    Your booking request is with us. A named host will confirm availability,
+    pricing and your seat allocation within 24–48 hours — no charge has been made yet. If your event is within 48 hours, a host will contact you shortly.
+  </p>
+
+  <div class="pnd-divider"></div>
+
+  <!-- Booking summary (populated by JS) -->
+  <div class="pnd-summary" id="pnd-summary"></div>
+
+  <div class="pnd-divider"></div>
+
+  <!-- What happens next -->
+  <div class="pnd-next-label">What happens next</div>
+  <div class="pnd-steps">
+    <div class="pnd-step">
+      <span class="pnd-step-time">NOW</span>
+      <div>
+        <div class="pnd-step-title">Booking received</div>
+        <div class="pnd-step-body">Your request has been logged and assigned to a host. You'll receive a confirmation email to the address you provided.</div>
+      </div>
+    </div>
+    <div class="pnd-step">
+      <span class="pnd-step-time">24–48 HR</span>
+      <div>
+        <div class="pnd-step-title">Host confirms availability</div>
+        <div class="pnd-step-body">An Onera host will contact you by email and WhatsApp to confirm your seat allocation, final pricing and hold the seats in your name.</div>
+      </div>
+    </div>
+    <div class="pnd-step">
+      <span class="pnd-step-time">ON CONF.</span>
+      <div>
+        <div class="pnd-step-title">Payment captured</div>
+        <div class="pnd-step-body">Once confirmed in writing, payment is taken against the card you provided. A full VAT receipt is emailed immediately.</div>
+      </div>
+    </div>
+    <div class="pnd-step">
+      <span class="pnd-step-time">48 HRS</span>
+      <div>
+        <div class="pnd-step-title">Tickets delivered</div>
+        <div class="pnd-step-body">Digital tickets arrive 48 hours before kick-off via the stadium's official app. Your host pre-loads and sends them directly to you on WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="pnd-contact">
+    <div class="pnd-contact-label">Can't wait? Reach us directly</div>
+    <div class="pnd-contact-item">💬 WhatsApp · +44 7901 332 218</div>
+    <div class="pnd-contact-item">✉ hosts@onera.co.uk</div>
+    <div class="pnd-contact-item">📞 +44 20 4538 9100 · Mon–Sun · 09:00–22:00</div>
+  </div>
+
+  <a href="browse.html" class="pnd-back">← Back to all fixtures</a>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  var params  = new URLSearchParams(window.location.search);
+  var ref     = params.get('ref')     || ('ONR-' + Date.now().toString(36).toUpperCase());
+  var name    = params.get('name')    || '';
+  var email   = params.get('email')   || '';
+  var amount  = params.get('amount')  || '';
+  var fId     = params.get('fixture') || '';
+  var pkg     = params.get('package') || '';
+  var qty     = params.get('qty')     || '';
+  var f       = fId ? getFixtureById(fId) : null;
+
+  document.title = 'Order ' + ref + ' · Onera Hospitality';
+
+  var rows = [{ label: 'Reference', val: ref, cls: 'pnd-ref-val' }];
+  if (name)  rows.push({ label: 'Name',  val: name });
+  if (email) rows.push({ label: 'Email', val: email });
+  if (f)     rows.push({ label: 'Fixture', val: f.home + ' v ' + f.away });
+  if (f)     rows.push({ label: 'Venue',   val: f.venue });
+  if (pkg) {
+    var pkgLabel = { standard: 'Standard Seat', club: 'Club Hospitality', suite: 'Executive Suite' }[pkg] || pkg;
+    rows.push({ label: 'Package', val: pkgLabel });
+  }
+  if (qty)    rows.push({ label: 'Guests',  val: qty });
+  if (amount) rows.push({ label: 'Amount held', val: '£' + Number(amount).toLocaleString('en-GB') + ' (not yet charged)' });
+
+  document.getElementById('pnd-summary').innerHTML = rows.map(function(r) {
+    return '<div class="pnd-row">'
+      + '<span class="pnd-row-label">' + r.label + '</span>'
+      + '<span class="pnd-row-val ' + (r.cls || '') + '">' + r.val + '</span>'
+      + '</div>';
+  }).join('');
+</script>
+</body>
+</html>

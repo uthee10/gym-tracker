@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Make an Enquiry · Onera Hospitality</title>
-  <meta name="description" content="Tell us your fixture, number of guests and preferred package. A named host will respond within 24–48 hours with availability, pricing and a formal seat hold." />
+  <title>Enquire About Hospitality Packages — Onera</title>
+  <meta name="description" content="Request a hospitality package from Onera. Tell us your fixture, guests and budget — a named host responds within 24–48 hours with pricing and a formal seat hold." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Make an Enquiry · Onera Hospitality" />
+  <meta property="og:title" content="Enquire About Hospitality Packages — Onera Hospitality" />
   <meta property="og:description" content="UK and international football hospitality enquiries — Premier League, La Liga, UCL and more. Named host responds within 24–48 hours." />
   <meta property="og:url" content="https://onera.co.uk/enquiry.html" />
   <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
   <meta property="og:site_name" content="Onera Hospitality" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://onera.co.uk/enquiry.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
@@ -92,11 +93,26 @@
   </p>
 </div>
 
+<!-- ── WHATSAPP CTA ───────────────────────────────────── -->
+<div style="background:#E8612E;padding:32px var(--gutter,40px);">
+  <div style="max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+    <div>
+      <p style="font-family:var(--font-display);font-size:clamp(18px,3vw,26px);letter-spacing:.02em;text-transform:uppercase;color:#fff;margin:0 0 6px;">Fastest response via WhatsApp</p>
+      <p style="font-family:var(--font-body);font-size:14px;color:rgba(255,255,255,.8);margin:0;line-height:1.5;">Message us directly — a named host replies within the hour during operating hours (Mon–Sun, 09:00–22:00).</p>
+    </div>
+    <a href="https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27d%20like%20to%20make%20an%20enquiry%20about%20hospitality." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:#fff;color:#E8612E;font-family:var(--font-body);font-size:15px;font-weight:700;padding:14px 24px;text-decoration:none;flex-shrink:0;transition:background .15s,color .15s;" onmouseover="this.style.background='#f2ede3'" onmouseout="this.style.background='#fff'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp us
+    </a>
+  </div>
+</div>
+
 <!-- ── FORM + TRUST ──────────────────────────────────── -->
 <div class="enquiry-layout">
 
   <!-- FORM -->
   <div>
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;padding-top:4px;">Or fill in the form below</div>
     <form id="enquiry-form" onsubmit="handleSubmit(event)" method="POST">
       <div class="form-stack">
 
@@ -125,12 +141,18 @@
         <!-- Step 1: Sport / event type -->
         <div class="form-group">
           <label class="form-label">Sport / event type *</label>
-          <div class="sport-type-row">
+          <div class="sport-type-row" style="flex-wrap:wrap;">
             <button type="button" class="sport-btn active" data-sport="football" onclick="selectSport(this)">
               <span class="sport-btn__icon">⚽</span> Football
             </button>
             <button type="button" class="sport-btn" data-sport="boxing" onclick="selectSport(this)">
               <span class="sport-btn__icon">🥊</span> Boxing
+            </button>
+            <button type="button" class="sport-btn" data-sport="tennis" onclick="selectSport(this)">
+              <span class="sport-btn__icon">🎾</span> Tennis
+            </button>
+            <button type="button" class="sport-btn" data-sport="f1" onclick="selectSport(this)">
+              <span class="sport-btn__icon">🏎</span> F1
             </button>
             <button type="button" class="sport-btn" data-sport="concerts" onclick="selectSport(this)">
               <span class="sport-btn__icon">🎤</span> Concerts
@@ -285,7 +307,7 @@
         <!-- Consent -->
         <label style="display:flex;align-items:flex-start;gap:12px;font-size:13px;color:var(--muted);cursor:pointer;">
           <input type="checkbox" required style="margin-top:3px;accent-color:var(--accent);" />
-          I agree to Onera Hospitality contacting me about this enquiry. I've read the <a href="#" style="color:var(--ink);">Privacy Policy</a>.
+          I agree to Onera Hospitality contacting me about this enquiry. I've read the <a href="legal-privacy.html" style="color:var(--ink);">Privacy Policy</a>.
         </label>
 
         <button type="submit" class="btn btn--accent btn--lg btn--full" style="margin-top:8px;">
@@ -598,47 +620,46 @@
      2. Create a new form → copy your Form ID (e.g. "xpwzjnkq")
      3. Replace the placeholder below with your Form ID
   ───────────────────────────────────────────────────── */
-  var FORMSPREE_ID = 'YOUR_FORM_ID';
-
-  /* Form submit */
+  /* Form submit — builds a mailto: link so the enquiry lands directly in hosts@onera.co.uk
+     Replace this with a Formspree ID once set up for a fully seamless experience */
   function handleSubmit(e) {
     e.preventDefault();
-    var form = document.getElementById('enquiry-form');
-    var btn  = form.querySelector('button[type=submit]');
+    var form     = document.getElementById('enquiry-form');
+    var btn      = form.querySelector('button[type=submit]');
     btn.disabled = true;
-    btn.textContent = 'Sending…';
+    btn.textContent = 'Preparing…';
 
-    /* Sync split checkboxes into a single hidden field for Formspree */
-    var splitVals = Array.from(form.querySelectorAll('input[name="split"]:checked')).map(function(cb){ return cb.value; });
-    var splitHidden = document.getElementById('split-summary');
-    if (!splitHidden) {
-      splitHidden = document.createElement('input');
-      splitHidden.type = 'hidden';
-      splitHidden.id = 'split-summary';
-      splitHidden.name = 'Seating Split Preference';
-      form.appendChild(splitHidden);
-    }
-    splitHidden.value = splitVals.length ? splitVals.join(', ') : 'No preference stated';
-
-    fetch('https://formspree.io/f/' + FORMSPREE_ID, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    }).then(function(res) {
-      if (res.ok) {
-        form.style.display = 'none';
-        document.getElementById('form-success').style.display = 'block';
-        window.scrollTo({ top: document.getElementById('form-success').offsetTop - 80, behavior: 'smooth' });
-      } else {
-        btn.disabled = false;
-        btn.textContent = 'Send enquiry →';
-        alert('Something went wrong. Please try again or email us at hosts@onera.co.uk');
-      }
-    }).catch(function() {
-      btn.disabled = false;
-      btn.textContent = 'Send enquiry →';
-      alert('Network error. Please try again or email us at hosts@onera.co.uk');
+    /* Collect all named fields */
+    var fields = [];
+    form.querySelectorAll('[name]').forEach(function(el) {
+      if (el.type === 'checkbox' && !el.checked) return;
+      if (el.type === 'radio'    && !el.checked) return;
+      if (!el.value || !el.name) return;
+      fields.push(el.name + ': ' + el.value);
     });
+
+    var firstName = (form.querySelector('#first-name') || {}).value || '';
+    var lastName  = (form.querySelector('#last-name')  || {}).value || '';
+    var subject   = 'Hospitality Enquiry' + (firstName ? ' — ' + firstName + ' ' + lastName : '');
+    var body      = 'Hi Onera,\n\nPlease find my enquiry details below:\n\n'
+                  + fields.join('\n')
+                  + '\n\nLooking forward to hearing from you.';
+
+    var mailto = 'mailto:hosts@onera.co.uk'
+      + '?subject=' + encodeURIComponent(subject)
+      + '&body='    + encodeURIComponent(body);
+
+    setTimeout(function() {
+      window.location.href = mailto;
+      form.style.display = 'none';
+      var success = document.getElementById('form-success');
+      if (success) {
+        success.style.display = 'block';
+        window.scrollTo({ top: success.offsetTop - 80, behavior: 'smooth' });
+      }
+      btn.disabled    = false;
+      btn.textContent = 'Send enquiry →';
+    }, 300);
   }
 </script>
 </body>

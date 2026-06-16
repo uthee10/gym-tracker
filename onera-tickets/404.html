@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Page Not Found · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .nf-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 80px var(--gutter) 120px;
+    }
+    .nf-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .nf-title {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 16vw, 120px);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: .9;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+    .nf-sub {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 440px;
+      margin-bottom: 48px;
+    }
+    .nf-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+    .nf-divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin-bottom: 40px;
+    }
+    .nf-sports {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 2px;
+    }
+    .nf-sport {
+      padding: 18px 20px;
+      background: var(--bone-soft);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background .15s;
+    }
+    .nf-sport:hover {
+      background: var(--bone);
+    }
+    .nf-sport__icon {
+      font-size: 20px;
+    }
+    .nf-sports-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<div class="nf-wrap">
+  <div class="nf-code">Error 404 · Page not found</div>
+  <div class="nf-title">404</div>
+  <p class="nf-sub">The page you were looking for doesn't exist or has been moved. Use the links below to find what you're after, or contact us directly.</p>
+
+  <div class="nf-links">
+    <a href="index.html" class="btn btn--ink">Back to home</a>
+    <a href="browse.html" class="btn btn--outline">Browse events</a>
+    <a href="enquiry.html" class="btn btn--accent">Enquire ↗</a>
+  </div>
+
+  <hr class="nf-divider" />
+
+  <div class="nf-sports-label">Browse by sport</div>
+  <div class="nf-sports">
+    <a href="browse.html" class="nf-sport" style="flex-direction:column;align-items:flex-start;gap:2px;">
+      <span style="display:flex;align-items:center;gap:12px;"><span class="nf-sport__icon">⚽</span> Football</span>
+      <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);padding-left:32px;">UK &amp; International</span>
+    </a>
+    <a href="browse-boxing.html" class="nf-sport">
+      <span class="nf-sport__icon">🥊</span> Boxing
+    </a>
+    <a href="browse-concerts.html" class="nf-sport">
+      <span class="nf-sport__icon">🎵</span> Concerts
+    </a>
+    <a href="browse-tennis.html" class="nf-sport">
+      <span class="nf-sport__icon">🎾</span> Tennis
+    </a>
+    <a href="browse-f1.html" class="nf-sport">
+      <span class="nf-sport__icon">🏎️</span> Formula 1
+    </a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>initPage('');</script>
+</body>
+</html>

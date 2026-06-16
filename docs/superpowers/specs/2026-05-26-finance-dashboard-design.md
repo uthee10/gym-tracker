@@ -50,15 +50,15 @@ User's Bank → TrueLayer → Webhook POST → Supabase Edge Function
 ## 2. Features & Screens
 
 ### Navigation
-Bottom navigation bar with 5 tabs: Dashboard · Accounts · Analytics · My Data · Settings
+Bottom navigation bar with 6 tabs: Dashboard · Accounts · Analytics · Debts · My Data · Settings
 
-> **Note:** Budgets & Goals lives inside the Analytics screen as a second tab (Analytics / Budgets). This keeps the bottom nav to 5 items while giving Budgets & Goals a prominent, dedicated view.
+> **Note:** Budgets & Goals lives inside the Analytics screen as a second tab (Analytics / Budgets). Debts gets its own dedicated tab given its importance.
 
 ---
 
 ### Screen 1 — Dashboard (Home)
 - Total net worth (all accounts combined)
-- Total debt (all credit card balances outstanding)
+- Total debt (credit card balances from TrueLayer **+** manually entered debts combined)
 - Money in (income this month) vs Money out (spending this month)
 - Live transaction feed — 10 most recent transactions across all accounts, updating in real-time
 - Budget ring: overall monthly budget utilisation at a glance
@@ -93,6 +93,49 @@ Bottom navigation bar with 5 tabs: Dashboard · Accounts · Analytics · My Data
 - Progress bars per budget — amber warning at 80%, red at 100%
 - Savings goals: name, target amount, current amount, projected completion date
 - Credit card payoff timelines based on current average spend rate
+
+---
+
+### Screen 4b — Debt Tracker *(new dedicated tab)*
+
+A full debt management section for tracking and visualising progress toward becoming debt-free. Covers both manually entered debts (personal loans, fines, family money owed, etc.) and pulls in credit card balances from TrueLayer for a unified view.
+
+**Total Debt Overview (top of screen):**
+- Combined total: manual debts + TrueLayer credit card balances
+- Big number display (red) with a progress ring showing % paid off vs original total
+- Estimated debt-free date based on current payment rate
+
+**Debt Cards:**
+Each debt is a card showing:
+- Name (e.g. "Council Tax Fine", "Loan from Mum")
+- Category chip: **Fines | Business | Family | Other** — or any custom text the user types
+- Original amount vs remaining amount
+- Progress bar (% paid off) — fills green as it decreases
+- Monthly payment amount (what you're planning to pay)
+- Estimated payoff date (calculated from remaining ÷ monthly payment, plus interest if set)
+- Interest rate field (optional — for loans with known APR; shows total interest cost)
+- Tap to expand → full payment history for that debt + add payment button
+
+**Add Debt form:**
+- Name (free text)
+- Category (tap to pick: Fines / Business / Family / Other — or type a custom name)
+- Total amount owed
+- Amount already paid (optional — for debts partially paid before using the app)
+- Monthly payment plan (£ amount you intend to pay per month)
+- Interest rate % (optional)
+- Notes (free text)
+
+**Log a Payment:**
+- Tap any debt card → "Log Payment" button
+- Enter amount + date
+- Remaining balance auto-decreases
+- Payment history listed below
+
+**Payoff Visualisation:**
+- For each debt: a horizontal timeline bar from start date to estimated payoff date
+- A "Debt-free by" date badge (turns green when all debts would be cleared)
+- If interest rate is set: shows "Total you'll pay" vs "Original debt" (e.g. "You'll pay £1,240 on a £1,000 debt — £240 in interest")
+- Strategy hint: shows which debt to tackle first (highest interest rate = avalanche method) with a subtle highlight
 
 ---
 
@@ -181,6 +224,32 @@ Three tabs:
 | raw_name | text | Original merchant string from bank |
 | display_name | text | User's renamed version |
 | category_id | uuid | Default category for this vendor |
+
+#### `debts`
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | FK → auth.users, RLS |
+| name | text | e.g. "Council Tax Fine", "Loan from Mum" |
+| category | text | Free text — UI suggests: `fines`, `business`, `family`, `other` |
+| total_amount | numeric | Original debt amount |
+| remaining_amount | numeric | Current outstanding balance |
+| monthly_payment | numeric | Planned monthly payment |
+| interest_rate | numeric | Annual % (optional, for payoff calc) |
+| notes | text | Free-form notes |
+| created_at | timestamptz | |
+| updated_at | timestamptz | |
+
+#### `debt_payments`
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | Primary key |
+| user_id | uuid | FK → auth.users, RLS |
+| debt_id | uuid | FK → debts(id) ON DELETE CASCADE |
+| amount | numeric | Payment amount |
+| date | date | Payment date |
+| notes | text | Optional note |
+| created_at | timestamptz | |
 
 #### `budgets`
 | Column | Type | Notes |

@@ -1,0 +1,37 @@
+<h2>Concerts Page — What's the core layout direction?</h2>
+<p class="subtitle">The page currently has an accordion-per-artist with expandable dates. "Global redesign" could mean several different things structurally. Which direction best matches your vision?</p>
+
+<div class="options">
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Same structure, expanded globally</h3>
+      <p>Keep the accordion-per-artist approach but add 15–20 worldwide artists (US, LatAm, Asia, Oceania) across pop, hip-hop, R&B, rock, and EDM. Better region filters. More impressive hero stats. This is an <strong>expansion</strong>, not a structural rethink.</p>
+      <div style="margin-top:10px;padding:12px;background:rgba(0,0,0,.04);border-radius:4px;font-size:12px;">
+        <strong>Featured</strong> (Lady Gaga) → <strong>Accordion roster</strong> filtered by All / UK / US / Europe / Asia / Americas
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Tour-first grouping with visual cards</h3>
+      <p>Lead with a visual card grid of the biggest current tours (with tour name, artist, dates count, region tags). Clicking a tour card opens a dedicated tour detail panel with all dates, venues, and booking tiers — replacing the current flat accordion.</p>
+      <div style="margin-top:10px;padding:12px;background:rgba(0,0,0,.04);border-radius:4px;font-size:12px;">
+        <strong>Tour cards grid</strong> → click → <strong>Tour detail panel</strong> (all dates, all tiers, expandable per-show)
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Genre + region browse with accordion within</h3>
+      <p>Add a top-level genre filter row (Pop, Hip-Hop, R&B, Rock, EDM) and a region row (UK, US, Europe, Asia, Americas, Oceania). The accordion stays below, but filtered by both dimensions simultaneously. Better for a large worldwide roster.</p>
+      <div style="margin-top:10px;padding:12px;background:rgba(0,0,0,.04);border-radius:4px;font-size:12px;">
+        <strong>Genre chips</strong> + <strong>Region chips</strong> → filtered <strong>accordion</strong> with expandable dates
+      </div>
+    </div>
+  </div>
+</div>

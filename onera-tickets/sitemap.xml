@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Core pages -->
+  <url>
+    <loc>https://onera.co.uk/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/enquiry.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Browse pages -->
+  <url>
+    <loc>https://onera.co.uk/browse.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/browse-boxing.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/browse-concerts.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/browse-tennis.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/browse-f1.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Legal -->
+  <url>
+    <loc>https://onera.co.uk/legal-terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/legal-privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/legal-cookies.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/legal-refund.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <!-- International browse -->
+  <url>
+    <loc>https://onera.co.uk/browse-europe.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- International club pages -->
+  <url><loc>https://onera.co.uk/real-madrid.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/barcelona.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/atletico.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/bayern.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/dortmund.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/juventus.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/acmilan.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/inter.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/psg.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/ajax.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://onera.co.uk/celtic.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://onera.co.uk/porto.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- UK club landing pages -->
+  <url>
+    <loc>https://onera.co.uk/arsenal.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/chelsea.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/liverpool.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/mancity.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/manutd.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/tottenham.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Stadium seat maps -->
+  <url>
+    <loc>https://onera.co.uk/stadium-anfield.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/stadium-etihad.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/stadium-oldtrafford.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/stadium-tottenham.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/stadium-emirates.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://onera.co.uk/stadium-stamford.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

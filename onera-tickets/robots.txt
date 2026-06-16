@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin.html
+Disallow: /section-editor.html
+Disallow: /social-templates.html
+Disallow: /checkout.html
+Disallow: /pending.html
+Disallow: /track.html
+Disallow: /track-order.html
+Disallow: /track-notfound.html
+Disallow: /404.html
+
+Sitemap: https://onera.co.uk/sitemap.xml

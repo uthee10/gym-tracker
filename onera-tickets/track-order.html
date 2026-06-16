@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E1318" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Order Status · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .order-wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 60px var(--gutter) 120px;
+    }
+
+    /* ── Header ── */
+    .order-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .order-ref {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .order-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 7vw, 56px);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 36px;
+    }
+
+    /* ── Booking summary card ── */
+    .order-summary {
+      background: var(--bone-soft);
+      border: 1px solid var(--line);
+      padding: 28px;
+      margin-bottom: 40px;
+    }
+    .order-summary__label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .order-summary__event {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .order-summary__meta {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .order-summary__divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 20px 0;
+    }
+    .order-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+    .order-detail-row:last-child { margin-bottom: 0; }
+    .order-detail-label { color: var(--muted); }
+    .order-detail-val { font-weight: 600; color: var(--ink); }
+
+    /* ── Progress tracker ── */
+    .progress-section {
+      margin-bottom: 48px;
+    }
+    .progress-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .progress-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .progress-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .progress-step__left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .progress-step__dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--line);
+      background: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .progress-step__dot--done {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bone);
+    }
+    .progress-step__dot--active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+    .progress-step__line {
+      width: 2px;
+      flex: 1;
+      min-height: 40px;
+      background: var(--line);
+      margin: 0 auto;
+    }
+    .progress-step__line--done { background: var(--ink); }
+    .progress-step__right {
+      padding: 4px 0 40px;
+      flex: 1;
+    }
+    .progress-step:last-child .progress-step__right { padding-bottom: 0; }
+    .progress-step__title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .progress-step__title--muted { color: var(--muted); font-weight: 500; }
+    .progress-step__desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .progress-step__time {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+    .progress-step__time--muted { color: var(--muted); }
+
+    /* ── Cancelled state ── */
+    .order-cancelled {
+      background: #fdf2f0;
+      border: 1px solid rgba(232,97,46,.3);
+      padding: 24px 28px;
+      margin-bottom: 40px;
+    }
+    .order-cancelled__title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .order-cancelled__body {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* ── Contact block ── */
+    .order-contact {
+      border-top: 1px solid var(--line);
+      padding-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .order-contact__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .order-contact__host {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .order-contact__host span { color: var(--muted); font-size: 13px; }
+    .contact-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .order-eyebrow { color: #E8612E; }
+      .order-ref { color: #000; }
+      .order-title { font-size: 36px; }
+      .order-summary { border-color: #ccc; background: #f9f9f9; }
+      .order-summary__label { color: #888; }
+      .order-detail-label { color: #888; }
+      .order-detail-val { color: #000; }
+      .progress-step__dot--active { background: #E8612E; }
+      .progress-step__dot { background: #ccc; }
+      .progress-step__line { background: #ddd; }
+      .order-contact { border-top-color: #ddd; }
+      .contact-btns, #wa-fab, #cookie-banner, #site-nav, #site-footer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<div class="order-wrap">
+  <div class="order-eyebrow">Order tracking</div>
+  <div class="order-ref" id="order-ref-display">—</div>
+  <h1 class="order-title" id="order-status-title">Your<br>booking</h1>
+
+  <!-- Booking summary -->
+  <div class="order-summary">
+    <div class="order-summary__label">Booking summary</div>
+    <div class="order-summary__event" id="summary-event">—</div>
+    <div class="order-summary__meta" id="summary-meta">—</div>
+    <hr class="order-summary__divider" />
+    <div class="order-detail-row">
+      <span class="order-detail-label">Lead booker</span>
+      <span class="order-detail-val" id="summary-name">—</span>
+    </div>
+    <div class="order-detail-row">
+      <span class="order-detail-label">Package</span>
+      <span class="order-detail-val" id="summary-pkg">—</span>
+    </div>
+    <div class="order-detail-row">
+      <span class="order-detail-label">Guests</span>
+      <span class="order-detail-val" id="summary-qty">—</span>
+    </div>
+    <div class="order-detail-row">
+      <span class="order-detail-label">Total paid</span>
+      <span class="order-detail-val" id="summary-total">—</span>
+    </div>
+    <div class="order-detail-row">
+      <span class="order-detail-label">Order reference</span>
+      <span class="order-detail-val" id="summary-ref">—</span>
+    </div>
+  </div>
+
+  <!-- Progress tracker -->
+  <div class="progress-section">
+    <div class="progress-label">Order progress</div>
+    <div class="progress-steps" id="progress-steps">
+      <!-- Rendered by JS based on status -->
+    </div>
+  </div>
+
+  <!-- Contact block -->
+  <div class="order-contact">
+    <div class="order-contact__label">Your Onera host</div>
+    <div class="order-contact__host">
+      A named host is managing your booking and will be your point of contact from confirmation through to the day of your event.<br>
+      <span>For any questions, reach us below — we typically respond within a few hours.</span>
+    </div>
+    <div class="contact-btns">
+      <a href="mailto:hosts@onera.co.uk" class="btn btn--outline btn--sm">Email host ↗</a>
+      <a href="tel:+442045389100" class="btn btn--outline btn--sm">Call us</a>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('');
+
+  var ORDERS_KEY = 'onera_orders';
+
+  var params  = new URLSearchParams(window.location.search);
+  var ref     = (params.get('ref')     || '').trim().toUpperCase();
+  var name    = (params.get('name')    || '').trim();
+  var contact = (params.get('contact') || '').trim();
+
+  if (!ref) { window.location.href = 'track.html'; }
+
+  /* ── Helpers ── */
+  function getOrders() {
+    try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch(e) { return []; }
+  }
+
+  function normalizePhone(s) {
+    return (s || '').replace(/[\s\-\(\)\+]/g, '').toLowerCase();
+  }
+
+  function findOrder(orders, ref, name, contact) {
+    var order = null;
+    for (var i = 0; i < orders.length; i++) {
+      if (orders[i].ref && orders[i].ref.toUpperCase() === ref) { order = orders[i]; break; }
+    }
+    if (!order) return null;
+
+    var clientName  = ((order.client && order.client.name)  || '').toLowerCase();
+    var clientEmail = ((order.client && order.client.email) || '').toLowerCase();
+    var clientPhone = normalizePhone((order.client && order.client.phone) || '');
+    var inputName   = name.toLowerCase();
+    var inputEmail  = contact.toLowerCase();
+    var inputPhone  = normalizePhone(contact);
+
+    var nameOk    = clientName.includes(inputName) || inputName.includes(clientName);
+    var emailOk   = clientEmail && clientEmail === inputEmail;
+    var phoneOk   = clientPhone && clientPhone === inputPhone;
+
+    return (nameOk || emailOk || phoneOk) ? order : null;
+  }
+
+  var order = findOrder(getOrders(), ref, name, contact);
+
+  if (!order) {
+    window.location.href = 'track-notfound.html?ref=' + encodeURIComponent(ref);
+  }
+
+  /* ── Status model ── */
+  var STATUS_STEPS = [
+    { id: 'enquiry',   title: 'Enquiry received',   desc: 'Your enquiry has been received. Your Onera host will be in touch within 24–48 hours to confirm availability and send a written confirmation.' },
+    { id: 'link_sent', title: 'Payment requested',  desc: 'A secure payment link has been sent to your email and WhatsApp. Click the link to complete your booking and lock in your seats.' },
+    { id: 'paid',      title: 'Payment confirmed',  desc: 'Your payment has been received and is being processed. Your Onera host is confirming your booking in writing.' },
+    { id: 'confirmed', title: 'Booking confirmed',  desc: 'Your booking is fully confirmed. Tickets will be delivered digitally to your device 24–72 hours before the event.' },
+    { id: 'attended',  title: 'Event complete',     desc: 'Your event is complete. We hope you had a fantastic time. Thank you for booking with Onera.' }
+  ];
+
+  var STATUS_INDEX = { enquiry: 0, link_sent: 1, paid: 2, confirmed: 3, attended: 4 };
+  var currentStatus = order.status || 'enquiry';
+  var currentIdx    = STATUS_INDEX[currentStatus] !== undefined ? STATUS_INDEX[currentStatus] : 0;
+  var isCancelled   = currentStatus === 'cancelled';
+
+  /* ── Page title ── */
+  var titles = {
+    enquiry:   'Enquiry<br>received',
+    link_sent: 'Payment<br>requested',
+    paid:      'Payment<br>confirmed',
+    confirmed: 'Booking<br>confirmed',
+    attended:  'Event<br>complete',
+    cancelled: 'Booking<br>cancelled'
+  };
+  document.getElementById('order-status-title').innerHTML = titles[currentStatus] || 'Your<br>booking';
+
+  /* ── Booking summary ── */
+  document.getElementById('order-ref-display').textContent = order.ref;
+  document.getElementById('summary-ref').textContent       = order.ref;
+  document.getElementById('summary-name').textContent      = (order.client && order.client.name) || name || '—';
+
+  if (order.fixtureName) {
+    document.getElementById('summary-event').textContent = order.fixtureName;
+    var metaParts = [];
+    if (order.venue) metaParts.push(order.venue);
+    if (order.fixtureDate) metaParts.push(order.fixtureDate);
+    document.getElementById('summary-meta').textContent = metaParts.join(' · ') || '—';
+  } else {
+    document.getElementById('summary-event').textContent = 'Your booking';
+    document.getElementById('summary-meta').textContent  = 'Contact us to confirm your event details.';
+  }
+
+  var pkgLabels = { standard: 'Standard Seat', club: 'Club Hospitality', suite: 'Executive Suite' };
+  document.getElementById('summary-pkg').textContent   = pkgLabels[order.package] || order.package || '—';
+  var qtyNum = parseInt(order.qty, 10) || 0;
+  document.getElementById('summary-qty').textContent   = qtyNum ? qtyNum + ' guest' + (qtyNum !== 1 ? 's' : '') : '—';
+  document.getElementById('summary-total').textContent = order.total ? '£' + Number(order.total).toLocaleString('en-GB', {minimumFractionDigits:2}) : '—';
+
+  /* ── Progress steps ── */
+  var stepsHtml = '';
+
+  if (isCancelled) {
+    stepsHtml = '<div class="order-cancelled">'
+      + '<div class="order-cancelled__title">Booking cancelled</div>'
+      + '<div class="order-cancelled__body">This booking has been cancelled. If you have any questions or believe this is an error, please contact your Onera host directly — we\'ll resolve it immediately.</div>'
+      + '</div>';
+  } else {
+    stepsHtml = STATUS_STEPS.map(function(step, i) {
+      var isDone   = i < currentIdx;
+      var isActive = i === currentIdx;
+      var isFuture = i > currentIdx;
+      var isLast   = i === STATUS_STEPS.length - 1;
+
+      var dotClass   = isDone ? 'progress-step__dot--done' : (isActive ? 'progress-step__dot--active' : '');
+      var dotInner   = isDone ? '✓' : (i + 1);
+      var titleClass = isFuture ? 'progress-step__title--muted' : '';
+      var lineClass  = isDone ? 'progress-step__line--done' : '';
+
+      var timeStr = '';
+      if (!isFuture && order.statusHistory) {
+        var histItem = order.statusHistory.find(function(h) { return h.status === step.id; });
+        if (histItem && histItem.date) {
+          var d = new Date(histItem.date);
+          timeStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+      }
+
+      return '<div class="progress-step">'
+        + '<div class="progress-step__left">'
+          + '<div class="progress-step__dot ' + dotClass + '">' + dotInner + '</div>'
+          + (!isLast ? '<div class="progress-step__line ' + lineClass + '"></div>' : '')
+        + '</div>'
+        + '<div class="progress-step__right">'
+          + '<div class="progress-step__title ' + titleClass + '">' + step.title + '</div>'
+          + (!isFuture ? '<div class="progress-step__desc">' + step.desc + '</div>' : '')
+          + (timeStr ? '<span class="progress-step__time">' + timeStr + '</span>' : '')
+          + (isFuture ? '<span class="progress-step__time progress-step__time--muted">Pending</span>' : '')
+        + '</div>'
+      + '</div>';
+    }).join('');
+  }
+
+  document.getElementById('progress-steps').innerHTML = stepsHtml;
+</script>
+</body>
+</html>

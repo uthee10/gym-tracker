@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026/27 Season Hospitality · Onera</title>
+  <title>Browse Football Hospitality 2026/27 — Onera</title>
   <meta name="description" content="Browse UK and international football hospitality for 2026/27 — Premier League, La Liga, Bundesliga, Serie A, UCL and more. Standard seats to executive suites at 18+ top clubs." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Browse 2026/27 Fixtures — Onera Hospitality" />
+  <meta property="og:title" content="Browse Football Hospitality 2026/27 — Onera Hospitality" />
   <meta property="og:description" content="Standard seats, club level hospitality and executive suites at Arsenal, Chelsea, Liverpool, Man City, Man Utd and Tottenham across all competitions." />
   <meta property="og:url" content="https://onera.co.uk/browse.html" />
   <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
   <meta property="og:site_name" content="Onera Hospitality" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://onera.co.uk/browse.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
@@ -41,37 +42,21 @@
   <p style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ UK fixtures announced from June 2026 · All dates are subject to confirmation by event organisers</p>
 </div>
 
-<!-- ── REGION TABS ────────────────────────────────────── -->
-<div style="background:var(--bone);border-bottom:2px solid var(--ink);">
-  <div style="display:flex;padding:0 var(--gutter,40px);">
-    <button class="rtab" data-region="uk" style="padding:15px 26px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;border-bottom:2px solid var(--ink);margin-bottom:-2px;cursor:pointer;color:var(--ink);font-weight:700;transition:color .12s;">UK Fixtures</button>
-    <button class="rtab" data-region="international" style="padding:15px 26px;font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:transparent;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;color:var(--muted);font-weight:400;transition:color .12s;">International</button>
-  </div>
+<!-- ── LEVEL 1: COUNTRY CHIPS ─────────────────────────── -->
+<div class="chip-row" id="country-level-row">
+  <button class="chip active" data-country-sel="england">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</button>
+  <button class="chip" data-country-sel="spain">🇪🇸 Spain</button>
+  <button class="chip" data-country-sel="germany">🇩🇪 Germany</button>
+  <button class="chip" data-country-sel="italy">🇮🇹 Italy</button>
+  <button class="chip" data-country-sel="france">🇫🇷 France</button>
+  <button class="chip" data-country-sel="netherlands">🇳🇱 Netherlands</button>
+  <button class="chip" data-country-sel="scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</button>
+  <button class="chip" data-country-sel="portugal">🇵🇹 Portugal</button>
 </div>
 
-<!-- ── UK CATEGORY CHIPS ──────────────────────────────── -->
-<div class="chip-row" id="chip-row">
-  <button class="chip active" data-club="featured">Featured</button>
-  <button class="chip" data-club="ars">Arsenal</button>
-  <button class="chip" data-club="che">Chelsea</button>
-  <button class="chip" data-club="lfc">Liverpool</button>
-  <button class="chip" data-club="mci">Man City</button>
-  <button class="chip" data-club="mnu">Man Utd</button>
-  <button class="chip" data-club="tot">Tottenham</button>
-  <button class="chip" data-club="all">All</button>
-</div>
-
-<!-- ── INTERNATIONAL COUNTRY CHIPS ──────────────────────── -->
-<div class="chip-row" id="country-chip-row" style="display:none;">
-  <button class="chip active" data-country="all">All countries</button>
-  <button class="chip" data-country="Spain">🇪🇸 Spain</button>
-  <button class="chip" data-country="Germany">🇩🇪 Germany</button>
-  <button class="chip" data-country="Italy">🇮🇹 Italy</button>
-  <button class="chip" data-country="France">🇫🇷 France</button>
-  <button class="chip" data-country="Netherlands">🇳🇱 Netherlands</button>
-  <button class="chip" data-country="Scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</button>
-  <button class="chip" data-country="Portugal">🇵🇹 Portugal</button>
-  <a href="enquiry.html?type=international&country=other" class="chip" style="text-decoration:none;background:transparent;border-style:dashed;">+ Other country</a>
+<!-- ── LEVEL 2: CLUB CHIPS (populated by JS per country) ── -->
+<div class="chip-row" id="club-level-row" style="background:var(--bone-soft);padding-top:10px;padding-bottom:10px;">
+  <!-- populated by JS -->
 </div>
 
 <!-- ── UK CLUB QUICK LINKS ───────────────────────────────── -->
@@ -131,7 +116,7 @@
       <div style="display:flex;gap:2px;color:#00b67a;font-size:17px;line-height:1;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <div>
         <div style="font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink);">4.9 / 5</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">312 verified reviews</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Client recommended</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -148,8 +133,8 @@
         <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink);font-weight:700;">&#128274;</span>
       </div>
       <div>
-        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Secure checkout</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">SSL encrypted</div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">WhatsApp confirmed</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Named host · WhatsApp direct</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -167,7 +152,7 @@
       </div>
       <div>
         <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">All-inclusive pricing</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">VAT included · No surcharges</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">All prices include VAT</div>
       </div>
     </div>
   </div>
@@ -232,13 +217,30 @@
       </div>
     </div>
 
+    <div class="filter-group">
+      <div class="filter-group__label">Month</div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;line-height:1.5;">Active once fixture dates are confirmed (19 Jun 2026)</div>
+      <div class="filter-options" id="month-filter-options">
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2026-08">✓</span>Aug 2026</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2026-09">✓</span>Sep 2026</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2026-10">✓</span>Oct 2026</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2026-11">✓</span>Nov 2026</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2026-12">✓</span>Dec 2026</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2027-01">✓</span>Jan 2027</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2027-02">✓</span>Feb 2027</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2027-03">✓</span>Mar 2027</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2027-04">✓</span>Apr 2027</label>
+        <label class="filter-option"><span class="filter-checkbox" data-f="mo-2027-05">✓</span>May 2027</label>
+      </div>
+    </div>
+
     <button class="btn btn--ink btn--full" style="margin-top:8px;" onclick="render()">Apply filters</button>
 
     <!-- Trust assurance -->
     <div style="margin-top:28px;padding:20px;background:var(--bone-soft);border:1px solid var(--line);">
       <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;opacity:.65;">Onera guarantee</div>
       <div style="font-size:13px;line-height:1.6;color:var(--muted);">
-        All prices are per person, VAT-inclusive. No surcharges at checkout. Named host from confirmation to full time.
+        All prices are per person and include VAT. Named host from confirmation to full time.
       </div>
       <div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--accent-deep);letter-spacing:.12em;">
         +44 20 4538 9100
@@ -338,7 +340,7 @@
       <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">&#9679; Also available</div>
       <h2 style="font-family:var(--font-display);font-size:clamp(24px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;">International<br>Football</h2>
       <p style="font-size:14px;line-height:1.7;color:var(--muted);max-width:400px;margin-bottom:24px;">El Clásico at the Bernabéu. Der Klassiker at the Allianz Arena. The San Siro Derby. Onera arranges hospitality at Europe's greatest clubs — all prices in GBP, host assigned from booking.</p>
-      <a href="browse.html?region=international" class="btn btn--ink btn--sm">Browse international fixtures →</a>
+      <a href="browse-europe.html" class="btn btn--ink btn--sm">Browse international fixtures →</a>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
       <a href="real-madrid.html" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/86.png" width="32" height="32" style="object-fit:contain;" alt="Real Madrid" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Madrid</span></a>
@@ -346,7 +348,7 @@
       <a href="bayern.html"      style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/5.png"  width="32" height="32" style="object-fit:contain;" alt="Bayern" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Bayern</span></a>
       <a href="psg.html"         style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/524.png" width="32" height="32" style="object-fit:contain;" alt="PSG" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">PSG</span></a>
       <a href="juventus.html"    style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><img src="https://crests.football-data.org/109.png" width="32" height="32" style="object-fit:contain;" alt="Juventus" /><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Juve</span></a>
-      <a href="browse.html?region=international" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><span style="font-family:var(--font-display);font-size:18px;color:var(--accent);">+7</span><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">More</span></a>
+      <a href="browse-europe.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px;background:var(--bone);border:1px solid var(--line);text-decoration:none;transition:background .12s,border-color .12s;" onmouseover="this.style.background='var(--bone-soft)';this.style.borderColor='var(--ink)'" onmouseout="this.style.background='var(--bone)';this.style.borderColor='var(--line)'"><span style="font-family:var(--font-display);font-size:18px;color:var(--accent);">+7</span><span style="font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">More</span></a>
     </div>
   </div>
 </div>
@@ -355,8 +357,8 @@
 <div style="background:var(--ink);color:var(--bone);padding:52px var(--gutter,40px);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
   <div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">● Corporate entertainment</div>
-    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,48px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;">Entertaining<br>clients?</h2>
-    <p style="font-size:14px;line-height:1.7;color:rgba(242,238,228,.65);max-width:420px;">For groups of 6 or more, we build a bespoke matchday package — private dining area, reserved seating blocks, branded menu cards and a dedicated host for your party from arrival to debrief. Used by law firms, banks, PE houses and brands who want to leave a proper impression.</p>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,48px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:16px;">Working<br>in travel?</h2>
+    <p style="font-size:14px;line-height:1.7;color:rgba(242,238,228,.65);max-width:420px;">For groups of 6 or more, we build a bespoke matchday package — reserved seating blocks, dedicated host and full documentation. Used by travel agencies, tour operators and concierge services as a reliable hospitality partner for their clients.</p>
     <div style="display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;">
       <a href="enquiry.html" class="btn btn--accent btn--lg">Enquire for groups →</a>
       <a href="tel:+442045389100" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:rgba(242,238,228,.5);text-decoration:none;align-self:center;">+44 20 4538 9100</a>
@@ -448,6 +450,7 @@
   let currentRegion = 'uk';
   let currentClub = 'featured';
   let currentCountry = 'all';
+  let currentIntlClubFilter = null; /* club name filter within an intl country */
   let currentMode = 'all';
   let sortField = 'date';
   let searchQuery = '';
@@ -459,6 +462,12 @@
 
   /* Competition filter state — all on by default */
   let compFilter = { pl: true, ucl: true, uel: true, fac: true, cc: true, uecl: true };
+
+  /* Month filter state — all on by default; TBC fixtures always pass */
+  let monthFilter = {
+    '2026-08': true, '2026-09': true, '2026-10': true, '2026-11': true, '2026-12': true,
+    '2027-01': true, '2027-02': true, '2027-03': true, '2027-04': true, '2027-05': true
+  };
 
   /* Sidebar filter state */
   let filters = {
@@ -513,6 +522,7 @@
   }
 
   function applyFilters(fixtures) {
+    var allMonthsOn = Object.values(monthFilter).every(Boolean);
     return fixtures.filter(function(f) {
       /* Venue filter */
       const vName = (f.venue || '').toLowerCase();
@@ -530,6 +540,12 @@
         const p = f.packages && f.packages.standard && f.packages.standard.defaultPrice;
         /* null price always passes the slider (it will show as Enquire) */
         if (p != null && !(p >= lo && p <= hi)) return false;
+      }
+
+      /* Month filter — TBC fixtures always pass; known dates filtered by YYYY-MM key */
+      if (!allMonthsOn && f.date && f.date !== 'TBC') {
+        var ym = f.date.slice(0, 7); /* "2026-09" */
+        if (monthFilter[ym] === false) return false;
       }
 
       return true;
@@ -551,6 +567,10 @@
   function visibleFixtures() {
     if (currentRegion === 'international') {
       var base = currentCountry === 'all' ? getIntlFixtures() : getIntlFixturesByCountry(currentCountry);
+      /* Filter by specific club name within the country */
+      if (currentIntlClubFilter) {
+        base = base.filter(function(f) { return f.home === currentIntlClubFilter; });
+      }
       if (searchQuery) {
         var s = searchQuery;
         base = base.filter(function(f) {
@@ -597,8 +617,8 @@
       <div style="font-size:12px;color:var(--muted);line-height:1.5;">${f.venue}<br><span style="font-size:10px;opacity:.65;">${f.country||''}</span></div>
       <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--muted);">${dateStr}${kickStr}</div>
       <div>
-        <div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;">${lo ? fmt(lo) : 'TBC'}</div>
-        <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">${lo ? 'per person' : 'prices TBC'}</div>
+        <div style="font-family:var(--font-display);font-size:${lo ? '20px' : '14px'};letter-spacing:.02em;">${lo ? fmt(lo) : (isTBC ? 'TBC' : 'Enquire')}</div>
+        <div style="font-family:var(--font-mono);font-size:9px;color:var(--muted);">${lo ? 'per person' : (isTBC ? 'prices TBC' : '')}</div>
       </div>
     </a>`;
   }
@@ -628,7 +648,7 @@
     var isTBC = !f.awayShort; /* catches UCL stubs, FA Cup, Carabao Cup — any fixture with no confirmed opponent */
     if (isTBC) return { label: 'TBC', badge: 'PRICES TBC', badgeCls: 'pkg-mode-badge--std' };
     var stdPrice = f.packages && f.packages.standard && f.packages.standard.defaultPrice;
-    if (stdPrice != null) {
+    if (stdPrice != null && stdPrice > 0) {
       return { label: fmt(stdPrice), badge: f.isAway ? 'AWAY SECTION' : 'FROM', badgeCls: 'pkg-mode-badge--std' };
     }
     return { label: 'Enquire', badge: f.isAway ? 'AWAY SECTION' : 'STANDARD', badgeCls: 'pkg-mode-badge--std' };
@@ -790,24 +810,7 @@
   }, { rootMargin: '300px' });
   _io.observe(document.getElementById('load-sentinel'));
 
-  /* Activate tab from URL param: browse.html?region=international */
-  var _urlRegion = new URLSearchParams(window.location.search).get('region');
-  if (_urlRegion === 'international') {
-    setRegion('international');
-  } else {
-    render();
-  }
-  updateChipCounts();
-
-  /* Club filter chips */
-  document.querySelectorAll('.chip[data-club]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.chip[data-club]').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      currentClub = chip.dataset.club;
-      render();
-    });
-  });
+  /* Initialise — deferred below, after _COUNTRY_CLUBS is defined */
 
   /* Package mode toggle */
   document.querySelectorAll('.split-toggle-btn[data-mode]').forEach(btn => {
@@ -819,70 +822,128 @@
     });
   });
 
-  /* Region tab switcher */
+  /* ── Country → clubs config ───────────────────────────── */
+  var _COUNTRY_CLUBS = {
+    england: { region: 'uk', chips: [
+      { label: 'Featured', val: 'featured' }, { label: 'Arsenal', val: 'ars' },
+      { label: 'Chelsea', val: 'che' },       { label: 'Liverpool', val: 'lfc' },
+      { label: 'Man City', val: 'mci' },      { label: 'Man Utd', val: 'mnu' },
+      { label: 'Tottenham', val: 'tot' },     { label: 'All', val: 'all' }
+    ]},
+    spain: { region: 'international', country: 'Spain', chips: [
+      { label: 'All Spain', val: null },      { label: 'Real Madrid', val: 'Real Madrid' },
+      { label: 'FC Barcelona', val: 'FC Barcelona' }, { label: 'Atlético Madrid', val: 'Atlético Madrid' }
+    ]},
+    germany: { region: 'international', country: 'Germany', chips: [
+      { label: 'All Germany', val: null },    { label: 'Bayern Munich', val: 'Bayern Munich' },
+      { label: 'Borussia Dortmund', val: 'Borussia Dortmund' }, { label: 'RB Leipzig', val: 'RB Leipzig' }
+    ]},
+    italy: { region: 'international', country: 'Italy', chips: [
+      { label: 'All Italy', val: null },      { label: 'Juventus', val: 'Juventus' },
+      { label: 'AC Milan', val: 'AC Milan' }, { label: 'Inter Milan', val: 'Inter Milan' },
+      { label: 'Napoli', val: 'Napoli' },     { label: 'AS Roma', val: 'AS Roma' },
+      { label: 'Atalanta', val: 'Atalanta' }
+    ]},
+    france: { region: 'international', country: 'France', chips: [
+      { label: 'All France', val: null },     { label: 'PSG', val: 'Paris Saint-Germain' }
+    ]},
+    netherlands: { region: 'international', country: 'Netherlands', chips: [
+      { label: 'All Netherlands', val: null }, { label: 'Ajax', val: 'Ajax' }
+    ]},
+    scotland: { region: 'international', country: 'Scotland', chips: [
+      { label: 'All Scotland', val: null },   { label: 'Celtic', val: 'Celtic' }
+    ]},
+    portugal: { region: 'international', country: 'Portugal', chips: [
+      { label: 'All Portugal', val: null },   { label: 'Porto', val: 'FC Porto' }
+    ]}
+  };
+
+  /* Populate club chip row and wire events */
+  function _populateClubRow(key) {
+    var data = _COUNTRY_CLUBS[key];
+    if (!data) return;
+    var row = document.getElementById('club-level-row');
+    row.innerHTML = data.chips.map(function(c, i) {
+      return '<button class="chip' + (i === 0 ? ' active' : '') + '" data-club-sel="' + (c.val || '__all__') + '">' + c.label + '</button>';
+    }).join('');
+    row.querySelectorAll('[data-club-sel]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        row.querySelectorAll('[data-club-sel]').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        if (data.region === 'uk') {
+          currentClub = btn.dataset.clubSel;
+        } else {
+          currentIntlClubFilter = btn.dataset.clubSel === '__all__' ? null : btn.dataset.clubSel;
+        }
+        render();
+      });
+    });
+  }
+
+  /* Select a country — updates region, club row, re-renders */
+  function selectCountryLevel(key) {
+    var data = _COUNTRY_CLUBS[key];
+    if (!data) return;
+    document.querySelectorAll('[data-country-sel]').forEach(function(c) {
+      c.classList.toggle('active', c.dataset.countrySel === key);
+    });
+    _populateClubRow(key);
+    if (data.region === 'uk') {
+      currentClub = 'featured';
+      currentIntlClubFilter = null;
+      setRegion('uk');
+    } else {
+      currentCountry = data.country;
+      currentIntlClubFilter = null;
+      setRegion('international');
+    }
+  }
+
+  /* Wire country-level chips */
+  document.querySelectorAll('[data-country-sel]').forEach(function(btn) {
+    btn.addEventListener('click', function() { selectCountryLevel(btn.dataset.countrySel); });
+  });
+
+  /* Initialise — now safe: _COUNTRY_CLUBS and _populateClubRow are both defined */
+  var _urlRegion  = new URLSearchParams(window.location.search).get('region');
+  var _urlCountry = new URLSearchParams(window.location.search).get('country');
+  if (_urlRegion === 'international') {
+    var _startCountry = 'spain';
+    if (_urlCountry) { var _lc = _urlCountry.toLowerCase(); if (_COUNTRY_CLUBS[_lc]) _startCountry = _lc; }
+    selectCountryLevel(_startCountry);
+  } else {
+    _populateClubRow('england');
+    render();
+  }
+  updateChipCounts();
+
+  /* Internal region switch — no UI tabs needed, just toggles data + layout */
   function setRegion(region) {
     currentRegion = region;
-    var tabs = document.querySelectorAll('.rtab');
-    tabs.forEach(function(t) {
-      var isActive = t.dataset.region === region;
-      t.style.borderBottomColor = isActive ? 'var(--ink)' : 'transparent';
-      t.style.color = isActive ? 'var(--ink)' : 'var(--muted)';
-      t.style.fontWeight = isActive ? '700' : '400';
-    });
-    /* Toggle UK vs International UI */
-    document.getElementById('chip-row').style.display       = region === 'uk' ? '' : 'none';
-    document.getElementById('country-chip-row').style.display = region === 'international' ? '' : 'none';
-    document.getElementById('uk-club-links').style.display  = region === 'uk' ? '' : 'none';
-    document.getElementById('intl-club-links').style.display= region === 'international' ? '' : 'none';
-    document.getElementById('bsc-band').style.display       = region === 'uk' ? '' : 'none';
-    /* Sidebar: show for UK, hide for international */
+    document.getElementById('uk-club-links').style.display   = region === 'uk' ? '' : 'none';
+    document.getElementById('intl-club-links').style.display = region === 'international' ? '' : 'none';
+    document.getElementById('bsc-band').style.display        = region === 'uk' ? '' : 'none';
     var sidebar = document.querySelector('.browse-sidebar');
     var layout  = document.querySelector('.browse-layout');
     if (sidebar) sidebar.style.display = region === 'uk' ? '' : 'none';
     if (layout)  layout.style.gridTemplateColumns = region === 'international' ? '1fr' : '';
-    /* Mobile filter toggle + package mode toggle: UK only */
     var mftBtn = document.getElementById('mobile-filter-toggle');
     if (mftBtn) mftBtn.style.display = region === 'international' ? 'none' : '';
     var modeToggle = document.getElementById('mode-toggle');
     if (modeToggle) modeToggle.style.display = region === 'international' ? 'none' : '';
-    /* Search placeholder */
     var srch = document.getElementById('fixture-search');
     if (srch) srch.placeholder = region === 'international'
       ? 'Search — e.g. Real Madrid, Bayern Munich, San Siro…'
       : 'Search fixtures — e.g. Arsenal, Liverpool, Wembley…';
-    /* International region setup */
     if (region === 'international') {
       document.getElementById('grid-view').style.display = '';
       document.getElementById('list-view').style.display = 'none';
       document.getElementById('view-grid').classList.add('active');
       document.getElementById('view-list').classList.remove('active');
       currentView = 'grid';
-      currentCountry = 'all';
-      document.querySelectorAll('.chip[data-country]').forEach(function(c) {
-        c.classList.toggle('active', c.dataset.country === 'all');
-      });
-    } else {
-      currentClub = 'featured';
-      document.querySelectorAll('.chip[data-club]').forEach(function(c) {
-        c.classList.toggle('active', c.dataset.club === 'featured');
-      });
     }
     render();
   }
-
-  document.querySelectorAll('.rtab').forEach(function(tab) {
-    tab.addEventListener('click', function() { setRegion(tab.dataset.region); });
-  });
-
-  /* Country filter chips (international) */
-  document.querySelectorAll('.chip[data-country]').forEach(function(chip) {
-    chip.addEventListener('click', function() {
-      document.querySelectorAll('.chip[data-country]').forEach(function(c) { c.classList.remove('active'); });
-      chip.classList.add('active');
-      currentCountry = chip.dataset.country;
-      render();
-    });
-  });
 
   /* View toggle */
   document.getElementById('view-grid').addEventListener('click', () => {
@@ -983,12 +1044,24 @@
     document.head.appendChild(st);
   })();
 
+  /* Month filter checkboxes */
+  document.querySelectorAll('.filter-checkbox[data-f^="mo-"]').forEach(cb => {
+    cb.classList.add('checked');
+    cb.addEventListener('click', function() {
+      cb.classList.toggle('checked');
+      var key = cb.dataset.f.replace('mo-', ''); /* "2026-08" */
+      monthFilter[key] = cb.classList.contains('checked');
+      render();
+    });
+  });
+
   /* Clear all */
   document.getElementById('clear-all').addEventListener('click', () => {
     filters.venue    = { emirates: true, stamford: true, tottenham: true, etihad: true, oldtrafford: true, anfield: true };
     filters.priceMin = 80; filters.priceMax = 2500;
     filters.pkg      = { standard: true };
     compFilter       = { pl: true, ucl: true, uel: true, fac: true, cc: true, uecl: true };
+    Object.keys(monthFilter).forEach(k => { monthFilter[k] = true; });
     document.getElementById('price-min').value = 80;
     document.getElementById('price-max').value = 2500;
     updatePriceSlider();

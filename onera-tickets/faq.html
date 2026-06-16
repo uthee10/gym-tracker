@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQs · Onera Hospitality</title>
+  <meta name="description" content="Frequently asked questions about Onera Hospitality — including corporate groups, payments, ticket delivery, and what happens when things change." />
+  <meta property="og:title" content="FAQs · Onera Hospitality" />
+  <meta property="og:description" content="Everything you need to know about booking with Onera — corporate groups, payments, delivery, and what happens when things change." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/faq.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .faq-hero { padding:72px var(--gutter,40px) 52px; border-bottom:2px solid var(--ink); }
+    .faq-hero__kicker { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+    .faq-hero__title { font-family:var(--font-display); font-size:clamp(44px,9vw,76px); letter-spacing:.02em; text-transform:uppercase; line-height:1; margin-bottom:16px; }
+    .faq-hero__sub { font-size:16px; color:var(--muted); max-width:540px; line-height:1.7; }
+
+    .faq-notice {
+      background: var(--ink); padding: 16px var(--gutter,40px);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(242,238,228,.6);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .faq-notice a { color: var(--accent); text-decoration: underline; }
+    .faq-notice a:hover { color: var(--bone); }
+
+    .faq-body { max-width:820px; margin:0 auto; padding:56px var(--gutter,40px); }
+    .faq-category { margin-bottom:56px; }
+    .faq-category-label { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+    .faq-category-title { font-family:var(--font-display); font-size:22px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:28px; padding-bottom:16px; border-bottom:2px solid var(--ink); }
+
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-item__q { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; background:transparent; border:none; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:15px; font-weight:600; color:var(--ink); }
+    .faq-item__q:hover { color:var(--accent-deep); }
+    .faq-item__arrow { font-family:var(--font-mono); font-size:14px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+    .faq-item.open .faq-item__arrow { transform:rotate(180deg); }
+    .faq-item__a { display:none; padding-bottom:20px; font-size:14px; line-height:1.75; color:var(--muted); }
+    .faq-item.open .faq-item__a { display:block; }
+
+    .faq-cta { background:var(--ink); padding:52px var(--gutter,40px); text-align:center; }
+    .faq-cta h2 { font-family:var(--font-display); font-size:clamp(26px,4vw,40px); text-transform:uppercase; letter-spacing:.02em; color:var(--bone); margin-bottom:12px; }
+    .faq-cta p { font-size:15px; color:rgba(242,238,228,.55); max-width:440px; margin:0 auto 28px; line-height:1.7; }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <span class="breadcrumb__current">FAQs</span>
+</div>
+
+<div class="faq-hero">
+  <div class="faq-hero__kicker reveal">Help &amp; information</div>
+  <h1 class="faq-hero__title reveal reveal-delay-1">Frequently<br>asked questions</h1>
+  <p class="faq-hero__sub reveal reveal-delay-2">Everything you need to know about booking with Onera &mdash; including corporate groups, payments, delivery, and what happens when things change.</p>
+</div>
+
+<!-- Quick contact notice -->
+<div class="faq-notice">
+  Can&rsquo;t find your answer? <a href="https://wa.me/447901332218">WhatsApp us on +44 7901 332 218</a> &mdash; we respond within 2 hours.
+</div>
+
+<div class="faq-body">
+
+  <!-- Booking & enquiry -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">01</div>
+    <div class="faq-category-title">Booking &amp; Enquiry</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">How do I enquire? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">WhatsApp (+44 7901 332 218) or email (hosts@onera.co.uk). Include the fixture, guest count, and preferred package. We respond within 2 hours typically, always within 24 hours.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Is there a minimum or maximum group size? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">No minimum for individuals. Corporate groups from 6; we can accommodate groups of 50+ with advance notice.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">How quickly can you arrange tickets? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Most bookings are confirmed within 24&ndash;48 hours. For fixtures within 48 hours, contact us directly on WhatsApp &mdash; we prioritise same-day requests.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do you need payment upfront? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">No. We confirm availability and price in writing first. Payment is only requested once you&rsquo;ve accepted the confirmed booking.</div>
+    </div>
+  </div>
+
+  <!-- Pricing & payment -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">02</div>
+    <div class="faq-category-title">Pricing &amp; Payment</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Are the prices per person? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. All prices shown are per person, inclusive of VAT. No surcharges are added after the initial quote.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do you offer 30-day payment terms? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes, for established business accounts. First-time corporate clients typically pay on confirmation. Contact us to discuss.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can you provide a VAT invoice? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes, for every booking. Corporate clients can request per-head breakdowns or split across cost centres.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do you price match? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">We aim to offer fair market prices. If you have a like-for-like quote, share it with your host and we will do what we can.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What currencies do you accept? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">All prices are in GBP. Payment is processed in sterling. We do not currently accept foreign currency payments.</div>
+    </div>
+  </div>
+
+  <!-- Tickets & delivery -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">03</div>
+    <div class="faq-category-title">Tickets &amp; Delivery</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">How are tickets delivered? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Digitally, via WhatsApp or email, typically 24&ndash;72 hours before the event.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Are these physical or digital tickets? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Digital in most cases. Some venues and packages use physical tickets; your host will confirm which applies to your booking.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Are the tickets genuine? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. We source from authorised channels. Every ticket is confirmed in writing before payment is taken.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What if my tickets don&rsquo;t work at the gate? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Call or WhatsApp your host immediately. We resolve entry issues on the day &mdash; this has never required a customer to miss a match.</div>
+    </div>
+  </div>
+
+  <!-- Corporate groups -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">04</div>
+    <div class="faq-category-title">Corporate Groups</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can you guarantee our group sits together? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. We hold a contiguous block from confirmation. If a suitable block is unavailable, we tell you before any commitment.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do you offer a dedicated host for group events? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. Every group booking has a named Onera host available on WhatsApp from booking to full time.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can you arrange catering or hospitality upgrades? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. Hospitality packages (pre-match dining, hosted bar, club-level access) are available for most Premier League and European fixtures. Ask your host.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can I get branded materials or personalised touches for my group? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">For larger groups we can arrange branded welcome packs, seat cards, and matchday briefings. Discuss with your host at the enquiry stage.</div>
+    </div>
+  </div>
+
+  <!-- Changes & cancellations -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">05</div>
+    <div class="faq-category-title">Changes &amp; Cancellations</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What if the fixture is postponed? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Your booking transfers to the rescheduled date at no charge. If you cannot attend the new date, a full refund is issued.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can I cancel my booking? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Cancellation terms depend on how close to the fixture you cancel. Terms are confirmed in writing at the time of booking. Contact your host as early as possible.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What if I need to change the number of guests? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Changes before confirmation are straightforward. After confirmation, we will do our best to adjust the booking &mdash; additions depend on block availability.</div>
+    </div>
+  </div>
+
+  <!-- International events -->
+  <div class="faq-category reveal">
+    <div class="faq-category-label">06</div>
+    <div class="faq-category-title">International Events</div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do the prices include travel? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">No. Prices cover matchday hospitality only. We can recommend hotels and transfers on request.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What&rsquo;s the dress code? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Smart casual. In hospitality areas, replica shirts and trainers are generally not permitted. Your host will confirm the specific dress code for your venue.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can I book hospitality at events not listed on the site? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. If you have a specific event in mind, contact us &mdash; we can usually source hospitality even if the fixture is not currently listed.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="faq-cta">
+  <h2>Still have a question?</h2>
+  <p>Our hosts are available 9am&ndash;8pm, seven days a week. Call, email, or message on WhatsApp &mdash; we&rsquo;ll come back within 2 hours.</p>
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="enquiry.html" class="btn btn--accent">Make an enquiry &rarr;</a>
+    <a href="tel:+442045389100" class="btn btn--outline-bone">+44 20 4538 9100</a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('');
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

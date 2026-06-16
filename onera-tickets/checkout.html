@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="0; url=enquiry.html" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0E1318" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Secure Checkout · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- Stripe.js — loaded from Stripe CDN for PCI compliance -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    /* ── CSS custom properties ── */
+    :root {
+      --ink:       #0E1318;
+      --bone:      #F2EEE4;
+      --bone-soft: #E8E3D8;
+      --accent:    #E8612E;
+      --accent-deep: #C44E20;
+      --muted:     #6B6560;
+      --line:      rgba(14,19,24,.12);
+      --pitch:     #080B0E;
+      --font-display: 'Anton', sans-serif;
+      --font-body:    'Space Grotesk', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+      --gutter: clamp(20px, 5vw, 80px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-body); background: var(--bone); color: var(--ink); min-height: 100vh; }
+
+    /* ─── STANDARD MODE ─────────────────────────────── */
+    #standard-mode {
+      display: none;
+      min-height: 100vh;
+    }
+    .std-header {
+      padding: 20px var(--gutter);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .std-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .std-logo span { color: var(--accent); }
+    .std-secure {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .std-body {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 0;
+      min-height: calc(100vh - 69px);
+    }
+    @media (max-width: 860px) {
+      .std-body { grid-template-columns: 1fr; }
+    }
+
+    /* Summary panel */
+    .std-summary {
+      padding: 48px var(--gutter) 48px 48px;
+      border-right: 1px solid var(--line);
+    }
+    .std-summary__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .std-fixture-name {
+      font-family: var(--font-display);
+      font-size: 38px;
+      letter-spacing: .02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .std-fixture-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .std-line-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+    .std-line-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .std-line-item__label { color: var(--muted); }
+    .std-line-item__val { font-weight: 600; }
+    .std-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 20px 0 0;
+      margin-top: 4px;
+    }
+    .std-total__label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .std-total__amount {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: .02em;
+    }
+    .std-guarantee {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: var(--bone-soft);
+      border: 1px solid var(--line);
+    }
+    .std-guarantee__head {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      margin-bottom: 8px;
+    }
+    .std-guarantee__body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Payment form panel */
+    .std-payment {
+      padding: 48px 48px 48px var(--gutter);
+      background: #fff;
+    }
+    .std-payment__label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+    .form-field {
+      margin-bottom: 18px;
+    }
+    .form-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .form-field input {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--bone);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .form-field input:focus { border-color: var(--ink); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #card-element {
+      border: 1px solid var(--line);
+      padding: 13px 14px;
+      background: var(--bone);
+      margin-top: 7px;
+    }
+    #card-errors {
+      color: #c0392b;
+      font-size: 12px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .btn-pay {
+      width: 100%;
+      background: var(--ink);
+      color: var(--bone);
+      border: none;
+      padding: 18px 24px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: background .15s;
+    }
+    .btn-pay:hover { background: var(--accent); }
+    .btn-pay:disabled { background: var(--muted); cursor: not-allowed; }
+    .payment-notice {
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-align: center;
+    }
+    .stripe-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: .7;
+    }
+
+    /* ─── CUSTOM PREMIUM MODE ────────────────────────── */
+    #custom-mode {
+      display: none;
+      min-height: 100vh;
+      background: var(--pitch);
+      color: var(--bone);
+    }
+    .cust-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+    .cust-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--bone);
+      opacity: .5;
+      margin-bottom: 60px;
+    }
+    .cust-logo span { color: var(--accent); opacity: 1; }
+    .cust-ref {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .cust-headline {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 10vw, 72px);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .cust-client {
+      font-size: 15px;
+      color: rgba(242,238,228,.55);
+      margin-bottom: 48px;
+    }
+    .cust-divider {
+      height: 1px;
+      background: rgba(242,238,228,.1);
+      margin: 32px 0;
+    }
+    .cust-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .cust-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(242,238,228,.08);
+      font-size: 14px;
+    }
+    .cust-detail-row:first-child { border-top: 1px solid rgba(242,238,228,.08); }
+    .cust-detail-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+    }
+    .cust-detail-val {
+      color: var(--bone);
+      font-weight: 600;
+      text-align: right;
+      max-width: 60%;
+    }
+    .cust-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 24px 0 0;
+    }
+    .cust-total-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+    }
+    .cust-total-amount {
+      font-family: var(--font-display);
+      font-size: 52px;
+      letter-spacing: .02em;
+      color: var(--bone);
+    }
+
+    /* Custom payment form */
+    .cust-form { margin-top: 40px; }
+    .cust-form-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.45);
+      margin-bottom: 28px;
+    }
+    .cust-field {
+      margin-bottom: 16px;
+    }
+    .cust-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.35);
+      margin-bottom: 8px;
+    }
+    .cust-field input {
+      width: 100%;
+      background: rgba(242,238,228,.06);
+      border: 1px solid rgba(242,238,228,.12);
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--bone);
+      outline: none;
+      transition: border-color .15s;
+    }
+    .cust-field input:focus { border-color: rgba(242,238,228,.35); }
+    .cust-field input::placeholder { color: rgba(242,238,228,.25); }
+    .cust-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #cust-card-element {
+      background: rgba(242,238,228,.06);
+      border: 1px solid rgba(242,238,228,.12);
+      padding: 15px 16px;
+      margin-top: 8px;
+    }
+    #cust-card-errors {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+    .btn-cust-pay {
+      width: 100%;
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      padding: 22px 28px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 28px;
+      transition: background .15s, transform .1s;
+    }
+    .btn-cust-pay:hover { background: #F0722F; transform: translateY(-1px); }
+    .btn-cust-pay:disabled { background: rgba(242,238,228,.15); color: rgba(242,238,228,.3); cursor: not-allowed; transform: none; }
+    .cust-notice {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(242,238,228,.3);
+      line-height: 1.6;
+      text-align: center;
+    }
+    .cust-hosted-by {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(242,238,228,.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cust-hosted-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+    .cust-hosted-text {
+      font-size: 13px;
+      color: rgba(242,238,228,.4);
+      line-height: 1.5;
+    }
+    .cust-hosted-text strong { color: rgba(242,238,228,.7); }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      #site-nav, #site-footer, .whatsapp-fab, #cookie-banner,
+      .std-header .btn, .cust-payment-col, #stripe-pay-btn,
+      .trust-badges { display: none !important; }
+      #standard-mode { display: block !important; }
+      .std-summary { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+  <script>window.location.replace('enquiry.html');</script>
+</head>
+<body>
+
+<!-- ── STANDARD CHECKOUT MODE ─────────────────────── -->
+<div id="standard-mode">
+  <header class="std-header">
+    <a href="index.html" class="std-logo">ONERA<span>.</span></a>
+    <span class="std-secure">🔒 Secure checkout · SSL encrypted</span>
+  </header>
+
+  <div class="std-body">
+    <!-- Left: booking summary -->
+    <div class="std-summary">
+      <div class="std-summary__label">Your booking</div>
+      <div class="std-fixture-name" id="std-fixture-name">—</div>
+      <div class="std-fixture-meta" id="std-fixture-meta">—</div>
+
+      <div class="std-line-items">
+        <div class="std-line-item">
+          <span class="std-line-item__label">Package</span>
+          <span class="std-line-item__val" id="std-pkg">—</span>
+        </div>
+        <div class="std-line-item">
+          <span class="std-line-item__label">Section</span>
+          <span class="std-line-item__val" id="std-section">Best available</span>
+        </div>
+        <div class="std-line-item">
+          <span class="std-line-item__label">Guests</span>
+          <span class="std-line-item__val" id="std-qty">2</span>
+        </div>
+        <div class="std-line-item">
+          <span class="std-line-item__label">Price per person</span>
+          <span class="std-line-item__val" id="std-pp">—</span>
+        </div>
+      </div>
+
+      <div class="std-total">
+        <span class="std-total__label">Total</span>
+        <span class="std-total__amount" id="std-total">—</span>
+      </div>
+
+      <div class="std-guarantee" style="margin-top:32px;">
+        <div class="std-guarantee__head">● Onera booking promise</div>
+        <div class="std-guarantee__body">This is a booking hold, not an immediate charge. A named host will confirm your seats within 24–48 hours. If your event is within 48 hours, a host will contact you shortly. Payment is only captured once we confirm availability in writing.</div>
+      </div>
+    </div>
+
+    <!-- Right: payment / booking form -->
+    <div class="std-payment">
+
+      <!-- Stripe Payment Link mode (shown when stripeLink is set for this package) -->
+      <div id="std-stripe-block" style="display:none;">
+        <div class="std-payment__label">Complete payment via Stripe</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:24px;">
+          You'll be taken to Stripe's secure hosted checkout to complete payment. Your booking is confirmed instantly on completion.
+        </p>
+        <button id="std-stripe-btn" class="btn-pay" type="button">
+          Pay securely via Stripe →
+        </button>
+        <div class="stripe-badge" style="margin-top:16px;">
+          <svg width="38" height="16" viewBox="0 0 38 16"><text x="0" y="12" font-family="Arial" font-size="10" fill="currentColor">Stripe</text></svg>
+          Secured by Stripe · 256-bit SSL
+        </div>
+      </div>
+
+      <!-- Formspree booking request mode (fallback when no Stripe link) -->
+      <div id="std-form-block">
+        <div class="std-payment__label">Confirm booking request</div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:20px;">
+          Submit your details and a host will confirm availability and send a secure payment link within 24–48 hours.
+        </p>
+
+        <form id="std-payment-form">
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="std-fname">First name *</label>
+              <input type="text" id="std-fname" name="First Name" placeholder="James" required />
+            </div>
+            <div class="form-field">
+              <label for="std-lname">Last name *</label>
+              <input type="text" id="std-lname" name="Last Name" placeholder="Pellow" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="std-email">Email address *</label>
+            <input type="email" id="std-email" name="Email" placeholder="james@email.com" required />
+          </div>
+          <div class="form-field">
+            <label for="std-phone">Phone / WhatsApp *</label>
+            <input type="tel" id="std-phone" name="Phone / WhatsApp" placeholder="+44 7700 000000" required />
+          </div>
+          <input type="hidden" name="Fixture" id="std-hidden-fixture" />
+          <input type="hidden" name="Package" id="std-hidden-pkg" />
+          <input type="hidden" name="Guests" id="std-hidden-qty" />
+          <input type="hidden" name="Section" id="std-hidden-section" />
+          <input type="hidden" name="Total" id="std-hidden-total" />
+
+          <!-- Attendee details — rendered by JS based on qty -->
+          <div id="std-attendees"></div>
+
+          <button type="submit" class="btn-pay" id="std-pay-btn">
+            Request booking →
+          </button>
+
+          <div id="std-booking-success" style="display:none;background:var(--pitch);color:var(--bone);padding:16px;margin-top:12px;font-size:14px;line-height:1.5;">
+            Booking request received. A host will confirm and send your payment link within 24–48 hours.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── CUSTOM PREMIUM PAYMENT LINK MODE ──────────────── -->
+<div id="custom-mode">
+  <div class="cust-wrap">
+    <div class="cust-logo">ONERA<span>.</span> HOSPITALITY</div>
+
+    <div class="cust-ref" id="cust-ref">REF: ONR-2026-001</div>
+    <div class="cust-headline" id="cust-headline">YOUR<br>RESERVATION.</div>
+    <div class="cust-client" id="cust-client">Prepared exclusively for —</div>
+
+    <div class="cust-divider"></div>
+
+    <div class="cust-details" id="cust-details">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cust-total-row">
+      <span class="cust-total-label">Total due today</span>
+      <span class="cust-total-amount" id="cust-total">—</span>
+    </div>
+
+    <div class="cust-form">
+      <div class="cust-form-label">Complete your payment to confirm this booking</div>
+
+      <form id="cust-payment-form">
+        <div class="cust-row-2">
+          <div class="cust-field">
+            <label for="cust-fname">First name *</label>
+            <input type="text" id="cust-fname" placeholder="James" required />
+          </div>
+          <div class="cust-field">
+            <label for="cust-lname">Last name *</label>
+            <input type="text" id="cust-lname" placeholder="Pellow" required />
+          </div>
+        </div>
+        <div class="cust-field">
+          <label for="cust-email">Email address *</label>
+          <input type="email" id="cust-email" placeholder="james@email.com" required />
+        </div>
+        <div class="cust-field">
+          <label>Card details *</label>
+          <div id="cust-card-element"></div>
+          <div id="cust-card-errors"></div>
+        </div>
+
+        <button type="submit" class="btn-cust-pay" id="cust-pay-btn">
+          Confirm booking →
+        </button>
+
+        <p class="cust-notice">
+          Secured by Stripe · 256-bit SSL encryption · PCI DSS compliant<br>
+          By confirming, you agree to Onera's booking terms. A receipt will be emailed immediately.
+        </p>
+      </form>
+    </div>
+
+    <div class="cust-hosted-by">
+      <div class="cust-hosted-dot"></div>
+      <div class="cust-hosted-text">
+        <strong>A named host is standing by.</strong><br>
+        Once payment is confirmed, your dedicated Onera host will introduce themselves within 24–48 hours via WhatsApp.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
+<script>
+  /* Extend getFixtureById to fall back to international fixtures */
+  var _origGetFixtureById = getFixtureById;
+  function getFixtureById(id) {
+    return _origGetFixtureById(id) || (typeof getIntlFixtureById === 'function' ? getIntlFixtureById(id) : null);
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var isCustom = params.get('mode') === 'custom';
+
+  if (isCustom) {
+    /* ── CUSTOM PREMIUM MODE ── */
+    document.getElementById('custom-mode').style.display = 'block';
+
+    /* ─────────────────────────────────────────────────────
+       STRIPE CONFIGURATION (custom payment link mode only)
+       Replace with your Stripe publishable key.
+       Get it from: https://dashboard.stripe.com/apikeys
+    ───────────────────────────────────────────────────── */
+    var STRIPE_PUBLISHABLE_KEY = 'pk_test_REPLACE_WITH_YOUR_KEY';
+    var stripe, elements, custCard;
+    try {
+      stripe   = Stripe(STRIPE_PUBLISHABLE_KEY);
+      elements = stripe.elements();
+      custCard = elements.create('card', {
+        style: {
+          base: { color:'#F2EEE4', fontFamily:'"Space Grotesk",sans-serif', fontSize:'14px', '::placeholder':{ color:'rgba(242,238,228,0.3)' }, iconColor:'#E8612E' },
+          invalid: { color:'#e74c3c' }
+        }
+      });
+    } catch(err) {
+      document.getElementById('cust-card-element').innerHTML = '<p style="color:rgba(242,238,228,.4);font-size:12px;">Card payment unavailable — contact hosts@onera.co.uk</p>';
+    }
+    document.title = 'Confirm Your Booking · Onera Hospitality';
+
+    var ref     = params.get('ref')    || 'ONR-2026';
+    var client  = params.get('client') || '';
+    var price   = parseInt(params.get('price') || '0');
+    var qty     = parseInt(params.get('qty')   || '1');
+    var pkg     = params.get('package') || '';
+    var desc    = params.get('desc')   || '';
+    var fId     = params.get('fixture') || '';
+    var f       = fId ? getFixtureById(fId) : null;
+
+    document.getElementById('cust-ref').textContent = 'REF: ' + ref;
+    document.getElementById('cust-client').textContent = client ? 'Prepared exclusively for ' + client : 'Prepared exclusively for you';
+    document.getElementById('cust-total').textContent = '£' + Number(price).toLocaleString('en-GB');
+
+    /* Prefill client name if provided */
+    if (client) {
+      var parts = client.trim().split(' ');
+      if (parts[0]) document.getElementById('cust-fname').value = parts[0];
+      if (parts[1]) document.getElementById('cust-lname').value = parts.slice(1).join(' ');
+    }
+
+    /* Build detail rows */
+    var detailRows = [];
+    if (f) detailRows.push({ label: 'Fixture', val: f.home + ' v ' + f.away });
+    if (f) detailRows.push({ label: 'Venue', val: f.venue });
+    if (f) detailRows.push({ label: 'Date', val: 'TBC — confirmed by host' });
+    if (desc) detailRows.push({ label: 'Package', val: desc });
+    if (qty) detailRows.push({ label: 'Guests', val: qty });
+    if (price && qty) detailRows.push({ label: 'Per person', val: '£' + Number(Math.round(price/qty)).toLocaleString('en-GB') });
+
+    document.getElementById('cust-details').innerHTML = detailRows.map(function(r) {
+      return '<div class="cust-detail-row">'
+        + '<span class="cust-detail-label">' + r.label + '</span>'
+        + '<span class="cust-detail-val">' + r.val + '</span>'
+        + '</div>';
+    }).join('');
+
+    document.getElementById('cust-payment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('cust-pay-btn');
+      btn.disabled = true;
+      btn.textContent = 'Processing…';
+
+      stripe.createPaymentMethod({
+        type: 'card',
+        card: custCard,
+        billing_details: {
+          name: document.getElementById('cust-fname').value + ' ' + document.getElementById('cust-lname').value,
+          email: document.getElementById('cust-email').value,
+        },
+      }).then(function(result) {
+        if (result.error) {
+          document.getElementById('cust-card-errors').textContent = result.error.message;
+          btn.disabled = false;
+          btn.textContent = 'Confirm booking →';
+        } else {
+          /* ── BACKEND INTEGRATION POINT ──────────────────────────
+             Pass result.paymentMethod.id to your backend endpoint,
+             which creates a PaymentIntent with manual capture and
+             returns a client_secret for confirmCardPayment.
+             Example: POST /api/create-intent { pmId, amount, ref }
+          ─────────────────────────────────────────────────────── */
+          var pending = 'pending.html?ref=' + encodeURIComponent(ref)
+            + '&name=' + encodeURIComponent(document.getElementById('cust-fname').value)
+            + '&email=' + encodeURIComponent(document.getElementById('cust-email').value)
+            + '&amount=' + price
+            + (f ? '&fixture=' + f.id : '');
+          window.location.href = pending;
+        }
+      });
+    });
+
+  } else {
+    /* ── STANDARD CHECKOUT MODE ── */
+    document.getElementById('standard-mode').style.display = 'block';
+
+    /* ─────────────────────────────────────────────────────
+       FORMSPREE CONFIGURATION (for booking requests)
+       1. Sign up free at https://formspree.io
+       2. Create a new form → copy your Form ID
+       3. Replace the placeholder below with your Form ID
+    ───────────────────────────────────────────────────── */
+    var CHECKOUT_FORMSPREE_ID = 'YOUR_FORM_ID';
+
+    var fId  = params.get('fixture') || 'fix-lfc-mci';
+    var pkg  = params.get('package') || 'standard';
+    var qty  = parseInt(params.get('qty')  || '2');
+    var sec  = params.get('section') || 'Best available';
+    var f    = getFixtureById(fId);
+
+    var pp = 0, total = 0, pkgName = '', stripeLink = '';
+    if (f) {
+      document.title = f.home + ' v ' + f.away + ' · Checkout · Onera';
+      document.getElementById('std-fixture-name').textContent = f.home + ' v ' + f.away;
+      document.getElementById('std-fixture-meta').textContent = f.venue + ' · Date TBC';
+      document.getElementById('std-section').textContent = sec;
+      document.getElementById('std-qty').textContent = qty + ' guest' + (qty !== 1 ? 's' : '');
+
+      var p   = f.packages[pkg] || f.packages.standard;
+      pp      = p.defaultPrice;
+      total   = pp * qty;
+      pkgName = { standard: 'Standard Seat', club: 'Club Hospitality', suite: 'Executive Suite' }[pkg] || pkg;
+      stripeLink = p.stripeLink || '';
+
+      document.getElementById('std-pkg').textContent   = pkgName;
+      document.getElementById('std-pp').textContent    = '£' + Number(pp).toLocaleString('en-GB');
+      document.getElementById('std-total').textContent = '£' + Number(total).toLocaleString('en-GB');
+
+      /* Pre-fill hidden booking fields */
+      document.getElementById('std-hidden-fixture').value = f.home + ' v ' + f.away + ' · ' + f.venue;
+      document.getElementById('std-hidden-pkg').value     = pkgName;
+      document.getElementById('std-hidden-qty').value     = qty;
+      document.getElementById('std-hidden-section').value = sec;
+      document.getElementById('std-hidden-total').value   = '£' + Number(total).toLocaleString('en-GB');
+    }
+
+    /* ── Render attendee name + DOB fields ── */
+    (function() {
+      var wrap = document.getElementById('std-attendees');
+      var html = '<div style="margin-bottom:20px;border-top:1px solid var(--line);padding-top:18px;">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Attendee details</div>';
+      for (var i = 1; i <= qty; i++) {
+        html += '<div style="margin-bottom:14px;padding:14px;background:var(--bone-soft);border:1px solid var(--line);">'
+          + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Attendee ' + i + (i === 1 ? ' (lead booker)' : '') + '</div>'
+          + '<div class="form-row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'
+            + '<div class="form-field"><label>Full name *</label><input type="text" name="Attendee ' + i + ' Name" placeholder="Full name" required /></div>'
+            + '<div class="form-field"><label>Date of birth *</label><input type="date" name="Attendee ' + i + ' DOB" required /></div>'
+          + '</div>'
+          + '</div>';
+      }
+      html += '</div>';
+      wrap.innerHTML = html;
+    })();
+
+    /* ── If Stripe Payment Link is configured → show redirect button ── */
+    if (stripeLink) {
+      document.getElementById('std-form-block').style.display = 'none';
+      document.getElementById('std-stripe-block').style.display = 'block';
+      document.getElementById('std-stripe-btn').addEventListener('click', function() {
+        window.location.href = stripeLink;
+      });
+    } else {
+      /* ── No Stripe link → Formspree booking request ── */
+      document.getElementById('std-payment-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = document.getElementById('std-pay-btn');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+
+        fetch('https://formspree.io/f/' + CHECKOUT_FORMSPREE_ID, {
+          method: 'POST',
+          body: new FormData(e.target),
+          headers: { 'Accept': 'application/json' }
+        }).then(function(res) {
+          if (res.ok) {
+            var nextNum;
+            try {
+              nextNum = parseInt(localStorage.getItem('onera_order_counter') || '0') + 1;
+              localStorage.setItem('onera_order_counter', nextNum);
+            } catch(e) {
+              nextNum = Math.floor(Math.random() * 89999) + 10000;
+            }
+            var ref = 'ONR-' + String(nextNum).padStart(6, '0');
+            var pendingUrl = 'pending.html?ref=' + encodeURIComponent(ref)
+              + '&name=' + encodeURIComponent(document.getElementById('std-fname').value)
+              + '&email=' + encodeURIComponent(document.getElementById('std-email').value)
+              + (f ? '&fixture=' + f.id + '&package=' + pkg + '&qty=' + qty : '');
+            window.location.href = pendingUrl;
+          } else {
+            btn.disabled = false;
+            btn.textContent = 'Request booking →';
+            document.getElementById('std-booking-success').style.display = 'block';
+            document.getElementById('std-booking-success').textContent = 'Something went wrong. Please email hosts@onera.co.uk directly.';
+          }
+        }).catch(function() {
+          btn.disabled = false;
+          btn.textContent = 'Request booking →';
+        });
+      });
+    }
+  }
+</script>
+</body>
+</html>

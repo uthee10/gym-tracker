@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gift Vouchers · Onera Hospitality</title>
+  <meta name="description" content="Give the gift of an unforgettable match. Onera gift vouchers for football, boxing, tennis, F1 and concerts — any event, any budget, delivered digitally or by post." />
+  <meta property="og:title" content="Gift Vouchers · Onera Hospitality" />
+  <meta property="og:description" content="Give the gift of an unforgettable match — Onera gift vouchers for any event, any budget." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/gift-vouchers.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    /* Hero */
+    .gv-hero { padding:80px var(--gutter,40px) 64px; border-bottom:2px solid var(--ink); max-width:1000px; margin:0 auto; }
+    .gv-hero__kicker { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:8px; margin-bottom:18px; }
+    .gv-hero__title { font-family:var(--font-display); font-size:clamp(48px,10vw,88px); letter-spacing:.02em; text-transform:uppercase; line-height:1; margin-bottom:20px; }
+    .gv-hero__sub { font-size:17px; color:var(--muted); max-width:540px; line-height:1.7; }
+
+    /* Voucher tiers */
+    .gv-tiers { max-width:1100px; margin:0 auto; padding:64px var(--gutter,40px); }
+    .gv-tiers-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .gv-tiers-title { font-family:var(--font-display); font-size:28px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:40px; }
+    .gv-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2px; }
+    .gv-card { border:1px solid var(--line); padding:40px 36px; background:var(--bone-soft); display:flex; flex-direction:column; }
+    .gv-card--featured { background:var(--ink); color:var(--bone); border-color:var(--ink); }
+    .gv-card__badge { font-family:var(--font-mono); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; }
+    .gv-card__value { font-family:var(--font-display); font-size:clamp(36px,5vw,52px); letter-spacing:.02em; line-height:1; margin-bottom:10px; }
+    .gv-card--featured .gv-card__value { color:var(--bone); }
+    .gv-card__name { font-family:var(--font-mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-bottom:20px; }
+    .gv-card--featured .gv-card__name { color:rgba(242,238,228,.45); }
+    .gv-card__events { font-size:13px; line-height:1.7; color:var(--muted); flex:1; margin-bottom:28px; }
+    .gv-card--featured .gv-card__events { color:rgba(242,238,228,.65); }
+    .gv-card__includes { display:flex; flex-direction:column; gap:6px; margin-bottom:28px; }
+    .gv-card__inc { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--muted); line-height:1.4; }
+    .gv-card--featured .gv-card__inc { color:rgba(242,238,228,.55); }
+    .gv-card__inc-dash { color:var(--accent); flex-shrink:0; }
+
+    /* Custom amount section */
+    .gv-custom { max-width:780px; margin:0 auto; padding:0 var(--gutter,40px) 64px; }
+    .gv-custom-inner { background:var(--bone-soft); border:1px solid var(--line); padding:48px 40px; }
+    .gv-custom-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .gv-custom-title { font-family:var(--font-display); font-size:28px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:16px; }
+    .gv-custom-sub { font-size:15px; color:var(--muted); line-height:1.7; margin-bottom:32px; }
+    .gv-amount-row { display:flex; gap:0; flex-wrap:wrap; margin-bottom:20px; }
+    .gv-amt-btn { padding:12px 20px; border:1px solid var(--line); border-right:none; background:transparent; font-family:var(--font-display); font-size:18px; letter-spacing:.02em; cursor:pointer; transition:all .15s; }
+    .gv-amt-btn:last-child { border-right:1px solid var(--line); }
+    .gv-amt-btn.active,.gv-amt-btn:hover { background:var(--ink); color:var(--bone); border-color:var(--ink); }
+    .gv-input { width:100%; background:var(--bone); border:1px solid var(--line); border-bottom:2px solid var(--ink); padding:14px 16px; font-family:var(--font-display); font-size:22px; color:var(--ink); outline:none; box-sizing:border-box; margin-bottom:20px; }
+    .gv-input:focus { border-bottom-color:var(--accent); }
+
+    /* How it works */
+    .gv-how { background:var(--ink); color:var(--bone); padding:64px var(--gutter,40px); }
+    .gv-how-inner { max-width:1000px; margin:0 auto; }
+    .gv-how-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+    .gv-how-title { font-family:var(--font-display); font-size:28px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:40px; color:var(--bone); }
+    .gv-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; }
+    .gv-step { border:1px solid rgba(242,238,228,.1); padding:28px 24px; }
+    .gv-step__num { font-family:var(--font-display); font-size:32px; letter-spacing:.04em; color:var(--accent); margin-bottom:12px; }
+    .gv-step__title { font-family:var(--font-display); font-size:17px; letter-spacing:.04em; text-transform:uppercase; color:var(--bone); margin-bottom:10px; }
+    .gv-step__body { font-size:13px; line-height:1.65; color:rgba(242,238,228,.55); }
+
+    /* FAQs */
+    .gv-faqs { max-width:760px; margin:0 auto; padding:64px var(--gutter,40px); }
+    .gv-faqs-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .gv-faqs-title { font-family:var(--font-display); font-size:26px; letter-spacing:.02em; text-transform:uppercase; margin-bottom:36px; }
+    .gv-faq { border-bottom:1px solid var(--line); }
+    .gv-faq:first-of-type { border-top:1px solid var(--line); }
+    .gv-faq__q { width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; background:transparent; border:none; cursor:pointer; text-align:left; font-family:var(--font-body); font-size:15px; font-weight:600; color:var(--ink); }
+    .gv-faq__arrow { font-family:var(--font-mono); font-size:14px; color:var(--muted); transition:transform .25s; flex-shrink:0; }
+    .gv-faq.open .gv-faq__arrow { transform:rotate(180deg); }
+    .gv-faq__a { display:none; padding-bottom:20px; font-size:14px; line-height:1.7; color:var(--muted); }
+    .gv-faq.open .gv-faq__a { display:block; }
+
+    @media(max-width:640px){
+      .gv-hero { padding:60px var(--gutter,24px) 48px; }
+      .gv-custom-inner { padding:32px 24px; }
+      .gv-amt-btn { padding:10px 14px; font-size:15px; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <span class="breadcrumb__current">Gift Vouchers</span>
+</div>
+
+<!-- HERO -->
+<div class="gv-hero">
+  <div class="gv-hero__kicker reveal"><span class="live-dot"></span>Onera Gift Vouchers</div>
+  <h1 class="gv-hero__title reveal reveal-delay-1">Give the<br>gift of a<br><span style="color:var(--accent);">great seat.</span></h1>
+  <p class="gv-hero__sub reveal reveal-delay-2">An Onera gift voucher lets someone choose their own event — football, boxing, concerts, tennis, or F1. Valid for 12 months, redeemable online or by calling a host. Delivered digitally or by post.</p>
+</div>
+
+<!-- VOUCHER TIERS -->
+<div class="gv-tiers">
+  <div class="gv-tiers-label reveal">Voucher options</div>
+  <div class="gv-tiers-title reveal reveal-delay-1">Choose a value</div>
+  <div class="gv-grid reveal">
+
+    <!-- £150 -->
+    <div class="gv-card">
+      <div class="gv-card__badge">● Standard</div>
+      <div class="gv-card__value">£150</div>
+      <div class="gv-card__name">Standard Seat Voucher</div>
+      <div class="gv-card__events">Covers a standard seat at most Premier League away fixtures, lower-division football, or an entry-level concert/tennis ticket. A great starting point for a first-time recipient.</div>
+      <div class="gv-card__includes">
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Digital voucher delivered instantly</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Redeemable against any Onera listing</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Valid 12 months from issue</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Can be used as part-payment</div>
+      </div>
+      <a href="enquiry.html?type=gift-voucher&value=150" class="btn btn--ink">Buy £150 voucher →</a>
+    </div>
+
+    <!-- £300 Featured -->
+    <div class="gv-card gv-card--featured">
+      <div class="gv-card__badge">★ Most popular</div>
+      <div class="gv-card__value">£300</div>
+      <div class="gv-card__name">Premier League Voucher</div>
+      <div class="gv-card__events">Covers a standard seat at most Premier League home fixtures, mid-tier boxing events, or a premium concert package. The most versatile voucher for football fans.</div>
+      <div class="gv-card__includes">
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Digital voucher delivered instantly</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Redeemable against any Onera listing</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Valid 12 months from issue</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Printed voucher available on request</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Can be used as part-payment</div>
+      </div>
+      <a href="enquiry.html?type=gift-voucher&value=300" class="btn btn--accent">Buy £300 voucher →</a>
+    </div>
+
+    <!-- £750 -->
+    <div class="gv-card">
+      <div class="gv-card__badge">● Hospitality</div>
+      <div class="gv-card__value">£750</div>
+      <div class="gv-card__name">Hospitality Voucher</div>
+      <div class="gv-card__events">Opens access to club-level hospitality seats at Premier League fixtures, international football, Wimbledon debentures, F1 Paddock Club, or major boxing hospitality packages.</div>
+      <div class="gv-card__includes">
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Digital voucher delivered instantly</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Redeemable against any Onera listing</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Valid 12 months from issue</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Printed luxury card available</div>
+        <div class="gv-card__inc"><span class="gv-card__inc-dash">—</span>Dedicated host assigned on redemption</div>
+      </div>
+      <a href="enquiry.html?type=gift-voucher&value=750" class="btn btn--ink">Buy £750 voucher →</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- CUSTOM AMOUNT -->
+<div class="gv-custom">
+  <div class="gv-custom-inner reveal">
+    <div class="gv-custom-label">Bespoke</div>
+    <div class="gv-custom-title">Custom amount</div>
+    <div class="gv-custom-sub">Choose your own value — anything from £100 to £5,000. Ideal when you know what event someone has in mind but want to let them handle the booking themselves.</div>
+    <div class="gv-amount-row">
+      <button class="gv-amt-btn" onclick="setAmt(this,'£100')">£100</button>
+      <button class="gv-amt-btn" onclick="setAmt(this,'£200')">£200</button>
+      <button class="gv-amt-btn" onclick="setAmt(this,'£500')">£500</button>
+      <button class="gv-amt-btn" onclick="setAmt(this,'£1,000')">£1,000</button>
+    </div>
+    <input type="text" class="gv-input" id="custom-amt-input" placeholder="£ Enter custom amount" value="" />
+    <a id="custom-enquire-btn" href="enquiry.html?type=gift-voucher&value=custom" class="btn btn--ink btn--full">Request this voucher →</a>
+  </div>
+</div>
+
+<!-- PURCHASE AS A GIFT -->
+<div style="background:var(--bone-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px var(--gutter,40px);">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">Gift wrapping</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(24px,4vw,36px);letter-spacing:.02em;text-transform:uppercase;margin-bottom:16px;">Buying as a gift?</h2>
+      <p style="font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:20px;">When you purchase a voucher, let us know it's a gift at checkout. We'll prepare it addressed to the recipient — not you — and can include a personalised message. Delivery options below.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="border:1px solid var(--line);padding:22px 24px;background:var(--bone);display:flex;align-items:flex-start;gap:16px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);width:32px;flex-shrink:0;padding-top:2px;">01</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Digital delivery</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.5;">A personalised voucher PDF and redemption code sent to the recipient's email. Instant delivery — ideal for last-minute gifts.</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line);padding:22px 24px;background:var(--bone);display:flex;align-items:flex-start;gap:16px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);width:32px;flex-shrink:0;padding-top:2px;">02</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Printed card</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.5;">A premium printed voucher card with envelope, posted by first-class mail to any address. Allow 2–3 working days for delivery.</div>
+        </div>
+      </div>
+      <div style="border:1px solid var(--line);padding:22px 24px;background:var(--bone);display:flex;align-items:flex-start;gap:16px;">
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);width:32px;flex-shrink:0;padding-top:2px;">03</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Specific event as a gift</div>
+          <div style="font-size:13px;color:var(--muted);line-height:1.5;">Already know the event? We'll book the seats and send the confirmation to the recipient's name and email — handled from start to finish.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="gv-how">
+  <div class="gv-how-inner">
+    <div class="gv-how-label">Redemption</div>
+    <div class="gv-how-title">How vouchers work</div>
+    <div class="gv-steps">
+      <div class="gv-step reveal">
+        <div class="gv-step__num">01</div>
+        <div class="gv-step__title">Purchase</div>
+        <div class="gv-step__body">Choose a voucher value or custom amount. Enquire and a host will take payment and generate your voucher within 1 hour.</div>
+      </div>
+      <div class="gv-step reveal reveal-delay-1">
+        <div class="gv-step__num">02</div>
+        <div class="gv-step__title">Receive</div>
+        <div class="gv-step__body">Digital vouchers arrive instantly by email with a unique redemption code. Printed cards are posted within 24 hours.</div>
+      </div>
+      <div class="gv-step reveal reveal-delay-2">
+        <div class="gv-step__num">03</div>
+        <div class="gv-step__title">Choose an event</div>
+        <div class="gv-step__body">Browse any event on the site or call a host. Quote the voucher code when you enquire to redeem the value.</div>
+      </div>
+      <div class="gv-step reveal reveal-delay-3">
+        <div class="gv-step__num">04</div>
+        <div class="gv-step__title">Attend</div>
+        <div class="gv-step__body">Tickets are confirmed and delivered digitally ahead of the event. Any remaining voucher balance stays on the code for future use.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQs -->
+<div class="gv-faqs">
+  <div class="gv-faqs-label">Questions</div>
+  <div class="gv-faqs-title">Gift voucher FAQs</div>
+
+  <div class="gv-faq">
+    <button class="gv-faq__q" onclick="toggleFaq(this)">How long is a voucher valid? <span class="gv-faq__arrow">↓</span></button>
+    <div class="gv-faq__a">All Onera gift vouchers are valid for 12 months from the date of issue. If the recipient can't find an event they want within that period, contact a host — we can extend by a further 6 months in most cases.</div>
+  </div>
+
+  <div class="gv-faq">
+    <button class="gv-faq__q" onclick="toggleFaq(this)">Can a voucher be used for part of an order? <span class="gv-faq__arrow">↓</span></button>
+    <div class="gv-faq__a">Yes. If the event costs more than the voucher value, you can pay the difference by card. Any unused balance stays on the code and can be used against a future booking.</div>
+  </div>
+
+  <div class="gv-faq">
+    <button class="gv-faq__q" onclick="toggleFaq(this)">Can I choose a specific fixture as a gift? <span class="gv-faq__arrow">↓</span></button>
+    <div class="gv-faq__a">Absolutely. If you want to buy a ticket to a specific event as a gift, just tell us the event, the recipient's name, and how you'd like the confirmation sent. We'll handle it from there — confirmation goes to the recipient, not you, so the surprise is intact.</div>
+  </div>
+
+  <div class="gv-faq">
+    <button class="gv-faq__q" onclick="toggleFaq(this)">How do I order a printed card? <span class="gv-faq__arrow">↓</span></button>
+    <div class="gv-faq__a">When you enquire for a voucher, mention you'd like a printed card and provide the postal address. We post by first-class mail — allow 2–3 working days. There's no additional charge for printed cards on vouchers of £150 and above.</div>
+  </div>
+
+  <div class="gv-faq">
+    <button class="gv-faq__q" onclick="toggleFaq(this)">Are vouchers refundable? <span class="gv-faq__arrow">↓</span></button>
+    <div class="gv-faq__a">Vouchers are non-refundable once issued, but they are fully transferable — so if the intended recipient can't use it, someone else can. They also carry over their full value to any future booking.</div>
+  </div>
+
+</div>
+
+<!-- CTA -->
+<div class="no-more-cta" style="border-top:2px solid var(--ink);">
+  <div>
+    <h3 class="display-sm" style="text-transform:uppercase;">Not sure which<br>voucher to get?</h3>
+    <p style="font-size:14px;color:#C8C5BE;margin-top:12px;max-width:420px;line-height:1.55;">Tell us who it's for and what they're into — a host will suggest the right value and make sure the presentation is exactly right.</p>
+  </div>
+  <a href="enquiry.html?type=gift-voucher" class="btn btn--accent btn--lg" style="white-space:nowrap;">Talk to a host →</a>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('');
+  function setAmt(btn, val) {
+    document.querySelectorAll('.gv-amt-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('custom-amt-input').value = val;
+    document.getElementById('custom-enquire-btn').href = 'enquiry.html?type=gift-voucher&value=' + encodeURIComponent(val);
+  }
+  document.getElementById('custom-amt-input').addEventListener('input', function() {
+    document.querySelectorAll('.gv-amt-btn').forEach(function(b) { b.classList.remove('active'); });
+    var v = this.value.replace(/[^0-9]/g,'');
+    document.getElementById('custom-enquire-btn').href = 'enquiry.html?type=gift-voucher&value=' + (v ? encodeURIComponent('£' + Number(v).toLocaleString('en-GB')) : 'custom');
+  });
+  function toggleFaq(btn) {
+    var item = btn.closest('.gv-faq');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>

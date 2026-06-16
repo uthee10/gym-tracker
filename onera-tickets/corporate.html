@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corporate Entertainment — Premium Group Football Hospitality · Onera</title>
+  <meta name="description" content="Onera arranges group football hospitality for travel agencies, tour operators and concierge services — El Clásico to Premier League, all in one invoice, dedicated host throughout." />
+  <meta property="og:title" content="Corporate Entertainment · Onera Hospitality" />
+  <meta property="og:description" content="Premium group hospitality for corporate teams. One invoice, dedicated host, contiguous block seating. Groups of 6 or more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://onera.co.uk/corporate.html" />
+  <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
+  <meta property="og:site_name" content="Onera Hospitality" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Corporate Entertainment · Onera Hospitality" />
+  <meta name="twitter:description" content="Premium group hospitality for corporate teams. One invoice, dedicated host, contiguous block seating. Groups of 6 or more." />
+  <link rel="canonical" href="https://onera.co.uk/corporate.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    /* ── Hero ── */
+    .corp-hero {
+      background: var(--ink);
+      padding: 80px var(--gutter) 72px;
+    }
+    .corp-hero__inner { max-width: 900px; margin: 0 auto; }
+    .corp-hero__kicker {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .corp-hero__kicker .live-dot { background: var(--accent); }
+    .corp-hero__h1 {
+      font-family: var(--font-display); font-size: clamp(52px, 10vw, 88px);
+      letter-spacing: .02em; text-transform: uppercase; line-height: 1;
+      color: var(--bone); margin-bottom: 0;
+    }
+    .corp-hero__h1 span {
+      display: block; font-size: clamp(36px, 7vw, 60px); color: rgba(242,238,228,.45);
+    }
+    .corp-hero__lead {
+      font-size: 18px; line-height: 1.7; color: rgba(242,238,228,.65);
+      max-width: 600px; margin: 32px 0 40px;
+    }
+    .corp-hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* ── Stats bar ── */
+    .corp-stats {
+      background: var(--bone); border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+    }
+    .corp-stat {
+      flex: 1; padding: 36px 32px; border-right: 1px solid var(--ink);
+    }
+    .corp-stat:last-child { border-right: none; }
+    .corp-stat__num {
+      font-family: var(--font-display); font-size: clamp(40px, 5vw, 56px);
+      letter-spacing: .02em; color: var(--ink); line-height: 1; margin-bottom: 6px;
+    }
+    .corp-stat__num span { color: var(--accent); }
+    .corp-stat__label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .corp-stat__desc {
+      font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5;
+    }
+
+    /* ── How it works ── */
+    .corp-process { max-width: 900px; margin: 0 auto; padding: 80px var(--gutter); }
+    .corp-section-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    .corp-section-title {
+      font-family: var(--font-display); font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: .02em; text-transform: uppercase; margin-bottom: 48px; line-height: 1.05;
+    }
+    .corp-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .corp-step {
+      background: var(--bone-soft); border: 1px solid var(--line);
+      padding: 36px 32px;
+    }
+    .corp-step__num {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .corp-step__title {
+      font-family: var(--font-display); font-size: 22px; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--ink); margin-bottom: 12px;
+    }
+    .corp-step__body { font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+    /* ── What's included ── */
+    .corp-included {
+      border-top: 1px solid var(--line); padding: 80px var(--gutter);
+    }
+    .corp-included__inner { max-width: 900px; margin: 0 auto; }
+    .corp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+    .corp-card {
+      background: var(--ink); padding: 40px 32px;
+      border: 1px solid rgba(242,238,228,.06);
+    }
+    .corp-card__num {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: .2em;
+      color: var(--accent); margin-bottom: 20px;
+    }
+    .corp-card__title {
+      font-family: var(--font-display); font-size: 20px; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--bone); margin-bottom: 12px;
+    }
+    .corp-card__body { font-size: 14px; line-height: 1.7; color: rgba(242,238,228,.55); }
+
+    /* ── Fixture selector ── */
+    .corp-fixtures {
+      background: var(--ink); padding: 72px var(--gutter);
+    }
+    .corp-fixtures__inner { max-width: 900px; margin: 0 auto; }
+    .corp-fixtures .corp-section-label { color: var(--accent); }
+    .corp-fixtures .corp-section-title { color: var(--bone); margin-bottom: 8px; }
+    .corp-fixtures__sub {
+      font-size: 14px; color: rgba(242,238,228,.5); margin-bottom: 40px; line-height: 1.6;
+    }
+    .venue-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 40px;
+    }
+    .venue-chip {
+      background: rgba(242,238,228,.04); border: 1px solid rgba(242,238,228,.1);
+      padding: 20px 24px; font-family: var(--font-mono); font-size: 11px;
+      letter-spacing: .14em; text-transform: uppercase; color: rgba(242,238,228,.7);
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .venue-chip:hover {
+      background: rgba(242,238,228,.1); color: var(--bone);
+      border-color: rgba(242,238,228,.25);
+    }
+
+    /* ── Testimonials ── */
+    .corp-testimonials { padding: 80px var(--gutter); }
+    .corp-testimonials__inner { max-width: 900px; margin: 0 auto; }
+    .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
+    .testimonial-card { padding: 40px 36px; }
+    .testimonial-card--dark { background: var(--ink); }
+    .testimonial-card--bone { background: var(--bone-soft); border: 1px solid var(--line); }
+    .testimonial-card__quote {
+      font-size: 16px; line-height: 1.75; margin-bottom: 28px; font-style: italic;
+    }
+    .testimonial-card--dark .testimonial-card__quote { color: rgba(242,238,228,.75); }
+    .testimonial-card--bone .testimonial-card__quote { color: var(--ink); }
+    .testimonial-card__meta {
+      font-family: var(--font-mono); font-size: 9px; letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .testimonial-card--dark .testimonial-card__meta { color: rgba(242,238,228,.4); }
+    .testimonial-card--bone .testimonial-card__meta { color: var(--muted); }
+    .testimonial-card__meta strong {
+      display: block; font-size: 11px; margin-bottom: 4px; letter-spacing: .12em;
+    }
+    .testimonial-card--dark .testimonial-card__meta strong { color: var(--bone); }
+    .testimonial-card--bone .testimonial-card__meta strong { color: var(--ink); }
+
+    /* ── FAQ ── */
+    .corp-faq { border-top: 1px solid var(--line); padding: 80px var(--gutter); }
+    .corp-faq__inner { max-width: 820px; margin: 0 auto; }
+
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item__q {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 18px 0; background: transparent; border: none;
+      cursor: pointer; text-align: left; font-family: var(--font-body);
+      font-size: 15px; font-weight: 600; color: var(--ink);
+    }
+    .faq-item__q:hover { color: var(--accent-deep); }
+    .faq-item__arrow {
+      font-family: var(--font-mono); font-size: 14px; color: var(--muted);
+      transition: transform .25s; flex-shrink: 0;
+    }
+    .faq-item.open .faq-item__arrow { transform: rotate(180deg); }
+    .faq-item__a {
+      display: none; padding-bottom: 20px; font-size: 14px;
+      line-height: 1.75; color: var(--muted);
+    }
+    .faq-item.open .faq-item__a { display: block; }
+
+    /* ── Final CTA ── */
+    .corp-cta { background: var(--ink); padding: 80px var(--gutter); text-align: center; }
+    .corp-cta__h2 {
+      font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px);
+      letter-spacing: .02em; text-transform: uppercase; color: var(--bone); margin-bottom: 16px;
+    }
+    .corp-cta__body {
+      font-size: 16px; color: rgba(242,238,228,.55); max-width: 520px;
+      margin: 0 auto 36px; line-height: 1.7;
+    }
+    .corp-cta__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .corp-stats { flex-direction: column; }
+      .corp-stat { border-right: none; border-bottom: 1px solid var(--line); }
+      .corp-stat:last-child { border-bottom: none; }
+      .corp-steps { grid-template-columns: 1fr; }
+      .corp-cards { grid-template-columns: 1fr; }
+      .venue-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .venue-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<!-- ── BREADCRUMB ── -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span>/</span>
+  <span class="breadcrumb__current">Corporate Entertainment</span>
+</div>
+
+<!-- ── HERO ── -->
+<div class="corp-hero">
+  <div class="corp-hero__inner">
+    <div class="corp-hero__kicker reveal">
+      <span class="live-dot"></span>
+      Corporate entertainment &middot; Groups of 6 or more
+    </div>
+    <h1 class="corp-hero__h1 reveal reveal-delay-1">
+      CLIENT ENTERTAINMENT.
+      <span>DONE PROPERLY.</span>
+    </h1>
+    <p class="corp-hero__lead reveal reveal-delay-2">From a mid-week Premier League fixture to El Cl&aacute;sico at the Berna&eacute;bu &mdash; Onera arranges group hospitality for travel agencies, tour operators and concierge services who need a reliable partner for their clients.</p>
+    <div class="corp-hero__ctas reveal reveal-delay-3">
+      <a href="https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27d%20like%20to%20discuss%20a%20corporate%20group%20booking." class="btn btn--accent">WhatsApp for groups &rarr;</a>
+      <a href="tel:+442045389100" class="btn btn--outline-bone">Call +44 20 4538 9100</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── STATS BAR ── -->
+<div class="corp-stats">
+  <div class="corp-stat reveal">
+    <div class="corp-stat__num">6<span>+</span></div>
+    <div class="corp-stat__label">Minimum group size</div>
+  </div>
+  <div class="corp-stat reveal reveal-delay-1">
+    <div class="corp-stat__num">2<span>h</span></div>
+    <div class="corp-stat__label">Average response</div>
+    <div class="corp-stat__desc">From enquiry to confirmation</div>
+  </div>
+  <div class="corp-stat reveal reveal-delay-2">
+    <div class="corp-stat__num">30<span>-day</span></div>
+    <div class="corp-stat__label">Payment terms</div>
+    <div class="corp-stat__desc">Available for established accounts</div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<div class="corp-process">
+  <div class="corp-section-label reveal">The process</div>
+  <h2 class="corp-section-title reveal reveal-delay-1">How it works</h2>
+  <div class="corp-steps">
+    <div class="corp-step reveal">
+      <div class="corp-step__num">01</div>
+      <div class="corp-step__title">Enquire</div>
+      <div class="corp-step__body">Tell us the fixture, guest count, and what you need. WhatsApp or email works; we respond within 2 hours.</div>
+    </div>
+    <div class="corp-step reveal reveal-delay-1">
+      <div class="corp-step__num">02</div>
+      <div class="corp-step__title">We confirm</div>
+      <div class="corp-step__body">We hold a seating block, confirm availability and price in writing before any commitment is required.</div>
+    </div>
+    <div class="corp-step reveal reveal-delay-2">
+      <div class="corp-step__num">03</div>
+      <div class="corp-step__title">One invoice</div>
+      <div class="corp-step__body">A single line-itemised VAT invoice for your finance team. No per-seat surprise charges.</div>
+    </div>
+    <div class="corp-step reveal reveal-delay-3">
+      <div class="corp-step__num">04</div>
+      <div class="corp-step__title">Matchday</div>
+      <div class="corp-step__body">Your group arrives together. A named Onera host is available on WhatsApp throughout for any queries.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── WHAT'S INCLUDED ── -->
+<div class="corp-included">
+  <div class="corp-included__inner">
+    <div class="corp-section-label reveal">What you get</div>
+    <h2 class="corp-section-title reveal reveal-delay-1">What&rsquo;s included</h2>
+    <div class="corp-cards">
+      <div class="corp-card reveal">
+        <div class="corp-card__num">01</div>
+        <div class="corp-card__title">Group seating</div>
+        <div class="corp-card__body">Reserved block, all guests in the same section. We hold the block from confirmation to matchday.</div>
+      </div>
+      <div class="corp-card reveal reveal-delay-1">
+        <div class="corp-card__num">02</div>
+        <div class="corp-card__title">Dedicated host</div>
+        <div class="corp-card__body">One named contact from booking to final whistle. No call centres, no handoffs.</div>
+      </div>
+      <div class="corp-card reveal reveal-delay-2">
+        <div class="corp-card__num">03</div>
+        <div class="corp-card__title">Corporate documentation</div>
+        <div class="corp-card__body">VAT invoice, expense-friendly breakdown. 30-day payment terms available for new corporate accounts on request.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FIXTURE SELECTOR ── -->
+<div class="corp-fixtures">
+  <div class="corp-fixtures__inner">
+    <div class="corp-section-label reveal">Venues</div>
+    <h2 class="corp-section-title reveal reveal-delay-1">Choose your fixture</h2>
+    <p class="corp-fixtures__sub reveal reveal-delay-2">Premier League &middot; Champions League &middot; La Liga &middot; Bundesliga &middot; Serie A and more</p>
+    <div class="venue-grid reveal reveal-delay-3">
+      <div class="venue-chip">Emirates</div>
+      <div class="venue-chip">Anfield</div>
+      <div class="venue-chip">Etihad</div>
+      <div class="venue-chip">Old Trafford</div>
+      <div class="venue-chip">Stamford Bridge</div>
+      <div class="venue-chip">Tottenham Hotspur Stadium</div>
+      <div class="venue-chip">Santiago Berna&eacute;bu</div>
+      <div class="venue-chip">Allianz Arena</div>
+      <div class="venue-chip">San Siro</div>
+    </div>
+    <div style="text-align:center;">
+      <a href="browse.html" class="btn btn--outline-bone">View all available fixtures &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<div class="corp-testimonials">
+  <div class="corp-testimonials__inner">
+    <div class="corp-section-label reveal">What clients say</div>
+    <h2 class="corp-section-title reveal reveal-delay-1">In their words</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card testimonial-card--dark reveal">
+        <p class="testimonial-card__quote">&ldquo;We arranged El Cl&aacute;sico at the Berna&eacute;bu for eight of our clients &mdash; through Onera with a week&rsquo;s notice. Seats together, one invoice, host on WhatsApp throughout. Our clients were delighted and so were we. It&rsquo;s now our go-to for European football requests.&rdquo;</p>
+        <div class="testimonial-card__meta">
+          <strong>James T.</strong>
+          Luxury travel agency &middot; Group of 8 &middot; El Cl&aacute;sico
+        </div>
+      </div>
+      <div class="testimonial-card testimonial-card--bone reveal reveal-delay-1">
+        <p class="testimonial-card__quote">&ldquo;We use Onera regularly for Premier League and UCL requests from our clients. Emirates Club Level for 14, all together, VAT invoice by the next morning. They respond faster than anyone else we&rsquo;ve worked with. A proper trade partner.&rdquo;</p>
+        <div class="testimonial-card__meta">
+          <strong>Sarah M.</strong>
+          Tour operator &middot; Group of 14 &middot; Arsenal v Bayern UCL
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FAQ ── -->
+<div class="corp-faq">
+  <div class="corp-faq__inner">
+    <div class="corp-section-label reveal">Common questions</div>
+    <h2 class="corp-section-title reveal reveal-delay-1">FAQs for corporate clients</h2>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What&rsquo;s the minimum group size? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">We work with groups from 6 upwards. For fewer than 6, our standard individual packages may be a better fit.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can you invoice on 30-day payment terms? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes, for established business accounts. For first-time corporate bookings, payment is typically required on confirmation. Contact us to discuss setting up a corporate account.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Do you provide VAT receipts and expense documentation? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes. Every corporate booking receives a line-itemised VAT invoice. We can split across multiple cost centres or provide per-head breakdowns on request.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">Can you guarantee all guests sit together? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Yes &mdash; we hold a contiguous block from the point of enquiry. If a block of the required size is not available, we will tell you before any commitment is made.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-item__q" onclick="toggleFaq(this)" aria-expanded="false">What happens if the fixture is postponed or cancelled? <span class="faq-item__arrow">&#x2193;</span></button>
+      <div class="faq-item__a">Your booking transfers to the rescheduled date at no charge. If you cannot attend the new date, a full refund is issued. Your host manages the change &mdash; no forms required.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── FINAL CTA ── -->
+<div class="corp-cta">
+  <h2 class="corp-cta__h2 reveal">Ready to book your group?</h2>
+  <p class="corp-cta__body reveal reveal-delay-1">Tell us the fixture, guest count and what you need. A host will come back within 2 hours with availability and a full price breakdown.</p>
+  <div class="corp-cta__actions reveal reveal-delay-2">
+    <a href="https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27d%20like%20to%20discuss%20a%20corporate%20group%20booking." class="btn btn--accent">WhatsApp for groups &rarr;</a>
+    <a href="tel:+442045389100" class="btn btn--outline-bone">+44 20 4538 9100</a>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  initPage('about');
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  }
+</script>
+</body>
+</html>
