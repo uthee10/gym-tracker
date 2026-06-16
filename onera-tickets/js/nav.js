@@ -108,9 +108,9 @@ function renderFooter() {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© Onera Hospitality 2023 · Every event, handled.</span>
+        <span>© Onera Hospitality 2026 · Every event, handled.</span>
         <div style="display:flex;align-items:center;gap:16px;">
-          <a href="https://instagram.com/onera.hospitality" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
+          <a href="https://instagram.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           </a>
           <a href="https://x.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
@@ -140,6 +140,7 @@ function initPage(active) {
   _injectFavicon();
   _injectThemeMeta();
   _injectCanonical();
+  _injectGA4();
   _injectSkipLink();
   _injectMobileNav(active);
   _injectWhatsApp();
@@ -156,6 +157,25 @@ function initPage(active) {
     btt.classList.toggle('visible', window.scrollY > 400);
   }, { passive: true });
   _injectScrollAnimations();
+}
+
+/* ── Google Analytics 4
+   Replace G-XXXXXXXXXX with your GA4 Measurement ID from:
+   analytics.google.com → Admin → Data Streams → your stream → Measurement ID
+── */
+var GA4_ID = 'G-XXXXXXXXXX';
+
+function _injectGA4() {
+  if (!GA4_ID || GA4_ID === 'G-XXXXXXXXXX') return;
+  if (document.getElementById('onera-ga4')) return;
+  var s1 = document.createElement('script');
+  s1.id = 'onera-ga4';
+  s1.async = true;
+  s1.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+  document.head.appendChild(s1);
+  var s2 = document.createElement('script');
+  s2.textContent = 'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","' + GA4_ID + '");';
+  document.head.appendChild(s2);
 }
 
 function _injectFavicon() {
@@ -320,7 +340,7 @@ function _injectWhatsApp() {
   if (document.getElementById('wa-fab')) return;
   var style = document.createElement('style');
   style.textContent = [
-    '#wa-fab{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1);}',
+    '#wa-fab{position:fixed;bottom:28px;right:28px;z-index:9000;display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;}',
     '#wa-fab:hover{transform:scale(1.06);}',
     '#wa-fab__btn{width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35),0 2px 6px rgba(0,0,0,.18);}',
     '#wa-fab__btn svg{width:28px;height:28px;fill:#fff;}',
@@ -346,6 +366,23 @@ function _injectWhatsApp() {
     '</div>',
   ].join('');
   document.body.appendChild(fab);
+
+  /* Hide FAB when footer is visible to prevent overlapping social links */
+  if (window.IntersectionObserver) {
+    var _fabFooterObs = new IntersectionObserver(function(entries) {
+      var fab = document.getElementById('wa-fab');
+      if (!fab) return;
+      if (entries[0].isIntersecting) {
+        fab.style.opacity = '0';
+        fab.style.pointerEvents = 'none';
+      } else {
+        fab.style.opacity = '1';
+        fab.style.pointerEvents = '';
+      }
+    }, { threshold: 0.1 });
+    var _footerEl = document.getElementById('site-footer');
+    if (_footerEl) _fabFooterObs.observe(_footerEl);
+  }
 }
 
 function _injectCookieConsent() {
