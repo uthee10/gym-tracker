@@ -49,9 +49,6 @@
 
     /* Artist roster */
     .roster-section { max-width:1100px; margin:0 auto; padding:56px var(--gutter,40px) 24px; }
-    .roster-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:36px; }
-    .roster-filter-btn { padding:8px 18px; border:1px solid var(--line); background:transparent; font-family:var(--font-mono); font-size:10px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); cursor:pointer; transition:all .15s; }
-    .roster-filter-btn.active, .roster-filter-btn:hover { background:var(--ink); color:var(--bone); border-color:var(--ink); }
     .roster-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; gap:24px; flex-wrap:wrap; }
     .roster-label { font-family:var(--font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
     .roster-title { font-family:var(--font-display); font-size:26px; letter-spacing:.02em; text-transform:uppercase; margin-top:6px; }
@@ -103,7 +100,7 @@
     .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px var(--gutter,40px) 8px; }
     .filter-row__label { font-family: var(--font-mono); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); min-width: 44px; }
     .filter-row:first-child { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-    .genre-filter-btn, .region-filter-btn { padding: 5px 14px; border: 1px solid var(--line); background: transparent; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: all .12s; }
+    .genre-filter-btn, .region-filter-btn { padding: 5px 14px; border: 1px solid var(--line); background: transparent; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: background .12s, color .12s, border-color .12s; }
     .genre-filter-btn.active, .region-filter-btn.active,
     .genre-filter-btn:hover, .region-filter-btn:hover { background: var(--ink); color: var(--bone); border-color: var(--ink); }
 
@@ -458,6 +455,8 @@
         <a href="enquiry.html?event=bad-bunny-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
       </div>
     </div>
+  </div>
+
   <!-- NEW ARTISTS — rendered from concerts-data.js -->
   <div id="artist-roster-extra"></div>
 
