@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin · Onera Hospitality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+<style>
+  .adm-tab {
+    padding:13px 28px;border:none;border-bottom:3px solid transparent;
+    background:transparent;font-family:var(--font-mono);font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+    cursor:pointer;transition:color .15s,border-color .15s;
+  }
+  .adm-tab.active { color:var(--ink);border-bottom-color:var(--accent); }
+  .adm-tab:hover:not(.active) { color:var(--ink); }
+  .ord-filter {
+    padding:6px 14px;border:1px solid var(--line);background:transparent;
+    font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .12s;
+  }
+  .ord-filter.active { background:var(--ink);color:var(--bone);border-color:var(--ink); }
+  .ord-filter:hover:not(.active) { border-color:var(--ink);color:var(--ink); }
+  .ord-stat { padding:20px 24px; }
+  .ord-stat__lbl { font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px; }
+  .ord-stat__val { font-family:var(--font-display);font-size:36px;letter-spacing:.02em; }
+</style>
+</head>
+<body>
+
+<!-- ── PASSWORD GATE ──────────────────────────────────── -->
+<div class="password-gate" id="password-gate">
+  <div class="password-card">
+    <div style="font-family:var(--font-logo);font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:28px;">
+      onera<span style="color:var(--accent);">.</span>
+    </div>
+    <div class="password-card__title">SIGN<br>IN</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:24px;line-height:1.55;">Enter your credentials to continue.</p>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label" for="user-input">Username</label>
+      <input class="form-input" id="user-input" type="text" placeholder="Username" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('pw-input').focus()" />
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label class="form-label" for="pw-input">Password</label>
+      <input class="form-input" id="pw-input" type="password" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')checkPw()" />
+    </div>
+    <div class="password-card__error" id="pw-error">Incorrect credentials. Try again.</div>
+    <button class="btn btn--ink btn--full" style="margin-top:16px;" onclick="checkPw()">Enter →</button>
+  </div>
+</div>
+
+<!-- ── ADMIN PANEL (hidden until auth) ───────────────── -->
+<div id="admin-panel" style="display:none;">
+  <div id="site-nav"></div>
+
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="admin-header__title">DASHBOARD</div>
+          <p class="admin-header__sub">Edit ticket prices and seat counts. Changes save to your browser and are reflected immediately on the live site.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="index.html" class="btn btn--outline btn--sm">← Back to site</a>
+          <button class="btn btn--sm" style="background:var(--bone-soft);border:1px solid var(--line);" onclick="logout()">Log out</button>
+        </div>
+      </div>
+
+      <!-- Alert bar -->
+      <div style="margin-top:20px;background:var(--pitch);color:var(--bone);padding:14px 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;display:flex;align-items:center;gap:10px;">
+        <span style="color:var(--accent);">●</span>
+        Prices stored in browser localStorage. Export a JSON backup before clearing browser data.
+        <button onclick="exportPrices()" style="margin-left:auto;background:transparent;border:1px solid rgba(242,238,228,.3);color:var(--bone);padding:6px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;cursor:pointer;">Export JSON ↓</button>
+      </div>
+    </div>
+
+    <!-- Admin tab navigation -->
+    <div style="display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:28px;">
+      <button class="adm-tab active" data-tab="prices" onclick="switchTab('prices')">Ticket Prices</button>
+      <button class="adm-tab" data-tab="orders" onclick="switchTab('orders')">Order Management</button>
+      <button class="adm-tab" data-tab="fixturewatch" id="fw-tab-btn" onclick="switchTab('fixturewatch')">Fixture Watch <span id="fw-badge" style="display:none;background:var(--accent);color:#fff;font-size:8px;letter-spacing:.1em;font-family:var(--font-mono);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></button>
+    </div>
+
+    <!-- TAB: PRICES -->
+    <div id="tab-prices">
+    <!-- Bulk action bar -->
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;padding:18px 20px;background:var(--bone-soft);border:1px solid var(--line);">
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;">Bulk adjustment</div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <input id="bulk-pct" type="number" placeholder="%" min="-50" max="100" style="width:70px;background:transparent;border:1px solid var(--line);padding:8px 10px;font-family:var(--font-body);font-size:14px;outline:none;" />
+        <span style="font-size:13px;color:var(--muted);">% change on all prices</span>
+        <button class="btn btn--sm btn--ink" onclick="applyBulk()">Apply to all</button>
+      </div>
+      <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-left:auto;">Positive = increase · Negative = decrease</span>
+    </div>
+
+    <!-- Fixture blocks -->
+    <div id="fixture-blocks"></div>
+
+    <!-- Bottom actions -->
+    <div class="admin-actions-bar">
+      <button class="btn btn--accent" onclick="saveAll()">Save all fixtures</button>
+      <span id="save-all-msg" style="font-family:var(--font-mono);font-size:11px;color:var(--pitch);letter-spacing:.15em;text-transform:uppercase;display:none;">✓ All saved</span>
+      <span class="admin-reset-all" onclick="resetAll()">Reset all to defaults</span>
+    </div>
+    </div><!-- /tab-prices -->
+
+    <!-- TAB: ORDERS -->
+    <div id="tab-orders" style="display:none;">
+
+      <!-- Stats row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;">
+        <div class="ord-stat" style="background:var(--pitch);color:var(--bone);">
+          <div class="ord-stat__lbl" style="opacity:.5;">Total Orders</div>
+          <div class="ord-stat__val" id="stat-total">0</div>
+        </div>
+        <div class="ord-stat" style="background:rgba(232,97,46,.1);border:1px solid rgba(232,97,46,.25);">
+          <div class="ord-stat__lbl" style="color:var(--accent);">Action needed</div>
+          <div class="ord-stat__val" style="color:var(--accent);" id="stat-pending">0</div>
+        </div>
+        <div class="ord-stat" style="background:var(--bone-soft);border:1px solid var(--line);">
+          <div class="ord-stat__lbl" style="color:var(--muted);">Confirmed / Paid</div>
+          <div class="ord-stat__val" id="stat-confirmed">0</div>
+        </div>
+        <div class="ord-stat" style="background:var(--bone-soft);border:1px solid var(--line);">
+          <div class="ord-stat__lbl" style="color:var(--muted);">Est. Revenue</div>
+          <div class="ord-stat__val" id="stat-revenue">£0</div>
+        </div>
+      </div>
+
+      <!-- Controls row -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="ord-filter active" data-sf="all" onclick="setOrdFilter('all')">All</button>
+          <button class="ord-filter" data-sf="enquiry" onclick="setOrdFilter('enquiry')">Enquiry</button>
+          <button class="ord-filter" data-sf="link_sent" onclick="setOrdFilter('link_sent')">Link Sent</button>
+          <button class="ord-filter" data-sf="paid" onclick="setOrdFilter('paid')">Paid</button>
+          <button class="ord-filter" data-sf="confirmed" onclick="setOrdFilter('confirmed')">Confirmed</button>
+          <button class="ord-filter" data-sf="cancelled" onclick="setOrdFilter('cancelled')">Cancelled</button>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn--sm" style="background:transparent;border:1px solid var(--line);color:var(--muted);" onclick="exportOrders()">Export CSV ↓</button>
+          <button class="btn btn--accent btn--sm" onclick="openNewOrder()">+ New order</button>
+        </div>
+      </div>
+
+      <!-- List header -->
+      <div style="display:grid;grid-template-columns:90px 1fr 120px 110px 100px;gap:12px;padding:10px 18px;font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);">
+        <span>Ref</span><span>Client / Fixture</span><span>Date</span><span>Total</span><span>Status</span>
+      </div>
+      <div id="order-list"></div>
+
+      <!-- ── New/Edit order panel (slide-over) ── -->
+      <div id="order-panel" style="display:none;position:fixed;top:0;right:0;width:520px;height:100%;background:var(--bone);box-shadow:-6px 0 48px rgba(14,19,24,.22);z-index:200;overflow-y:auto;padding:36px 36px 80px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+          <div style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;" id="order-panel-title">NEW ORDER</div>
+          <button onclick="closeOrderPanel()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted);line-height:1;">✕</button>
+        </div>
+
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Client details</div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Full name *</label>
+          <input class="form-input" id="ord-name" type="text" placeholder="James Pellow" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Email *</label>
+          <input class="form-input" id="ord-email" type="email" placeholder="james@email.com" />
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input class="form-input" id="ord-phone" type="tel" placeholder="+44 7700 000000" />
+        </div>
+
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;border-top:1px solid var(--line);padding-top:20px;">Booking details</div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Fixture *</label>
+          <select class="form-input" id="ord-fixture" onchange="onFixtureChange()">
+            <option value="">— Select fixture —</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label">Package *</label>
+          <select class="form-input" id="ord-package" onchange="onPackageChange()">
+            <option value="standard">Standard Seat</option>
+            <option value="club">Club Level</option>
+            <option value="suite">Executive Suite</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div class="form-group">
+            <label class="form-label">Guests *</label>
+            <input class="form-input" id="ord-qty" type="number" min="1" max="200" value="2" oninput="onQtyChange()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price per person (£) *</label>
+            <input class="form-input" id="ord-pp" type="number" min="1" value="850" oninput="onQtyChange()" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Section / seating note</label>
+          <input class="form-input" id="ord-section" type="text" placeholder="Upper West · Row C" />
+        </div>
+
+        <div style="background:var(--pitch);color:var(--bone);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.55;">Total</span>
+          <span style="font-family:var(--font-display);font-size:32px;" id="ord-total-preview">£1,700</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label">Source</label>
+          <select class="form-input" id="ord-source">
+            <option value="enquiry_form">Enquiry form</option>
+            <option value="phone">Phone call</option>
+            <option value="email">Email</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="referral">Referral</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:28px;">
+          <label class="form-label">Internal notes</label>
+          <textarea class="form-input" id="ord-notes" rows="3" placeholder="Notes for the host team…" style="resize:vertical;"></textarea>
+        </div>
+
+        <button class="btn btn--ink btn--full" onclick="saveNewOrder()" id="ord-save-btn">Create order &amp; generate link</button>
+        <div id="ord-error" style="display:none;margin-top:10px;color:#c0392b;font-size:13px;"></div>
+
+        <!-- Generated link (appears after create) -->
+        <div id="ord-link-section" style="display:none;margin-top:24px;padding-top:24px;border-top:1px solid var(--line);">
+          <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Payment link — send to client</div>
+          <div style="background:var(--bone-soft);border:1px solid var(--line);padding:11px 13px;font-family:var(--font-mono);font-size:9px;word-break:break-all;line-height:1.6;margin-bottom:10px;color:var(--ink);" id="ord-generated-link"></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn--sm btn--ink" onclick="copyNewOrderLink()" id="copy-link-btn">Copy link</button>
+            <button class="btn btn--sm" style="border:1px solid var(--line);background:transparent;" onclick="window.open(document.getElementById('ord-generated-link').textContent,'_blank')">Open ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Order detail panel ── -->
+      <div id="order-detail-panel" style="display:none;position:fixed;top:0;right:0;width:520px;height:100%;background:var(--bone);box-shadow:-6px 0 48px rgba(14,19,24,.22);z-index:200;overflow-y:auto;padding:36px 36px 80px;">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Overlay -->
+      <div id="order-overlay" style="display:none;position:fixed;inset:0;background:rgba(14,19,24,.3);z-index:150;" onclick="closePanels()"></div>
+    </div><!-- /tab-orders -->
+
+    <!-- TAB: FIXTURE WATCH -->
+    <div id="tab-fixturewatch" style="display:none;">
+
+      <!-- TBC Fixtures Warning -->
+      <div id="fw-tbc-section" style="margin-bottom:32px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;">TBC Fixtures</div>
+          <div id="fw-tbc-count" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;padding:3px 10px;background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);">Loading…</div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;">These fixtures have <strong>no confirmed opponent yet</strong>. Update <code>data.js</code> or <code>intl-data.js</code> once each competition draw is announced. Prices show as "TBC" on the site until then.</p>
+        <div id="fw-tbc-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin-bottom:32px;" />
+
+      <!-- football-data.org Sync -->
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:12px;">Live Fixture Sync — football-data.org</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;">Enter your <a href="https://www.football-data.org/client/register" target="_blank" style="color:var(--accent);">football-data.org API key</a> (free tier, 10 req/min) and click Check. The tool fetches confirmed fixtures for Arsenal, Liverpool, Man City, Man Utd and all international clubs — and highlights any that differ from the current site data.</p>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
+          <input id="fw-api-key" type="text" placeholder="Your API key…" style="flex:1;min-width:220px;background:transparent;border:1px solid var(--line);padding:10px 14px;font-family:var(--font-mono);font-size:12px;outline:none;" />
+          <label style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;">
+            <input type="checkbox" id="fw-save-key" style="accent-color:var(--accent);" /> Save key in browser
+          </label>
+          <button class="btn btn--ink btn--sm" onclick="fwSync()">Check for updates</button>
+        </div>
+        <div id="fw-status" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-bottom:12px;"></div>
+        <div id="fw-results"></div>
+      </div>
+
+    </div><!-- /tab-fixturewatch -->
+
+  </div><!-- /admin-wrap -->
+</div><!-- /admin-panel -->
+
+<script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  const ADMIN_USER = 'onera';    /* ← Change username here */
+  const ADMIN_PW   = 'onera2026'; /* ← Change password here */
+
+  function checkPw() {
+    const user = document.getElementById('user-input').value;
+    const pass = document.getElementById('pw-input').value;
+    if (user === ADMIN_USER && pass === ADMIN_PW) {
+      document.getElementById('password-gate').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'block';
+      initPage('');
+      buildBlocks();
+      fwAutoSync();
+    } else {
+      document.getElementById('pw-error').classList.add('show');
+      document.getElementById('pw-input').value = '';
+      document.getElementById('user-input').value = '';
+      document.getElementById('user-input').focus();
+    }
+  }
+
+  function logout() {
+    document.getElementById('admin-panel').style.display = 'none';
+    document.getElementById('password-gate').style.display = 'grid';
+    document.getElementById('pw-input').value = '';
+  }
+
+  function buildBlocks() {
+    const fixtures = getFixtures();
+    document.getElementById('fixture-blocks').innerHTML = fixtures.map(f => {
+      const stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
+      const stdPrice  = stored.standard  ?? f.packages.standard.defaultPrice;
+      const clubPrice = stored.club      ?? f.packages.club.defaultPrice;
+      const stePrice  = stored.suite     ?? f.packages.suite.defaultPrice;
+      const seatsStd  = stored.seatsStd  ?? f.seatsDefault.standard;
+      const seatsClub = stored.seatsClub ?? f.seatsDefault.club;
+      const seatsSte  = stored.seatsSte  ?? f.seatsDefault.suite;
+
+      return `
+        <div class="admin-fixture-block" id="block-${f.id}">
+          <div class="admin-fixture-head">
+            <div>
+              <div class="admin-fixture-head__name">${f.home} v ${f.away}</div>
+              <div class="admin-fixture-head__venue">${f.venue} · ${f.date} · ${f.kickoff}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="admin-saved-badge" id="saved-${f.id}">✓ SAVED</span>
+              <button class="btn btn--sm btn--outline-bone" onclick="resetFixture('${f.id}')">Reset</button>
+              <button class="btn btn--sm btn--accent" onclick="saveFixture('${f.id}')">Save fixture</button>
+            </div>
+          </div>
+
+          <div class="admin-price-grid">
+            <!-- Standard -->
+            <div class="admin-field">
+              <div class="admin-field__label">Standard seat price</div>
+              <div class="admin-field__sublabel">${f.packages.standard.name} · Buy Now</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+                <span style="font-size:16px;">£</span>
+                <input class="admin-input" type="number" id="${f.id}-std" value="${stdPrice}" min="1" step="5" />
+                <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">pp</span>
+              </div>
+              <div style="margin-top:10px;">
+                <div class="admin-field__label" style="margin-bottom:6px;">Seats available</div>
+                <input class="admin-input" type="number" id="${f.id}-seats-std" value="${seatsStd}" min="0" style="width:80px;" />
+              </div>
+            </div>
+
+            <!-- Club -->
+            <div class="admin-field">
+              <div class="admin-field__label">Club level price</div>
+              <div class="admin-field__sublabel">${f.packages.club.name} · Enquire</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+                <span style="font-size:16px;">£</span>
+                <input class="admin-input" type="number" id="${f.id}-club" value="${clubPrice}" min="1" step="5" />
+                <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">pp</span>
+              </div>
+              <div style="margin-top:10px;">
+                <div class="admin-field__label" style="margin-bottom:6px;">Seats available</div>
+                <input class="admin-input" type="number" id="${f.id}-seats-club" value="${seatsClub}" min="0" style="width:80px;" />
+              </div>
+            </div>
+
+            <!-- Suite -->
+            <div class="admin-field">
+              <div class="admin-field__label">Suite / box price</div>
+              <div class="admin-field__sublabel">${f.packages.suite.name} · Enquire</div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
+                <span style="font-size:16px;">£</span>
+                <input class="admin-input" type="number" id="${f.id}-suite" value="${stePrice}" min="1" step="5" />
+                <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">pp</span>
+              </div>
+              <div style="margin-top:10px;">
+                <div class="admin-field__label" style="margin-bottom:6px;">Suites available</div>
+                <input class="admin-input" type="number" id="${f.id}-seats-suite" value="${seatsSte}" min="0" style="width:80px;" />
+              </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="admin-field" style="border-left:1px solid var(--line);padding-left:20px;">
+              <div class="admin-field__label">Preview</div>
+              <div style="margin-top:10px;font-size:13px;line-height:1.8;color:var(--muted);" id="preview-${f.id}">
+                From: £${stdPrice} (std)<br>
+                Club: £${clubPrice} pp<br>
+                Suite: £${stePrice} pp
+              </div>
+              <div style="margin-top:12px;">
+                <a href="event.html?id=${f.id}" target="_blank" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);">View page ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+
+    /* Live preview update */
+    FIXTURES_DEFAULT.forEach(f => {
+      ['std','club','suite','seats-std','seats-club','seats-suite'].forEach(key => {
+        const el = document.getElementById(f.id + '-' + key);
+        if (el) el.addEventListener('input', () => updatePreview(f.id));
+      });
+    });
+  }
+
+  function updatePreview(id) {
+    const std   = document.getElementById(id + '-std')?.value || '—';
+    const club  = document.getElementById(id + '-club')?.value || '—';
+    const suite = document.getElementById(id + '-suite')?.value || '—';
+    const prev  = document.getElementById('preview-' + id);
+    if (prev) prev.innerHTML = `From: £${std} (std)<br>Club: £${club} pp<br>Suite: £${suite} pp`;
+  }
+
+  function saveFixture(id) {
+    const std   = parseInt(document.getElementById(id + '-std')?.value);
+    const club  = parseInt(document.getElementById(id + '-club')?.value);
+    const suite = parseInt(document.getElementById(id + '-suite')?.value);
+    const seatsStd  = parseInt(document.getElementById(id + '-seats-std')?.value);
+    const seatsClub = parseInt(document.getElementById(id + '-seats-club')?.value);
+    const seatsSte  = parseInt(document.getElementById(id + '-seats-suite')?.value);
+
+    localStorage.setItem('onera_prices_' + id, JSON.stringify({ standard: std, club, suite, seatsStd, seatsClub, seatsSte }));
+
+    const badge = document.getElementById('saved-' + id);
+    badge.classList.add('show');
+    setTimeout(() => badge.classList.remove('show'), 2500);
+  }
+
+  function saveAll() {
+    FIXTURES_DEFAULT.forEach(f => saveFixture(f.id));
+    const msg = document.getElementById('save-all-msg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 3000);
+  }
+
+  function resetFixture(id) {
+    if (!confirm(`Reset ${id} prices to defaults?`)) return;
+    localStorage.removeItem('onera_prices_' + id);
+    buildBlocks();
+  }
+
+  function resetAll() {
+    if (!confirm('Reset ALL fixture prices to defaults? This cannot be undone.')) return;
+    FIXTURES_DEFAULT.forEach(f => localStorage.removeItem('onera_prices_' + f.id));
+    buildBlocks();
+    alert('All prices reset to defaults.');
+  }
+
+  function applyBulk() {
+    const pct = parseFloat(document.getElementById('bulk-pct').value);
+    if (isNaN(pct)) { alert('Enter a valid percentage.'); return; }
+    const mult = 1 + (pct / 100);
+    FIXTURES_DEFAULT.forEach(f => {
+      ['std','club','suite'].forEach(key => {
+        const el = document.getElementById(f.id + '-' + key);
+        if (el) {
+          const current = parseFloat(el.value) || 0;
+          el.value = Math.round(current * mult);
+        }
+      });
+      updatePreview(f.id);
+    });
+  }
+
+  function exportPrices() {
+    const data = {};
+    FIXTURES_DEFAULT.forEach(f => {
+      data[f.id] = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
+    });
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = 'onera-prices-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /* Focus username field on load */
+  window.addEventListener('load', () => document.getElementById('user-input').focus());
+
+  /* ══════════════════════════════════════════════════════
+     TAB SWITCHING
+  ══════════════════════════════════════════════════════ */
+  function switchTab(tab) {
+    document.getElementById('tab-prices').style.display      = tab === 'prices'       ? '' : 'none';
+    document.getElementById('tab-orders').style.display      = tab === 'orders'       ? '' : 'none';
+    document.getElementById('tab-fixturewatch').style.display= tab === 'fixturewatch' ? '' : 'none';
+    document.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    if (tab === 'orders')       { populateFixtureDropdown(); renderOrderList(); renderOrderStats(); }
+    if (tab === 'fixturewatch') { fwRenderTBC(); fwRenderAutoResults(); }
+  }
+
+  /* ══════════════════════════════════════════════════════
+     FIXTURE WATCH
+  ══════════════════════════════════════════════════════ */
+
+  /* ── TBC list ── */
+  function fwRenderTBC() {
+    var all = getFixtures().concat(
+      typeof getIntlFixtures === 'function' ? getIntlFixtures() : []
+    );
+    var tbcFix = all.filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
+    var countEl = document.getElementById('fw-tbc-count');
+    var listEl  = document.getElementById('fw-tbc-list');
+    countEl.textContent = tbcFix.length + ' fixture' + (tbcFix.length !== 1 ? 's' : '') + ' need updating';
+    countEl.style.background = tbcFix.length ? 'rgba(232,97,46,.12)' : 'rgba(0,120,60,.1)';
+    countEl.style.color      = tbcFix.length ? 'var(--accent)' : '#1a7a3c';
+    countEl.style.borderColor= tbcFix.length ? 'rgba(232,97,46,.3)' : 'rgba(0,120,60,.25)';
+    if (!tbcFix.length) {
+      listEl.innerHTML = '<div style="padding:16px;font-size:13px;color:#1a7a3c;">All fixtures have confirmed opponents.</div>';
+      return;
+    }
+    listEl.innerHTML = tbcFix.map(function(f) {
+      var drawDate = f.hotLabel === 'UCL' ? 'Draw: 27 Aug 2026'
+        : f.hotLabel === 'UEL'  ? 'Draw: 28 Aug 2026'
+        : f.hotLabel === 'UECL' ? 'Draw: 28 Aug 2026'
+        : 'Draw TBC';
+      return '<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bone-soft);border:1px solid var(--line);border-left:3px solid var(--accent);">'
+        + '<div style="flex:1;">'
+        + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;">' + f.home + ' v TBC</div>'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:2px;">' + f.tag + ' · ' + (f.date !== 'TBC' ? f.date : 'Date TBC') + '</div>'
+        + '</div>'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:4px 8px;border:1px solid rgba(232,97,46,.3);color:var(--accent);">' + drawDate + '</div>'
+        + '<code style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">' + f.id + '</code>'
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── Auto-sync state ── */
+  var _fwAutoResults = null;
+
+  /* ── Called on login: silently runs sync if API key is saved ── */
+  function fwAutoSync() {
+    var key = localStorage.getItem(FW_API_KEY_K);
+    if (!key) return;
+
+    var fetches = FW_COMP_CODES.map(function(code, i) {
+      return new Promise(function(resolve) {
+        setTimeout(function() {
+          fetch('https://api.football-data.org/v4/competitions/' + code + '/matches?season=2026', {
+            headers: { 'X-Auth-Token': key }
+          })
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .catch(function() { return null; })
+            .then(resolve);
+        }, i * 200);
+      });
+    });
+
+    Promise.all(fetches).then(function(responses) {
+      var apiMatches = [];
+      responses.forEach(function(res) {
+        if (res && res.matches) apiMatches = apiMatches.concat(res.matches);
+      });
+      if (!apiMatches.length) return;
+
+      var tbcFix = getFixtures().filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
+      var found  = [];
+
+      tbcFix.forEach(function(f) {
+        var homeId = FW_CLUB_IDS[f.homeShort];
+        if (!homeId) return;
+        apiMatches
+          .filter(function(m) { return m.homeTeam && m.homeTeam.id === homeId; })
+          .forEach(function(m) {
+            found.push({
+              fix:       f,
+              awayName:  m.awayTeam ? m.awayTeam.name.toUpperCase() : '?',
+              matchDate: m.utcDate  ? m.utcDate.slice(0, 10) : 'TBC',
+              kickoff:   m.utcDate  ? m.utcDate.slice(11, 16) : 'TBC',
+              comp:      m.competition ? m.competition.name : '',
+            });
+          });
+      });
+
+      if (!found.length) return;
+
+      _fwAutoResults = found;
+
+      /* Show badge */
+      var badge = document.getElementById('fw-badge');
+      badge.textContent = found.length;
+      badge.style.display = 'inline';
+
+      /* If fixturewatch tab already open, render immediately */
+      if (document.getElementById('tab-fixturewatch').style.display !== 'none') {
+        fwRenderAutoResults();
+      }
+    });
+  }
+
+  /* ── Render auto-sync results into the tab with checkboxes ── */
+  function fwRenderAutoResults() {
+    if (!_fwAutoResults || !_fwAutoResults.length) return;
+    var statusEl  = document.getElementById('fw-status');
+    var resultsEl = document.getElementById('fw-results');
+    statusEl.textContent = _fwAutoResults.length + ' confirmed date(s) found — select and apply below:';
+    resultsEl.innerHTML =
+      '<button class="btn btn--accent btn--sm" style="margin-bottom:16px;" onclick="fwApplySelected()">Apply selected dates</button>' +
+      _fwAutoResults.map(function(item, i) {
+        return '<div style="padding:14px 16px;background:rgba(0,120,60,.06);border:1px solid rgba(0,120,60,.2);border-left:3px solid #1a7a3c;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;">'
+          + '<input type="checkbox" id="fw-cb-' + i + '"'
+          + ' data-fix-id="' + item.fix.id + '"'
+          + ' data-date="' + item.matchDate + '"'
+          + ' data-kickoff="' + item.kickoff + '"'
+          + ' checked style="margin-top:3px;accent-color:var(--accent);" />'
+          + '<label for="fw-cb-' + i + '" style="cursor:pointer;flex:1;">'
+          + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;margin-bottom:4px;">'
+          + item.fix.home + ' v ' + item.awayName + ' · ' + item.comp + '</div>'
+          + '<div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">'
+          + item.matchDate + (item.kickoff !== 'TBC' ? ' · ' + item.kickoff : '') + ' · ID: ' + item.fix.id + '</div>'
+          + '</label></div>';
+      }).join('');
+  }
+
+  /* ── Write selected dates to localStorage ── */
+  function fwApplySelected() {
+    var stored  = JSON.parse(localStorage.getItem('onera_fixture_dates') || '{}');
+    var applied = 0;
+    document.querySelectorAll('[id^="fw-cb-"]').forEach(function(cb) {
+      if (cb.checked) {
+        stored[cb.dataset.fixId] = { date: cb.dataset.date, kickoff: cb.dataset.kickoff };
+        applied++;
+      }
+    });
+    localStorage.setItem('onera_fixture_dates', JSON.stringify(stored));
+    /* Hide badge */
+    document.getElementById('fw-badge').style.display = 'none';
+    _fwAutoResults = null;
+    document.getElementById('fw-status').textContent = '✓ ' + applied + ' date(s) applied. Changes are now live across the site.';
+    document.getElementById('fw-results').innerHTML  = '';
+  }
+
+  /* ── football-data.org sync ── */
+  /* IDs from football-data.org (visible in crest URLs in data files) */
+  var FW_CLUB_IDS = {
+    /* Big Six */
+    ARS:57, CHE:61, LFC:64, MCI:65, MNU:66, TOT:73,
+    /* International */
+    RMA:86, BAR:81, ATM:78, BAY:5, BVB:4, JUV:109,
+    MIL:98, INT:108, PSG:524, AJX:674, CEL:732, POR:503,
+  };
+  var FW_COMP_CODES = ['CL','EL','EC','FAC','ELC']; /* UCL, UEL, UECL, FA Cup, Carabao */
+  var FW_API_KEY_K  = 'onera_fw_apikey';
+
+  (function() {
+    var saved = localStorage.getItem(FW_API_KEY_K);
+    if (saved) { document.getElementById('fw-api-key').value = saved; document.getElementById('fw-save-key').checked = true; }
+  })();
+
+  function fwSync() {
+    var key = document.getElementById('fw-api-key').value.trim();
+    if (!key) { document.getElementById('fw-status').textContent = 'Enter an API key first.'; return; }
+    if (document.getElementById('fw-save-key').checked) localStorage.setItem(FW_API_KEY_K, key);
+    else localStorage.removeItem(FW_API_KEY_K);
+
+    var status  = document.getElementById('fw-status');
+    var results = document.getElementById('fw-results');
+    status.textContent  = 'Fetching…';
+    results.innerHTML   = '';
+
+    /* Fetch all competitions in parallel */
+    var fetches = FW_COMP_CODES.map(function(code) {
+      return fetch('https://api.football-data.org/v4/competitions/' + code + '/matches?season=2026', {
+        headers: { 'X-Auth-Token': key }
+      }).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+    });
+
+    Promise.all(fetches).then(function(responses) {
+      /* Flatten all matches */
+      var apiMatches = [];
+      responses.forEach(function(res) {
+        if (res && res.matches) apiMatches = apiMatches.concat(res.matches);
+      });
+
+      if (!apiMatches.length) {
+        status.textContent = 'No data returned. Check your API key or wait until competition draws are announced.';
+        return;
+      }
+
+      /* Find our TBC fixtures and look for a match in the API data */
+      var tbcFix = getFixtures().filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
+      var found  = [];
+
+      tbcFix.forEach(function(f) {
+        var homeCode = f.homeShort; /* e.g. 'ARS', 'LFC' */
+        var homeId   = FW_CLUB_IDS[homeCode];
+        if (!homeId) return;
+
+        /* Find matches in the API for this home team */
+        var candidates = apiMatches.filter(function(m) {
+          return m.homeTeam && m.homeTeam.id === homeId;
+        });
+
+        if (candidates.length) {
+          candidates.forEach(function(m) {
+            found.push({
+              fix: f,
+              apiMatch: m,
+              awayName: m.awayTeam ? m.awayTeam.name.toUpperCase() : '?',
+              matchDate: m.utcDate ? m.utcDate.slice(0, 10) : 'TBC',
+              comp: m.competition ? m.competition.name : '',
+            });
+          });
+        }
+      });
+
+      if (!found.length) {
+        status.textContent = 'API returned data but no new confirmed opponents found yet. Check back after the draws.';
+        return;
+      }
+
+      status.textContent = found.length + ' confirmed opponent(s) found — update data.js with the details below:';
+      results.innerHTML = found.map(function(item) {
+        return '<div style="padding:14px 16px;background:rgba(0,120,60,.06);border:1px solid rgba(0,120,60,.2);border-left:3px solid #1a7a3c;margin-bottom:8px;">'
+          + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;margin-bottom:4px;">' + item.fix.home + ' v ' + item.awayName + ' · ' + item.comp + '</div>'
+          + '<div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-bottom:8px;">' + item.matchDate + ' · Fixture ID: ' + item.fix.id + '</div>'
+          + '<div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">Update in data.js: <code>away:{name:\'' + item.awayName + '\'}</code> and <code>date:\'' + item.matchDate + '\'</code></div>'
+          + '</div>';
+      }).join('');
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════
+     ORDER DATA
+  ══════════════════════════════════════════════════════ */
+  const ORDERS_KEY = 'onera_orders';
+  let currentOrdFilter = 'all';
+  let _newOrderId = null;
+
+  function getOrders() { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); }
+  function saveOrdersLS(orders) { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); }
+
+  function genRef(orders) {
+    const num = String(orders.length + 1).padStart(4, '0');
+    return 'ONR-' + new Date().getFullYear() + '-' + num;
+  }
+
+  const STA_LABELS = { enquiry:'Enquiry', link_sent:'Link Sent', paid:'Paid', confirmed:'Confirmed', attended:'Attended', cancelled:'Cancelled' };
+  const STA_COLORS = { enquiry:'#e67e22', link_sent:'#2980b9', paid:'#27ae60', confirmed:'#16a085', attended:'#8e44ad', cancelled:'#7f8c8d' };
+
+  /* ── Stats ── */
+  function renderOrderStats() {
+    const orders = getOrders();
+    document.getElementById('stat-total').textContent = orders.length;
+    document.getElementById('stat-pending').textContent = orders.filter(o => o.status === 'enquiry' || o.status === 'link_sent').length;
+    document.getElementById('stat-confirmed').textContent = orders.filter(o => ['paid','confirmed','attended'].includes(o.status)).length;
+    const rev = orders.filter(o => o.status !== 'cancelled').reduce((s, o) => s + (o.total || 0), 0);
+    document.getElementById('stat-revenue').textContent = '£' + rev.toLocaleString('en-GB');
+  }
+
+  /* ── Filter ── */
+  function setOrdFilter(sf) {
+    currentOrdFilter = sf;
+    document.querySelectorAll('.ord-filter').forEach(b => b.classList.toggle('active', b.dataset.sf === sf));
+    renderOrderList();
+  }
+
+  /* ── List render ── */
+  function renderOrderList() {
+    const all = getOrders();
+    const orders = currentOrdFilter === 'all' ? all : all.filter(o => o.status === currentOrdFilter);
+    const wrap = document.getElementById('order-list');
+    if (!wrap) return;
+    if (orders.length === 0) {
+      wrap.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--muted);font-size:14px;">No orders' + (currentOrdFilter !== 'all' ? ' in this status' : ' yet') + '. Click "+ New order" to create one.</div>';
+      return;
+    }
+    wrap.innerHTML = orders.map(o => {
+      const colr = STA_COLORS[o.status] || '#999';
+      const date = new Date(o.created).toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+      const pkgS = { standard:'Std', club:'Club', suite:'Suite' }[o.package] || o.package;
+      return '<div onclick="openOrderDetail(\'' + o.id + '\')" style="display:grid;grid-template-columns:90px 1fr 120px 110px 100px;gap:12px;align-items:center;padding:15px 18px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .1s;" onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'\'">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--muted);">' + o.ref + '</div>'
+        + '<div><div style="font-weight:600;font-size:14px;">' + o.client.name + '</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">' + (o.fixtureName || '—') + ' · ' + pkgS + ' · ' + o.qty + ' guest' + (o.qty !== 1 ? 's' : '') + '</div></div>'
+        + '<div style="font-size:12px;color:var(--muted);">' + date + '</div>'
+        + '<div style="font-family:var(--font-display);font-size:20px;">£' + Number(o.total || 0).toLocaleString('en-GB') + '</div>'
+        + '<div><span style="display:inline-block;padding:3px 9px;font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:#fff;background:' + colr + ';">' + (STA_LABELS[o.status] || o.status) + '</span></div>'
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── Fixture dropdown ── */
+  function populateFixtureDropdown() {
+    const sel = document.getElementById('ord-fixture');
+    if (!sel || sel.options.length > 1) return;
+    const fixtures = getFixtures();
+    fixtures.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      const dateStr = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB', { day:'numeric', month:'short' }) : 'TBC';
+      opt.textContent = f.home + ' v ' + f.away + ' · ' + dateStr;
+      sel.appendChild(opt);
+    });
+  }
+
+  function onFixtureChange() {
+    const fId = document.getElementById('ord-fixture').value;
+    const pkg  = document.getElementById('ord-package').value;
+    if (!fId) return;
+    const f = getFixtureById(fId);
+    if (f && f.packages && f.packages[pkg]) {
+      document.getElementById('ord-pp').value = f.packages[pkg].defaultPrice;
+      onQtyChange();
+    }
+  }
+  function onPackageChange() { onFixtureChange(); }
+  function onQtyChange() {
+    const qty = parseInt(document.getElementById('ord-qty').value) || 0;
+    const pp  = parseFloat(document.getElementById('ord-pp').value) || 0;
+    document.getElementById('ord-total-preview').textContent = '£' + (qty * pp).toLocaleString('en-GB');
+  }
+
+  /* ── New order panel ── */
+  function openNewOrder() {
+    _newOrderId = null;
+    document.getElementById('order-panel-title').textContent = 'NEW ORDER';
+    document.getElementById('ord-save-btn').textContent = 'Create order & generate link';
+    document.getElementById('ord-save-btn').disabled = false;
+    document.getElementById('ord-link-section').style.display = 'none';
+    document.getElementById('ord-error').style.display = 'none';
+    ['ord-name','ord-email','ord-phone','ord-section','ord-notes'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+    document.getElementById('ord-qty').value = 2;
+    document.getElementById('ord-fixture').value = '';
+    document.getElementById('ord-package').value = 'standard';
+    document.getElementById('ord-pp').value = 850;
+    document.getElementById('ord-total-preview').textContent = '£1,700';
+    document.getElementById('ord-source').value = 'enquiry_form';
+    document.getElementById('order-detail-panel').style.display = 'none';
+    document.getElementById('order-panel').style.display = '';
+    document.getElementById('order-overlay').style.display = '';
+  }
+
+  function closeOrderPanel() { closePanels(); }
+  function closePanels() {
+    document.getElementById('order-panel').style.display = 'none';
+    document.getElementById('order-detail-panel').style.display = 'none';
+    document.getElementById('order-overlay').style.display = 'none';
+  }
+
+  function saveNewOrder() {
+    const name  = document.getElementById('ord-name').value.trim();
+    const email = document.getElementById('ord-email').value.trim();
+    const fId   = document.getElementById('ord-fixture').value;
+    const pkg   = document.getElementById('ord-package').value;
+    const qty   = parseInt(document.getElementById('ord-qty').value);
+    const pp    = parseFloat(document.getElementById('ord-pp').value);
+    const errEl = document.getElementById('ord-error');
+
+    if (!name || !email || !fId || !qty || !pp) {
+      errEl.textContent = 'Please fill in all required fields (name, email, fixture, guests, price).';
+      errEl.style.display = 'block';
+      return;
+    }
+    errEl.style.display = 'none';
+
+    const f = getFixtureById(fId);
+    const orders = getOrders();
+    const order = {
+      id: 'ord-' + Date.now(),
+      ref: genRef(orders),
+      created: new Date().toISOString(),
+      client: { name, email, phone: document.getElementById('ord-phone').value.trim() },
+      fixtureId: fId,
+      fixtureName: f ? f.home + ' v ' + f.away : fId,
+      fixtureDate: f ? f.date : 'TBC',
+      venue: f ? f.venue : '',
+      package: pkg,
+      qty,
+      pricePerPerson: pp,
+      total: qty * pp,
+      section: document.getElementById('ord-section').value.trim() || 'Best available',
+      notes: document.getElementById('ord-notes').value.trim(),
+      source: document.getElementById('ord-source').value,
+      status: 'enquiry',
+      statusHistory: [{ status: 'enquiry', date: new Date().toISOString() }],
+    };
+    orders.unshift(order);
+    saveOrdersLS(orders);
+    _newOrderId = order.id;
+
+    const link = buildPaymentLink(order);
+    document.getElementById('ord-generated-link').textContent = link;
+    document.getElementById('ord-link-section').style.display = '';
+    document.getElementById('ord-save-btn').textContent = 'Order created ✓';
+    document.getElementById('ord-save-btn').disabled = true;
+    renderOrderList();
+    renderOrderStats();
+  }
+
+  /* ── Payment link builder ── */
+  function buildPaymentLink(order) {
+    const base = window.location.href.replace(/admin\.html.*$/, 'checkout.html');
+    const pkgLabel = { standard:'Standard Seat', club:'Club Level', suite:'Executive Suite' }[order.package] || order.package;
+    const p = new URLSearchParams({
+      mode: 'custom', ref: order.ref, client: order.client.name,
+      price: String(order.total), qty: String(order.qty), package: order.package,
+      desc: order.fixtureName + ' · ' + pkgLabel, fixture: order.fixtureId,
+    });
+    return base + '?' + p.toString();
+  }
+
+  function copyNewOrderLink() {
+    const link = document.getElementById('ord-generated-link').textContent;
+    navigator.clipboard.writeText(link).then(() => {
+      const btn = document.getElementById('copy-link-btn');
+      btn.textContent = 'Copied ✓'; btn.style.background = '#27ae60';
+      /* Auto-advance status to link_sent */
+      const orders = getOrders();
+      const idx = orders.findIndex(o => o.id === _newOrderId);
+      if (idx >= 0 && orders[idx].status === 'enquiry') {
+        orders[idx].status = 'link_sent';
+        orders[idx].statusHistory.push({ status: 'link_sent', date: new Date().toISOString() });
+        saveOrdersLS(orders);
+        renderOrderList();
+        renderOrderStats();
+      }
+      setTimeout(() => { btn.textContent = 'Copy link'; btn.style.background = ''; }, 2000);
+    });
+  }
+
+  /* ── Order detail panel ── */
+  function _dRow(label, val) {
+    return '<div style="display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;">'
+      + '<span style="color:var(--muted);">' + label + '</span><span style="text-align:right;max-width:60%;">' + val + '</span></div>';
+  }
+
+  function openOrderDetail(orderId) {
+    const orders = getOrders();
+    const order  = orders.find(o => o.id === orderId);
+    if (!order) return;
+
+    const colr    = STA_COLORS[order.status] || '#999';
+    const created = new Date(order.created).toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    const pkgLabel = { standard:'Standard Seat', club:'Club Level', suite:'Executive Suite' }[order.package] || order.package;
+    const link     = buildPaymentLink(order);
+
+    const nextMap = { enquiry:['link_sent','cancelled'], link_sent:['paid','cancelled'], paid:['confirmed','cancelled'], confirmed:['attended','cancelled'], attended:[], cancelled:[] };
+    const nextBtns = (nextMap[order.status] || []).map(s =>
+      '<button class="btn btn--sm" style="border:1px solid var(--line);background:transparent;" onclick="updateOrderStatus(\'' + orderId + '\',\'' + s + '\')">' + STA_LABELS[s] + '</button>'
+    ).join('');
+
+    const histHTML = (order.statusHistory || []).slice().reverse().map(h => {
+      const d = new Date(h.date).toLocaleString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+      return '<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;">'
+        + '<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:' + (STA_COLORS[h.status]||'#999') + ';margin-right:8px;vertical-align:middle;"></span>' + (STA_LABELS[h.status]||h.status) + '</span>'
+        + '<span style="color:var(--muted);">' + d + '</span></div>';
+    }).join('');
+
+    const safeLink = link.replace(/'/g, '%27');
+
+    document.getElementById('order-detail-panel').innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">'
+        + '<div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;color:var(--muted);margin-bottom:4px;">' + order.ref + '</div>'
+        + '<div style="font-family:var(--font-display);font-size:24px;">' + order.client.name.toUpperCase() + '</div></div>'
+        + '<button onclick="closePanels()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted);">✕</button>'
+      + '</div>'
+      + '<div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;">'
+        + '<span style="display:inline-block;padding:4px 12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#fff;background:' + colr + ';">' + (STA_LABELS[order.status]||order.status) + '</span>'
+        + '<span style="font-size:11px;color:var(--muted);">' + created + '</span>'
+      + '</div>'
+      + (nextBtns ? '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line);"><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);align-self:center;">Move to:</span>' + nextBtns + '</div>' : '')
+      + '<div style="border-top:1px solid var(--line);">'
+        + _dRow('Email', '<a href="mailto:' + order.client.email + '" style="color:var(--accent);">' + order.client.email + '</a>')
+        + (order.client.phone ? _dRow('Phone', '<a href="tel:' + order.client.phone + '" style="color:var(--accent);">' + order.client.phone + '</a>') : '')
+        + _dRow('Fixture', order.fixtureName || '—')
+        + (order.fixtureDate && order.fixtureDate !== 'TBC' ? _dRow('Match date', new Date(order.fixtureDate).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' })) : _dRow('Match date', 'TBC'))
+        + (order.venue ? _dRow('Venue', order.venue) : '')
+        + _dRow('Package', pkgLabel)
+        + _dRow('Guests', order.qty + ' person' + (order.qty !== 1 ? 's' : ''))
+        + _dRow('Per person', '£' + Number(order.pricePerPerson).toLocaleString('en-GB'))
+        + _dRow('Total', '<strong style="font-size:16px;">£' + Number(order.total).toLocaleString('en-GB') + '</strong>')
+        + (order.section && order.section !== 'Best available' ? _dRow('Section', order.section) : '')
+        + (order.source ? _dRow('Source', order.source.replace(/_/g,' ')) : '')
+      + '</div>'
+      + (order.notes ? '<div style="margin-top:16px;padding:13px 15px;background:var(--bone-soft);border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55;">' + order.notes + '</div>' : '')
+      + '<div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line);">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Payment link</div>'
+        + '<div style="background:var(--bone-soft);border:1px solid var(--line);padding:10px 12px;font-family:var(--font-mono);font-size:9px;word-break:break-all;line-height:1.6;margin-bottom:10px;">' + link + '</div>'
+        + '<div style="display:flex;gap:8px;">'
+          + '<button class="btn btn--sm btn--ink" onclick="copyLinkDirect(\'' + safeLink + '\',this)">Copy link</button>'
+          + '<button class="btn btn--sm" style="border:1px solid var(--line);background:transparent;" onclick="window.open(\'' + safeLink + '\',\'_blank\')">Open ↗</button>'
+        + '</div>'
+      + '</div>'
+      + '<div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line);">'
+        + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Status history</div>'
+        + histHTML
+      + '</div>'
+      + '<div style="margin-top:32px;padding-top:20px;border-top:2px dashed rgba(14,19,24,.15);">'
+        + '<button onclick="deleteOrder(\'' + orderId + '\')" style="background:transparent;border:1px solid #c0392b;color:#c0392b;padding:8px 16px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;">Delete order</button>'
+      + '</div>';
+
+    document.getElementById('order-panel').style.display = 'none';
+    document.getElementById('order-detail-panel').style.display = '';
+    document.getElementById('order-overlay').style.display = '';
+  }
+
+  function updateOrderStatus(orderId, newStatus) {
+    const orders = getOrders();
+    const idx = orders.findIndex(o => o.id === orderId);
+    if (idx < 0) return;
+    orders[idx].status = newStatus;
+    orders[idx].statusHistory = orders[idx].statusHistory || [];
+    orders[idx].statusHistory.push({ status: newStatus, date: new Date().toISOString() });
+    saveOrdersLS(orders);
+    renderOrderList();
+    renderOrderStats();
+    openOrderDetail(orderId);
+  }
+
+  function deleteOrder(orderId) {
+    if (!confirm('Delete this order? This cannot be undone.')) return;
+    saveOrdersLS(getOrders().filter(o => o.id !== orderId));
+    renderOrderList();
+    renderOrderStats();
+    closePanels();
+  }
+
+  function copyLinkDirect(link, btn) {
+    navigator.clipboard.writeText(link).then(() => {
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = 'Copy link', 2000);
+    });
+  }
+
+  function exportOrders() {
+    const orders = getOrders();
+    if (orders.length === 0) { alert('No orders to export.'); return; }
+    const hdr = ['Ref','Created','Client Name','Email','Phone','Fixture','Package','Guests','Price pp','Total','Status','Source','Notes'];
+    const rows = orders.map(o => [
+      o.ref, o.created.slice(0,16).replace('T',' '),
+      o.client.name, o.client.email, o.client.phone || '',
+      o.fixtureName || '', o.package, o.qty, o.pricePerPerson, o.total,
+      o.status, o.source || '', '"' + (o.notes || '').replace(/"/g, '""') + '"'
+    ].join(','));
+    const csv = [hdr.join(','), ...rows].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
+    a.download = 'onera-orders-' + new Date().toISOString().slice(0,10) + '.csv';
+    a.click();
+  }
+</script>
+</body>
+</html>
