@@ -73,7 +73,7 @@
 
     /* Date list inside artist body */
     .tour-dates { display:grid; grid-template-columns:1fr; gap:0; margin-bottom:24px; border:1px solid var(--line); }
-    .tour-date-row { display:grid; grid-template-columns:120px 1fr 180px; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line); font-size:13px; }
+    .tour-date-row { display:grid; grid-template-columns:120px 1fr 120px auto; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line); font-size:13px; }
     .tour-date-row:last-child { border-bottom:none; }
     .tour-date-row:hover { background:var(--bone-soft); }
     .tour-date-row__date { font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; color:var(--accent); white-space:nowrap; }
@@ -81,6 +81,8 @@
     .tour-date-row__city { font-family:var(--font-mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
     .tour-date-row__region { font-family:var(--font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); padding:2px 7px; white-space:nowrap; }
 
+    .tour-date-row__enquire { font-family:var(--font-mono); font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); text-decoration:none; white-space:nowrap; }
+    .tour-date-row__enquire:hover { text-decoration:underline; }
     .tier-options { display:inline-flex; border:1px solid var(--line); flex-wrap:wrap; }
     .tier-option { display:flex; flex-direction:column; padding:16px 22px; text-decoration:none; border-right:1px solid var(--line); transition:background .15s; flex-shrink:0; }
     .tier-option:last-child { border-right:none; }
@@ -106,7 +108,7 @@
 
     @media(max-width:640px){
       .featured-event__inner { grid-template-columns:1fr; }
-      .tour-date-row { grid-template-columns:100px 1fr; }
+      .tour-date-row { grid-template-columns:100px 1fr auto; }
       .tour-date-row__region { display:none; }
     }
   </style>
@@ -208,13 +210,13 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">Ed Sheeran's summer stadium run — intimate storytelling at enormous scale. Sold out across all UK dates and most European shows. We source floor, general admission, seated and VIP packages across the full tour.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">18 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">18 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">19 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">21 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">28 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
@@ -239,12 +241,12 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">The Eras Tour — the highest-grossing concert tour in history — continues into 2026 with its final global leg. Every date has been sold out through official channels within minutes. We source floor pit, seated and VIP hospitality packages across all remaining dates.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">8–9 May 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">23–24 May 2026</div><div><div class="tour-date-row__venue">Aviva Stadium</div><div class="tour-date-row__city">Dublin, Ireland</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">6–7 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">10 Jul 2026</div><div><div class="tour-date-row__venue">Gillette Stadium</div><div class="tour-date-row__city">Foxborough, MA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">17–18 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">25 Jul 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">8–9 May 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">23–24 May 2026</div><div><div class="tour-date-row__venue">Aviva Stadium</div><div class="tour-date-row__city">Dublin, Ireland</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">6–7 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">10 Jul 2026</div><div><div class="tour-date-row__venue">Gillette Stadium</div><div class="tour-date-row__city">Foxborough, MA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">17–18 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">25 Jul 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor Pit</span><span class="tier-option__cta">Enquire →</span></a>
@@ -269,12 +271,12 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">Beyoncé's Cowboy Carter World Tour is the most anticipated stadium run of 2026 — a full-scale visual spectacle supporting the Grammy-sweeping album. European and UK dates officially sold out. Hospitality and VIP packages sourced across all dates.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">14–15 Jun 2026</div><div><div class="tour-date-row__venue">Tottenham Hotspur Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">20 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">27 Jun 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">26 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">2–3 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">14–15 Jun 2026</div><div><div class="tour-date-row__venue">Tottenham Hotspur Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">20 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">27 Jun 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">26 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">2–3 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=beyonce-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
@@ -299,11 +301,11 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">The highest-grossing tour in history continues — Coldplay's Music of the Spheres run has played to over 10 million fans across 6 continents. The light wristbands, confetti cannons and full production remain the benchmark for stadium live music. We source seats across all remaining dates.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">15–16 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Sep 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Oct 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Oct 2026</div><div><div class="tour-date-row__venue">Rose Bowl</div><div class="tour-date-row__city">Pasadena, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">15–16 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">28 Sep 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">5 Oct 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">12 Oct 2026</div><div><div class="tour-date-row__venue">Rose Bowl</div><div class="tour-date-row__city">Pasadena, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=coldplay-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
@@ -328,10 +330,10 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">BST Hyde Park returns across two weekends in July — one of London's great summer traditions. General admission, premium viewing platforms and full hospitality packages available for all four dates.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">12 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">General / Seated</span><span class="tier-option__cta">Enquire →</span></a>
@@ -356,13 +358,13 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">Dua Lipa's Radical Optimism tour — one of the biggest pop arena productions in the world, extended into autumn 2026. Every arena date sold out. We source floor, seated and full VIP hospitality packages.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">14 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">15 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Sep 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">26 Sep 2026</div><div><div class="tour-date-row__venue">Accor Arena</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">3 Oct 2026</div><div><div class="tour-date-row__venue">Mercedes-Benz Arena</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">15 Oct 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">Crypto.com Arena</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">14 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">15 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">19 Sep 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">26 Sep 2026</div><div><div class="tour-date-row__venue">Accor Arena</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">3 Oct 2026</div><div><div class="tour-date-row__venue">Mercedes-Benz Arena</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">15 Oct 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">Crypto.com Arena</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
@@ -387,11 +389,11 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">The biggest breakthrough artist of 2024 graduates to arenas for her first headline world tour. Sold out in minutes across every market. We source floor, seating block and VIP packages for UK and US dates.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">25–26 Oct 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">14 Nov 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Nov 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">21 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">25–26 Oct 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">14 Nov 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">21 Nov 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
@@ -416,11 +418,11 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">Sabrina Carpenter's Short n' Sweet World Tour continues into late 2026. One of the most in-demand live acts of 2025/26 — all UK and US dates sold out. Floor, seated and VIP available.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">29 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">2 Dec 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Dec 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Dec 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">28 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">29 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">2 Dec 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">12 Dec 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">19 Dec 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
@@ -445,10 +447,10 @@
     <div class="artist-item__body">
       <div class="artist-item__desc">Bad Bunny — the most-streamed artist on Spotify for four consecutive years — brings his Most Wanted World Tour to North America and Europe. Every date sold out instantly. Floor, suite and full VIP hospitality available.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">8–9 Aug 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">16 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">6 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Sep 2026</div><div><div class="tour-date-row__venue">Bernabéu Stadium</div><div class="tour-date-row__city">Madrid, Spain</div></div><div class="tour-date-row__region">🌍 Europe</div></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">8–9 Aug 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">16 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">6 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">12 Sep 2026</div><div><div class="tour-date-row__venue">Bernabéu Stadium</div><div class="tour-date-row__city">Madrid, Spain</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
       <div class="tier-options">
         <a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Floor / Seated</span><span class="tier-option__cta">Enquire →</span></a>
@@ -532,6 +534,7 @@
           + '<div><div class="tour-date-row__venue">' + d.venue + '</div>'
           + '<div class="tour-date-row__city">' + d.city + '</div></div>'
           + '<div class="tour-date-row__region">' + (REGION_FLAGS[d.region] || d.region) + '</div>'
+          + '<a href="enquiry.html?event=' + a.id + '&amp;tier=standard" class="tour-date-row__enquire">Enquire →</a>'
           + '</div>';
       }).join('');
       return '<div class="artist-item" data-genre="' + a.genre + '" data-regions="' + a.regions.join(' ') + '">'
