@@ -243,7 +243,7 @@ var _H = {
       { q: 'What if the fixture is rescheduled?', a: 'It happens in the Premier League. Your booking transfers to the new date automatically at no charge. You can also request a full refund up to 14 days before the original date — no forms, just tell your host.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The price on the page is what you pay at checkout. VAT is included. There are no booking fees, no "hospitality levies," no surprises. Every package includes exactly what\'s listed under What\'s Included.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts, no training wear, no trainers. Think: what you\'d wear to a smart London restaurant. Standard seats have no dress code requirement.' },
-      { q: 'Can I book for clients or a group?', a: 'Yes, and for groups of 6 or more we provide additional support — reserved seating blocks, one group invoice, pre-arranged dining coordination and a dedicated group host. Contact us before booking to discuss.' },
+      { q: 'Can I book for clients or a group?', a: 'Yes, and for groups of 3 or more we provide additional support — reserved seating blocks, one group invoice, pre-arranged dining coordination and a dedicated group host. Contact us before booking to discuss.' },
       { q: 'When is payment taken?', a: 'Standard seats: payment is taken immediately and tickets issued. Hospitality packages: we confirm your specific seats first, then send a payment link — typically within 24–48 hours. You\'re never charged for seats we can\'t confirm in writing.' }
     ]
   },
@@ -265,7 +265,7 @@ var _H = {
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days prior to the original date — your host handles it, no online forms required.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The listed price includes VAT, all dining, the hosted bar and programme. No surcharges are added at checkout — the price you see is the price you pay.' },
       { q: 'What is the dress code?', a: 'Smart casual for WestView Club Level and Executive Suite — no replica shirts, training tops or trainers. Stamford Bridge hospitality guests tend to dress as they would for a West London restaurant.' },
-      { q: 'Can I book for clients or a group?', a: 'Yes. Groups of 6+ receive dedicated support: reserved adjacent seats, group invoice, and a host assigned specifically to your party. Call or message us to plan before booking.' },
+      { q: 'Can I book for clients or a group?', a: 'Yes. Groups of 3+ receive dedicated support: reserved adjacent seats, group invoice, and a host assigned specifically to your party. Call or message us to plan before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately on checkout. Hospitality: only after we confirm your specific seats in writing — usually within 24–48 hours of your enquiry. No payment is collected until seats are confirmed.' }
     ]
   },
@@ -287,7 +287,7 @@ var _H = {
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the new date at no charge. Full refund available up to 14 days before the original date. Your host manages the change directly — no forms or hold music.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, all hospitality, the full hosted bar and programme are included. The price on the page is the price at checkout — no booking fees, no hidden charges added afterwards.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts or trainers in hospitality areas. Anfield\'s Main Stand Club is a relaxed but smart environment — think business casual.' },
-      { q: 'Can I book for clients or a group?', a: 'Absolutely. Anfield hospitality works particularly well for client entertainment — the atmosphere is unlike anywhere else in football. For groups of 6+, we coordinate reserved seating blocks, group dining and produce one clean invoice. Speak to us before booking.' },
+      { q: 'Can I book for clients or a group?', a: 'Absolutely. Anfield hospitality works particularly well for client entertainment — the atmosphere is unlike anywhere else in football. For groups of 3+, we coordinate reserved seating blocks, group dining and produce one clean invoice. Speak to us before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately. Hospitality packages: only after your specific seats are confirmed in writing by your host — typically within 24–48 hours. We don\'t take payment for seats we haven\'t confirmed.' }
     ]
   },
@@ -309,7 +309,7 @@ var _H = {
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the new date at no charge. Full refund available up to 14 days before the original date. Your host handles everything — one message is all it takes.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, the Tunnel Club dining, hosted bar and programme are all in the price shown. There are no additional charges at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in the Tunnel Club and Executive Suites. No replica shirts or training tops. The Tunnel Club has a strong dress standard — treat it like a quality restaurant.' },
-      { q: 'Can I book for clients or a group?', a: 'The Etihad is one of the best grounds for corporate entertainment in the country. Groups of 6+ receive dedicated coordination, reserved seating, and a single corporate invoice. Speak to us before booking.' },
+      { q: 'Can I book for clients or a group?', a: 'The Etihad is one of the best grounds for corporate entertainment in the country. Groups of 3+ receive dedicated coordination, reserved seating, and a single corporate invoice. Speak to us before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately at checkout. Hospitality: after your seats are confirmed in writing by your host — within 24–48 hours. No charge is ever made before confirmation.' }
     ]
   },
@@ -331,7 +331,7 @@ var _H = {
       { q: 'What if the fixture is rescheduled?', a: 'Automatic transfer to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host notifies you the moment a change is confirmed and manages the rebooking.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. All prices include VAT, the 3-course pre-match dining, hosted bar throughout and matchday programme. No additional charges are added at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in Club Level and Executive Suites at Old Trafford. No replica shirts or trainers. If you\'re unsure, aim for what you\'d wear to a smart Manchester restaurant and you\'ll be fine.' },
-      { q: 'Can I book for clients or a group?', a: 'Old Trafford is one of the most iconic settings in world sport — client entertainment here has a particular weight to it. Groups of 6+ receive dedicated group host support, reserved seating, and one invoice for your finance team. Talk to us first.' },
+      { q: 'Can I book for clients or a group?', a: 'Old Trafford is one of the most iconic settings in world sport — client entertainment here has a particular weight to it. Groups of 3+ receive dedicated group host support, reserved seating, and one invoice for your finance team. Talk to us first.' },
       { q: 'When is payment taken?', a: 'Standard seats: at checkout. Hospitality packages: only after your host confirms your specific seats — usually within 24–48 hours of enquiry. We will never charge you before seats are confirmed in writing.' }
     ]
   },
