@@ -108,7 +108,7 @@ function renderFooter() {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© Onera Hospitality 2026 · Every event, handled.</span>
+        <span>© Onera Hospitality 2023 · Every event, handled.</span>
         <div style="display:flex;align-items:center;gap:16px;">
           <a href="https://instagram.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -435,6 +435,28 @@ function _cookieChoice(level) {
   }
 }
 
+function _animateStat(el) {
+  if (el.dataset.animated) return;
+  el.dataset.animated = '1';
+  var raw = el.textContent.trim();
+  var match = raw.match(/^([\d.]+)(.*)/);
+  if (!match) return;
+  var target = parseFloat(match[1]);
+  var suffix = match[2];
+  var isInt  = raw.indexOf('.') === -1;
+  var duration = 1200;
+  var start = null;
+  function step(ts) {
+    if (!start) start = ts;
+    var pct    = Math.min((ts - start) / duration, 1);
+    var eased  = 1 - Math.pow(1 - pct, 3);
+    var value  = isInt ? Math.floor(eased * target) : (eased * target).toFixed(1);
+    el.textContent = value + suffix;
+    if (pct < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 function _injectScrollAnimations() {
   if (document.getElementById('onera-scroll-anim-style')) return;
   var style = document.createElement('style');
@@ -454,15 +476,60 @@ function _injectScrollAnimations() {
   ].join('');
   document.head.appendChild(style);
 
+  var STAT_SEL = '.stat-num,.sport-stat__num,.corp-stat__num';
+  var CARD_SEL = '.fixture-card,.artist-item,.club-pill';
+
   function runObserver() {
-    var els = document.querySelectorAll('.reveal,.reveal-left,.reveal-scale');
-    if (!els.length) return;
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); }
-      });
-    }, { threshold: 0.08 });
-    els.forEach(function(el) { obs.observe(el); });
+    /* ── Reveal observer (handles .reveal, .reveal-left, .reveal-scale, .reveal-clip, .reveal-line) ── */
+    var revEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-scale,.reveal-clip,.reveal-line');
+    if (revEls.length) {
+      var revObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('revealed');
+            revObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      revEls.forEach(function(el) { revObs.observe(el); });
+    }
+
+    /* ── Stat counter observer ── */
+    var statEls = document.querySelectorAll(STAT_SEL);
+    if (statEls.length) {
+      var statObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { _animateStat(e.target); statObs.unobserve(e.target); }
+        });
+      }, { threshold: 0.5 });
+      statEls.forEach(function(el) { statObs.observe(el); });
+    }
+
+    /* ── Staggered card observer ── */
+    var cardParents = new Set();
+    document.querySelectorAll(CARD_SEL).forEach(function(card) {
+      if (card.parentElement) cardParents.add(card.parentElement);
+    });
+    if (cardParents.size) {
+      var cardObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (!e.isIntersecting) return;
+          var cards = e.target.querySelectorAll(CARD_SEL);
+          cards.forEach(function(card, idx) {
+            var hasDelay = card.classList.contains('reveal-delay-1') || card.classList.contains('reveal-delay-2')
+              || card.classList.contains('reveal-delay-3') || card.classList.contains('reveal-delay-4');
+            if (!hasDelay) {
+              card.style.transitionDelay = Math.min(idx * 75, 300) + 'ms';
+            }
+            card.classList.add('reveal');
+            void card.offsetHeight;
+            card.classList.add('revealed');
+          });
+          cardObs.unobserve(e.target);
+        });
+      }, { threshold: 0.05 });
+      cardParents.forEach(function(parent) { cardObs.observe(parent); });
+    }
   }
 
   if (document.readyState === 'loading') {
