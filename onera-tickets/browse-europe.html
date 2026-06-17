@@ -61,22 +61,10 @@
   </div>
 </div>
 
-<!-- ── CLUB QUICK LINKS ───────────────────────────────── -->
+<!-- ── CLUB QUICK LINKS (dynamic — filters with country chip) ── -->
 <div style="background:var(--bone);border-bottom:1px solid var(--line);padding:18px var(--gutter,40px);overflow-x:auto;">
-  <div style="display:flex;gap:10px;align-items:center;min-width:max-content;">
+  <div id="club-pills-bar" style="display:flex;gap:10px;align-items:center;min-width:max-content;">
     <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Clubs:</span>
-    <a href="real-madrid.html" class="club-pill"><img src="https://crests.football-data.org/86.png" width="30" height="30" style="object-fit:contain;" alt="Real Madrid" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Madrid</span></a>
-    <a href="barcelona.html"   class="club-pill"><img src="https://crests.football-data.org/81.png" width="30" height="30" style="object-fit:contain;" alt="Barcelona" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Barça</span></a>
-    <a href="atletico.html"    class="club-pill"><img src="https://crests.football-data.org/78.png" width="30" height="30" style="object-fit:contain;" alt="Atlético" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Atlético</span></a>
-    <a href="bayern.html"      class="club-pill"><img src="https://crests.football-data.org/5.png"  width="30" height="30" style="object-fit:contain;" alt="Bayern" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Bayern</span></a>
-    <a href="dortmund.html"    class="club-pill"><img src="https://crests.football-data.org/4.png"  width="30" height="30" style="object-fit:contain;" alt="Dortmund" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">BVB</span></a>
-    <a href="juventus.html"    class="club-pill"><img src="https://crests.football-data.org/109.png" width="30" height="30" style="object-fit:contain;" alt="Juventus" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Juve</span></a>
-    <a href="acmilan.html"     class="club-pill"><img src="https://crests.football-data.org/98.png" width="30" height="30" style="object-fit:contain;" alt="AC Milan" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Milan</span></a>
-    <a href="inter.html"       class="club-pill"><img src="https://crests.football-data.org/108.png" width="30" height="30" style="object-fit:contain;" alt="Inter" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Inter</span></a>
-    <a href="psg.html"         class="club-pill"><img src="https://crests.football-data.org/524.png" width="30" height="30" style="object-fit:contain;" alt="PSG" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">PSG</span></a>
-    <a href="ajax.html"        class="club-pill"><img src="https://crests.football-data.org/674.png" width="30" height="30" style="object-fit:contain;" alt="Ajax" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Ajax</span></a>
-    <a href="celtic.html"      class="club-pill"><img src="https://crests.football-data.org/732.png" width="30" height="30" style="object-fit:contain;" alt="Celtic" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Celtic</span></a>
-    <a href="porto.html"       class="club-pill"><img src="https://crests.football-data.org/503.png" width="30" height="30" style="object-fit:contain;" alt="Porto" /><span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">Porto</span></a>
   </div>
 </div>
 
@@ -147,6 +135,44 @@
   var currentCountry = 'all';
   var currentSort = 'date';
 
+  /* ── Club page mapping (club key → HTML filename without .html) ── */
+  var CLUB_PAGE = {
+    RMA: 'real-madrid', BAR: 'barcelona', ATM: 'atletico',
+    BAY: 'bayern',      BVB: 'dortmund',  JUV: 'juventus',
+    MIL: 'acmilan',     INT: 'inter',     PSG: 'psg',
+    AJX: 'ajax',        CEL: 'celtic',    POR: 'porto',
+    RBL: 'rb-leipzig',  NAP: 'napoli',    ROM: 'roma',
+    /* No dedicated pages — fall back to browse-europe */
+    ATA: 'browse-europe', MON: 'browse-europe', PSV: 'browse-europe',
+    RAN: 'browse-europe', SCP: 'browse-europe', BEN: 'browse-europe',
+    ALN: 'browse-europe', ALH: 'browse-europe'
+  };
+
+  function updateClubPills(country) {
+    var bar = document.getElementById('club-pills-bar');
+    if (!bar || typeof INTL_CLUBS === 'undefined') return;
+
+    /* Keep the "Clubs:" label as first child, clear the rest */
+    var label = bar.querySelector('span');
+    bar.innerHTML = '';
+    if (label) bar.appendChild(label);
+
+    Object.keys(INTL_CLUBS).forEach(function(key) {
+      var club = INTL_CLUBS[key];
+      if (country !== 'all' && club.country !== country) return;
+      var page = (CLUB_PAGE[key] || 'browse-europe') + '.html';
+      var a = document.createElement('a');
+      a.href = page;
+      a.className = 'club-pill';
+      a.innerHTML = (club.logo
+        ? '<img src="' + club.logo + '" width="30" height="30" style="object-fit:contain;" alt="' + club.name + '" onerror="this.remove()" />'
+        : '') +
+        '<span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">'
+        + club.name.split(' ').slice(-1)[0] + '</span>';
+      bar.appendChild(a);
+    });
+  }
+
   function logoImg(logo, name) {
     if (!logo) return '';
     return '<img src="' + logo + '" width="24" height="24" style="object-fit:contain;display:inline-block;vertical-align:middle;" alt="' + name + '" onerror="this.remove()" />';
@@ -213,6 +239,7 @@
       btn.classList.add('active');
       currentCountry = btn.dataset.country;
       render();
+      updateClubPills(currentCountry);
     });
   });
 
@@ -228,6 +255,7 @@
   });
 
   render();
+  updateClubPills('all');
 </script>
 </body>
 </html>
