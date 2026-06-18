@@ -553,3 +553,17 @@ img { display: block; max-width: 100%; }
 @media(prefers-reduced-motion:reduce) {
   .reveal-line { transform: none !important; transition: none !important; }
 }
+
+/* ── All events use enquiry — no public prices ───────── */
+.fixture-card__price,
+.fixture-card__price-pp { display: none !important; }
+.pkg-mode-badge--std { display: none !important; }
+/* Replace hidden price with Enquire CTA in card footer */
+.fixture-card__footer > div:first-child::after {
+  content: 'Enquire →';
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--accent, #E8612E);
+}

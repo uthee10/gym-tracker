@@ -21,6 +21,10 @@
       #related-grid, #recently-viewed-grid { grid-template-columns: 1fr !important; }
       #sticky-cta { padding: 12px 20px; }
     }
+    html, body { overflow-x: hidden; }
+    .pkg-with-map { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:44px; align-items:start; }
+    @media(max-width:900px) { .pkg-with-map { grid-template-columns: minmax(0,1fr); } }
+    @media(max-width:640px) { .package-comparison__match { font-size: 20px; } }
   </style>
 </head>
 <body>
@@ -61,22 +65,50 @@
 
 <!-- ── PACKAGE COMPARISON ──────────────────────────── -->
 <section class="package-comparison">
-  <div id="pkg-match-label">
-    <div class="package-comparison__label">PREMIER LEAGUE · 2026/27</div>
-    <div class="package-comparison__match" id="pkg-match-name">—</div>
-    <div class="package-comparison__sub" id="pkg-match-sub">— · Date TBC</div>
-    <p id="dates-notice" style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates are subject to confirmation by the relevant competition organiser</p>
-  </div>
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-    <div id="pkg-urgency" style="display:none;flex:1;padding:12px 16px;background:rgba(232,97,46,.08);border:1px solid rgba(232,97,46,.25);border-left:3px solid var(--accent);">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);" id="pkg-urgency-msg">High demand</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);" id="pkg-viewers"></div>
+  <div class="pkg-with-map">
+    <div>
+      <div id="pkg-match-label">
+        <div class="package-comparison__label">PREMIER LEAGUE · 2026/27</div>
+        <div class="package-comparison__match" id="pkg-match-name">—</div>
+        <div class="package-comparison__sub" id="pkg-match-sub">— · Date TBC</div>
+        <p id="dates-notice" style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates are subject to confirmation by the relevant competition organiser</p>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+        <div id="pkg-urgency" style="display:none;flex:1;padding:12px 16px;background:rgba(232,97,46,.08);border:1px solid rgba(232,97,46,.25);border-left:3px solid var(--accent);">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);" id="pkg-urgency-msg">High demand</div>
+            <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);" id="pkg-viewers"></div>
+          </div>
+        </div>
+        <button onclick="shareEvent()" style="flex-shrink:0;padding:11px 18px;background:transparent;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background='transparent'" id="share-btn">Share &#8599;</button>
+      </div>
+      <div class="package-grid" id="package-grid" style="grid-template-columns:1fr;"><!-- rendered by JS --></div>
+    </div>
+    <div>
+      <!-- ── STADIUM MAP CARD ── -->
+      <div class="stadium-card" id="stadium-map-card">
+        <div class="stadium-card__head">
+          <span class="stadium-card__venue-label" id="stad-label">Stadium Plan</span>
+          <span class="stadium-card__seat-label" id="stad-seat-label">● Your seats</span>
+        </div>
+        <div id="stad-img-wrap" style="display:none;position:relative;overflow:hidden;">
+          <img id="stad-plan-img" src="" alt="Stadium seating plan" style="width:100%;display:block;object-fit:cover;" />
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,24,.6) 0%,transparent 60%);pointer-events:none;"></div>
+        </div>
+        <div id="stad-svg-wrap"></div>
+        <div style="display:flex;gap:14px;padding:10px 0 6px;flex-wrap:wrap;" id="stad-legend">
+          <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
+            <span style="width:10px;height:10px;background:#3d8b60;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Standard Seat
+          </span>
+          <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
+            <span style="width:10px;height:10px;background:#c98020;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Away Section
+          </span>
+        </div>
+        <p id="stad-desc" style="font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 4px;"></p>
+        <div id="stad-section-panel" style="display:none;align-items:flex-start;gap:16px;padding:14px;background:var(--bone-soft);border:1px solid var(--line);border-radius:2px;margin-top:4px;"></div>
       </div>
     </div>
-    <button onclick="shareEvent()" style="flex-shrink:0;padding:11px 18px;background:transparent;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background='transparent'" id="share-btn">Share &#8599;</button>
   </div>
-  <div class="package-grid" id="package-grid"><!-- rendered by JS --></div>
 </section>
 
 <!-- ── MATCH HERO ──────────────────────────────────── -->
@@ -121,35 +153,7 @@
   </div>
 
   <div>
-    <!-- ── STADIUM MAP CARD ── -->
-    <div class="stadium-card" id="stadium-map-card">
-      <div class="stadium-card__head">
-        <span class="stadium-card__venue-label" id="stad-label">Stadium Plan</span>
-        <span class="stadium-card__seat-label" id="stad-seat-label">● Your seats</span>
-      </div>
-      <!-- Seating plan image (shown for venues with real plans) -->
-      <div id="stad-img-wrap" style="display:none;position:relative;overflow:hidden;">
-        <img id="stad-plan-img" src="" alt="Stadium seating plan" style="width:100%;display:block;object-fit:cover;" />
-        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,24,.6) 0%,transparent 60%);pointer-events:none;"></div>
-      </div>
-      <!-- Stadium SVG map -->
-      <div id="stad-svg-wrap"></div>
-      <!-- Tier legend (hidden for Chelsea by JS, shown for other clubs) -->
-      <div style="display:flex;gap:14px;padding:10px 0 6px;flex-wrap:wrap;" id="stad-legend">
-        <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
-          <span style="width:10px;height:10px;background:#3d8b60;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Standard Seat
-        </span>
-        <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
-          <span style="width:10px;height:10px;background:#c98020;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Away Section
-        </span>
-      </div>
-      <!-- Club Level context note -->
-      <p id="stad-desc" style="font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 4px;"></p>
-      <!-- Click a section to see details -->
-      <div id="stad-section-panel" style="display:none;align-items:flex-start;gap:16px;padding:14px;background:var(--bone-soft);border:1px solid var(--line);border-radius:2px;margin-top:4px;"></div>
-    </div>
-
-    <div style="margin-top:16px;border:1px solid var(--ink);padding:24px;">
+    <div style="border:1px solid var(--ink);padding:24px;">
       <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:10px;">Enquire about this fixture</div>
       <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">Speak directly with a host for availability and guide pricing. We typically respond within a few hours.</p>
       <a id="sidebar-wa-link" href="https://wa.me/447901332218" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="display:block;text-align:center;margin-bottom:10px;">WhatsApp a host →</a>
@@ -212,7 +216,7 @@
 <div id="sticky-cta" style="position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:var(--bone);padding:14px var(--gutter,40px);display:none;align-items:center;justify-content:space-between;gap:16px;z-index:901;box-shadow:0 -4px 32px rgba(0,0,0,.35);">
   <div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.45);margin-bottom:2px;" id="sticky-teams">Loading…</div>
-    <div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;" id="sticky-price">from —</div>
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;" id="sticky-price">Enquire for pricing</div>
   </div>
   <a id="sticky-wa-btn" href="https://wa.me/447901332218" target="_blank" rel="noopener" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Enquire via WhatsApp →</a>
 </div>
@@ -324,7 +328,7 @@
       + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Available areas</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:5px;">'
       + sections.map(function(s) {
-          return '<span style="padding:3px 8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);">' + s + '</span>';
+          return '<span data-section="' + s + '" style="padding:3px 8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:border-color .12s,color .12s;">' + s + '</span>';
         }).join('')
       + '</div>'
       + '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--muted);opacity:.65;">Mention your preferred area when you enquire</div>'
@@ -396,9 +400,7 @@
     var p        = f.packages[key];
     var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
     var price    = stored.standard != null ? stored.standard : p.defaultPrice;
-    var priceHtml = (price != null && price > 0)
-      ? '<span class="package-card__from">From</span><span class="package-card__price">' + fmt(price) + '<span class="package-card__pp">pp</span></span>'
-      : '<span class="package-card__price" style="font-size:14px;letter-spacing:.05em;">Enquire for pricing</span>';
+    var priceHtml = '<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">Enquire for pricing →</span>';
     var av       = f.seatsDefault.standard;
     var avLabel  = av <= 8 ? av + ' LEFT' : av + ' AVAIL';
     var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
@@ -426,14 +428,54 @@
           + '<div>' + priceHtml + '</div>'
           + '<span class="avail-pill ' + avCls + '" style="font-size:9px;">● ' + avLabel + '</span>'
         + '</div>'
-        + '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">'
-          + '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="text-align:center;">WhatsApp a host →</a>'
-          + '<a href="' + emailLink + '" class="btn ' + (featured ? 'btn--outline-bone' : 'btn--ink') + ' btn--full" style="text-align:center;">Email enquiry →</a>'
-        + '</div>'
       + '</div>'
     + '</div>';
   }).join('');
 
+  /* ── Section tag → map hover interaction ── */
+  (function() {
+    var _s2s = {
+      lfc: { 'Shortside Upper':'dalglish','Shortside Lower':'dalglish',
+             'Longside Upper':'main','Longside Upper Central':'main',
+             'Longside Lower':'main','Longside Lower Central':'main',
+             'Hospitality':'dalglish','Away Section':'anfield_road' },
+      ars: { 'Shortside Upper':'north','Shortside Lower':'north',
+             'Longside Upper':'east','Longside Upper Central':'east',
+             'Longside Lower':'east','Longside Lower Central':'east',
+             'Club Level Longside':'west','Club Level Shortside':'north',
+             'Hospitality':'west','Away Section':'clock' },
+      mnu: { 'Shortside Upper':'stretford','Shortside Lower':'stretford',
+             'Longside Upper':'saf','Longside Upper Central':'saf',
+             'Longside Lower':'sbc','Longside Lower Central':'sbc',
+             'Hospitality':'saf','Away Section':'east' },
+      che: { 'Shortside Upper':'mh','Shortside Lower':'mh',
+             'Longside Upper':'west','Longside Upper Central':'west',
+             'Longside Lower':'west','Longside Lower Central':'west',
+             'Hospitality':'east','Away Section':'shed' }
+    };
+    var _ff = {
+      lfc: function(t) { if (typeof afFilter==='function') afFilter(t); },
+      ars: function(t) { if (typeof emiratesFilter==='function') emiratesFilter(t); },
+      mnu: function(t) { if (typeof otFilter==='function') otFilter(t); },
+      che: function(t) { if (typeof sbFilter==='function') sbFilter(t); }
+    };
+    var _map = _s2s[homeKey], _fn = _ff[homeKey];
+    if (!_map || !_fn) return;
+    document.querySelectorAll('#package-grid [data-section]').forEach(function(el) {
+      var standKey = _map[el.getAttribute('data-section')];
+      if (!standKey) return;
+      el.addEventListener('mouseenter', function() {
+        _fn(standKey);
+        el.style.borderColor = 'var(--accent)';
+        el.style.color = 'var(--accent)';
+      });
+      el.addEventListener('mouseleave', function() {
+        _fn('all');
+        el.style.borderColor = 'var(--line)';
+        el.style.color = 'var(--muted)';
+      });
+    });
+  })();
 
   /* ── Match hero ── */
   function _logoTag(logo, name, size) {
@@ -504,7 +546,7 @@
       +       p.includes.map(function(i) { return '<li style="display:flex;gap:10px;"><span style="color:var(--accent);">—</span> ' + i + '</li>'; }).join('')
       +     '</ul>'
       +     '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--bone-soft);">'
-      +       ((price != null && price > 0) ? '<strong style="color:var(--ink);">From ' + fmt(price) + ' per person</strong> · ' : '') + cta
+      +       cta
       +     '</div>'
       +   '</div>'
       + '</div>'
