@@ -93,20 +93,20 @@ var CUP_FIXTURES = [
   /* ── CHAMPIONS LEAGUE 2026/27 — League Phase (4 home games each) ── */
   /* Opponents + dates confirmed after UCL draw on 27 Aug 2026 — all TBC until then */
   /* Arsenal UCL */
-  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'ars', away:{name:'UCL Opponent 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'ars', away:{name:'UCL Opponent 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'ars', away:{name:'UCL Opponent 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-ars-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'ars', away:{name:'UCL Opponent 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Liverpool UCL */
-  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'lfc', away:{name:'UCL Opponent 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'lfc', away:{name:'UCL Opponent 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'lfc', away:{name:'UCL Opponent 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-lfc-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'lfc', away:{name:'UCL Opponent 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Man City UCL */
-  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mci', away:{name:'UCL Opponent 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mci', away:{name:'UCL Opponent 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mci', away:{name:'UCL Opponent 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mci-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mci', away:{name:'UCL Opponent 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
   /* Chelsea — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
   /* Tottenham — did NOT qualify for Europe in 2026/27 (finished outside top 7 in 2025/26) */
   /* 2025/26 final standings: 1-Arsenal, 2-Man City, 3-Man Utd, 4-Aston Villa, 5-Liverpool (UCL) */
@@ -120,10 +120,10 @@ var CUP_FIXTURES = [
   ── */
 
   /* ── CHAMPIONS LEAGUE 2026/27 — Man Utd (3rd place 2025/26) ── */
-  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'TBC — Home Game 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'TBC — Home Game 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'TBC — Home Game 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
-  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'TBC — Home Game 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md1', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD1', home:'mnu', away:{name:'UCL Opponent 1', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md3', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD3', home:'mnu', away:{name:'UCL Opponent 2', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md5', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD5', home:'mnu', away:{name:'UCL Opponent 3', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
+  { id:'cup-mnu-ucl-md7', competition:'Champions League', compTag:'UCL · 2026/27', round:'League Phase MD7', home:'mnu', away:{name:'UCL Opponent 4', short:null}, date:'TBC', kickoff:'TBC', tier:'b6', marquee:false, hotLabel:'UCL' },
 
   /* ── FA CUP 2026/27 ─────────────────────────────────
      3rd Round: first weekend Jan 2027
@@ -134,42 +134,42 @@ var CUP_FIXTURES = [
   {
     id: 'cup-lfc-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'lfc', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'lfc', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
   {
     id: 'cup-ars-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'ars', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'ars', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
   {
     id: 'cup-che-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'che', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'che', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
   {
     id: 'cup-mci-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'mci', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'mci', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
   {
     id: 'cup-mnu-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'mnu', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'mnu', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
   {
     id: 'cup-tot-fac-r3', competition: 'FA Cup',
     compTag: 'FA CUP · 2026/27', round: 'Third Round',
-    home: 'tot', away: { name: 'TBC — 3rd Round Draw', short: null },
+    home: 'tot', away: { name: 'FA Cup Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'top', marquee: false, hotLabel: 'FA CUP'
   },
@@ -181,42 +181,42 @@ var CUP_FIXTURES = [
   {
     id: 'cup-lfc-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'lfc', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'lfc', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
   {
     id: 'cup-ars-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'ars', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'ars', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
   {
     id: 'cup-che-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'che', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'che', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
   {
     id: 'cup-mci-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'mci', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'mci', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
   {
     id: 'cup-mnu-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'mnu', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'mnu', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
   {
     id: 'cup-tot-cc-r3', competition: 'Carabao Cup',
     compTag: 'CARABAO CUP · 2026/27', round: 'Third Round',
-    home: 'tot', away: { name: 'TBC — Round 3 Draw', short: null },
+    home: 'tot', away: { name: 'Carabao Opponent', short: null },
     awayLogoUrl: null, date: 'TBC', kickoff: 'TBC',
     tier: 'mid', marquee: false, hotLabel: 'CARABAO'
   },
