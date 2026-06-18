@@ -87,8 +87,6 @@
   <span id="result-count" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Loading…</span>
   <div style="display:flex;gap:16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
     <span class="sort-opt active" data-sort="date" style="cursor:pointer;color:var(--ink);">Date ↑</span>
-    <span class="sort-opt" data-sort="price-asc" style="cursor:pointer;">Price ↑</span>
-    <span class="sort-opt" data-sort="price-desc" style="cursor:pointer;">Price ↓</span>
   </div>
 </div>
 
@@ -152,11 +150,13 @@
     var bar = document.getElementById('club-pills-bar');
     if (!bar || typeof INTL_CLUBS === 'undefined') return;
 
-    /* Keep the "Clubs:" label as first child, clear the rest */
-    var label = bar.querySelector('span');
-    bar.innerHTML = '';
-    if (label) bar.appendChild(label);
+    /* Remove only the pill anchors — leave the "Clubs:" label span intact */
+    var existing = bar.querySelectorAll('a.club-pill');
+    for (var i = existing.length - 1; i >= 0; i--) {
+      existing[i].parentNode.removeChild(existing[i]);
+    }
 
+    /* Append only clubs matching the selected country */
     Object.keys(INTL_CLUBS).forEach(function(key) {
       var club = INTL_CLUBS[key];
       if (country !== 'all' && club.country !== country) return;
@@ -167,8 +167,7 @@
       a.innerHTML = (club.logo
         ? '<img src="' + club.logo + '" width="30" height="30" style="object-fit:contain;" alt="' + club.name + '" onerror="this.remove()" />'
         : '') +
-        '<span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">'
-        + club.name.split(' ').slice(-1)[0] + '</span>';
+        '<span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">' + club.name + '</span>';
       bar.appendChild(a);
     });
   }
