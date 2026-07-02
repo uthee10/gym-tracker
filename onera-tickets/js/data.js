@@ -44,9 +44,99 @@ var TEAM_LOGOS = {
    Dates in the past are automatically hidden from Featured.
 ═══════════════════════════════════════════════════════ */
 var FIXTURE_DATES = {
-  /* ── Paste confirmed PL dates here once released (19 Jun 2026) ──
-     Format: 'fix-lfc-mci': { date: '2026-08-22', kickoff: '12:30' }
+  /* ── Premier League 2026/27 — confirmed schedule (released 19 Jun 2026) ──
+     Kick-off times shown where confirmed by broadcasters; others default 15:00.
+     Remaining fixtures (TBC) will be added via admin Fixture Watch as they confirm.
   */
+
+  /* ── ARSENAL HOME ── */
+  'fix-ars-cov': { date: '2026-08-21', kickoff: '20:00' },
+  'fix-ars-che': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-ars-mci': { date: '2026-11-28', kickoff: '15:00' },
+  'fix-ars-bou': { date: '2026-12-12', kickoff: '15:00' },
+  'fix-ars-mnu': { date: '2026-12-19', kickoff: '15:00' },
+  'fix-ars-lfc': { date: '2027-02-06', kickoff: '15:00' },
+  'fix-ars-ful': { date: '2027-02-20', kickoff: '15:00' },
+  'fix-ars-cry': { date: '2027-03-03', kickoff: '15:00' },
+  'fix-ars-sun': { date: '2027-03-20', kickoff: '15:00' },
+  'fix-ars-avn': { date: '2027-04-17', kickoff: '15:00' },
+  'fix-ars-tot': { date: '2027-05-01', kickoff: '15:00' },
+  'fix-ars-nfo': { date: '2027-05-15', kickoff: '15:00' },
+  'fix-ars-bha': { date: '2027-05-30', kickoff: '15:00' },
+
+  /* ── CHELSEA HOME ── */
+  'fix-che-bha': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-che-hul': { date: '2026-09-12', kickoff: '15:00' },
+  'fix-che-tot': { date: '2026-10-24', kickoff: '15:00' },
+  'fix-che-mnu': { date: '2026-10-31', kickoff: '15:00' },
+  'fix-che-lfc': { date: '2026-12-05', kickoff: '15:00' },
+  'fix-che-new': { date: '2027-01-02', kickoff: '15:00' },
+  'fix-che-ful': { date: '2027-04-10', kickoff: '15:00' },
+  'fix-che-mci': { date: '2027-04-24', kickoff: '15:00' },
+  'fix-che-eve': { date: '2027-05-15', kickoff: '15:00' },
+  'fix-che-bre': { date: '2027-05-30', kickoff: '15:00' },
+
+  /* ── LIVERPOOL HOME ── */
+  'fix-lfc-nfo': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-lfc-ful': { date: '2026-09-12', kickoff: '15:00' },
+  'fix-lfc-mci': { date: '2026-10-10', kickoff: '15:00' },
+  'fix-lfc-bha': { date: '2026-10-24', kickoff: '15:00' },
+  'fix-lfc-ars': { date: '2026-10-31', kickoff: '15:00' },
+  'fix-lfc-mnu': { date: '2026-11-21', kickoff: '15:00' },
+  'fix-lfc-sun': { date: '2026-12-02', kickoff: '20:00' },
+  'fix-lfc-lee': { date: '2026-12-12', kickoff: '15:00' },
+  'fix-lfc-tot': { date: '2026-12-19', kickoff: '15:00' },
+  'fix-lfc-cov': { date: '2027-01-02', kickoff: '15:00' },
+  'fix-lfc-cry': { date: '2027-01-16', kickoff: '15:00' },
+  'fix-lfc-eve': { date: '2027-01-30', kickoff: '15:00' },
+  'fix-lfc-avn': { date: '2027-03-03', kickoff: '20:00' },
+  'fix-lfc-ips': { date: '2027-03-13', kickoff: '15:00' },
+  'fix-lfc-new': { date: '2027-04-10', kickoff: '15:00' },
+  'fix-lfc-che': { date: '2027-05-01', kickoff: '15:00' },
+
+  /* ── MAN CITY HOME ── */
+  'fix-mci-bou': { date: '2026-08-23', kickoff: '14:00' },
+  'fix-mci-cov': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-mci-ips': { date: '2026-10-17', kickoff: '15:00' },
+  'fix-mci-che': { date: '2026-12-12', kickoff: '15:00' },
+  'fix-mci-tot': { date: '2027-01-02', kickoff: '15:00' },
+  'fix-mci-ars': { date: '2027-01-30', kickoff: '15:00' },
+  'fix-mci-mnu': { date: '2027-03-20', kickoff: '15:00' },
+  'fix-mci-lfc': { date: '2027-05-08', kickoff: '15:00' },
+
+  /* ── MAN UTD HOME ── */
+  'fix-mnu-ips': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-mnu-mci': { date: '2026-09-12', kickoff: '15:00' },
+  'fix-mnu-tot': { date: '2026-10-10', kickoff: '15:00' },
+  'fix-mnu-bou': { date: '2026-10-24', kickoff: '15:00' },
+  'fix-mnu-avn': { date: '2026-11-07', kickoff: '15:00' },
+  'fix-mnu-nfo': { date: '2026-12-26', kickoff: '15:00' },
+  'fix-mnu-sun': { date: '2026-12-30', kickoff: '20:00' },
+  'fix-mnu-new': { date: '2027-01-06', kickoff: '20:00' },
+  'fix-mnu-lfc': { date: '2027-01-23', kickoff: '15:00' },
+  'fix-mnu-che': { date: '2027-02-06', kickoff: '15:00' },
+  'fix-mnu-bha': { date: '2027-02-10', kickoff: '20:00' },
+  'fix-mnu-ars': { date: '2027-02-27', kickoff: '15:00' },
+  'fix-mnu-cry': { date: '2027-04-24', kickoff: '15:00' },
+  'fix-mnu-lee': { date: '2027-05-15', kickoff: '15:00' },
+
+  /* ── TOTTENHAM HOME ── */
+  'fix-tot-new': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-tot-eve': { date: '2026-09-12', kickoff: '15:00' },
+  'fix-tot-avn': { date: '2026-09-19', kickoff: '15:00' },
+  'fix-tot-cov': { date: '2026-10-17', kickoff: '15:00' },
+  'fix-tot-cry': { date: '2026-10-31', kickoff: '15:00' },
+  'fix-tot-ips': { date: '2026-11-21', kickoff: '15:00' },
+  'fix-tot-ful': { date: '2026-12-02', kickoff: '20:00' },
+  'fix-tot-ars': { date: '2026-12-05', kickoff: '15:00' },
+  'fix-tot-bou': { date: '2026-12-26', kickoff: '15:00' },
+  'fix-tot-bha': { date: '2026-12-30', kickoff: '20:00' },
+  'fix-tot-lee': { date: '2027-01-16', kickoff: '15:00' },
+  'fix-tot-sun': { date: '2027-01-30', kickoff: '15:00' },
+  'fix-tot-mci': { date: '2027-02-10', kickoff: '20:00' },
+  'fix-tot-lfc': { date: '2027-02-27', kickoff: '15:00' },
+  'fix-tot-che': { date: '2027-05-08', kickoff: '15:00' },
+  'fix-tot-mnu': { date: '2027-05-23', kickoff: '15:00' },
 };
 
 /* Returns FIXTURE_DATES merged with any localStorage overrides written by
