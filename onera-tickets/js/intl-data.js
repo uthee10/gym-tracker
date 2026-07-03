@@ -166,8 +166,8 @@ var INTL_FIXTURES = [
   _mf('intl-bay-ucl-1', 'BAY', 'UCL Home - Game 1', null, '2026-09-16', '21:00', 'Champions League', 'League Phase MD1', 'UCL · 2026/27', false, [400,  900, 2200], [12, 7, 3]),
   _mf('intl-bay-ucl-2', 'BAY', 'UCL Home - Game 2', null, '2026-10-22', '21:00', 'Champions League', 'League Phase MD3', 'UCL · 2026/27', false, [360,  820, 2000], [14, 8, 4]),
   _mf('intl-bay-ucl-3', 'BAY', 'UCL Home - Game 3', null, '2026-11-26', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [400,  900, 2200], [12, 7, 3]),
-  _mf('intl-bay-bun-1', 'BAY', 'Borussia Dortmund', 'BVB', '2026-10-18', '18:30', 'Bundesliga',       'Der Klassiker',    'Bundesliga · 2026/27', true,  [360,  800, 1950], [12, 7, 3]),
-  _mf('intl-bay-bun-2', 'BAY', 'Bayer Leverkusen',  'LEV', '2026-10-04', '18:30', 'Bundesliga',       'Matchday 7',       'Bundesliga · 2026/27', false, [260,  580, 1400], [16, 9, 4]),
+  _mf('intl-bay-bun-1', 'BAY', 'Borussia Dortmund', 'BVB', '2026-10-31', '18:30', 'Bundesliga',       'Der Klassiker',    'Bundesliga · 2026/27', true,  [360,  800, 1950], [12, 7, 3]),
+  _mf('intl-bay-bun-2', 'BAY', 'Bayer Leverkusen',  'LEV', '2026-11-07', '18:30', 'Bundesliga',       'Matchday 10',      'Bundesliga · 2026/27', false, [260,  580, 1400], [16, 9, 4]),
   _mf('intl-bay-bun-3', 'BAY', 'Stuttgart',         'STU', '2026-12-05', '15:30', 'Bundesliga',       'Matchday 15',      'Bundesliga · 2026/27', false, [220,  500, 1200], [18,10, 5]),
 
   /* ── Borussia Dortmund ── */
@@ -201,8 +201,8 @@ var INTL_FIXTURES = [
   _mf('intl-psg-ucl-1', 'PSG', 'UCL Home - Game 1', null, '2026-09-17', '21:00', 'Champions League', 'League Phase MD1', 'UCL · 2026/27', false, [380,  860, 2100], [12, 7, 3]),
   _mf('intl-psg-ucl-2', 'PSG', 'UCL Home - Game 2', null, '2026-10-21', '21:00', 'Champions League', 'League Phase MD3', 'UCL · 2026/27', false, [340,  760, 1850], [14, 8, 4]),
   _mf('intl-psg-ucl-3', 'PSG', 'UCL Home - Game 3', null, '2026-12-10', '21:00', 'Champions League', 'League Phase MD6', 'UCL · 2026/27', false, [380,  860, 2100], [12, 7, 3]),
-  _mf('intl-psg-l1-1',  'PSG', 'Olympique Lyon',    'OLY', '2026-10-18', '21:00', 'Ligue 1',          'Matchday 9',       'Ligue 1 · 2026/27', false, [220,  480, 1150], [18,10, 5]),
-  _mf('intl-psg-l1-2',  'PSG', 'Monaco',            'MON', '2026-11-29', '21:00', 'Ligue 1',          'Matchday 14',      'Ligue 1 · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
+  _mf('intl-psg-l1-1',  'PSG', 'Olympique Lyon',    'OLY', '2026-10-25', '21:00', 'Ligue 1',          'Matchday 8',       'Ligue 1 · 2026/27', false, [220,  480, 1150], [18,10, 5]),
+  _mf('intl-psg-l1-2',  'PSG', 'Monaco',            'MON', '2026-09-05', '20:00', 'Ligue 1',          'Matchday 3',       'Ligue 1 · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
 
   /* ── Ajax ── */
   _mf('intl-ajx-uel-1', 'AJX', 'UEL Home - Game 1', null, '2026-10-15', '21:00', 'Europa League',    'League Phase MD2', 'UEL · 2026/27', false, [280,  620, 1500], [16, 9, 4]),
