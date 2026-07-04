@@ -333,7 +333,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat number are in your digital ticket, confirmed by your host in advance.',
     ft: 'Concourse open post-match. Exit via your stand\'s turnstiles as directed. Your host is available on WhatsApp throughout.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'All tickets are digital, sent via the Arsenal FC official app and confirmed via WhatsApp or email by your host 48–72 hours before kick-off. If it\'s your first time using the app, your host walks you through it.' },
+      { q: 'How are tickets delivered?', a: 'All tickets are digital, sent via the Arsenal FC official app and confirmed via WhatsApp and email by your host 48–72 hours before kick-off. If it\'s your first time using the app, your host walks you through it.' },
       { q: 'What if the fixture is rescheduled?', a: 'It happens in the Premier League. Your booking transfers to the new date automatically at no charge. You can also request a full refund up to 14 days before the original date — no forms, just tell your host.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The price on the page is what you pay at checkout. VAT is included. There are no booking fees, no "hospitality levies," no surprises. Every package includes exactly what\'s listed under What\'s Included.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts, no training wear, no trainers. Think: what you\'d wear to a smart London restaurant. Standard seats have no dress code requirement.' },
@@ -355,7 +355,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is reachable on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, confirmed by your Onera host via WhatsApp or email 48–72 hours before kick-off. Stamford Bridge hospitality includes a physical programme left on your seat.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. Stamford Bridge hospitality includes a physical programme left on your seat.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days prior to the original date — your host handles it, no online forms required.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The listed price includes VAT, all dining, the hosted bar and programme. No surcharges are added at checkout — the price you see is the price you pay.' },
       { q: 'What is the dress code?', a: 'Smart casual for WestView Club Level and Executive Suite — no replica shirts, training tops or trainers. Stamford Bridge hospitality guests tend to dress as they would for a West London restaurant.' },
@@ -377,7 +377,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, confirmed by your host via WhatsApp or email 48–72 hours before kick-off. Anfield is electric — your host will also give you the best entrance route for your specific stand.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, confirmed by your host via WhatsApp and email 48–72 hours before kick-off. Anfield is electric — your host will also give you the best entrance route for your specific stand.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the new date at no charge. Full refund available up to 14 days before the original date. Your host manages the change directly — no forms or hold music.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, all hospitality, the full hosted bar and programme are included. The price on the page is the price at checkout — no booking fees, no hidden charges added afterwards.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts or trainers in hospitality areas. Anfield\'s Main Stand Club is a relaxed but smart environment — think business casual.' },
@@ -399,7 +399,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester City official app, confirmed by your Onera host via WhatsApp or email 48–72 hours before kick-off. The Etihad\'s Tunnel Club has its own entrance — your host will meet you at the gate.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester City official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. The Etihad\'s Tunnel Club has its own entrance — your host will meet you at the gate.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the new date at no charge. Full refund available up to 14 days before the original date. Your host handles everything — one message is all it takes.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, the Tunnel Club dining, hosted bar and programme are all in the price shown. There are no additional charges at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in the Tunnel Club and Executive Suites. No replica shirts or training tops. The Tunnel Club has a strong dress standard — treat it like a quality restaurant.' },
@@ -421,7 +421,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester United official app, confirmed by your Onera host via WhatsApp or email 48–72 hours before kick-off. Old Trafford is a historic ground — your host will brief you on the best approach and arrival route.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester United official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. Old Trafford is a historic ground — your host will brief you on the best approach and arrival route.' },
       { q: 'What if the fixture is rescheduled?', a: 'Automatic transfer to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host notifies you the moment a change is confirmed and manages the rebooking.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. All prices include VAT, the 3-course pre-match dining, hosted bar throughout and matchday programme. No additional charges are added at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in Club Level and Executive Suites at Old Trafford. No replica shirts or trainers. If you\'re unsure, aim for what you\'d wear to a smart Manchester restaurant and you\'ll be fine.' },
@@ -443,7 +443,7 @@ var _H = {
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Tottenham Hotspur official app, confirmed by your Onera host via WhatsApp or email 48–72 hours before kick-off. The stadium is fully cashless and app-only — your host will walk you through entry in advance so there are no surprises on the day.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Tottenham Hotspur official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. The stadium is fully cashless and app-only — your host will walk you through entry in advance so there are no surprises on the day.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the rescheduled date at no charge. Full refund is available up to 14 days before the original date if the new date no longer works for you. No forms, no back-and-forth — your host sorts it.' },
       { q: 'Is the price genuinely all-inclusive?', a: 'Yes. Every price shown is per person and includes VAT, your match ticket, pre-match dining, hosted bar, and the Onera service. Nothing is added at checkout. Gold Premium and Executive Box guests pay exactly what they see on the listing.' },
       { q: 'What is the dress code?', a: 'Smart casual throughout. In the Gold Premium and Executive Box areas, replica shirts and sports trainers are not permitted. Think collared shirts, smart trousers or a dress. If in doubt, your host is happy to advise before you travel.' },
@@ -621,7 +621,7 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Liverpool', 'Man City', 'TBC', 'Anfield'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp or email.' },
+      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp and email.' },
       { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
       { q: 'Is the price all-in?', a: 'Yes. The per-person price includes VAT, all hospitality, hosted bar and programme. No marketplace fees or surcharges.' },
       { q: 'Dress code?', a: 'Club Level & Suite: smart casual. No replica shirts or trainers in hospitality areas. Standard seats: no restrictions.' },
@@ -852,7 +852,7 @@ var _AH = {
 };
 
 var _AWAY_FAQS = [
-  { q: 'How are tickets delivered?', a: 'Away section tickets are digital, sent via WhatsApp or email by your Onera host 48–72 hours before kick-off along with entrance gate details and travel advice.' },
+  { q: 'How are tickets delivered?', a: 'Away section tickets are digital, sent via WhatsApp and email by your Onera host 48–72 hours before kick-off along with entrance gate details and travel advice.' },
   { q: 'Is this an away section seat?', a: 'Yes — you will be seated in the visiting supporters area. Away allocations are limited and subject to availability. Your host will confirm your specific block and row.' },
   { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host handles the change.' },
   { q: 'Are hospitality options available away?', a: 'Away packages include a standard Category 2 away section seat. Club Level and Executive Suite hospitality is available for this club\'s home games — see their club page.' },

@@ -85,14 +85,14 @@ var _IL = {
   IHD: null,
 };
 
-var INTL_STD_INC  = ['Match ticket in your chosen stand', 'Section confirmed before matchday — specify preference at enquiry', 'Digital ticket delivery via WhatsApp or email by your host', 'Named Onera host on WhatsApp from booking to full time'];
+var INTL_STD_INC  = ['Match ticket in your chosen stand', 'Section confirmed before matchday — specify preference at enquiry', 'Digital ticket delivery via WhatsApp and email by your host', 'Named Onera host on WhatsApp from booking to full time'];
 var INTL_CLUB_INC = ['Hospitality seat in Club section', 'Club level access and lounge', 'Official programme', 'Onera host on-site'];
 var INTL_SUITE_INC= ['Private suite (up to 12 guests)', 'Dedicated Onera host', 'Official programme', 'VIP car parking'];
 
 var INTL_FAQS = [
   { q: 'Are these home fixtures?', a: 'Yes — all Onera international packages are for the club\'s home fixtures at their own stadium. You attend as a hospitality guest of the home club.' },
   { q: 'Does the price include travel?', a: 'No. Package prices cover matchday hospitality only. We can arrange hotel recommendations and transfers on request — ask your host after booking.' },
-  { q: 'How are tickets delivered?', a: 'Digital tickets confirmed via WhatsApp or email 72 hours before kick-off. Your host will share entry instructions specific to that stadium.' },
+  { q: 'How are tickets delivered?', a: 'Digital tickets confirmed via WhatsApp and email 72 hours before kick-off. Your host will share entry instructions specific to that stadium.' },
   { q: 'What is the dress code?', a: 'Smart casual. In hospitality areas, replica shirts and trainers are typically not permitted. Your host will confirm the specific dress code for your fixture.' },
   { q: 'What currency are prices in?', a: 'All prices shown are in British Pounds (GBP). Payment is taken in GBP via Stripe. No additional currency conversion fees are charged by Onera.' },
   { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host manages the change — no forms required.' }
