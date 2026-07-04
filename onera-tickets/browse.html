@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -124,8 +124,8 @@
         <span style="font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700;">&#8635;</span>
       </div>
       <div>
-        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Money-back if cancelled</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Full refund · No questions</div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--ink);">Confirmed before you pay</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Availability confirmed first</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -647,11 +647,7 @@
   function displayPrice(f, mode) {
     var isTBC = !f.awayShort; /* catches UCL stubs, FA Cup, Carabao Cup — any fixture with no confirmed opponent */
     if (isTBC) return { label: 'TBC', badge: 'PRICES TBC', badgeCls: 'pkg-mode-badge--std' };
-    var stdPrice = f.packages && f.packages.standard && f.packages.standard.defaultPrice;
-    if (stdPrice != null && stdPrice > 0) {
-      return { label: fmt(stdPrice), badge: f.isAway ? 'AWAY SECTION' : 'FROM', badgeCls: 'pkg-mode-badge--std' };
-    }
-    return { label: 'Enquire', badge: f.isAway ? 'AWAY SECTION' : 'STANDARD', badgeCls: 'pkg-mode-badge--std' };
+    return { label: 'Enquire', badge: f.isAway ? 'AWAY SECTION' : 'ENQUIRE', badgeCls: 'pkg-mode-badge--std' };
   }
 
   function cardHTML(f) {
@@ -917,6 +913,9 @@
   }
   updateChipCounts();
 
+  /* Re-render every 60s so past/started fixtures drop off automatically */
+  setInterval(function() { render(); }, 60000);
+
   /* Internal region switch — no UI tabs needed, just toggles data + layout */
   function setRegion(region) {
     currentRegion = region;
@@ -1112,9 +1111,7 @@
           + '<div class="bsc-card__match">' + f.away + '</div>'
           + '<div class="bsc-card__meta">' + dateStr + kickoff + '</div>'
           + '<div class="bsc-card__footer">'
-            + (price != null
-              ? '<div class="bsc-card__price">from <strong>' + fmt(price) + '</strong> pp</div>'
-              : '<div class="bsc-card__price" style="font-size:11px;letter-spacing:.05em;">Enquire for pricing</div>')
+            + '<div class="bsc-card__price" style="font-size:11px;letter-spacing:.05em;">Enquire for pricing</div>'
             + '<div class="bsc-card__cta">View →</div>'
           + '</div>'
           + '</a>';
@@ -1183,3 +1180,4 @@
 </script>
 </body>
 </html>
+

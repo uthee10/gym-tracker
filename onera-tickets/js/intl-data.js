@@ -11,7 +11,7 @@
 
 var INTL_CLUBS = {
   RMA: { name: 'Real Madrid',         venue: 'Santiago Bernabéu',         city: 'Madrid',     country: 'Spain',       logo: 'https://crests.football-data.org/86.png'  },
-  BAR: { name: 'FC Barcelona',        venue: 'Estadi Olímpic Companys',   city: 'Barcelona',  country: 'Spain',       logo: 'https://crests.football-data.org/81.png'  },
+  BAR: { name: 'FC Barcelona',        venue: 'Spotify Camp Nou',          city: 'Barcelona',  country: 'Spain',       logo: 'https://crests.football-data.org/81.png'  },
   ATM: { name: 'Atlético Madrid',     venue: 'Cívitas Metropolitano',     city: 'Madrid',     country: 'Spain',       logo: 'https://crests.football-data.org/78.png'  },
   BAY: { name: 'Bayern Munich',       venue: 'Allianz Arena',             city: 'Munich',     country: 'Germany',     logo: 'https://crests.football-data.org/5.png'   },
   BVB: { name: 'Borussia Dortmund',   venue: 'Signal Iduna Park',         city: 'Dortmund',   country: 'Germany',     logo: 'https://crests.football-data.org/4.png'   },
@@ -85,14 +85,14 @@ var _IL = {
   IHD: null,
 };
 
-var INTL_STD_INC  = ['Match ticket in your chosen stand', 'Section confirmed before matchday — specify preference at enquiry', 'Digital ticket delivery confirmed by your host', 'Named Onera host on WhatsApp from booking to full time'];
-var INTL_CLUB_INC = ['Hospitality seat in Club section', '3-course pre-match dining', 'Champagne & wine reception', 'Half-time refreshments', 'Official programme', 'Onera host on-site'];
-var INTL_SUITE_INC= ['Private suite (up to 12 guests)', '5-course tasting menu', 'Hosted premium bar', 'Dedicated Onera host', 'Official programme', 'Post-match lounge access', 'VIP car parking'];
+var INTL_STD_INC  = ['Match ticket in your chosen stand', 'Section confirmed before matchday — specify preference at enquiry', 'Digital ticket delivery via WhatsApp or email by your host', 'Named Onera host on WhatsApp from booking to full time'];
+var INTL_CLUB_INC = ['Hospitality seat in Club section', 'Club level access and lounge', 'Official programme', 'Onera host on-site'];
+var INTL_SUITE_INC= ['Private suite (up to 12 guests)', 'Dedicated Onera host', 'Official programme', 'VIP car parking'];
 
 var INTL_FAQS = [
   { q: 'Are these home fixtures?', a: 'Yes — all Onera international packages are for the club\'s home fixtures at their own stadium. You attend as a hospitality guest of the home club.' },
   { q: 'Does the price include travel?', a: 'No. Package prices cover matchday hospitality only. We can arrange hotel recommendations and transfers on request — ask your host after booking.' },
-  { q: 'How are tickets delivered?', a: 'Digital tickets confirmed via WhatsApp 72 hours before kick-off. Your host will share entry instructions specific to that stadium.' },
+  { q: 'How are tickets delivered?', a: 'Digital tickets confirmed via WhatsApp or email 72 hours before kick-off. Your host will share entry instructions specific to that stadium.' },
   { q: 'What is the dress code?', a: 'Smart casual. In hospitality areas, replica shirts and trainers are typically not permitted. Your host will confirm the specific dress code for your fixture.' },
   { q: 'What currency are prices in?', a: 'All prices shown are in British Pounds (GBP). Payment is taken in GBP via Stripe. No additional currency conversion fees are charged by Onera.' },
   { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host manages the change — no forms required.' }
@@ -103,11 +103,9 @@ function _intlTimeline(h, away, comp, ko, venue) {
   var pad = function(n) { return String(Math.max(0, n)).padStart(2, '0'); };
   var mins = ko && ko !== 'TBC' ? ko.split(':')[1] : '00';
   return [
-    { time: pad(koH - 4) + ':' + mins, label: 'ARRIVAL',   body: 'Concierge welcome at ' + venue + '. Times indicative for a ' + (ko || 'TBC') + ' kick-off.' },
-    { time: pad(koH - 3) + ':' + mins, label: 'DINING',    body: '3-course pre-match dining opens. Hosted bar for Executive Suite from arrival.' },
-    { time: pad(koH - 1) + ':00',      label: 'SEATED',    body: 'Move to your seats. Warm-up and pre-match atmosphere.' },
+    { time: pad(koH - 1) + ':00',      label: 'ARRIVAL',   body: 'Arrive at ' + venue + '. Your host will confirm gate and entrance details before matchday.' },
     { time: ko || 'TBC',               label: 'KICK-OFF',  body: h + ' v ' + away + ' — ' + comp + '.' },
-    { time: 'FT +',                    label: 'FULL TIME', body: 'Post-match drinks available. Your host will advise on exit and transfer options.' }
+    { time: 'FT +',                    label: 'FULL TIME', body: 'Your host will advise on exit routes and any post-match arrangements.' }
   ];
 }
 
@@ -296,17 +294,26 @@ var INTL_FIXTURES = [
 ];
 
 /* ─── PUBLIC API ─────────────────────────────────────── */
-function _intlUpcoming(d) {
+function _intlUpcoming(f) {
+  var d = typeof f === 'object' ? f.date : f;
+  var ko = typeof f === 'object' ? f.kickoff : null;
   if (!d || d === 'TBC') return true;
-  return new Date(d) >= new Date(new Date().toDateString());
+  if (ko && ko !== 'TBC') {
+    var dt = new Date(d + 'T' + ko + ':00');
+    return dt > new Date();
+  }
+  /* No confirmed kickoff — show until end of match day */
+  var day = new Date(d);
+  day.setHours(23, 59, 59);
+  return day > new Date();
 }
 
 function getIntlFixtures() {
-  return INTL_FIXTURES.filter(function(f) { return _intlUpcoming(f.date); });
+  return INTL_FIXTURES.filter(function(f) { return _intlUpcoming(f); });
 }
 
 function getFeaturedIntlFixtures() {
-  return INTL_FIXTURES.filter(function(f) { return f.marquee && _intlUpcoming(f.date); });
+  return INTL_FIXTURES.filter(function(f) { return f.marquee && _intlUpcoming(f); });
 }
 
 function getIntlFixtureById(id) {
@@ -314,10 +321,10 @@ function getIntlFixtureById(id) {
 }
 
 function getIntlFixturesByClub(short) {
-  return INTL_FIXTURES.filter(function(f) { return f.homeShort === short && _intlUpcoming(f.date); });
+  return INTL_FIXTURES.filter(function(f) { return f.homeShort === short && _intlUpcoming(f); });
 }
 
 function getIntlFixturesByCountry(country) {
-  return INTL_FIXTURES.filter(function(f) { return f.country === country && _intlUpcoming(f.date); });
+  return INTL_FIXTURES.filter(function(f) { return f.country === country && _intlUpcoming(f); });
 }
 

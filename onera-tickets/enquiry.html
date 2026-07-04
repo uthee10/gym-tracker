@@ -371,6 +371,7 @@
 <div id="site-footer"></div>
 
 <script src="js/data.js"></script>
+<script src="js/intl-data.js"></script>
 <script src="js/nav.js"></script>
 <script>
   initPage('football');
@@ -603,6 +604,24 @@
   }
   if (params.get('package')) document.getElementById('package').value = params.get('package');
   if (params.get('guests'))  document.getElementById('guests').value  = params.get('guests');
+
+  /* 48-hour urgency notice — shown when an event param indicates imminent fixture */
+  (function() {
+    var eventId = params.get('event') || params.get('fixture');
+    if (!eventId) return;
+    var f = (typeof getFixtureById === 'function' ? getFixtureById(eventId) : null)
+         || (typeof getIntlFixtureById === 'function' ? getIntlFixtureById(eventId) : null);
+    if (!f || !f.date || f.date === 'TBC') return;
+    var ko = f.kickoff && f.kickoff !== 'TBC' ? f.kickoff : '20:00';
+    var hoursUntil = (new Date(f.date + 'T' + ko + ':00') - new Date()) / 3600000;
+    if (hoursUntil > 0 && hoursUntil <= 48) {
+      var notice = document.createElement('div');
+      notice.style.cssText = 'background:rgba(232,97,46,.12);border:1px solid rgba(232,97,46,.5);padding:14px 20px;margin-bottom:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);';
+      notice.innerHTML = '&#9888; This fixture is within 48 hours — submit your enquiry now and we will contact you urgently.';
+      var form = document.querySelector('form') || document.querySelector('.enq-form');
+      if (form) form.insertBefore(notice, form.firstChild);
+    }
+  })();
 
   /* International club pre-fill */
   if (params.get('club') && !params.get('fixture')) {

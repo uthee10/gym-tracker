@@ -42,7 +42,7 @@
   <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
     <div>
       <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">Match countdown</div>
-      <div style="font-family:var(--font-body);font-size:12px;color:rgba(242,238,228,.6);" id="cd-subtitle">Packages selling — secure your seats now</div>
+      <div style="font-family:var(--font-body);font-size:12px;color:rgba(242,238,228,.6);" id="cd-subtitle">Enquire to check availability and pricing</div>
     </div>
     <div style="display:flex;align-items:flex-start;gap:6px;">
       <div style="text-align:center;min-width:52px;">
@@ -73,13 +73,7 @@
         <div class="package-comparison__sub" id="pkg-match-sub">— · Date TBC</div>
         <p id="dates-notice" style="margin-top:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">⚠ All dates are subject to confirmation by the relevant competition organiser</p>
       </div>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-        <div id="pkg-urgency" style="display:none;flex:1;padding:12px 16px;background:rgba(232,97,46,.08);border:1px solid rgba(232,97,46,.25);border-left:3px solid var(--accent);">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);" id="pkg-urgency-msg">High demand</div>
-            <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);" id="pkg-viewers"></div>
-          </div>
-        </div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;margin-bottom:16px;">
         <button onclick="shareEvent()" style="flex-shrink:0;padding:11px 18px;background:transparent;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background='transparent'" id="share-btn">Share &#8599;</button>
       </div>
       <div class="package-grid" id="package-grid" style="grid-template-columns:1fr;"><!-- rendered by JS --></div>
@@ -141,9 +135,11 @@
 <!-- ── BODY: TIMELINE + STADIUM ──────────────────────── -->
 <div class="event-body">
   <div>
+    <div id="matchday-section">
     <div class="section-label" style="margin-bottom:14px;">01 — Matchday schedule</div>
     <h2 class="display-md" style="text-transform:uppercase;margin-bottom:32px;">How matchday runs</h2>
     <div class="timeline" id="timeline"></div>
+    </div>
 
     <div style="margin-top:56px;">
       <div class="section-label" style="margin-bottom:14px;">02 — Package detail</div>
@@ -520,8 +516,29 @@
     document.getElementById('stad-desc').textContent = 'Click any section on the map to see stand details and make an enquiry.';
   }
 
+  /* Hide "How matchday runs" for international (non-UK) fixtures */
+  if (_isIntl) {
+    var _ms = document.getElementById('matchday-section');
+    if (_ms) _ms.style.display = 'none';
+  }
+
+  /* ── 48-hour urgency notice ── */
+  (function() {
+    if (!f.date || f.date === 'TBC') return;
+    var ko = f.kickoff && f.kickoff !== 'TBC' ? f.kickoff : '20:00';
+    var fixtureTime = new Date(f.date + 'T' + ko + ':00');
+    var hoursUntil = (fixtureTime - new Date()) / 3600000;
+    if (hoursUntil > 0 && hoursUntil <= 48) {
+      var notice = document.createElement('div');
+      notice.style.cssText = 'background:rgba(232,97,46,.1);border:1px solid rgba(232,97,46,.4);padding:14px 20px;margin-bottom:20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);';
+      notice.innerHTML = '&#9888; This fixture is within 48 hours — enquire now and we will get back to you urgently.';
+      var eventBody = document.querySelector('.event-body');
+      if (eventBody) eventBody.insertBefore(notice, eventBody.firstChild);
+    }
+  })();
+
   /* ── Timeline ── */
-  document.getElementById('timeline').innerHTML = f.timeline.map(function(t) {
+  document.getElementById('timeline').innerHTML = (f.timeline || []).map(function(t) {
     return '<div class="timeline-item">'
       + '<div class="timeline-item__time">' + t.time + '</div>'
       + '<div><div class="timeline-item__label">' + t.label + '</div>'
@@ -657,25 +674,6 @@
     document.head.appendChild(tag);
   })();
 
-  /* ── Urgency + social proof ── */
-  (function() {
-    var h = 5381;
-    var src = f.id + 'evt';
-    for (var i = 0; i < src.length; i++) h = (h * 33 + src.charCodeAt(i)) | 0;
-    var seed = Math.abs(h);
-    var viewers = 12 + (seed % 61);
-    var urgEl  = document.getElementById('pkg-urgency');
-    var msgEl  = document.getElementById('pkg-urgency-msg');
-    var vwEl   = document.getElementById('pkg-viewers');
-    if (f.marquee) {
-      urgEl.style.display = '';
-      msgEl.textContent = 'Selling fast — limited packages remaining';
-    } else if (seed % 10 < 5) {
-      urgEl.style.display = '';
-      msgEl.textContent = 'High demand — packages going quickly';
-    }
-    if (vwEl) vwEl.textContent = viewers + ' people viewing this right now';
-  })();
 
   /* ── Sticky CTA — appears after scrolling past packages ── */
   (function() {
@@ -684,9 +682,8 @@
     var pkgGrid = document.getElementById('package-grid');
     if (!stickEl || !pkgGrid) return;
     if (teamsEl) teamsEl.textContent = f.home + ' v ' + f.away + ' · ' + f.tag;
-    var _loPrice = getLowestPrice(f);
     var priceEl = document.getElementById('sticky-price');
-    if (priceEl) priceEl.textContent = _loPrice != null ? 'from ' + fmt(_loPrice) : 'Enquire for pricing';
+    if (priceEl) priceEl.textContent = 'Enquire for pricing';
     var _triggered = false;
     window.addEventListener('scroll', function() {
       var gridBottom = pkgGrid.getBoundingClientRect().bottom;
@@ -745,7 +742,7 @@
           + '<div style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.2;margin-bottom:5px;">' + fix.home + '<br><span style="color:var(--muted);font-size:13px;font-family:var(--font-mono);letter-spacing:.08em;">v</span> ' + fix.away + '</div>'
           + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">' + dateStr + (fix.country ? ' · ' + fix.country : '') + '</div>'
           + '<div style="display:flex;align-items:center;justify-content:space-between;">'
-            + '<span style="font-family:var(--font-display);font-size:16px;color:var(--ink);">' + (lo != null ? 'from ' + fmt(lo) : 'Enquire') + '</span>'
+            + '<span style="font-family:var(--font-display);font-size:16px;color:var(--ink);">Enquire</span>'
             + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);">View →</span>'
           + '</div>'
           + '</a>';
@@ -793,7 +790,7 @@
         + '<div style="font-family:var(--font-display);font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);line-height:1.15;margin-bottom:6px;">' + fix.home + '<br><span style="color:var(--muted);font-size:14px;font-family:var(--font-mono);letter-spacing:.1em;">v</span> ' + fix.away + '</div>'
         + '<div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">' + dateStr + '</div>'
         + '<div style="display:flex;align-items:center;justify-content:space-between;">'
-          + '<span style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;color:var(--ink);">' + (getLowestPrice(fix) != null ? 'from ' + fmt(getLowestPrice(fix)) : 'Enquire') + '</span>'
+          + '<span style="font-family:var(--font-display);font-size:18px;letter-spacing:.02em;color:var(--ink);">Enquire</span>'
           + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);">View →</span>'
         + '</div>'
         + '</a>';

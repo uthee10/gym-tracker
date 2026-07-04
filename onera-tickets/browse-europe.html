@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -54,7 +54,7 @@
       <div style="display:flex;gap:2px;color:#00b67a;font-size:17px;line-height:1;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
       <div><div style="font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink);">4.9 / 5</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Client recommended</div></div>
     </div>
-    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Money-back if cancelled</div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Named host · WhatsApp direct</div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices in GBP · VAT inclusive</div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Host assigned to every booking</div>
@@ -150,11 +150,10 @@
     var bar = document.getElementById('club-pills-bar');
     if (!bar || typeof INTL_CLUBS === 'undefined') return;
 
-    /* Remove only the pill anchors — leave the "Clubs:" label span intact */
-    var existing = bar.querySelectorAll('a.club-pill');
-    for (var i = existing.length - 1; i >= 0; i--) {
-      existing[i].parentNode.removeChild(existing[i]);
-    }
+    /* Keep the "Clubs:" label, replace everything else */
+    var label = bar.querySelector('span');
+    bar.innerHTML = '';
+    if (label) bar.appendChild(label);
 
     /* Append only clubs matching the selected country */
     Object.keys(INTL_CLUBS).forEach(function(key) {
@@ -165,7 +164,7 @@
       a.href = page;
       a.className = 'club-pill';
       a.innerHTML = (club.logo
-        ? '<img src="' + club.logo + '" width="30" height="30" style="object-fit:contain;" alt="' + club.name + '" onerror="this.remove()" />'
+        ? '<img src="' + club.logo + '" width="30" height="30" style="object-fit:contain;" alt="' + club.name + '" onerror="this.parentNode.remove()" />'
         : '') +
         '<span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);">' + club.name + '</span>';
       bar.appendChild(a);
@@ -204,8 +203,8 @@
       
       + '<div class="fixture-card__venue">' + f.venue + countryLabel + '</div>'
       + '<div class="fixture-card__footer">'
-      + '<div><span class="pkg-mode-badge pkg-mode-badge--std" style="margin-bottom:4px;display:inline-flex;">FROM</span><br>'
-      + '<span class="fixture-card__price">' + fmt(lo) + '<span class="fixture-card__price-pp"> pp</span></span></div>'
+      + '<div><span class="pkg-mode-badge pkg-mode-badge--std" style="margin-bottom:4px;display:inline-flex;">ENQUIRE</span><br>'
+      + '<span class="fixture-card__price" style="font-size:14px;letter-spacing:.04em;">For pricing</span></div>'
       + '<div style="text-align:right;">'
       + (f.marquee ? '<div style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;margin-bottom:4px;display:inline-block;background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);">&#9679; Selling Fast</div><br>' : '')
       + '<div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">&#9673; ' + vw + ' viewing</div>'
@@ -255,6 +254,13 @@
 
   render();
   updateClubPills('all');
+
+  /* Re-render every 60s so past/started fixtures drop off automatically */
+  setInterval(function() {
+    allFixtures = getIntlFixtures();
+    render();
+  }, 60000);
 </script>
 </body>
 </html>
+

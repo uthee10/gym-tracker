@@ -91,6 +91,8 @@
 
     <!-- Featured fixture card -->
     <div class="hero-fixture-card" id="hero-card"></div>
+    <!-- Rotator dots -->
+    <div id="hero-dots" style="display:flex;gap:7px;justify-content:center;margin-top:14px;"></div>
   </div>
 </section>
 
@@ -350,8 +352,8 @@
       <div style="background:rgba(242,238,228,.04);border:1px solid rgba(242,238,228,.08);padding:20px 24px;display:flex;align-items:flex-start;gap:16px;">
         <span style="font-family:var(--font-display);font-size:22px;color:var(--accent);flex-shrink:0;line-height:1;">02</span>
         <div>
-          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">One VAT invoice for finance</div>
-          <div style="font-size:13px;color:rgba(242,238,228,.5);line-height:1.55;">Single line-itemised invoice.</div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Named host for your group</div>
+          <div style="font-size:13px;color:rgba(242,238,228,.5);line-height:1.55;">Dedicated contact from enquiry to full time.</div>
         </div>
       </div>
       <div style="background:rgba(242,238,228,.04);border:1px solid rgba(242,238,228,.08);padding:20px 24px;display:flex;align-items:flex-start;gap:16px;">
@@ -454,14 +456,43 @@
   }
   var _heroIdx = 0;
   var _heroCard = document.getElementById('hero-card');
+  var _heroDots = document.getElementById('hero-dots');
+  var _heroInterval = null;
   if (_heroCard) _heroCard.style.transition = 'opacity .35s ease';
+
+  function _buildDots() {
+    if (!_heroDots || _heroPool.length <= 1) return;
+    _heroDots.innerHTML = _heroPool.map(function(_, i) {
+      return '<button aria-label="Fixture ' + (i+1) + '" onclick="_heroGoTo(' + i + ')" style="width:8px;height:8px;border-radius:50%;border:none;cursor:pointer;padding:0;transition:background .2s,transform .2s;background:' + (i === 0 ? 'var(--accent)' : 'rgba(242,238,228,.3)') + ';transform:' + (i === 0 ? 'scale(1.25)' : 'scale(1)') + ';" id="hero-dot-' + i + '"></button>';
+    }).join('');
+  }
+
+  function _updateDots(idx) {
+    _heroPool.forEach(function(_, i) {
+      var dot = document.getElementById('hero-dot-' + i);
+      if (!dot) return;
+      dot.style.background = i === idx ? 'var(--accent)' : 'rgba(242,238,228,.3)';
+      dot.style.transform = i === idx ? 'scale(1.25)' : 'scale(1)';
+    });
+  }
+
+  function _heroGoTo(idx) {
+    _heroIdx = idx;
+    _renderHeroCard(_heroPool[_heroIdx]);
+    _updateDots(_heroIdx);
+    if (_heroInterval) { clearInterval(_heroInterval); _heroInterval = null; }
+    _heroInterval = setInterval(_heroAdvance, 5000);
+  }
+
+  function _heroAdvance() {
+    _heroIdx = (_heroIdx + 1) % _heroPool.length;
+    _renderHeroCard(_heroPool[_heroIdx]);
+    _updateDots(_heroIdx);
+  }
+
   function _renderHeroCard(f) {
     if (!f || !_heroCard) return;
-    var lo = getLowestPrice(f);
     var dateStr = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Date TBC';
-    var priceHtml = lo != null
-      ? '<div><div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:4px;">FROM</div><div class="hero-fixture-card__price">' + fmt(lo) + '<span style="font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-left:5px;">pp</span></div></div>'
-      : '<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,228,.55);">Enquire for pricing</div>';
     var homeLogo = f.homeLogo ? '<img src="' + f.homeLogo + '" alt="' + f.home + '" width="32" height="32" style="object-fit:contain;display:inline-block;" onerror="this.remove()"/>' : '';
     var awayLogo = f.awayLogo ? '<img src="' + f.awayLogo + '" alt="' + f.away + '" width="32" height="32" style="object-fit:contain;display:inline-block;" onerror="this.remove()"/>' : '';
     var venueStr = f.venue + (f.country && f.country !== 'United Kingdom' ? ' · ' + f.country : '') + (f.kickoff && f.kickoff !== 'TBC' ? ' · KO ' + f.kickoff : '');
@@ -474,19 +505,19 @@
         + '<span style="display:flex;align-items:center;gap:10px;">' + awayLogo + f.away + '</span>'
         + '</div>'
         + '<div class="hero-fixture-card__info">' + venueStr + '</div>'
-        + '<div class="hero-fixture-card__bottom">' + priceHtml
+        + '<div class="hero-fixture-card__bottom">'
+        + '<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,238,228,.55);">Enquire for pricing</div>'
         + '<a href="event.html?id=' + f.id + '" style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-decoration:none;">View packages ↗</a>'
         + '</div>';
       _heroCard.style.opacity = '1';
     }, 180);
   }
+
   if (_heroPool.length) {
     _renderHeroCard(_heroPool[0]);
+    _buildDots();
     if (_heroPool.length > 1) {
-      setInterval(function() {
-        _heroIdx = (_heroIdx + 1) % _heroPool.length;
-        _renderHeroCard(_heroPool[_heroIdx]);
-      }, 5000);
+      _heroInterval = setInterval(_heroAdvance, 5000);
     }
   }
 
@@ -531,7 +562,7 @@
           <div class="fixture-card__venue">${venueLine}</div>
           <div class="fixture-card__footer">
             <div>
-              ${getLowestPrice(f) != null ? `<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-bottom:3px;">From</div><span class="fixture-card__price" style="font-size:${priceSize};">${fmt(getLowestPrice(f))}<span class="fixture-card__price-pp">pp</span></span>` : `<span class="fixture-card__price" style="font-size:13px;letter-spacing:.05em;">Enquire</span>`}
+              <span class="fixture-card__price" style="font-size:13px;letter-spacing:.05em;">Enquire</span>
             </div>
             ${isIntl ? '<div style="font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:2px 6px;">INTERNATIONAL</div>' : ''}
           </div>
@@ -544,21 +575,52 @@
     return fixtures.find(x => x.id === id) || (typeof getIntlFixtureById === 'function' ? getIntlFixtureById(id) : null);
   }
 
-  /* Top row: UK flagship + 2 international marquees */
-  const topFixtures = ['fix-ars-tot', 'intl-rma-la1-1', 'intl-bay-bun-1'];
-  document.getElementById('top-row').innerHTML = topFixtures
-    .map((id, i) => {
-      const f = findFixture(id);
-      return f ? fixtureCardHTML(f, i === 0 ? 'lg' : 'md') : '';
-    }).join('');
+  /* ── Dynamic fixture grid — mix of marquee + upcoming big-team fixtures ── */
+  const BIG_UK  = new Set(['ARS','CHE','LFC','MCI','MNU','TOT']);
+  const BIG_INT = new Set(['RMA','BAR','BAY','INT','MIL','PSG','BVB','ATM','JUV']);
 
-  /* Bottom row: mix UK + international */
-  const botFixtures = ['fix-ars-tot', 'intl-mil-sa-1', 'fix-mci-che'];
-  document.getElementById('bottom-row').innerHTML = botFixtures
-    .map(id => {
-      const f = findFixture(id);
-      return f ? fixtureCardHTML(f, 'sm') : '';
-    }).join('');
+  function _isUpcoming(f) {
+    if (!f.date || f.date === 'TBC') return true;
+    var ko = f.kickoff && f.kickoff !== 'TBC' ? f.kickoff : '23:59';
+    return new Date(f.date + 'T' + ko + ':00') > new Date();
+  }
+
+  function _involvesBigTeam(f) {
+    return BIG_UK.has(f.homeShort) || BIG_UK.has(f.awayShort)
+        || BIG_INT.has(f.homeShort) || BIG_INT.has(f.awayShort);
+  }
+
+  /* Gather upcoming fixtures — marquee first, then big-team, sorted by date */
+  const allUpcoming = [...fixtures, ...intlFix].filter(_isUpcoming);
+  const marqueePool = allUpcoming.filter(f => f.marquee && _involvesBigTeam(f));
+  const bigPool = allUpcoming.filter(f => !f.marquee && _involvesBigTeam(f));
+  /* Sort ascending by date (TBC goes to end) */
+  function _sortByDate(a, b) {
+    var da = a.date && a.date !== 'TBC' ? new Date(a.date) : new Date('2999-01-01');
+    var db = b.date && b.date !== 'TBC' ? new Date(b.date) : new Date('2999-01-01');
+    return da - db;
+  }
+  marqueePool.sort(_sortByDate);
+  bigPool.sort(_sortByDate);
+
+  /* Pick 3 for top row: prefer 1-2 marquee + filler big */
+  const topPool = [...marqueePool, ...bigPool];
+  const topIds = [];
+  const usedIds = new Set();
+  for (var fi = 0; fi < topPool.length && topIds.length < 3; fi++) {
+    if (!usedIds.has(topPool[fi].id)) { topIds.push(topPool[fi].id); usedIds.add(topPool[fi].id); }
+  }
+  document.getElementById('top-row').innerHTML = topIds
+    .map((id, i) => { const f = findFixture(id); return f ? fixtureCardHTML(f, i === 0 ? 'lg' : 'md') : ''; }).join('');
+
+  /* Pick 3 for bottom row from remaining */
+  const botPool = [...bigPool, ...marqueePool];
+  const botIds = [];
+  for (var bi = 0; bi < botPool.length && botIds.length < 3; bi++) {
+    if (!usedIds.has(botPool[bi].id)) { botIds.push(botPool[bi].id); usedIds.add(botPool[bi].id); }
+  }
+  document.getElementById('bottom-row').innerHTML = botIds
+    .map(id => { const f = findFixture(id); return f ? fixtureCardHTML(f, 'sm') : ''; }).join('');
 </script>
 </body>
 </html>
