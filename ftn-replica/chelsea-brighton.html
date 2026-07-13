@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chelsea vs Brighton &amp; Hove Albion Tickets — Stamford Bridge · Onera</title>
+  <meta name="description" content="Chelsea vs Brighton tickets at Stamford Bridge. Interactive seating map — Longside, Shortside, Westview, VIP Hospitality and Executive Boxes. Guaranteed tickets." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Top utility bar (FTN pattern) ─────────────────── -->
+<div class="topbar">
+  <div class="wrap">
+    <nav class="topbar__links">
+      <a href="#">Gift Card</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQs</a>
+    </nav>
+    <div class="topbar__currency">
+      <label for="currency">Currency</label>
+      <select id="currency"><option>GBP £</option><option>EUR €</option><option>USD $</option></select>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main header ───────────────────────────────────── -->
+<header class="site-header">
+  <div class="wrap">
+    <a href="#" class="logo">
+      <span class="logo__wordmark">onera<span class="logo__dot">.</span></span>
+      <span class="logo__sub">Hospitality</span>
+    </a>
+    <div class="search"><input type="search" placeholder="Search team, match or stadium…" aria-label="Search" /></div>
+    <div class="header-trust"><strong>100% Guaranteed</strong>Tickets or 150% money back</div>
+  </div>
+</header>
+
+<!-- ── Primary nav ───────────────────────────────────── -->
+<nav class="site-nav" aria-label="Primary">
+  <div class="wrap">
+    <a href="#" class="active">Teams</a>
+    <a href="#">Tournaments</a>
+    <a href="#">International</a>
+    <a href="#">World Cup 2026</a>
+    <a href="#">Most Popular</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- ── Breadcrumb ──────────────────────────────────── -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="#">Home</a> / <a href="#">Premier League</a> / <a href="#">Chelsea</a> / <span>Chelsea vs Brighton &amp; Hove Albion</span>
+  </nav>
+
+  <!-- ── Event hero ──────────────────────────────────── -->
+  <section class="event-hero">
+    <div class="event-hero__comp">Premier League · Matchweek 6</div>
+    <h1 class="event-hero__title">Chelsea <em>vs</em> Brighton &amp; Hove Albion</h1>
+    <div class="event-hero__meta">
+      <span>📅 <b>Sat 26 Sep 2026</b> · 15:00</span>
+      <span>📍 <b>Stamford Bridge</b>, Fulham Road, London</span>
+      <span>🏟 Capacity <b>41,798</b></span>
+    </div>
+  </section>
+</div>
+
+<!-- ── Urgency strip (FTN pattern) ───────────────────── -->
+<div class="urgency">
+  <div class="wrap">
+    <span>🔥 <b>36 people</b> are looking at this event right now</span>
+    <span>✅ <b>33 tickets</b> bought in the last 24 hours</span>
+    <span>⚡ Prices are determined by demand and may change</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- ── FTN filter bar ──────────────────────────────── -->
+  <div class="filters">
+    <div class="filter-field">
+      <label for="f-price">Price Range</label>
+      <select id="f-price"><option value="">£259 – £1360</option><option value="270">Up to £270</option><option value="290">Up to £290</option><option value="460">Up to £460</option></select>
+    </div>
+    <div class="filter-field">
+      <label for="f-location">Location</label>
+      <select id="f-location"><option>All</option><option>Longside</option><option>Shortside</option><option>Hospitality</option></select>
+    </div>
+    <div class="filter-field">
+      <label for="f-fanside">Fan Side</label>
+      <select id="f-fanside"><option>All</option><option>Home</option><option>Away</option></select>
+    </div>
+    <div class="filter-field">
+      <label for="f-type">Ticket Type</label>
+      <select id="f-type"><option>All</option><option>Mobile e-ticket</option><option>Paper</option></select>
+    </div>
+    <div class="filter-field">
+      <span class="filter-field__label">Ticket Quantity</span>
+      <div class="qty-seg" role="group" aria-label="Ticket quantity">
+        <button class="active" type="button">Any</button><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5+</button>
+      </div>
+    </div>
+    <label class="seated-toggle"><input type="checkbox" checked /> Seated Together</label>
+    <button class="btn-reset" id="f-reset" type="button">Reset All</button>
+  </div>
+
+  <!-- ── Two-column: map LEFT, listings RIGHT (FTN) ──── -->
+  <div class="event-main">
+    <aside class="map-panel" aria-label="Stadium seating map">
+      <div class="map-card">
+        <div class="zoom-cluster">
+          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="zoom-reset" aria-label="Reset zoom">RESET</button>
+          <button id="zoom-out" aria-label="Zoom out">−</button>
+        </div>
+        <div class="map-holder" id="stadium-map"></div>
+        <div class="map-views">
+          <label><input type="radio" name="mapview" value="zone" checked /> By Zone</label>
+          <label><input type="radio" name="mapview" value="block" /> By Block</label>
+        </div>
+      </div>
+      <div class="map-panel__venue"><span>Stamford Bridge · London SW6</span><span>41,798 seats</span></div>
+    </aside>
+
+    <section class="listings-col" aria-label="Available tickets">
+      <div class="listings__head">
+        <span class="listings__head-cat">Category</span>
+        <span></span>
+        <span>Quantity</span>
+        <span>Price</span>
+        <span class="listings__fees">Price includes all fees</span>
+      </div>
+      <div class="listings" id="listings"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ── Guarantee strip ───────────────────────────────── -->
+<section class="guarantee">
+  <div class="wrap">
+    <div class="guarantee__item"><span class="guarantee__icon">✔</span><div><b>150% Money-Back Guarantee</b><p>Tickets guaranteed valid for entry or 150% of your order refunded.</p></div></div>
+    <div class="guarantee__item"><span class="guarantee__icon">🎟</span><div><b>Seats Together</b><p>Orders of 2+ are seated in pairs unless stated otherwise.</p></div></div>
+    <div class="guarantee__item"><span class="guarantee__icon">📦</span><div><b>On-Time Delivery</b><p>Mobile e-tickets delivered in time for kick-off, every time.</p></div></div>
+    <div class="guarantee__item"><span class="guarantee__icon">🛡</span><div><b>Secure Checkout</b><p>Your order and payment details protected end to end.</p></div></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- ── Event info ──────────────────────────────────── -->
+  <section class="event-info">
+    <h2>Chelsea vs Brighton Tickets — Stamford Bridge</h2>
+    <p>Chelsea host Brighton &amp; Hove Albion at Stamford Bridge — a modern coliseum with a seating capacity of 41,798, located on Fulham Road, London. Choose your seats from the interactive map: Longside seats run along the East and West Stands, Shortside seats behind the goals in the Matthew Harding Stand and the Shed End.</p>
+    <p>For the full matchday experience, Westview premium seating, VIP Hospitality in the East and West middle tiers, and private Executive Club Boxes include lounge access and premium catering. Away supporters are housed in the Shed End corner.</p>
+  </section>
+
+  <!-- ── Related matches ─────────────────────────────── -->
+  <section class="related">
+    <h2>More Chelsea Matches</h2>
+    <div class="related__grid">
+      <a class="match-card" href="#">
+        <div class="match-card__comp">Premier League</div>
+        <div class="match-card__teams">Chelsea vs Arsenal</div>
+        <div class="match-card__meta">Oct 2026 · Stamford Bridge, London</div>
+        <div class="match-card__cta">View tickets →</div>
+      </a>
+      <a class="match-card" href="#">
+        <div class="match-card__comp">Premier League</div>
+        <div class="match-card__teams">Chelsea vs Liverpool</div>
+        <div class="match-card__meta">Nov 2026 · Stamford Bridge, London</div>
+        <div class="match-card__cta">View tickets →</div>
+      </a>
+      <a class="match-card" href="#">
+        <div class="match-card__comp">Premier League</div>
+        <div class="match-card__teams">Chelsea vs Tottenham</div>
+        <div class="match-card__meta">Dec 2026 · Stamford Bridge, London</div>
+        <div class="match-card__cta">View tickets →</div>
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- ── Newsletter ────────────────────────────────────── -->
+<section class="newsletter">
+  <div class="wrap">
+    <div>
+      <h3>Never miss a fixture</h3>
+      <p>Price drops, on-sale alerts and fixture announcements — straight to your inbox.</p>
+    </div>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed ✓';">
+      <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+      <button class="btn-secondary" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── Footer ────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a href="#">Terms</a><a href="#">Privacy</a><a href="#">Refund Policy</a><a href="#">Contact</a>
+    </div>
+    <div>© 2026 Onera Hospitality — FTN-replica study build. Not affiliated with any club.</div>
+  </div>
+</footer>
+
+<script src="js/map-engine.js"></script>
+<script src="js/stadium-stamford.js"></script>
+<script>
+  buildListings(document.getElementById('listings'), STAMFORD_BRIDGE);
+  renderStadium(document.getElementById('stadium-map'), STAMFORD_BRIDGE); /* wires hover last, after rows exist */
+  wireFilters();
+  if (new URLSearchParams(location.search).get('view') === 'block') {
+    const r = document.querySelector('input[name="mapview"][value="block"]');
+    r.checked = true; r.dispatchEvent(new Event('change'));
+  }
+</script>
+</body>
+</html>

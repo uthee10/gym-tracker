@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Traced Stadium Gallery — QA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono&family=Sora:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #0E1318; color: #F2EEE4; font-family: 'Space Grotesk', sans-serif; margin: 0; padding: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .card { background: #141B22; border: 1px solid rgba(242,238,228,.09); padding: 12px; }
+    .card h2 { font-size: 14px; margin: 0 0 4px; }
+    .card .zones { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(242,238,228,.45); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+<h1 style="font-size:18px;">Traced Stadium Gallery — 21 grounds</h1>
+<div class="grid" id="grid"></div>
+<script src="../onera-tickets/js/traced-stadiums.js"></script>
+<script src="../onera-tickets/js/traced-map.js"></script>
+<script>
+  var grid = document.getElementById('grid');
+  var only = new URLSearchParams(location.search).get('only');
+  if (only) grid.style.gridTemplateColumns = '1fr';
+  Object.keys(TRACED_STADIUMS).filter(function (k) { return !only || k === only; }).forEach(function (key) {
+    var DEF = TRACED_STADIUMS[key];
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<h2>' + key + ' — ' + DEF.name + ' (' + DEF.club + ')</h2>'
+      + '<div class="zones">' + DEF.zones.filter(function(z){return !z.hidden;}).map(function(z){return z.name;}).join(' · ') + '</div>'
+      + '<div class="map"></div>';
+    grid.appendChild(card);
+    renderTracedMap(card.querySelector('.map'), DEF);
+  });
+</script>
+</body>
+</html>

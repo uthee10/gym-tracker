@@ -1,0 +1,83 @@
+/* Stamford Bridge zone mapping — block ids → FTN categories.
+   Derived from the live FTN map's fill groupings (Jul 2026):
+   each category's blocks share a computed fill. */
+
+const Z = {
+  'ss-lower': ['L08','L09','L10','L11','L12','L13','L14','L15','L16','SL2','SL3','SL4','SL5','SL6','SL7','SL8'],
+  'ss-upper': ['U08','U09','U10','U11','U12','U13','U14','U15','U16','U17','SU2','SU3','SU4','SU5','SU6','SU7','SU8'],
+  'away':     ['SL1','SU1'],
+  'ls-lower': ['ELS4-1','ELS4-2','ELS4-3','ELS4-4','ELN6-1','ELN6-2','ELN6-3','ELN6-4','WL1','WL2','WL3','WL4','WL5','WL6','WL7','WL8'],
+  'ls-upper': ['EU1','EU3','EU5','EU7'],
+  'westview': ['WESTVIEW-1','WESTVIEW-2','WESTVIEW-3','WESTVIEW-4','WESTVIEW-5','WESTVIEW-6','WESTVIEW-7','WESTVIEW-8'],
+  'vip-west': ['UTB-1','TAMBLING','CLARKE','HARRIS','DIRECTORS','DRAKE','BONETTI','HOLLINS','UTB-2','MILLENNIUM-SUITES','CANOVILLE-2'],
+  'vip-east': ['CAPTIANS','CANOVILLE','CANALETTOS','EXEC-CLUB','OSSIES','CHAMPIONS','MANAGERS'],
+  'boxes':    ['WEST-CLUB-BOXES','EAST-CLUB-BOXES','CHAMPIONS-CLUB-BOX'],
+  'press':    ['PRESS','PRESS-3'],
+};
+const byId = {};
+for (const [zone, ids] of Object.entries(Z)) ids.forEach(id => (byId[id] = zone));
+
+const LABELS = {
+  'UTB-1': 'UTB', 'UTB-2': 'UTB',
+  'CAPTIANS': "CAPTAINS'", 'DIRECTORS': "DIRECTORS'", 'OSSIES': "OSSIE'S",
+  'CANALETTOS': "CANALETTO'S", 'CHAMPIONS': "CHAMPIONS'", 'MANAGERS': "MANAGERS'",
+  'PRESS-3': 'PRESS',
+};
+
+export default {
+  varName: 'STAMFORD_BRIDGE',
+  meta: { name: 'Stamford Bridge', club: 'Chelsea', capacity: '41,798',
+    standLabels: [
+      { text: 'WEST STAND', side: 'top' }, { text: 'EAST STAND', side: 'bottom' },
+      { text: 'SHED END', side: 'left' }, { text: 'MATTHEW HARDING', side: 'right' },
+    ] },
+  skip: ['LogoFTN', 'LogoFC'],
+  zoneOf: id => byId[id],
+  label: id => LABELS[id] || id.replace(/^(WESTVIEW|CANOVILLE)-(\d)$/, '$1 $2').replace(/^(ELS4|ELN6)-\d$/, '$1').replace(/-/g, ' '),
+  rotate: id => (id === 'CANOVILLE-2' || id === 'CHAMPIONS-CLUB-BOX') ? -45 : 0,
+  fs: { 'CHAMPIONS-CLUB-BOX': 7, 'CANOVILLE-2': 8, 'SL7': 7, 'SL8': 7, 'WESTVIEW-1': 10, 'WESTVIEW-8': 10, 'UTB-1': 9, 'UTB-2': 9, 'L16': 9, 'U08': 10, 'L08': 10, 'CAPTIANS': 8 },
+  nudge: { 'CAPTIANS': [14, 0] },
+
+  /* inner edges that enclose the pitch surround */
+  surround: {
+    left:   id => /^SL[1-8]$/.test(id),
+    right:  id => /^L(0[89]|1[0-6])$/.test(id),
+    top:    id => /^WL[1-8]$/.test(id),
+    bottom: id => /^EL[SN]/.test(id) || id === 'PRESS',
+  },
+
+  /* FTN categories, in FTN's page order. from = lowest live FTN price seen. */
+  zones: [
+    { id: 'ss-lower', name: 'Shortside Lower Level',       from: '275.12' },
+    { id: 'ss-upper', name: 'Shortside Upper Level',       from: '261.04' },
+    { id: 'ls-lower', name: 'Longside Lower Level',        from: '252.40' },
+    { id: 'ls-upper', name: 'Longside Upper Level',        from: '281.64' },
+    { id: 'westview', name: 'Westview',                    from: '267.20' },
+    { id: 'vip-east', name: 'East Stand VIP Hospitality',  from: '267.20' },
+    { id: 'vip-west', name: 'West Stand VIP Hospitality',  from: '287.60' },
+    { id: 'boxes',    name: 'Executive Club Boxes',        from: '452.00' },
+    { id: 'away',     name: 'Away Section',                from: null },
+    { id: 'press',    name: 'Press', from: null, hidden: true },
+  ],
+
+  /* Ticket rows in live FTN order (prices captured 4 Jul 2026) */
+  listings: [
+    { zone: 'ss-upper', price: 261.04, notes: ['Single Seats', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-upper', price: 261.04, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-upper', price: 263.66, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'westview', price: 267.20, notes: ['Up To 2 Seats Together', 'Chelsea Area', 'Adult Tickets', 'Clear View'] },
+    { zone: 'vip-east', price: 267.20, notes: ['Up To 2 Seats Together', 'Chelsea Area', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ls-lower', price: 252.40, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-lower', price: 275.12, notes: ['Single Seats', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-upper', price: 278.81, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-upper', price: 280.80, notes: ['Row: FIRST ROW', 'Up To 2 Seats Together', 'Adult Tickets'] },
+    { zone: 'ls-upper', price: 281.64, notes: ['Single Seats', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ls-upper', price: 281.64, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'westview', price: 282.27, notes: ['Up To 2 Seats Together', 'Chelsea Area', 'Adult Tickets'] },
+    { zone: 'ls-upper', price: 284.47, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'vip-west', price: 287.60, notes: ['Up To 2 Seats Together', 'Chelsea Area', 'Adult Tickets', 'Clear View'] },
+    { zone: 'ss-upper', price: 290.35, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'vip-east', price: 294.28, notes: ['Up To 2 Seats Together', 'Chelsea Area', 'Adult Tickets', 'Clear View'] },
+    { zone: 'boxes',    price: 452.00, notes: ['Private Box — 8 Seats', 'Chelsea Area', 'Catering Included'] },
+  ],
+};

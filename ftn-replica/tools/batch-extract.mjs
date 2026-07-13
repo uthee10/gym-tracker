@@ -1,0 +1,48 @@
+/* Batch-extract every Onera ground from FTN. Tries team-slug
+   candidates until one yields a map. Run from repo root:
+   node ftn-replica/tools/batch-extract.mjs [onlyKey] */
+import { execFileSync } from 'child_process';
+import { existsSync } from 'fs';
+
+const CLUBS = [
+  { key: 'emirates',     slugs: ['arsenal'],                              home: 'arsenal' },
+  { key: 'anfield',      slugs: ['liverpool'],                            home: 'liverpool' },
+  { key: 'etihad',       slugs: ['manchester-city'],                      home: 'manchester-city' },
+  { key: 'oldtrafford',  slugs: ['manchester-united'],                    home: 'manchester-united' },
+  { key: 'tottenham',    slugs: ['tottenham-hotspur', 'tottenham'],       home: 'tottenham' },
+  { key: 'bernabeu',     slugs: ['real-madrid'],                          home: 'real-madrid' },
+  { key: 'campnou',      slugs: ['fc-barcelona', 'barcelona'],            home: 'barcelona' },
+  { key: 'metropolitano',slugs: ['atletico-de-madrid', 'atletico-madrid'],home: 'atletico' },
+  { key: 'allianz',      slugs: ['bayern-munich', 'bayern-munchen'],      home: 'bayern' },
+  { key: 'signal-iduna', slugs: ['borussia-dortmund'],                    home: 'dortmund' },
+  { key: 'leipzig',      slugs: ['rb-leipzig'],                           home: 'leipzig' },
+  { key: 'parc',         slugs: ['paris-saint-germain'],                  home: 'paris' },
+  { key: 'juve',         slugs: ['juventus'],                             home: 'juventus' },
+  { key: 'sansiro-milan',slugs: ['ac-milan'],                             home: 'ac-milan' },
+  { key: 'sansiro-inter',slugs: ['inter-milan', 'inter'],                 home: 'inter' },
+  { key: 'maradona',     slugs: ['ssc-napoli', 'napoli'],                 home: 'napoli' },
+  { key: 'olimpico',     slugs: ['as-roma', 'roma'],                      home: 'roma' },
+  { key: 'cruijff',      slugs: ['afc-ajax', 'ajax'],                     home: 'ajax' },
+  { key: 'dragao',       slugs: ['fc-porto', 'porto'],                    home: 'porto' },
+  { key: 'celtic-park',  slugs: ['celtic', 'celtic-fc'],                  home: 'celtic' },
+];
+
+const only = process.argv[2];
+const failed = [];
+for (const c of CLUBS) {
+  if (only && c.key !== only) continue;
+  const out = `ftn-replica/data/${c.key}-blocks.json`;
+  const shot = `ftn-replica/data/${c.key}-real.png`;
+  if (existsSync(out) && !only) { console.log(`[skip] ${c.key} (exists)`); continue; }
+  let ok = false;
+  for (const slug of c.slugs) {
+    try {
+      console.log(`\n=== ${c.key} ← /${slug}`);
+      execFileSync('node', ['ftn-replica/tools/extract-ftn-blocks.mjs',
+        `https://www.footballticketnet.com/${slug}`, out, shot, c.home], { stdio: 'inherit', timeout: 180000 });
+      ok = true; break;
+    } catch (e) { console.log(`  slug ${slug} failed: ${e.message.split('\n')[0]}`); }
+  }
+  if (!ok) failed.push(c.key);
+}
+console.log('\nDONE. Failed:', failed.length ? failed.join(', ') : 'none');

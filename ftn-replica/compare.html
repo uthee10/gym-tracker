@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FTN vs Onera — Stadium Comparison</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=JetBrains+Mono&family=Sora:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    body { background: #0E1318; color: #F2EEE4; font-family: 'Space Grotesk', sans-serif; margin: 0; padding: 20px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; border: 1px solid rgba(242,238,228,.12); padding: 12px; }
+    .row h2 { grid-column: 1/-1; font-size: 15px; margin: 0 0 4px; font-family: 'JetBrains Mono', monospace; letter-spacing: .1em; }
+    .cell { background: #fff; }
+    .cell img { width: 100%; display: block; }
+    .cap { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: rgba(242,238,228,.5); padding: 6px 0 2px; }
+  </style>
+</head>
+<body>
+<div id="rows"></div>
+<script src="../onera-tickets/js/traced-stadiums.js"></script>
+<script src="../onera-tickets/js/traced-map.js"></script>
+<script>
+  var KEY2FILE = {
+    che: 'stamford', ars: 'emirates', lfc: 'anfield', mci: 'etihad', mnu: 'oldtrafford', tot: 'tottenham',
+    RMA: 'bernabeu', BAR: 'campnou', ATM: 'metropolitano', BAY: 'allianz', BVB: 'signal-iduna', RBL: 'leipzig',
+    PSG: 'parc', JUV: 'juve', MIL: 'sansiro-milan', INT: 'sansiro-inter', NAP: 'maradona', ROM: 'olimpico',
+    AJX: 'cruijff', POR: 'dragao', CEL: 'celtic-park',
+  };
+  var only = new URLSearchParams(location.search).get('keys');
+  var keys = only ? only.split(',') : Object.keys(KEY2FILE);
+  var rows = document.getElementById('rows');
+  keys.forEach(function (key) {
+    if (!TRACED_STADIUMS[key]) return;
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = '<h2>' + key + ' — ' + TRACED_STADIUMS[key].name + ' (' + TRACED_STADIUMS[key].club + ')</h2>'
+      + '<div><div class="cap">Ours (Onera)</div><div class="cell map"></div></div>'
+      + '<div><div class="cap">FTN original</div><div class="cell"><img src="data/' + KEY2FILE[key] + '-real.png" /></div></div>';
+    rows.appendChild(row);
+    renderTracedMap(row.querySelector('.map'), TRACED_STADIUMS[key]);
+  });
+</script>
+</body>
+</html>
