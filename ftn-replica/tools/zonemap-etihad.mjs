@@ -172,6 +172,7 @@ export default {
   nudge: {},
   surroundRect: {"x1":204,"y1":343,"x2":1007,"y2":916},
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'l1', name: 'Level 1', from: '250.00' },

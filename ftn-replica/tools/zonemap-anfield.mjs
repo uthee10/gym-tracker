@@ -150,6 +150,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'ls-lower', name: 'Longside Lower Level', from: '250.00' },

@@ -108,6 +108,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'l1', name: 'Lower Tier', from: '250.00' },

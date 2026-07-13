@@ -95,6 +95,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'ls-lower', name: 'Longside Lower (Main Stand)', from: '250.00' },

@@ -259,6 +259,7 @@ export default {
   nudge: {},
   surroundRect: {"x1":490,"y1":442,"x2":967,"y2":774},
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'tier1', name: 'First Tier (Lateral)', from: '250.00' },

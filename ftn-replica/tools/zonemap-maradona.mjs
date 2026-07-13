@@ -124,6 +124,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'tribuna', name: 'Tribuna', from: '250.00' },

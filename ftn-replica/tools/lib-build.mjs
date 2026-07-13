@@ -270,6 +270,7 @@ export function buildStadium(data, cfg) {
       viewBox: [Math.ceil(data.rootBB.x + data.rootBB.w + 2), Math.ceil(data.rootBB.y + data.rootBB.h + 2)],
       surround,
       pitchRect: cfg.pitchRect || undefined,
+      pitchVerbatim: cfg.pitchVerbatim || undefined,
       pitch,
       zones: cfg.zones,
       blocks,

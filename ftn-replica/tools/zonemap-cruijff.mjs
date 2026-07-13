@@ -105,6 +105,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'vip', name: 'MVP & Business Ring', from: '340.00' },

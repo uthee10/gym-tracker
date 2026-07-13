@@ -109,6 +109,34 @@
     var S = DEF.surround;
     var voidBB = { x: S.x1, y: S.y1, w: S.x2 - S.x1, h: S.y2 - S.y1 };
 
+    /* ── pitchVerbatim (Parc des Princes): FTN's capture IS the pitch —
+       a curved grass base that follows the oval bowl plus every white
+       marking at exact coordinates, already clear of the pitchside
+       front-row blocks. Draw it as-is; only the gradient grass fill
+       (unresolvable url ref) becomes solid green. ── */
+    if (DEF.pitchVerbatim && DEF.pitch && DEF.pitch.shapes && DEF.pitch.shapes.length) {
+      var vg = DEF.pitch.t ? el('g', { transform: DEF.pitch.t }, g) : el('g', {}, g);
+      DEF.pitch.shapes.forEach(function (s) {
+        var f = s.f;
+        if (f && f.indexOf('url') === 0) f = '#58A83A';
+        pitchShapeEl(Object.assign({}, s, { f: f }), vg);
+      });
+      var vpb = DEF.pitch.gbox || DEF.pitch.bbox;
+      var vcx = vpb.x + vpb.w / 2, vcy = vpb.y + vpb.h / 2;
+      var vmin = Math.min(vpb.w, vpb.h);
+      txt(vg, 'ONERA', { x: vcx, y: vcy - 6, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.30)', 'font-family': "'Sora',sans-serif", 'font-weight': 800, 'font-size': vmin * 0.15, 'letter-spacing': 6, transform: 'rotate(-18 ' + vcx + ' ' + vcy + ')' });
+      txt(vg, 'HOSPITALITY', { x: vcx, y: vcy + vmin * 0.06, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.22)', 'font-family': "'Sora',sans-serif", 'font-weight': 400, 'font-size': vmin * 0.05, 'letter-spacing': 4, transform: 'rotate(-18 ' + vcx + ' ' + vcy + ')' });
+      (DEF.standLabels || []).forEach(function (sl) {
+        var vfs = vmin * 0.045;
+        var VA = { 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': "'JetBrains Mono',monospace", 'font-weight': 700, 'font-size': vfs, 'letter-spacing': 3 };
+        if (sl.side === 'top')    txt(vg, sl.text, Object.assign({ x: vcx, y: vpb.y + vfs * 1.4 }, VA));
+        if (sl.side === 'bottom') txt(vg, sl.text, Object.assign({ x: vcx, y: vpb.y + vpb.h - vfs * 0.6 }, VA));
+        if (sl.side === 'left')   txt(vg, sl.text, Object.assign({ x: vpb.x + vfs * 1.2, y: vcy, transform: 'rotate(-90 ' + (vpb.x + vfs * 1.2) + ' ' + vcy + ')' }, VA));
+        if (sl.side === 'right')  txt(vg, sl.text, Object.assign({ x: vpb.x + vpb.w - vfs * 1.2, y: vcy, transform: 'rotate(90 ' + (vpb.x + vpb.w - vfs * 1.2) + ' ' + vcy + ')' }, VA));
+      });
+      return;
+    }
+
     /* ── verbatim FTN pitch graphic — the exact green FTN draws.
        Only entered when the capture actually contains green grass
        shapes AND the footprint overlaps the bowl void sensibly;

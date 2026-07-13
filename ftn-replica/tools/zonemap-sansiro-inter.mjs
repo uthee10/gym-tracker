@@ -264,6 +264,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: null,
   zones: [
     { id: 'anello1', name: 'Primo Anello', from: '250.00' },

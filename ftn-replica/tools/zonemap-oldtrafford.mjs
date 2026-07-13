@@ -143,6 +143,7 @@ export default {
   nudge: {"N2405":[4,15],"N2409":[-4,15],"N2406":[-14,-12]},
   surroundRect: null,
   pitchRect: null,
+  pitchVerbatim: false,
   synth: [{"id":"N3403","rect":[719.6,104,87.6,62],"fill":"#66B34D"}],
   zones: [
     { id: 'saf', name: 'Sir Alex Ferguson Stand', from: '250.00' },
