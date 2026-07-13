@@ -49,6 +49,12 @@ const S = {
         { text: 'ANFIELD ROAD STAND', side: 'left' }, { text: 'THE KOP', side: 'right' },
       ] },
     fs: { 'CE1-U': 7, 'CE9-U': 7, 'CE1-M': 7, 'CE9-M': 7 },
+    /* curved-row blocks whose centroid drifts off the row line —
+       align with their neighbours' label baseline */
+    nudge: {
+      'KG': [0, 18.9], 'KP': [0, 4.2], 'L6': [0, 12.2],
+      'M2': [0, 16.3], 'M4': [0, 27.2], 'M8': [0, 11.7],
+    },
     zones: {
       '#B18CFE': ['ls-lower', 'Longside Lower Level'],
       '#FF8647': ['ls-lower-central', 'Longside Lower Central'],
@@ -108,12 +114,18 @@ const S = {
       '#040404': ['boxes', 'Executive Boxes'],
     },
     /* L-shaped blocks notched by a black exec box — drop the label into
-       the solid body so it clears the neighbouring block */
-    nudge: { 'N2405': [4, 15], 'N2409': [-4, 15], 'N2406': [-14, -12] },
-    /* FTN paints N3403's green rect in a shared layer, not its id group
-       — rebuild it spanning the gap between N3404 (ends 719.6) and
-       N3402 (starts 807.2) in the same y-band and green */
-    synth: [{ id: 'N3403', rect: [719.6, 104, 87.6, 62], fill: '#66B34D' }],
+       the solid body so it clears the neighbouring block. N2406 sits on
+       N2408's baseline, pulled left clear of N2405. S125 aligns with
+       S124. N3403's label centres in the top part of its L. */
+    nudge: {
+      'N2405': [4, 15], 'N2409': [-4, 15], 'N2406': [-26, 0],
+      'S125': [0, 5.7], 'N3403': [-9.2, -29.7],
+    },
+    /* FTN paints N3403's green in a shared layer, not its id group —
+       rebuild it spanning the gap between N3404 (ends 719.6) and N3402
+       (starts 807.2), with a right-side arm down to y224 beside black
+       N3413 (ends 790.9) — the mirror of N3406's left arm */
+    synth: [{ id: 'N3403', poly: '719.6 104 807.2 104 807.2 224 790.9 224 790.9 166 719.6 166', fill: '#66B34D' }],
   },
   tottenham: {
     /* East top, West bottom, North left, SOUTH (White Wall) right.

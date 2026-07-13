@@ -135,11 +135,25 @@ export function buildStadium(data, cfg) {
      lives in a shared layer) can't be traced — synthesize from the
      neighbours' geometry given in the zonemap config */
   if (cfg.synth) for (const s of cfg.synth) {
-    const [x, y, w, h] = s.rect;
+    let d, bbox;
+    if (s.poly) {
+      d = 'POLY:' + s.poly;
+      const nums = s.poly.trim().split(/[\s,]+/).map(Number);
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (let i = 0; i + 1 < nums.length; i += 2) {
+        if (nums[i] < x1) x1 = nums[i]; if (nums[i] > x2) x2 = nums[i];
+        if (nums[i + 1] < y1) y1 = nums[i + 1]; if (nums[i + 1] > y2) y2 = nums[i + 1];
+      }
+      bbox = { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+    } else {
+      const [x, y, w, h] = s.rect;
+      d = `RECT:${x},${y},${w},${h}`;
+      bbox = { x, y, w, h };
+    }
     srcBlocks.push({
       id: s.id, transform: '', fill: s.fill,
-      shapes: [{ t: '', d: `RECT:${x},${y},${w},${h}` }],
-      bbox: { x, y, w, h },
+      shapes: [{ t: '', d }],
+      bbox,
     });
   }
   for (const b of srcBlocks) {

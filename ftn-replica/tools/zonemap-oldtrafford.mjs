@@ -140,11 +140,11 @@ export default {
   label: id => id.replace(/^_/, '').replace(/-/g, ' '),
   rotate: () => 0,
   fs: {},
-  nudge: {"N2405":[4,15],"N2409":[-4,15],"N2406":[-14,-12]},
+  nudge: {"N2405":[4,15],"N2409":[-4,15],"N2406":[-26,0],"S125":[0,5.7],"N3403":[-9.2,-29.7]},
   surroundRect: null,
   pitchRect: null,
   pitchVerbatim: false,
-  synth: [{"id":"N3403","rect":[719.6,104,87.6,62],"fill":"#66B34D"}],
+  synth: [{"id":"N3403","poly":"719.6 104 807.2 104 807.2 224 790.9 224 790.9 166 719.6 166","fill":"#66B34D"}],
   zones: [
     { id: 'saf', name: 'Sir Alex Ferguson Stand', from: '250.00' },
     { id: 'vip', name: 'Hospitality', from: '340.00' },

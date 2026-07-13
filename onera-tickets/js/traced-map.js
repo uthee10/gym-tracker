@@ -218,11 +218,14 @@
       txt(pg, 'HOSPITALITY', { x: pcx, y: pcy + Math.min(pb.w, pb.h) * 0.07, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.22)', 'font-family': "'Sora',sans-serif", 'font-weight': 400, 'font-size': Math.min(pb.w, pb.h) * 0.05, 'letter-spacing': 4, transform: 'rotate(-18 ' + pcx + ' ' + pcy + ')' });
       (DEF.standLabels || []).forEach(function (sl) {
         var fsz = Math.min(pb.w, pb.h) * 0.045;
+        /* side labels sit INSIDE the penalty box (border 8% + box ~13%)
+           so the goal frame and box lines never cross the text */
+        var sIn = Math.min(pb.w, pb.h) * 0.26;
         var A = { 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': "'JetBrains Mono',monospace", 'font-weight': 700, 'font-size': fsz, 'letter-spacing': 3 };
         if (sl.side === 'top')    txt(pg, sl.text, Object.assign({ x: pcx, y: pb.y + fsz * 1.4 }, A));
         if (sl.side === 'bottom') txt(pg, sl.text, Object.assign({ x: pcx, y: pb.y + pb.h - fsz * 0.6 }, A));
-        if (sl.side === 'left')   txt(pg, sl.text, Object.assign({ x: pb.x + fsz * 1.2, y: pcy, transform: 'rotate(-90 ' + (pb.x + fsz * 1.2) + ' ' + pcy + ')' }, A));
-        if (sl.side === 'right')  txt(pg, sl.text, Object.assign({ x: pb.x + pb.w - fsz * 1.2, y: pcy, transform: 'rotate(90 ' + (pb.x + pb.w - fsz * 1.2) + ' ' + pcy + ')' }, A));
+        if (sl.side === 'left')   txt(pg, sl.text, Object.assign({ x: pb.x + sIn, y: pcy, transform: 'rotate(-90 ' + (pb.x + sIn) + ' ' + pcy + ')' }, A));
+        if (sl.side === 'right')  txt(pg, sl.text, Object.assign({ x: pb.x + pb.w - sIn, y: pcy, transform: 'rotate(90 ' + (pb.x + pb.w - sIn) + ' ' + pcy + ')' }, A));
       });
       return;
     }
@@ -275,14 +278,16 @@
     txt(inner, 'ONERA', { x: cx, y: cy - 6, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.30)', 'font-family': "'Sora',sans-serif", 'font-weight': 800, 'font-size': Math.min(pw, ph) * 0.15, 'letter-spacing': 6, transform: 'rotate(-18 ' + cx + ' ' + cy + ')' });
     txt(inner, 'HOSPITALITY', { x: cx, y: cy + Math.min(pw, ph) * 0.06, 'text-anchor': 'middle', fill: 'rgba(255,255,255,.22)', 'font-family': "'Sora',sans-serif", 'font-weight': 400, 'font-size': Math.min(pw, ph) * 0.05, 'letter-spacing': 4, transform: 'rotate(-18 ' + cx + ' ' + cy + ')' });
 
-    /* stand names on the pitch apron, like FTN */
+    /* stand names on the pitch apron, like FTN — side labels sit
+       INSIDE the penalty box so goal/box lines never cross the text */
     (DEF.standLabels || []).forEach(function (sl) {
       var fsz = Math.min(bb.w, bb.h) * 0.045;
+      var sIn = Math.min(bb.w, bb.h) * 0.26;
       var A = { 'text-anchor': 'middle', fill: '#FFFFFF', 'font-family': "'JetBrains Mono',monospace", 'font-weight': 700, 'font-size': fsz, 'letter-spacing': 3 };
       if (sl.side === 'top')    txt(inner, sl.text, Object.assign({ x: bb.x + bb.w / 2, y: bb.y + fsz * 1.4 }, A));
       if (sl.side === 'bottom') txt(inner, sl.text, Object.assign({ x: bb.x + bb.w / 2, y: bb.y + bb.h - fsz * 0.6 }, A));
-      if (sl.side === 'left')   txt(inner, sl.text, Object.assign({ x: bb.x + fsz * 1.2, y: bb.y + bb.h / 2, transform: 'rotate(-90 ' + (bb.x + fsz * 1.2) + ' ' + (bb.y + bb.h / 2) + ')' }, A));
-      if (sl.side === 'right')  txt(inner, sl.text, Object.assign({ x: bb.x + bb.w - fsz * 1.2, y: bb.y + bb.h / 2, transform: 'rotate(90 ' + (bb.x + bb.w - fsz * 1.2) + ' ' + (bb.y + bb.h / 2) + ')' }, A));
+      if (sl.side === 'left')   txt(inner, sl.text, Object.assign({ x: bb.x + sIn, y: bb.y + bb.h / 2, transform: 'rotate(-90 ' + (bb.x + sIn) + ' ' + (bb.y + bb.h / 2) + ')' }, A));
+      if (sl.side === 'right')  txt(inner, sl.text, Object.assign({ x: bb.x + bb.w - sIn, y: bb.y + bb.h / 2, transform: 'rotate(90 ' + (bb.x + bb.w - sIn) + ' ' + (bb.y + bb.h / 2) + ')' }, A));
     });
   }
 

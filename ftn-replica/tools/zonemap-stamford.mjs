@@ -36,7 +36,13 @@ export default {
   label: id => LABELS[id] || id.replace(/^(WESTVIEW|CANOVILLE)-(\d)$/, '$1 $2').replace(/^(ELS4|ELN6)-\d$/, '$1').replace(/-/g, ' '),
   rotate: id => (id === 'CANOVILLE-2' || id === 'CHAMPIONS-CLUB-BOX') ? -45 : 0,
   fs: { 'CHAMPIONS-CLUB-BOX': 7, 'CANOVILLE-2': 8, 'SL7': 7, 'SL8': 7, 'WESTVIEW-1': 10, 'WESTVIEW-8': 10, 'UTB-1': 9, 'UTB-2': 9, 'L16': 9, 'U08': 10, 'L08': 10, 'CAPTIANS': 8 },
-  nudge: { 'CAPTIANS': [14, 0] },
+  nudge: {
+    'CAPTIANS': [14, 0],
+    /* corner blocks of the Westview/WL rows centroid slightly high —
+       align with the rest of their row */
+    'WESTVIEW-1': [0, 8.3], 'WESTVIEW-8': [0, 8.3],
+    'WL1': [0, 3.2], 'WL7': [0, 2.9], 'WL8': [0, 3.2],
+  },
 
   /* inner edges that enclose the pitch surround */
   surround: {
