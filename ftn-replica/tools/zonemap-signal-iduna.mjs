@@ -107,6 +107,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'l1', name: 'Lower Tier', from: '250.00' },

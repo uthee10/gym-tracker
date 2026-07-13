@@ -285,6 +285,7 @@ export default {
   fs: {"DlamondClub":8,"DirectorsBox":8},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'ss-lower', name: 'Shortside Lower Level', from: '250.00' },

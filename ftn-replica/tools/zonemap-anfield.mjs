@@ -149,6 +149,7 @@ export default {
   fs: {"CE1-U":7,"CE9-U":7,"CE1-M":7,"CE9-M":7},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'ls-lower', name: 'Longside Lower Level', from: '250.00' },

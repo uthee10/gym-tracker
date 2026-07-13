@@ -237,6 +237,9 @@ const S = {
        so the fallback pitch rendered short and off-centre — true
        interior measured from the rendered inner block ring */
     surroundRect: { x1: 152, y1: 156, x2: 745, y2: 536 },
+    /* oval bowl: a void-filling pitch collides with the curved corner
+       stands — draw at FTN's captured pitch size (542×323), centred */
+    pitchRect: [177.5, 184.5, 542, 323],
   },
   juve: {
     meta: { name: 'Allianz Stadium', club: 'Juventus', capacity: '41,507' },
@@ -419,6 +422,7 @@ export default {
   fs: ${JSON.stringify(cfg.fs || {})},
   nudge: ${JSON.stringify(cfg.nudge || {})},
   surroundRect: ${JSON.stringify(cfg.surroundRect || null)},
+  pitchRect: ${JSON.stringify(cfg.pitchRect || null)},
   synth: ${JSON.stringify(cfg.synth || null)},
   zones: [
 ${zonesOut.map(z => `    { id: '${z.id}', name: '${z.name}', from: ${z.from ? `'${z.from}'` : 'null'}${z.hidden ? ', hidden: true' : ''} },`).join('\n')}

@@ -166,6 +166,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'distinti', name: 'Distinti', from: '250.00' },

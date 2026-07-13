@@ -217,6 +217,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'na', name: 'Not Available', from: null, hidden: true },

@@ -263,6 +263,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'anello1', name: 'Primo Anello', from: '250.00' },

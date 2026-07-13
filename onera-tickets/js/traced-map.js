@@ -201,7 +201,12 @@
 
     var bb, clipId = null;
     if (false) {} else {
-      bb = { x: voidBB.x + 3, y: voidBB.y + 3, w: voidBB.w - 6, h: voidBB.h - 6 };
+      /* oval bowls (Parc des Princes): a void-filling rectangle collides
+         with the curved corner stands — an explicit pitchRect draws the
+         pitch at FTN's true dimensions, centred, with apron corners */
+      bb = DEF.pitchRect
+        ? { x: DEF.pitchRect[0], y: DEF.pitchRect[1], w: DEF.pitchRect[2], h: DEF.pitchRect[3] }
+        : { x: voidBB.x + 3, y: voidBB.y + 3, w: voidBB.w - 6, h: voidBB.h - 6 };
       clipId = 'onera-pitch-clip-' + (++_clipN);
       var defs2 = el('defs', {}, svg);
       var clip2 = el('clipPath', { id: clipId }, defs2);

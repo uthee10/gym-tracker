@@ -106,6 +106,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: {"x1":152,"y1":156,"x2":745,"y2":536},
+  pitchRect: [177.5,184.5,542,323],
   synth: null,
   zones: [
     { id: 'cat2', name: 'Category 2', from: '250.00' },

@@ -279,6 +279,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  pitchRect: null,
   synth: null,
   zones: [
     { id: 'cat1', name: 'Category 1 — Lower', from: '250.00' },
