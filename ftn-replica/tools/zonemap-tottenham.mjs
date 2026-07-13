@@ -222,14 +222,14 @@ export default {
   synth: null,
   zones: [
     { id: 'na', name: 'Not Available', from: null, hidden: true },
-    { id: 'lounge', name: 'Premium Lounges', from: '250.00' },
-    { id: 'vip', name: 'Hospitality', from: '340.00' },
+    { id: 'lounge', name: 'Longside Lower', from: '250.00' },
+    { id: 'vip', name: 'Central Longside Lower', from: '340.00' },
     { id: 'l23', name: 'Level 2 & 3', from: '264.00' },
     { id: 'away', name: 'Away Section', from: null },
     { id: 'white-wall', name: 'White Wall (South Stand)', from: '278.00' },
     { id: 'ss-upper', name: 'North Stand Upper (Level 5)', from: '292.00' },
-    { id: 'l5', name: 'Level 5 Corners', from: '306.00' },
-    { id: 'l5-central', name: 'Level 5 Central', from: '320.00' },
+    { id: 'l5', name: 'Longside Upper', from: '306.00' },
+    { id: 'l5-central', name: 'Central Longside Upper', from: '320.00' },
   ],
   listings: [
     { zone: 'lounge', price: 250.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },

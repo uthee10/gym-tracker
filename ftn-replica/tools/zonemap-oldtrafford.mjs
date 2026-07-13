@@ -146,8 +146,8 @@ export default {
   pitchVerbatim: false,
   synth: [{"id":"N3403","poly":"719.6 104 807.2 104 807.2 224 790.9 224 790.9 166 719.6 166","fill":"#66B34D"}],
   zones: [
-    { id: 'saf', name: 'Sir Alex Ferguson Stand', from: '250.00' },
-    { id: 'vip', name: 'Hospitality', from: '340.00' },
+    { id: 'saf', name: 'Longside Lower', from: '250.00' },
+    { id: 'vip', name: 'Central Longside Lower', from: '340.00' },
     { id: 'boxes', name: 'Executive Boxes', from: '460.00' },
     { id: 'saf-upper', name: 'Sir Alex Ferguson Upper', from: '264.00' },
     { id: 'na', name: 'Not Available', from: null, hidden: true },
@@ -155,7 +155,7 @@ export default {
     { id: 'east-upper', name: 'East Stand Upper', from: '292.00' },
     { id: 'east', name: 'East Stand', from: '306.00' },
     { id: 'away', name: 'Away Section', from: null },
-    { id: 'premium', name: 'Premium Seats', from: '300.00' },
+    { id: 'premium', name: 'Away Fans', from: '300.00' },
     { id: 'stretford', name: 'Stretford End (West)', from: '320.00' },
   ],
   listings: [
