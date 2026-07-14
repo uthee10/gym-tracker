@@ -7,7 +7,7 @@ import { rgbToHex } from './lib-build.mjs';
 
 /* compass ring quarters (olimpico) and the San Siro towers stay ON the
    map as non-selectable blocks in their original colours */
-const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd|PSV_Eindhoven|Olympique_Lyon)(-BG)?$|_empty$|^PRESS/i;
+const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd|PSV_Eindhoven|Olympique_Lyon|_Bournemouth|bee)(-BG)?$|_empty$|^PRESS/i;
 /* Illustrator autogen ids (g3825 etc.) are LOWERCASE — case-sensitive,
    or real blocks like Lille's G01–G24 get eaten */
 const AUTOGEN_RX = /^g\d+(-BG)?$/;
@@ -555,6 +555,7 @@ const S = {
     },
   },
   vitality: {
+    pitchVerbatim: true,
     meta: { name: 'Vitality Stadium', club: 'AFC Bournemouth', capacity: '11,307' },
     zones: {
       '#4770EB': ['cat1', 'Category 1'],
@@ -567,6 +568,7 @@ const S = {
     },
   },
   gtech: {
+    pitchVerbatim: true,
     meta: { name: 'Gtech Community Stadium', club: 'Brentford', capacity: '17,250' },
     zones: {
       '#FFFFFF': ['cat1', 'Category 1'],
@@ -652,6 +654,8 @@ const S = {
     },
   },
   'city-ground': {
+    /* FTN draws this map at a slight angle — verbatim keeps the skew */
+    pitchVerbatim: true,
     meta: { name: 'City Ground', club: 'Nottingham Forest', capacity: '30,404' },
     zones: {
       '#578547': ['cat1', 'Category 1'],

@@ -38,13 +38,12 @@ const byId = {
   '_29': 'cat2',
   '_30': 'cat2',
   'TedMacdougalMarSouthStand': 'cat2',
-  '_Bournemouth': 'na',
 };
 
 export default {
   varName: 'VITALITY',
   meta: {"name":"Vitality Stadium","club":"AFC Bournemouth","capacity":"11,307"},
-  skip: ["stadium","WEST","ball","text","pattern","FTNLogo-BG"],
+  skip: ["stadium","WEST","ball","text","pattern","_Bournemouth","FTNLogo-BG"],
   zoneOf: id => byId[id],
   label: id => id.replace(/^_/, '').replace(/-/g, ' '),
   rotate: () => 0,
@@ -52,7 +51,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
-  pitchVerbatim: false,
+  pitchVerbatim: true,
   synth: null,
   zones: [
     { id: 'na', name: 'Not Available', from: null, hidden: true },

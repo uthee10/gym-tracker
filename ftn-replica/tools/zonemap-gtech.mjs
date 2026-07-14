@@ -65,7 +65,6 @@ const byId = {
   'W232_text': 'cat1',
   'W231_text': 'cat1',
   'W230_text': 'cat1',
-  'bee': 'na',
   'N127-BG': 'na',
   'N126-BG': 'na',
   'N125-BG': 'na',
@@ -135,7 +134,7 @@ const byId = {
 export default {
   varName: 'GTECH',
   meta: {"name":"Gtech Community Stadium","club":"Brentford","capacity":"17,250"},
-  skip: ["Field","Guide","ball","text","FTNLogo-BG","BrentfordLogo-BG"],
+  skip: ["Field","Guide","ball","text","bee","FTNLogo-BG","BrentfordLogo-BG"],
   zoneOf: id => byId[id],
   label: id => id.replace(/^_/, '').replace(/-/g, ' '),
   rotate: () => 0,
@@ -143,7 +142,7 @@ export default {
   nudge: {},
   surroundRect: null,
   pitchRect: null,
-  pitchVerbatim: false,
+  pitchVerbatim: true,
   synth: null,
   zones: [
     { id: 'cat1', name: 'Category 1', from: '250.00' },
