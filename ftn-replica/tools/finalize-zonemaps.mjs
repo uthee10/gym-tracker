@@ -7,7 +7,10 @@ import { rgbToHex } from './lib-build.mjs';
 
 /* compass ring quarters (olimpico) and the San Siro towers stay ON the
    map as non-selectable blocks in their original colours */
-const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd|PSV_Eindhoven|Olympique_Lyon)(-BG)?$|_empty$|^PRESS|^g\d+(-BG)?$/i;
+const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd|PSV_Eindhoven|Olympique_Lyon)(-BG)?$|_empty$|^PRESS/i;
+/* Illustrator autogen ids (g3825 etc.) are LOWERCASE — case-sensitive,
+   or real blocks like Lille's G01–G24 get eaten */
+const AUTOGEN_RX = /^g\d+(-BG)?$/;
 
 /* key → { meta, zones: hex → [id, name, hidden?] } */
 const S = {
@@ -425,6 +428,8 @@ const S = {
     },
   },
   'pierre-mauroy': {
+    /* FTN shows the grey PRESS box top-centre — keep it (na fill) */
+    keep: ['PRESS'],
     meta: { name: 'Stade Pierre-Mauroy', club: 'Lille OSC', capacity: '50,186' },
     zones: {
       '#810707': ['cat1', 'Category 1'],
@@ -509,7 +514,7 @@ for (const [key, cfg] of Object.entries(S)) {
   const awayIds = AWAY[key] || [];
   for (const b of data.blocks) {
     const id = b.id.replace(/^_0/, '');
-    if (SKIP_RX.test(id)) { skip.push(id); continue; }
+    if ((SKIP_RX.test(id) || AUTOGEN_RX.test(id)) && !(cfg.keep || []).includes(id)) { skip.push(id); continue; }
     if (!b.shapes.length) { skip.push(id); continue; }
     /* null/pattern fills → na (kept on the map as neutral blocks) */
     const hex = (b.fill && !String(b.fill).startsWith('url')) ? rgbToHex(b.fill) : '#__NA__';

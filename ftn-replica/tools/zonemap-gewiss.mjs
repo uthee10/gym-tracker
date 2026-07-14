@@ -15,6 +15,9 @@ const byId = {
   'F02': 'cat3',
   'F03': 'cat3',
   'F04': 'cat3',
+  'G01': 'cat1',
+  'G02': 'cat1',
+  'G03': 'cat1',
   'H01': 'cat1',
   'H02': 'cat1',
   'H03': 'cat1',
@@ -89,7 +92,7 @@ const byId = {
 export default {
   varName: 'GEWISS',
   meta: {"name":"Gewiss Stadium","club":"Atalanta","capacity":"24,950"},
-  skip: ["Stadium","Guide","G01","G02","G03","LogoFTN","Football_Club"],
+  skip: ["Stadium","Guide","LogoFTN","Football_Club"],
   zoneOf: id => byId[id],
   label: id => id.replace(/^_/, '').replace(/-/g, ' '),
   rotate: () => 0,
