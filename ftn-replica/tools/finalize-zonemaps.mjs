@@ -568,6 +568,8 @@ const S = {
     },
   },
   gtech: {
+    /* block ids carry a _text suffix (E217_texxt is FTN's own typo) */
+    labelCode: "id => id.replace(/^_/, '').replace(/_texx?t$/, '').replace(/-/g, ' ')",
     pitchVerbatim: true,
     meta: { name: 'Gtech Community Stadium', club: 'Brentford', capacity: '17,250' },
     zones: {
@@ -605,6 +607,9 @@ const S = {
     },
   },
   'villa-park': {
+    /* L3's group has label glyphs but no outline shape — rebuild from
+       its captured bbox in the L2/L4 column (same olive fill) */
+    synth: [{ id: 'L3', rect: [785.6, 204.4, 170.9, 84.6], fill: '#808040' }],
     meta: { name: 'Villa Park', club: 'Aston Villa', capacity: '42,918' },
     zones: {
       '#FF8080': ['cat1', 'Category 1'],
@@ -654,8 +659,12 @@ const S = {
     },
   },
   'city-ground': {
-    /* FTN draws this map at a slight angle — verbatim keeps the skew */
+    /* FTN draws this map at a slight angle — verbatim keeps the skew.
+       Q/R/S/T (and the tall T/V blocks) span two segments and FTN
+       labels BOTH halves — mirror that with extraLabels + nudges */
     pitchVerbatim: true,
+    nudge: { 'Q': [-75, 0], 'R': [-79, 0], 'S': [-80, 0], 'T': [-78, 0], 'T5': [0, -40], 'T1': [0, -46], 'T6': [0, -46], 'T10': [0, -39], 'V1': [0, -50] },
+    extraLabels: { 'Q': [833, 219], 'R': [1149, 219], 'S': [1480, 219], 'T': [1795, 219], 'T5': [279, 373], 'T1': [152, 922], 'T6': [392, 922], 'T10': [491, 370], 'V1': [2198, 508] },
     meta: { name: 'City Ground', club: 'Nottingham Forest', capacity: '30,404' },
     zones: {
       '#578547': ['cat1', 'Category 1'],
@@ -716,7 +725,7 @@ for (const [key, cfg] of Object.entries(S)) {
   for (const b of data.blocks) {
     const id = b.id.replace(/^_0/, '');
     if ((SKIP_RX.test(id) || AUTOGEN_RX.test(id)) && !(cfg.keep || []).includes(id)) { skip.push(id); continue; }
-    if (!b.shapes.length) { skip.push(id); continue; }
+    if (!b.shapes.length) { if (!(cfg.synth || []).some(sb => sb.id === id)) skip.push(id); continue; }
     /* null/pattern fills → na (kept on the map as neutral blocks) */
     const hex = (b.fill && !String(b.fill).startsWith('url')) ? rgbToHex(b.fill) : '#__NA__';
     /* away override beats fill grouping */
@@ -764,6 +773,7 @@ export default {
   fs: ${JSON.stringify(cfg.fs || {})},
   nudge: ${JSON.stringify(cfg.nudge || {})},
   surroundRect: ${JSON.stringify(cfg.surroundRect || null)},
+  extraLabels: ${JSON.stringify(cfg.extraLabels || null)},
   pitchRect: ${JSON.stringify(cfg.pitchRect || null)},
   pitchVerbatim: ${JSON.stringify(cfg.pitchVerbatim || false)},
   synth: ${JSON.stringify(cfg.synth || null)},

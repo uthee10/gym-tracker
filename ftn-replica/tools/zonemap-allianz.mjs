@@ -144,6 +144,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: {"x1":174,"y1":184,"x2":583,"y2":471},
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: null,

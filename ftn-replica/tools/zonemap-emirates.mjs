@@ -285,6 +285,7 @@ export default {
   fs: {"DlamondClub":8,"DirectorsBox":8},
   nudge: {},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: null,

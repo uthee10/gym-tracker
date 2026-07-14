@@ -142,6 +142,7 @@ export default {
   fs: {},
   nudge: {"N2405":[4,15],"N2409":[-4,15],"N2406":[-26,0],"S125":[0,5.7],"N3403":[-9.2,-29.7]},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: [{"id":"N3403","poly":"719.6 104 807.2 104 807.2 224 790.9 224 790.9 166 719.6 166","fill":"#66B34D"}],

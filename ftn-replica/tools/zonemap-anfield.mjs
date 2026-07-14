@@ -149,6 +149,7 @@ export default {
   fs: {"CE1-U":7,"CE9-U":7,"CE1-M":7,"CE9-M":7},
   nudge: {"KG":[0,18.9],"KP":[0,4.2],"L6":[0,12.2],"M2":[0,16.3],"M4":[0,27.2],"M8":[0,11.7]},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: null,

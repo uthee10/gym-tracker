@@ -75,6 +75,7 @@ export default {
   fs: {},
   nudge: {},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: null,

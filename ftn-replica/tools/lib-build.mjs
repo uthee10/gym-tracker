@@ -126,11 +126,26 @@ function autoSurround(data, includedIds) {
 export function buildStadium(data, cfg) {
   const blocks = [];
   const warnings = [];
-  /* FTN maps sometimes repeat ids across zone/block layers — keep the
-     LAST occurrence (drawn on top in the source) */
-  const lastById = new Map();
-  data.blocks.forEach(b => lastById.set(b.id, b));
-  const srcBlocks = [...lastById.values()];
+  /* FTN maps repeat ids two ways: layered copies of the SAME block
+     (keep the last, drawn on top) and DIFFERENT blocks sharing a name
+     (Forest's Q Q / R R segments, Villa's two B4s — keep them all) */
+  const idGroups = new Map();
+  data.blocks.forEach(b => {
+    const a = idGroups.get(b.id) || [];
+    a.push(b); idGroups.set(b.id, a);
+  });
+  const srcBlocks = [];
+  for (const arr of idGroups.values()) {
+    const kept = [];
+    for (let i = arr.length - 1; i >= 0; i--) {
+      const b = arr[i];
+      const dup = kept.some(k => k.bbox && b.bbox &&
+        Math.abs((k.bbox.x + k.bbox.w / 2) - (b.bbox.x + b.bbox.w / 2)) < 25 &&
+        Math.abs((k.bbox.y + k.bbox.h / 2) - (b.bbox.y + b.bbox.h / 2)) < 25);
+      if (!dup) kept.push(b);
+    }
+    kept.reverse().forEach(b => srcBlocks.push(b));
+  }
   /* blocks FTN paints outside their id group (Old Trafford N3403's rect
      lives in a shared layer) can't be traced — synthesize from the
      neighbours' geometry given in the zonemap config */
@@ -212,6 +227,13 @@ export function buildStadium(data, cfg) {
       fs,
       rot: cfg.rotate ? (cfg.rotate(rawId) || 0) : 0,
     });
+  }
+
+  /* FTN prints some labels TWICE — once per visual segment of a block
+     (Forest's Q Q / R R row). extraLabels adds a label-only copy. */
+  if (cfg.extraLabels) for (const [rawId, pos] of Object.entries(cfg.extraLabels)) {
+    const src = blocks.find(b => b.id === rawId && !b.bg);
+    if (src) blocks.push(Object.assign({}, src, { shapes: [], lx: pos[0], ly: pos[1] }));
   }
 
   /* outline layers render UNDER the label groups */

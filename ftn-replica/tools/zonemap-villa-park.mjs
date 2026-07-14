@@ -74,21 +74,23 @@ const byId = {
   'Wheelchair': 'na',
   'border': 'na',
   'WestBlocks-BG': 'na',
+  'L3': 'vip',
 };
 
 export default {
   varName: 'VILLA_PARK',
   meta: {"name":"Villa Park","club":"Aston Villa","capacity":"42,918"},
-  skip: ["L3","stadium","pattern","ball","text","AstonVillaLogo","logo-BG"],
+  skip: ["stadium","pattern","ball","text","AstonVillaLogo","logo-BG"],
   zoneOf: id => byId[id],
   label: id => id.replace(/^_/, '').replace(/-/g, ' '),
   rotate: () => 0,
   fs: {},
   nudge: {},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
-  synth: null,
+  synth: [{"id":"L3","rect":[785.6,204.4,170.9,84.6],"fill":"#808040"}],
   zones: [
     { id: 'vip', name: 'Hospitality', from: '340.00' },
     { id: 'cat3', name: 'Category 3', from: '250.00' },

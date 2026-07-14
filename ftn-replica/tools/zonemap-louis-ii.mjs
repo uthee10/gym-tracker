@@ -33,6 +33,7 @@ export default {
   fs: {"SECONDE_E":34,"SECONDE_F":34,"LATERALES_E":28,"LATERALES_F":28,"CENTRALES_E":28,"CENTRALES_F":28,"POPULAIRES_G":34,"POPULAIRES_H":34,"PESAGES_C":34,"PESAGES_D":34,"SECONDES_A":24,"SECONDE_B":24,"HONNEUR_A":16,"HONNEUR_B":16,"HONNEUR_A2":24,"HONNEUR_B2":24,"VIP_B1":16,"PRESSE":14},
   nudge: {},
   surroundRect: null,
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: true,
   synth: null,

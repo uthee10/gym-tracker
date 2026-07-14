@@ -76,6 +76,7 @@ export default {
   fs: {"PSV-BUSINESS":7},
   nudge: {},
   surroundRect: {"x1":307,"y1":313,"x2":1186,"y2":840},
+  extraLabels: null,
   pitchRect: null,
   pitchVerbatim: false,
   synth: null,
