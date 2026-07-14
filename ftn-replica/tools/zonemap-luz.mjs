@@ -130,7 +130,7 @@ export default {
   meta: {"name":"Estádio da Luz","club":"SL Benfica","capacity":"64,642"},
   skip: ["stadium","east_stand","west","ball","text","BenficaLogo","LogoFTN-BG"],
   zoneOf: id => byId[id],
-  label: id => id.replace(/^_/, '').replace(/-/g, ' '),
+  label: id => id.replace(/^_/, '').replace(/(-\d+)+$/, '').replace(/-/g, ' '),
   rotate: () => 0,
   fs: {},
   nudge: {},

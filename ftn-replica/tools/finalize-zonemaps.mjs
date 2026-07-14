@@ -388,6 +388,8 @@ const S = {
     },
   },
   luz: {
+    /* ids carry a tier suffix (_27-3) — show just the block number */
+    labelCode: "id => id.replace(/^_/, '').replace(/(-\\d+)+$/, '').replace(/-/g, ' ')",
     meta: { name: 'Estádio da Luz', club: 'SL Benfica', capacity: '64,642' },
     zones: {
       '#812120': ['cat1', 'Category 1'],
