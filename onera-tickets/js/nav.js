@@ -8,7 +8,6 @@ function renderUtilBar() {
 
 function renderNav(active) {
   const links = [
-    { href: 'world-cup.html',      label: '&#127942; World Cup', key: 'worldcup', highlight: true },
     { href: 'browse.html',         label: 'Football',   key: 'football' },
     { href: 'browse-boxing.html',  label: 'Boxing',     key: 'boxing' },
     { href: 'browse-concerts.html',label: 'Concerts',   key: 'concerts' },
@@ -56,7 +55,6 @@ function renderFooter() {
         <div>
           <div class="footer-col__head">Events</div>
           <div class="footer-col__links">
-            <a href="world-cup.html" style="color:#C9A84C;">&#127942; World Cup 2026</a>
             <a href="browse.html">Football</a>
             <a href="browse-boxing.html">Boxing</a>
             <a href="browse-concerts.html">Concerts</a>
@@ -108,7 +106,6 @@ function renderFooter() {
             <a href="event.html?id=fix-che-lfc">Chelsea v Liverpool</a>
             <a href="event.html?id=fix-lfc-mci">Liverpool v Man City</a>
             <a href="event.html?id=intl-rma-la1-1">El Clásico</a>
-            <a href="world-cup.html">World Cup Final</a>
             <a href="browse.html?region=international&country=italy">Serie A tickets</a>
             <a href="browse.html">Premier League tickets</a>
           </div>

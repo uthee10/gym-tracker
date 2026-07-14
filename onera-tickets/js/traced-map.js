@@ -314,6 +314,9 @@
       /* original FTN block colour — the maps look exactly like the
          source; Onera palette only as fallback for missing fills */
       var fill = b.fill || zoneColor(b.zone);
+      /* pattern-filled source blocks carry the na sentinel — paint them
+         in their zone colour so the map reads like FTN's zone view */
+      if (fill === '#3B4149' && b.zone && b.zone !== 'na') fill = zoneColor(b.zone);
       b.shapes.forEach(function (s) {
         var attrs = { fill: fill, class: 'tblk__shape' };
         if (s.t) attrs.transform = s.t;

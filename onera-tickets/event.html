@@ -530,9 +530,10 @@
     var _lo      = getLowestPrice(f); /* null in enquire mode */
     var priceHtml = _lo
       ? '<span style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;">from ' + fmt(_lo) + '</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);"> pp</span>'
-      : '<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">Enquire for pricing →</span>';
+      : '<a href="enquiry.html?fixture=' + encodeURIComponent(f.id) + '&package=' + encodeURIComponent(p.name) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Enquire for pricing →</a>';
     var av       = f.seatsDefault.standard;
-    var avLabel  = av <= 8 ? av + ' LEFT' : av + ' AVAIL';
+    /* no seat counts — availability confirmed on enquiry */
+    var avLabel  = av <= 8 ? 'LIMITED' : 'ENQUIRE TO CONFIRM';
     var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
     var featured = !!p.featured;
     var secData  = fixturesSections[key] || ['Best available'];
@@ -886,7 +887,7 @@
     if (!stickEl || !pkgGrid) return;
     if (teamsEl) teamsEl.textContent = f.home + ' v ' + f.away + ' · ' + f.tag;
     var priceEl = document.getElementById('sticky-price');
-    if (priceEl) priceEl.textContent = 'Enquire for pricing';
+    if (priceEl) priceEl.innerHTML = '<a href="enquiry.html?fixture=' + encodeURIComponent(f.id) + '" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Enquire for pricing</a>';
     var _triggered = false;
     window.addEventListener('scroll', function() {
       var gridBottom = pkgGrid.getBoundingClientRect().bottom;

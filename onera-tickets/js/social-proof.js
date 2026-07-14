@@ -41,7 +41,7 @@
   /* ── recent-booking toast (home + browse) ── */
   if (/(index\.html|browse\.html|\/onera-tickets\/?$)/.test(location.pathname)) {
     var NAMES = ['James · Leeds', 'Sarah · Dublin', 'Tom · Manchester', 'Priya · London', 'Marcus · Oslo', 'Daniel · New York', 'Sofia · Madrid', 'Ryan · Liverpool', 'Aisha · Birmingham', 'Luca · Milan'];
-    var BOOKED = ['Chelsea v Liverpool', 'Liverpool v Man City', 'El Clásico · Bernabéu', 'Arsenal v Tottenham', 'Bayern v Dortmund', 'AC Milan v Inter', 'Man Utd v Liverpool', 'World Cup Final · Cat 2', 'PSG v Marseille', 'Celtic v Rangers'];
+    var BOOKED = ['Chelsea v Liverpool', 'Liverpool v Man City', 'El Clásico · Bernabéu', 'Arsenal v Tottenham', 'Bayern v Dortmund', 'AC Milan v Inter', 'Man Utd v Liverpool', 'PSG v Marseille', 'Celtic v Rangers'];
     var toast = document.createElement('div');
     toast.style.cssText = 'position:fixed;left:18px;bottom:18px;z-index:900;background:var(--ink,#0E1318);color:var(--bone,#F2EEE4);border:1px solid rgba(232,97,46,.4);padding:12px 16px;max-width:290px;font-size:12px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;';
     document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(toast); });

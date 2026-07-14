@@ -34,6 +34,21 @@ const CLUBS = [
   { key: 'pierre-mauroy',slugs: ['lille-osc', 'losc-lille', 'lille'],     home: 'lille' },
   { key: 'louis-ii',     slugs: ['as-monaco', 'monaco'],                  home: 'monaco' },
   { key: 'gewiss',       slugs: ['atalanta', 'atalanta-bc'],              home: 'atalanta' },
+  /* third wave (14 Jul 2026) — full Premier League + Wembley */
+  { key: 'stjames',      slugs: ['newcastle-united', 'newcastle'],        home: 'newcastle' },
+  { key: 'villa-park',   slugs: ['aston-villa'],                          home: 'aston-villa' },
+  { key: 'vitality',     slugs: ['afc-bournemouth', 'bournemouth'],       home: 'bournemouth' },
+  { key: 'gtech',        slugs: ['brentford', 'brentford-fc'],            home: 'brentford' },
+  { key: 'amex',         slugs: ['brighton-hove-albion', 'brighton'],     home: 'brighton' },
+  { key: 'selhurst',     slugs: ['crystal-palace'],                       home: 'crystal-palace' },
+  { key: 'everton',      slugs: ['everton', 'everton-fc'],                home: 'everton' },
+  { key: 'craven',       slugs: ['fulham', 'fulham-fc'],                  home: 'fulham' },
+  { key: 'mkm',          slugs: ['hull-city', 'hull'],                    home: 'hull' },
+  { key: 'portman',      slugs: ['ipswich-town', 'ipswich'],              home: 'ipswich' },
+  { key: 'elland',       slugs: ['leeds-united', 'leeds'],                home: 'leeds' },
+  { key: 'city-ground',  slugs: ['nottingham-forest'],                    home: 'nottingham' },
+  { key: 'light',        slugs: ['sunderland', 'sunderland-afc'],         home: 'sunderland' },
+  { key: 'cbs',          slugs: ['coventry-city', 'coventry'],            home: 'coventry' },
 ];
 
 const only = process.argv[2];

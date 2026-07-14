@@ -394,7 +394,6 @@
 
 <script src="js/data.js"></script>
 <script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
-<script src="js/worldcup-data.js"></script>
 <script src="js/nav.js"></script>
 <script>
   initPage('football');
@@ -628,6 +627,29 @@
   if (params.get('package')) document.getElementById('package').value = params.get('package');
   if (params.get('guests'))  document.getElementById('guests').value  = params.get('guests');
 
+  /* rich pre-fill — name the exact game/package/section in the message
+     so the host sees precisely what the enquiry is about (works for UK,
+     international and new-club fixtures even when the dropdown path
+     above can't select them) */
+  (function () {
+    var fid = params.get('fixture');
+    if (!fid) return;
+    var f = (typeof getFixtureById === 'function' ? getFixtureById(fid) : null);
+    if (!f && typeof getIntlFixtureById === 'function') { try { f = getIntlFixtureById(fid); } catch (e) {} }
+    if (!f) return;
+    var msgEl = document.getElementById('message');
+    if (msgEl && !msgEl.value) {
+      var when = f.date && f.date !== 'TBC'
+        ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : null;
+      var bits = ["I'm interested in " + f.home + ' v ' + f.away + (f.venue ? ' at ' + f.venue : '') + (when ? ' on ' + when : '') + '.'];
+      if (params.get('package')) bits.push('Package: ' + params.get('package'));
+      if (params.get('section')) bits.push('Section: ' + params.get('section'));
+      if (params.get('block'))   bits.push('Block: ' + params.get('block'));
+      bits.push('Please confirm availability and pricing.');
+      msgEl.value = bits.join('\n');
+    }
+  })();
+
   /* 48-hour urgency notice — shown when an event param indicates imminent fixture */
   (function() {
     var eventId = params.get('event') || params.get('fixture');
@@ -645,37 +667,6 @@
       if (form) form.insertBefore(notice, form.firstChild);
     }
   })();
-
-  /* World Cup pre-fill — update sport type field and subject */
-  if (params.get('event') && String(params.get('event')).indexOf('wc-') === 0) {
-    var _sportField = document.getElementById('sport-type');
-    if (_sportField) _sportField.value = 'FIFA World Cup 2026';
-    var _wcFixture = params.get('fixture') || '';
-    var _wcRound   = params.get('round')   || 'FIFA World Cup 2026';
-    var _wcCat     = params.get('cat')     ? 'Category ' + params.get('cat') : '';
-    var _wcVenue   = params.get('venue')   || '';
-    var _wcDate    = params.get('date')    || '';
-    var msgEl2 = document.getElementById('message');
-    if (msgEl2 && !msgEl2.value) {
-      msgEl2.value = 'I am interested in FIFA World Cup 2026 tickets.\n\nFixture: ' + (_wcFixture || 'TBC') + '\nRound: ' + _wcRound + (_wcCat ? '\nCategory: ' + _wcCat : '') + (_wcVenue ? '\nVenue: ' + _wcVenue : '') + (_wcDate ? '\nDate: ' + _wcDate : '') + '\n\nPlease advise on availability and pricing.';
-    }
-    /* 48-hour urgency for World Cup */
-    var _wcId = params.get('event');
-    if (typeof WC_FIXTURES !== 'undefined') {
-      var _wf = WC_FIXTURES.filter(function(f){ return f.id === _wcId; })[0];
-      if (_wf && _wf.date && _wf.date !== 'TBC') {
-        var _wko = _wf.kickoff && _wf.kickoff !== 'TBC' ? _wf.kickoff : '23:00';
-        var _wHours = (new Date(_wf.date + 'T' + _wko + ':00') - new Date()) / 3600000;
-        if (_wHours > 0 && _wHours <= 48) {
-          var _wNotice = document.createElement('div');
-          _wNotice.style.cssText = 'background:rgba(232,97,46,.12);border:1px solid rgba(232,97,46,.5);padding:14px 20px;margin-bottom:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);';
-          _wNotice.innerHTML = '&#9888; This World Cup fixture is within 48 hours — submit now and we will respond urgently.';
-          var _wForm = document.querySelector('form') || document.querySelector('.enq-form');
-          if (_wForm) _wForm.insertBefore(_wNotice, _wForm.firstChild);
-        }
-      }
-    }
-  }
 
   /* International club pre-fill */
   if (params.get('club') && !params.get('fixture')) {

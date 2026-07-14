@@ -20,6 +20,12 @@ const MAP = [
   ['philips',       'PSV'], ['groupama', 'LYO'], ['luz', 'BEN'],
   ['alvalade',      'SCP'], ['ibrox', 'RAN'], ['pierre-mauroy', 'LIL'],
   ['louis-ii',      'MON'], ['gewiss', 'ATA'],
+  /* fourth wave (14 Jul 2026) — full Premier League + Wembley */
+  ['stjames',       'NEW'], ['mkm', 'HUL'], ['portman', 'IPS'],
+  ['elland',        'LEE'], ['light', 'SUN'], ['vitality', 'BOU'],
+  ['gtech',         'BRE'], ['selhurst', 'CRY'], ['wembley', 'ENG'],
+  ['villa-park',    'AVL'], ['everton', 'EVE'], ['craven', 'FUL'],
+  /* amex→BHA, city-ground→NFO, cbs→COV pending — FTN bot-block cooldown */
 ];
 
 const bundle = {};

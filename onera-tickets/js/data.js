@@ -176,90 +176,6 @@ var FIXTURE_DATES = {
   'fix-tot-nfo': { date: '2027-03-13', kickoff: '15:00' },
   'fix-tot-mnu': { date: '2027-05-23', kickoff: '15:00' },
   /* ── AWAY FIXTURE DATES (generated) — reverse fixtures, subject to confirmation ── */
-  'awh-avl-ars': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-ars': { date: '2026-08-29', kickoff: '15:00' },
-  'awh-bre-ars': { date: '2026-09-12', kickoff: '15:00' },
-  'awh-bha-ars': { date: '2026-09-19', kickoff: '15:00' },
-  'awh-cov-ars': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-cry-ars': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-eve-ars': { date: '2026-10-17', kickoff: '15:00' },
-  'awh-ful-ars': { date: '2026-10-31', kickoff: '15:00' },
-  'awh-hul-ars': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-ips-ars': { date: '2026-11-21', kickoff: '15:00' },
-  'awh-lee-ars': { date: '2026-12-05', kickoff: '15:00' },
-  'awh-new-ars': { date: '2026-12-26', kickoff: '15:00' },
-  'awh-nfo-ars': { date: '2027-01-09', kickoff: '15:00' },
-  'awh-sun-ars': { date: '2027-01-16', kickoff: '15:00' },
-  'awh-avl-che': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-che': { date: '2026-09-05', kickoff: '15:00' },
-  'awh-bre-che': { date: '2026-09-19', kickoff: '15:00' },
-  'awh-bha-che': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-cov-che': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-cry-che': { date: '2026-10-10', kickoff: '15:00' },
-  'awh-eve-che': { date: '2026-10-17', kickoff: '15:00' },
-  'awh-ful-che': { date: '2026-11-07', kickoff: '15:00' },
-  'awh-hul-che': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-ips-che': { date: '2026-11-21', kickoff: '15:00' },
-  'awh-lee-che': { date: '2026-11-28', kickoff: '15:00' },
-  'awh-new-che': { date: '2026-12-12', kickoff: '15:00' },
-  'awh-nfo-che': { date: '2026-12-19', kickoff: '15:00' },
-  'awh-sun-che': { date: '2026-12-26', kickoff: '15:00' },
-  'awh-avl-lfc': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-lfc': { date: '2026-09-05', kickoff: '15:00' },
-  'awh-bre-lfc': { date: '2026-09-19', kickoff: '15:00' },
-  'awh-bha-lfc': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-cov-lfc': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-cry-lfc': { date: '2026-10-17', kickoff: '15:00' },
-  'awh-eve-lfc': { date: '2026-11-07', kickoff: '15:00' },
-  'awh-ful-lfc': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-hul-lfc': { date: '2026-11-28', kickoff: '15:00' },
-  'awh-ips-lfc': { date: '2026-12-05', kickoff: '15:00' },
-  'awh-lee-lfc': { date: '2026-12-26', kickoff: '15:00' },
-  'awh-new-lfc': { date: '2027-01-09', kickoff: '15:00' },
-  'awh-nfo-lfc': { date: '2027-01-23', kickoff: '15:00' },
-  'awh-sun-lfc': { date: '2027-02-06', kickoff: '15:00' },
-  'awh-avl-mci': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-mci': { date: '2026-08-29', kickoff: '15:00' },
-  'awh-bre-mci': { date: '2026-09-12', kickoff: '15:00' },
-  'awh-bha-mci': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-cov-mci': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-cry-mci': { date: '2026-10-10', kickoff: '15:00' },
-  'awh-eve-mci': { date: '2026-10-24', kickoff: '15:00' },
-  'awh-ful-mci': { date: '2026-11-07', kickoff: '15:00' },
-  'awh-hul-mci': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-ips-mci': { date: '2026-11-28', kickoff: '15:00' },
-  'awh-lee-mci': { date: '2026-12-05', kickoff: '15:00' },
-  'awh-new-mci': { date: '2026-12-26', kickoff: '15:00' },
-  'awh-nfo-mci': { date: '2027-01-09', kickoff: '15:00' },
-  'awh-sun-mci': { date: '2027-01-23', kickoff: '15:00' },
-  'awh-avl-mnu': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-mnu': { date: '2026-09-05', kickoff: '15:00' },
-  'awh-bre-mnu': { date: '2026-09-19', kickoff: '15:00' },
-  'awh-bha-mnu': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-cov-mnu': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-cry-mnu': { date: '2026-10-17', kickoff: '15:00' },
-  'awh-eve-mnu': { date: '2026-10-31', kickoff: '15:00' },
-  'awh-ful-mnu': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-hul-mnu': { date: '2026-11-21', kickoff: '15:00' },
-  'awh-ips-mnu': { date: '2026-12-12', kickoff: '15:00' },
-  'awh-lee-mnu': { date: '2026-12-19', kickoff: '15:00' },
-  'awh-new-mnu': { date: '2027-01-02', kickoff: '15:00' },
-  'awh-nfo-mnu': { date: '2027-01-09', kickoff: '15:00' },
-  'awh-sun-mnu': { date: '2027-01-16', kickoff: '15:00' },
-  'awh-avl-tot': { date: '2026-08-22', kickoff: '15:00' },
-  'awh-bou-tot': { date: '2026-09-05', kickoff: '15:00' },
-  'awh-bre-tot': { date: '2026-09-26', kickoff: '15:00' },
-  'awh-bha-tot': { date: '2026-10-03', kickoff: '15:00' },
-  'awh-cov-tot': { date: '2026-10-10', kickoff: '15:00' },
-  'awh-cry-tot': { date: '2026-10-24', kickoff: '15:00' },
-  'awh-eve-tot': { date: '2026-11-07', kickoff: '15:00' },
-  'awh-ful-tot': { date: '2026-11-14', kickoff: '15:00' },
-  'awh-hul-tot': { date: '2026-11-28', kickoff: '15:00' },
-  'awh-ips-tot': { date: '2026-12-12', kickoff: '15:00' },
-  'awh-lee-tot': { date: '2026-12-19', kickoff: '15:00' },
-  'awh-new-tot': { date: '2027-01-02', kickoff: '15:00' },
-  'awh-nfo-tot': { date: '2027-01-09', kickoff: '15:00' },
-  'awh-sun-tot': { date: '2027-01-23', kickoff: '15:00' },
   /* ── generated home-fixture dates (audit fill) ── */
   'fix-ars-avl': { date: '2026-08-29', kickoff: '15:00' },
   'fix-che-avl': { date: '2026-09-05', kickoff: '15:00' },
@@ -975,7 +891,7 @@ var _AH = {
   bha: { name: 'BRIGHTON',       short: 'BHA', venue: 'Amex Stadium',                   city: 'Brighton'    },
   cov: { name: 'COVENTRY',       short: 'COV', venue: 'Coventry Building Society Arena',city: 'Coventry'    },
   cry: { name: 'CRYSTAL PALACE', short: 'CRY', venue: 'Selhurst Park',                  city: 'London'      },
-  eve: { name: 'EVERTON',        short: 'EVE', venue: 'Goodison Park',                  city: 'Liverpool'   },
+  eve: { name: 'EVERTON',        short: 'EVE', venue: 'Hill Dickinson Stadium',                  city: 'Liverpool'   },
   ful: { name: 'FULHAM',         short: 'FUL', venue: 'Craven Cottage',                 city: 'London'      },
   hul: { name: 'HULL CITY',      short: 'HUL', venue: 'MKM Stadium',                    city: 'Hull'        },
   ips: { name: 'IPSWICH',        short: 'IPS', venue: 'Portman Road',                   city: 'Ipswich'     },
@@ -993,8 +909,10 @@ var _AWAY_FAQS = [
 ];
 
 function _awayFix(awayKey, oppKey) {
-  var awayH = _H[awayKey];
-  var oppH  = _AH[oppKey];
+  /* both tables share name/short/venue/city — any club can now be the
+     visitor at any ground */
+  var awayH = _H[awayKey] || _AH[awayKey];
+  var oppH  = _AH[oppKey] || _H[oppKey];
   return {
     id:        'awh-' + oppKey + '-' + awayKey,
     competition: 'Premier League',
@@ -1040,11 +958,15 @@ function _awayFix(awayKey, oppKey) {
 }
 
 /* Generate all 84 away PL fixtures (6 Big Six × 14 opponents) */
-var _AWAY_KEYS  = ['ars','che','lfc','mci','mnu','tot'];
-var _OPP_KEYS   = ['avl','bou','bre','bha','cov','cry','eve','ful','hul','ips','lee','new','nfo','sun'];
+/* every PL club sells an away-section product at every other ground —
+   380 pairings, ids stable with the original awh-<host>-<visitor> scheme */
+var _ALL_CLUB_KEYS = Object.keys(_H).concat(Object.keys(_AH));
 var AWAY_FIXTURES = [];
-_AWAY_KEYS.forEach(function(club) {
-  _OPP_KEYS.forEach(function(opp) { AWAY_FIXTURES.push(_awayFix(club, opp)); });
+_ALL_CLUB_KEYS.forEach(function(host) {
+  _ALL_CLUB_KEYS.forEach(function(visitor) {
+    if (host === visitor) return;
+    AWAY_FIXTURES.push(_awayFix(visitor, host));
+  });
 });
 
 /* ═══════════════════════════════════════════════════════
@@ -1059,6 +981,11 @@ var _NH_HOSTS = {
   AVL: { name: 'ASTON VILLA', venue: 'Villa Park',     city: 'Birmingham', crest: TEAM_LOGOS.AVL },
   ENG: { name: 'ENGLAND',     venue: 'Wembley Stadium', city: 'London',    crest: TEAM_LOGOS.ENG },
 };
+/* the rest of the league joins as home clubs — venue data from _AH */
+Object.keys(_AH).forEach(function (k) {
+  var h = _AH[k];
+  if (!_NH_HOSTS[h.short]) _NH_HOSTS[h.short] = { name: h.name, venue: h.venue, city: h.city, crest: TEAM_LOGOS[h.short] || null };
+});
 var _NH_FAQS = [
   { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
   { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
@@ -1150,13 +1077,55 @@ var NH_FIXTURES = [
   _nhFix('ENG', 'CROATIA', 'CRO', '2026-11-12', '19:45', { comp: 'UEFA Nations League', compTag: 'UNL · 2026/27', round: 'League A · Matchday 5', narr: 'England v Croatia · Nations League at Wembley' }),
 ];
 
+/* ── remaining 12 PL home clubs — full 2026/27 home schedules from the
+   official release (ESPN club pages, 14 Jul 2026). Kickoffs TBC until
+   TV picks; missing reverse fixtures stay TBC. ── */
+var _PL_NAMES = { ARS: 'ARSENAL', CHE: 'CHELSEA', LFC: 'LIVERPOOL', MCI: 'MAN CITY', MNU: 'MAN UTD', TOT: 'TOTTENHAM', AVL: 'ASTON VILLA', BOU: 'BOURNEMOUTH', BRE: 'BRENTFORD', BHA: 'BRIGHTON', COV: 'COVENTRY', CRY: 'CRYSTAL PALACE', EVE: 'EVERTON', FUL: 'FULHAM', HUL: 'HULL CITY', IPS: 'IPSWICH', LEE: 'LEEDS UNITED', NEW: 'NEWCASTLE', NFO: "NOTT'M FOREST", SUN: 'SUNDERLAND' };
+var _NH_SCHED = {
+  BOU: { EVE: '2026-08-29', BRE: '2026-09-12', LFC: '2026-09-20', SUN: '2026-10-17', LEE: '2026-10-31', NFO: '2026-11-21', BHA: '2026-12-02', HUL: '2026-12-05', COV: '2026-12-19', AVL: '2027-01-02', IPS: '2027-01-16', FUL: '2027-01-30', CRY: '2027-02-20', TOT: '2027-03-03', NEW: '2027-03-13', MCI: '2027-04-10', ARS: '2027-04-24', MNU: '2027-05-08', CHE: '2027-05-23' },
+  BRE: { TOT: '2026-08-22', SUN: '2026-09-05', CHE: '2026-09-18', LFC: '2026-10-17', NFO: '2026-10-31', EVE: '2026-11-21', ARS: '2026-12-02', MCI: '2026-12-05', NEW: '2026-12-19', CRY: '2027-01-02', BHA: '2027-01-16', MNU: '2027-01-30', COV: '2027-02-20', LEE: '2027-04-17', FUL: '2027-04-24', AVL: '2027-05-08', HUL: '2027-05-23', IPS: 'TBC', BOU: 'TBC' },
+  BHA: { AVL: '2026-08-23', LEE: '2026-09-05', ARS: '2026-09-19', CRY: '2026-10-17', BRE: '2026-11-07', NEW: '2026-11-28', EVE: '2026-12-12', IPS: '2026-12-19', MNU: '2027-01-02', MCI: '2027-01-23', HUL: '2027-02-06', TOT: '2027-02-20', FUL: '2027-03-03', COV: '2027-03-20', CHE: '2027-04-17', NFO: '2027-05-01', SUN: '2027-05-08', LFC: '2027-05-23', BOU: 'TBC' },
+  CRY: { MCI: '2026-08-28', IPS: '2026-09-12', NFO: '2026-10-10', NEW: '2026-10-24', LFC: '2026-11-07', MNU: '2026-12-12', ARS: '2026-12-26', CHE: '2027-01-06', TOT: '2027-01-23', COV: '2027-02-06', BRE: '2027-02-10', SUN: '2027-02-27', FUL: '2027-03-13', EVE: '2027-04-10', AVL: '2027-05-01', BHA: '2027-05-15', LEE: '2027-05-30', HUL: 'TBC', BOU: 'TBC' },
+  EVE: { CRY: '2026-08-22', MNU: '2026-09-06', IPS: '2026-09-19', CHE: '2026-10-17', COV: '2026-11-07', LFC: '2026-11-28', FUL: '2026-12-05', SUN: '2026-12-26', MCI: '2026-12-30', AVL: '2027-01-06', BRE: '2027-01-23', TOT: '2027-03-20', BOU: '2027-04-17', BHA: '2027-04-24', HUL: '2027-05-08', ARS: '2027-05-23', NEW: 'TBC', LEE: 'TBC', NFO: 'TBC' },
+  FUL: { CHE: '2026-08-24', CRY: '2026-09-05', MNU: '2026-09-20', HUL: '2026-10-17', NEW: '2026-11-07', BOU: '2026-11-28', BRE: '2026-12-12', BHA: '2026-12-26', ARS: '2026-12-30', TOT: '2027-01-06', AVL: '2027-01-23', MCI: '2027-02-06', NFO: '2027-02-10', LEE: '2027-02-27', LFC: '2027-03-20', SUN: '2027-04-17', EVE: '2027-05-01', IPS: '2027-05-08', COV: '2027-05-23' },
+  HUL: { MNU: '2026-08-22', AVL: '2026-09-05', EVE: '2026-10-10', BRE: '2026-10-24', IPS: '2026-10-31', BHA: '2026-11-21', NFO: '2026-12-02', TOT: '2026-12-12', LFC: '2026-12-26', LEE: '2026-12-30', ARS: '2027-01-16', CRY: '2027-01-30', SUN: '2027-02-10', MCI: '2027-02-27', CHE: '2027-03-20', COV: '2027-04-17', BOU: '2027-05-01', FUL: '2027-05-15', NEW: '2027-05-30' },
+  IPS: { SUN: '2026-08-22', LFC: '2026-09-04', FUL: '2026-10-10', NFO: '2026-10-24', BOU: '2026-11-07', AVL: '2026-11-28', NEW: '2026-12-12', BRE: '2026-12-26', CHE: '2026-12-30', COV: '2027-01-06', HUL: '2027-01-23', TOT: '2027-02-06', ARS: '2027-02-10', BHA: '2027-02-27', CRY: '2027-03-20', MNU: '2027-04-17', LEE: '2027-05-01', MCI: '2027-05-15', EVE: '2027-05-30' },
+  LEE: { BRE: '2026-08-30', NEW: '2026-09-14', CRY: '2026-09-19', MNU: '2026-10-17', TOT: '2026-11-07', COV: '2026-11-28', IPS: '2026-12-05', FUL: '2026-12-19', EVE: '2027-01-02', MCI: '2027-01-06', CHE: '2027-01-23', BOU: '2027-02-06', AVL: '2027-02-20', HUL: '2027-03-03', BHA: '2027-03-13', NFO: '2027-04-10', LFC: '2027-04-24', ARS: '2027-05-08', SUN: '2027-05-23' },
+  NFO: { LEE: '2026-08-22', TOT: '2026-09-05', COV: '2026-09-19', ARS: '2026-10-17', MCI: '2026-11-07', CHE: '2026-11-28', BHA: '2026-12-05', EVE: '2026-12-19', FUL: '2027-01-02', BOU: '2027-01-23', BRE: '2027-02-06', MNU: '2027-02-20', AVL: '2027-03-20', LFC: '2027-04-17', SUN: '2027-04-24', CRY: '2027-05-08', IPS: '2027-05-23', NEW: 'TBC', HUL: 'TBC' },
+  SUN: { FUL: '2026-08-30', ARS: '2026-09-12', BHA: '2026-10-10', LEE: '2026-10-24', CHE: '2026-11-07', TOT: '2026-11-28', NFO: '2026-12-12', CRY: '2026-12-19', HUL: '2027-01-02', LFC: '2027-01-06', COV: '2027-01-23', AVL: '2027-02-06', EVE: '2027-02-20', MNU: '2027-03-03', BRE: '2027-03-13', IPS: '2027-04-10', NEW: '2027-05-01', BOU: '2027-05-15', MCI: '2027-05-30' },
+  COV: { HUL: '2026-08-29', NEW: '2026-10-10', FUL: '2026-10-24', SUN: '2026-10-31', CRY: '2026-11-21', AVL: '2026-12-12', CHE: '2026-12-26', BRE: '2026-12-30', EVE: '2027-01-16', LEE: '2027-01-30', LFC: '2027-02-10', BOU: '2027-02-27', MCI: '2027-03-13', ARS: '2027-04-10', MNU: '2027-05-01', TOT: '2027-05-15', NFO: '2027-05-30', BHA: 'TBC', IPS: 'TBC' },
+};
+Object.keys(_NH_SCHED).forEach(function (hk) {
+  Object.keys(_NH_SCHED[hk]).forEach(function (ok) {
+    NH_FIXTURES.push(_nhFix(hk, _PL_NAMES[ok], ok, _NH_SCHED[hk][ok]));
+  });
+});
+/* European placeholders (opponents/dates after the Aug-Sep 2026 draws):
+   Bournemouth, Sunderland, Crystal Palace in the UEL; Brighton in the
+   UECL — same pattern as the Big Six/Villa UCL stubs */
+['BOU', 'SUN', 'CRY'].forEach(function (k) {
+  for (var i = 1; i <= 4; i++) NH_FIXTURES.push(_nhFix(k, 'UEL OPPONENT ' + i, 'UE' + i, 'TBC', null, { comp: 'Europa League', compTag: 'UEL · 2026/27', round: 'League Phase' }));
+});
+for (var i = 1; i <= 4; i++) NH_FIXTURES.push(_nhFix('BHA', 'UECL OPPONENT ' + i, 'UC' + i, 'TBC', null, { comp: 'Conference League', compTag: 'UECL · 2026/27', round: 'League Phase' }));
+
+
 /* ── Pricing helpers with localStorage override ─────── */
 function getFixtures() {
   /* Merge PL home fixtures, cup/European fixtures, and away fixtures */
   var cupBuilt  = CUP_FIXTURES.map(_fixCup).filter(Boolean);
   var allRaw    = FIXTURES_DEFAULT.concat(cupBuilt).concat(AWAY_FIXTURES).concat(NH_FIXTURES);
 
+  /* away products inherit dates from the matching home fixture */
+  var _pairDate = {};
+  allRaw.forEach(function(f) {
+    if (!f.isAway && f.date && f.date !== 'TBC') _pairDate[f.homeShort + '|' + f.awayShort] = { date: f.date, kickoff: f.kickoff };
+  });
+
   return allRaw.map(function(f) {
+    if (f.isAway && (!f.date || f.date === 'TBC')) {
+      var _pd = _pairDate[f.homeShort + '|' + f.awayShort];
+      if (_pd) f = Object.assign({}, f, { date: _pd.date, kickoff: _pd.kickoff });
+    }
     var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || 'null');
     /* FIXTURE_DATES can override dates for any fixture (PL or cup) */
     var sched  = getFixtureDates()[f.id] || null;
@@ -1244,9 +1213,10 @@ function fmt(p) {
 
 function availInfo(fixture) {
   var total = fixture.seatsDefault.standard;
-  if (total <= 6)  return { label: total + ' LEFT',    cls: 'avail-pill--hot' };
-  if (total <= 18) return { label: total + ' LEFT',    cls: 'avail-pill--mid' };
-  return               { label: total + '+ AVAILABLE', cls: 'avail-pill--low' };
+  /* no seat counts shown — availability is confirmed on enquiry */
+  if (total <= 6)  return { label: 'LIMITED',           cls: 'avail-pill--hot' };
+  if (total <= 18) return { label: 'LIMITED',           cls: 'avail-pill--mid' };
+  return               { label: 'ENQUIRE TO CONFIRM',   cls: 'avail-pill--low' };
 }
 
 

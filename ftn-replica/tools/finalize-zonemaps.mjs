@@ -478,6 +478,167 @@ const S = {
       '#8686F1': ['cat3', 'Category 3'],
     },
   },
+  /* ── fourth wave (14 Jul 2026) — full Premier League + Wembley ── */
+  stjames: {
+    /* FTN paints this map via zone classes over PATTERN fills — zone by
+       id and let the renderer colour pattern blocks by zone */
+    labelCode: "id => id.replace(/^_/, '').replace(/_+$/, '').replace(/_\d+$/, '').replace(/-/g, ' ')",
+    meta: { name: "St James' Park", club: 'Newcastle United', capacity: '52,305',
+      standLabels: [
+        { text: 'WEST', side: 'top' }, { text: 'EAST', side: 'bottom' },
+        { text: 'SOUTH', side: 'left' }, { text: 'NORTH', side: 'right' },
+      ] },
+    zones: {
+      '#FF80FF': ['lower', 'Lower Tiers'],
+      '#F1960C': ['south', 'South Stand'],
+      '#8080C0': ['l7', 'Level 7'],
+      '#0080C0': ['l7-corner', 'Level 7 Corner'],
+      '#808040': ['l1', 'Level 1'],
+      '#332929': ['boxes', 'Boxes & Suites'],
+      '#008040': ['l7-north', 'Level 7 North'],
+      '#FFCC00': ['na', 'Not Available', true],
+      '#231F20': ['na', 'Not Available', true],
+    },
+    zoneIds: [
+      ['^_?0?LL?7', 'l7', 'Level 7'],
+      ['^_?0?(L2(SB|[M-S])$)', 'lower', 'Lower Tiers'],
+      ['^_?0?(LL?[24]|L3)', 'boxes', 'Boxes & Suites'],
+      ['^_?0?L1[A-I]', 'l1', 'Level 1'],
+      ['^_?0?L6', 'lower', 'Lower Tiers'],
+      ['^_?0?[A-V]( |_|$)', 'lower', 'Lower Tiers'],
+    ],
+  },
+  mkm: {
+    meta: { name: 'MKM Stadium', club: 'Hull City', capacity: '25,400' },
+    zones: {
+      '#A747EB': ['cat1', 'Category 1'],
+      '#EB9147': ['cat2', 'Category 2'],
+      '#428A3D': ['cat3', 'Category 3'],
+      '#4770EB': ['cat4', 'Category 4'],
+    },
+  },
+  portman: {
+    meta: { name: 'Portman Road', club: 'Ipswich Town', capacity: '30,056' },
+    zones: {
+      '#994DB3': ['cat1', 'Category 1'],
+      '#40BF80': ['cat2', 'Category 2'],
+      '#4D4DB3': ['cat3', 'Category 3'],
+      '#959550': ['vip', 'Hospitality'],
+      '#FF0000': ['away', 'Away Section'],
+      '#1A1717': ['na', 'Not Available', true],
+      '#CCCCCC': ['na', 'Not Available', true],
+      '#E40520': ['na', 'Not Available', true],
+    },
+  },
+  elland: {
+    meta: { name: 'Elland Road', club: 'Leeds United', capacity: '37,645' },
+    zones: {
+      '#BE8530': ['cat1', 'Category 1'],
+      '#754785': ['cat2', 'Category 2'],
+      '#3556CC': ['cat3', 'Category 3'],
+      '#5C7A52': ['cat4', 'Category 4'],
+      '#858547': ['vip', 'Hospitality'],
+      '#7A5C52': ['boxes', 'Executive Boxes'],
+      '#292D2E': ['na', 'Not Available', true],
+      '#0060A8': ['na', 'Not Available', true],
+    },
+  },
+  light: {
+    meta: { name: 'Stadium of Light', club: 'Sunderland', capacity: '49,000' },
+    zones: {
+      '#858547': ['cat1', 'Category 1'],
+      '#D2911C': ['cat2', 'Category 2'],
+      '#70527A': ['cat3', 'Category 3'],
+      '#506B47': ['cat4', 'Category 4'],
+      '#EB47A9': ['premium', 'Premium Seats'],
+      '#392B2B': ['boxes', 'Executive Boxes'],
+    },
+  },
+  vitality: {
+    meta: { name: 'Vitality Stadium', club: 'AFC Bournemouth', capacity: '11,307' },
+    zones: {
+      '#4770EB': ['cat1', 'Category 1'],
+      '#9947EB': ['cat2', 'Category 2'],
+      '#237537': ['away', 'Away Section'],
+      '#FFCC00': ['na', 'Not Available', true],
+      '#0066CC': ['na', 'Not Available', true],
+      '#33CC33': ['na', 'Not Available', true],
+      '#FF9933': ['na', 'Not Available', true],
+    },
+  },
+  gtech: {
+    meta: { name: 'Gtech Community Stadium', club: 'Brentford', capacity: '17,250' },
+    zones: {
+      '#FFFFFF': ['cat1', 'Category 1'],
+      '#140E0C': ['na', 'Not Available', true],
+    },
+  },
+  selhurst: {
+    meta: { name: 'Selhurst Park', club: 'Crystal Palace', capacity: '25,486' },
+    zones: {
+      '#754785': ['cat1', 'Category 1'],
+      '#BC308A': ['cat2', 'Category 2'],
+      '#474785': ['cat3', 'Category 3'],
+      '#BA7739': ['vip', 'Hospitality'],
+      '#858547': ['vip', 'Hospitality'],
+      '#40343A': ['boxes', 'Executive Boxes'],
+      '#A1CD50': ['away', 'Away Section'],
+    },
+  },
+  wembley: {
+    meta: { name: 'Wembley Stadium', club: 'England', capacity: '90,000',
+      standLabels: [] },
+    zones: {
+      '#FF0000': ['l1', 'Level 1'],
+      '#FF8040': ['l1-corners', 'Level 1 Corners'],
+      '#FF8080': ['l1-ends', 'Level 1 Ends'],
+      '#008040': ['l2', 'Level 2'],
+      '#808040': ['club', 'Club Wembley'],
+      '#804040': ['boxes', 'Boxes'],
+      '#0080FF': ['l5', 'Level 5'],
+      '#8080FF': ['l5-b', 'Level 5 II'],
+      '#408080': ['l5-ends', 'Level 5 Ends'],
+      '#F78F1E': ['na', 'Not Available', true],
+      '#0F7BC0': ['na', 'Not Available', true],
+    },
+  },
+  'villa-park': {
+    meta: { name: 'Villa Park', club: 'Aston Villa', capacity: '42,918' },
+    zones: {
+      '#FF8080': ['cat1', 'Category 1'],
+      '#008040': ['cat2', 'Category 2'],
+      '#808040': ['vip', 'Hospitality'],
+      '#8080FF': ['cat3', 'Category 3'],
+      '#0080FF': ['cat4', 'Category 4'],
+      '#FF8040': ['na', 'Not Available', true],
+      '#FFCC00': ['na', 'Not Available', true],
+    },
+  },
+  everton: {
+    meta: { name: 'Hill Dickinson Stadium', club: 'Everton', capacity: '52,888' },
+    zones: {
+      '#629550': ['cat1', 'Category 1'],
+      '#9947EB': ['cat2', 'Category 2'],
+      '#4770EB': ['cat3', 'Category 3'],
+      '#EB4791': ['premium', 'Premium Seats'],
+      '#EB9E47': ['away', 'Away Section'],
+      '#463737': ['na', 'Not Available', true],
+      '#001C71': ['na', 'Not Available', true],
+    },
+  },
+  craven: {
+    meta: { name: 'Craven Cottage', club: 'Fulham', capacity: '29,589' },
+    zones: {
+      '#9F40BF': ['cat1', 'Category 1'],
+      '#4770EB': ['cat2', 'Category 2'],
+      '#EA1EA9': ['cat3', 'Category 3'],
+      '#858547': ['vip', 'Riverside Hospitality'],
+      '#EB8647': ['cat4', 'Category 4'],
+      '#458AA1': ['away', 'Away Section'],
+      '#383838': ['boxes', 'Executive Boxes'],
+      '#649955': ['na', 'Not Available', true],
+    },
+  },
 };
 
 const PRICE = { /* guide from-prices by zone flavour, replica listings only */
@@ -521,11 +682,14 @@ for (const [key, cfg] of Object.entries(S)) {
     /* null/pattern fills → na (kept on the map as neutral blocks) */
     const hex = (b.fill && !String(b.fill).startsWith('url')) ? rgbToHex(b.fill) : '#__NA__';
     /* away override beats fill grouping */
-    let z = awayIds.includes(id) ? ['away', 'Away Section']
-      : cfg.zones[hex]
-      /* unknown or white fills stay ON the map as neutral blocks —
-         no gaps in the bowl */
-      || ['na', 'Not Available', true];
+    let z = awayIds.includes(id) ? ['away', 'Away Section'] : cfg.zones[hex];
+    /* pattern-filled maps (St James') carry no usable fill — zone by id */
+    if (!z && cfg.zoneIds) {
+      for (const zr of cfg.zoneIds) { if (new RegExp(zr[0]).test(id)) { z = [zr[1], zr[2]]; break; } }
+    }
+    /* unknown or white fills stay ON the map as neutral blocks —
+       no gaps in the bowl */
+    z = z || ['na', 'Not Available', true];
     const [zid, zname, hidden] = z;
     if (!zonesOut.find(x => x.id === zid)) {
       const base = zid === 'away' ? null
