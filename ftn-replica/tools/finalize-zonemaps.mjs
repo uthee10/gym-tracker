@@ -409,6 +409,9 @@ const S = {
     },
   },
   ibrox: {
+    /* ids carry their stand-group prefix (GR-GR1, ENC-SW5) — FTN shows
+       just the block code, so keep the last dash segment */
+    labelCode: "id => id.replace(/^_/, '').split('-').pop().replace(/_/g, ' ')",
     meta: { name: 'Ibrox Stadium', club: 'Rangers', capacity: '50,817' },
     zones: {
       '#409FBF': ['cat1', 'Category 1'],
@@ -432,7 +435,24 @@ const S = {
     },
   },
   'louis-ii': {
-    meta: { name: 'Stade Louis II', club: 'AS Monaco', capacity: '18,523' },
+    /* FTN labels blocks by their letter only (LATERALES_E → E) and
+       paints the whole horseshoe interior green with the stand names
+       on the grass — pitchVerbatim reproduces that green exactly */
+    labelCode: "id => id.replace(/^_/, '').split('_').pop().replace(/-/g, ' ')",
+    pitchVerbatim: true,
+    /* FTN letters the big wedges LARGE */
+    fs: {
+      'SECONDE_E': 34, 'SECONDE_F': 34, 'LATERALES_E': 28, 'LATERALES_F': 28,
+      'CENTRALES_E': 28, 'CENTRALES_F': 28, 'POPULAIRES_G': 34, 'POPULAIRES_H': 34,
+      'PESAGES_C': 34, 'PESAGES_D': 34, 'SECONDES_A': 24, 'SECONDE_B': 24,
+      'HONNEUR_A': 16, 'HONNEUR_B': 16, 'HONNEUR_A2': 24, 'HONNEUR_B2': 24,
+      'VIP_B1': 16, 'PRESSE': 14,
+    },
+    meta: { name: 'Stade Louis II', club: 'AS Monaco', capacity: '18,523',
+      standLabels: [
+        { text: 'PREMIÈRES', side: 'top' }, { text: 'HONNEURS', side: 'bottom' },
+        { text: 'PESAGES', side: 'left' }, { text: 'POPULAIRES', side: 'right' },
+      ] },
     zones: {
       '#7D0505': ['cat1-ends', 'Category 1 Ends'],
       '#AC0A0A': ['cat1', 'Category 1'],

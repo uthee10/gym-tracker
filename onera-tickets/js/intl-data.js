@@ -32,11 +32,11 @@ var INTL_CLUBS = {
   LAZ: { name: 'Lazio',               venue: 'Stadio Olimpico',               city: 'Rome',        country: 'Italy',        logo: 'https://crests.football-data.org/110.png'  },
   LIL: { name: 'Lille OSC',           venue: 'Stade Pierre-Mauroy',           city: 'Lille',       country: 'France',       logo: 'https://crests.football-data.org/521.png'  },
   LYO: { name: 'Olympique Lyonnais',  venue: 'Groupama Stadium',              city: 'Lyon',        country: 'France',       logo: 'https://crests.football-data.org/523.png'  },
-  RAN: { name: 'Rangers',             venue: 'Ibrox Stadium',                 city: 'Glasgow',     country: 'Scotland',     logo: null                                        },
+  RAN: { name: 'Rangers',             venue: 'Ibrox Stadium',                 city: 'Glasgow',     country: 'Scotland',     logo: 'https://r2.thesportsdb.com/images/media/team/badge/ti24j61614290048.png/tiny'                                        },
   SCP: { name: 'Sporting CP',         venue: 'Estádio José Alvalade',         city: 'Lisbon',      country: 'Portugal',     logo: 'https://crests.football-data.org/498.png'  },
   BEN: { name: 'Benfica',             venue: 'Estádio da Luz',                city: 'Lisbon',      country: 'Portugal',     logo: 'https://crests.football-data.org/1903.png' },
-  ALN: { name: 'Al Nassr',            venue: 'Al-Awwal Park',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: null                                        },
-  ALH: { name: 'Al Hilal',            venue: 'Kingdom Arena',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: null                                        },
+  ALN: { name: 'Al Nassr',            venue: 'Al-Awwal Park',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: 'https://r2.thesportsdb.com/images/media/team/badge/84yvqi1748524565.png/tiny'                                        },
+  ALH: { name: 'Al Hilal',            venue: 'Kingdom Arena',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: 'https://r2.thesportsdb.com/images/media/team/badge/w0b80d1661656916.png/tiny'                                        },
 };
 
 /* Away team logos — football-data.org IDs */
@@ -71,11 +71,11 @@ var _IL = {
   MON: 'https://crests.football-data.org/548.png',
   OLY: 'https://crests.football-data.org/523.png',
   BEN: 'https://crests.football-data.org/1903.png',
-  RAN: null,
+  RAN: 'https://r2.thesportsdb.com/images/media/team/badge/ti24j61614290048.png/tiny',
   LEV: 'https://crests.football-data.org/3.png',
   STU: 'https://crests.football-data.org/8.png',
-  HRT: null,
-  SCH: null,
+  HRT: 'https://r2.thesportsdb.com/images/media/team/badge/twqvyt1447597939.png/tiny',
+  SCH: 'https://r2.thesportsdb.com/images/media/team/badge/surtsx1473534841.png/tiny',
   /* New away team logos */
   RBL: 'https://crests.football-data.org/721.png',
   ROM: 'https://crests.football-data.org/100.png',
@@ -83,11 +83,14 @@ var _IL = {
   SCP: 'https://crests.football-data.org/498.png',
   LAZ: 'https://crests.football-data.org/110.png',
   MAR: 'https://crests.football-data.org/516.png',
-  ABD: null,
-  ALN: null,
-  ALH: null,
-  ALI: null,
-  IHD: null,
+  ABD: 'https://r2.thesportsdb.com/images/media/team/badge/f9s6vg1781155578.png/tiny',
+  ALN: 'https://r2.thesportsdb.com/images/media/team/badge/84yvqi1748524565.png/tiny',
+  ALH: 'https://r2.thesportsdb.com/images/media/team/badge/w0b80d1661656916.png/tiny',
+  ALI: 'https://r2.thesportsdb.com/images/media/team/badge/1bbtgb1755192301.png/tiny',
+  IHD: 'https://r2.thesportsdb.com/images/media/team/badge/8n1t1j1755192418.png/tiny',
+    HAM: 'https://crests.football-data.org/7.png',
+    HA2: 'https://crests.football-data.org/7.png',
+    HA3: 'https://crests.football-data.org/7.png',
   /* league opponents — crests resolved by club name (TheSportsDB /
      football-data), 14 Jul 2026. Clubs without a verified crest keep
      the initial-letter fallback badge. */
@@ -586,7 +589,7 @@ var INTL_FIXTURES = [
   _mf('intl-por-ucl-1', 'POR', 'UCL Home - Game 1', null, '2026-09-17', '21:00', 'Champions League', 'League Phase MD1', 'UCL · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
   _mf('intl-por-ucl-2', 'POR', 'UCL Home - Game 2', null, '2026-11-05', '21:00', 'Champions League', 'League Phase MD4', 'UCL · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
   _mf('intl-por-ppl-1', 'POR', 'Benfica',           'BEN', '2026-09-20', '21:00', 'Primeira Liga',    'O Clássico',       'Primeira Liga · 2026/27', true, [220, 480, 1150], [14, 8, 4]),
-  _mf('intl-por-ppl-2', 'POR', 'Sporting CP',       null,  '2026-11-29', '18:00', 'Primeira Liga',    'Matchday TBC',      'Primeira Liga · 2026/27', false, [160, 360,  850], [20,11, 5]),
+  _mf('intl-por-ppl-2', 'POR', 'Sporting CP',       'SCP', '2026-11-29', '18:00', 'Primeira Liga',    'Matchday TBC',      'Primeira Liga · 2026/27', false, [160, 360,  850], [20,11, 5]),
 
   /* ── RB Leipzig ── */
   _mf('intl-rbl-bun-1', 'RBL', 'Bayern Munich',     'BAY', 'TBC', '15:30', 'Bundesliga',       'Der Klassiker',    'Bundesliga · 2026/27', true,  [260, 650, 1600], [16, 9, 4]),

@@ -90,7 +90,7 @@ export default {
   meta: {"name":"Ibrox Stadium","club":"Rangers","capacity":"50,817"},
   skip: ["Stadium","ball","text","Rangers_Logo","Pattern","LogoFTN-BG"],
   zoneOf: id => byId[id],
-  label: id => id.replace(/^_/, '').replace(/-/g, ' '),
+  label: id => id.replace(/^_/, '').split('-').pop().replace(/_/g, ' '),
   rotate: () => 0,
   fs: {},
   nudge: {},

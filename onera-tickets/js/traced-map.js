@@ -119,6 +119,8 @@
       DEF.pitch.shapes.forEach(function (s) {
         var f = s.f;
         if (f && f.indexOf('url') === 0) f = '#58A83A';
+        /* stripe rows whose pattern fill computed to black (Louis II) */
+        if (f === '#000000') f = '#84BE3D';
         pitchShapeEl(Object.assign({}, s, { f: f }), vg);
       });
       var vpb = DEF.pitch.gbox || DEF.pitch.bbox;
