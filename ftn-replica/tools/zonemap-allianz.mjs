@@ -1,4 +1,4 @@
-/* Allianz Arena zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Allianz Arena zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   '_101': 'l1',

@@ -7,7 +7,7 @@ import { rgbToHex } from './lib-build.mjs';
 
 /* compass ring quarters (olimpico) and the San Siro towers stay ON the
    map as non-selectable blocks in their original colours */
-const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd)(-BG)?$|_empty$|^PRESS|^g\d+(-BG)?$/i;
+const SKIP_RX = /logo|stadium|football_club|^(parts|ball|text|Media|Guide|Stairs|Field|Decor|Pattern|Seat-Box|real|Tottenham|Manchester_United|InterMilan|ACMilan|Paloni_text|Right_Side|Central|Left_Side|NORTH_BANK|WEST|EAST_STAND|CLOCK_END|arsenal|white|Extra|UGI|Even|C-Odd|PSV_Eindhoven|Olympique_Lyon)(-BG)?$|_empty$|^PRESS|^g\d+(-BG)?$/i;
 
 /* key → { meta, zones: hex → [id, name, hidden?] } */
 const S = {
@@ -350,6 +350,105 @@ const S = {
       '#959550': ['vip', 'Club & Executive'],
       '#008040': ['ss-upper', 'Shortside Upper Level'],
       '#FF8040': ['ls-upper', 'Longside Upper Level'],
+    },
+  },
+  /* ── second wave (traced 14 Jul 2026) ── */
+  philips: {
+    meta: { name: 'Philips Stadion', club: 'PSV Eindhoven', capacity: '35,000' },
+    /* the wrap-around Business block spans the whole map: its centroid
+       label would sit mid-pitch (fs 7 + long label = suppressed) and it
+       breaks autoSurround — anchor the void to FTN's captured green */
+    fs: { 'PSV-BUSINESS': 7 },
+    surroundRect: { x1: 307, y1: 313, x2: 1186, y2: 840 },
+    zones: {
+      '#5CA145': ['cat1', 'Category 1'],
+      '#DE8220': ['cat2', 'Category 2'],
+      '#845095': ['cat3', 'Category 3'],
+      '#A1A145': ['vip', 'Hospitality'],
+      '#D85E5E': ['away', 'Away Section'],
+      /* the dark frame IS FTN's PSV Business category (giant wrap block) */
+      '#4D4747': ['business', 'Business Seats'],
+    },
+  },
+  groupama: {
+    meta: { name: 'Groupama Stadium', club: 'Olympique Lyonnais', capacity: '59,186' },
+    zones: {
+      '#081F8B': ['cat1', 'Category 1'],
+      '#021152': ['cat1-ends', 'Category 1 Ends'],
+      '#0C28AF': ['cat2', 'Category 2'],
+      '#1338E7': ['cat2-central', 'Category 2 Central'],
+      '#506EFB': ['cat3', 'Category 3'],
+      '#8FB6FB': ['cat4', 'Category 4'],
+      '#FFB400': ['vip', 'VIP & Hospitality'],
+      '#999999': ['na', 'Not Available', true],
+      '#CE9B51': ['na', 'Not Available', true],
+    },
+  },
+  luz: {
+    meta: { name: 'Estádio da Luz', club: 'SL Benfica', capacity: '64,642' },
+    zones: {
+      '#812120': ['cat1', 'Category 1'],
+      '#5A1617': ['cat1-ends', 'Category 1 Ends'],
+      '#CC3836': ['cat2-central', 'Category 2 Central'],
+      '#D55F5F': ['cat2', 'Category 2'],
+      '#EAADAD': ['cat3', 'Category 3'],
+      '#0D0606': ['na', 'Not Available', true],
+      '#000000': ['na', 'Not Available', true],
+      '#231F20': ['na', 'Not Available', true],
+    },
+  },
+  alvalade: {
+    meta: { name: 'Estádio José Alvalade', club: 'Sporting CP', capacity: '50,095' },
+    zones: {
+      '#09BD60': ['cat1', 'Category 1'],
+      '#33D581': ['cat1-central', 'Category 1 Central'],
+      '#048442': ['cat2', 'Category 2'],
+      '#298958': ['cat3', 'Category 3'],
+      '#349A66': ['cat4', 'Category 4'],
+      '#144D30': ['upper', 'Upper Tier'],
+    },
+  },
+  ibrox: {
+    meta: { name: 'Ibrox Stadium', club: 'Rangers', capacity: '50,817' },
+    zones: {
+      '#409FBF': ['cat1', 'Category 1'],
+      '#D88B18': ['cat2', 'Category 2'],
+      '#66B34D': ['cat3', 'Category 3'],
+      '#BFBF40': ['vip', 'Club Deck & Hospitality'],
+      '#BF80D3': ['boxes', 'Executive Boxes'],
+      '#B34D4D': ['away', 'Away Section'],
+      '#029547': ['na', 'Not Available', true],
+      '#1A1D1E': ['na', 'Not Available', true],
+    },
+  },
+  'pierre-mauroy': {
+    meta: { name: 'Stade Pierre-Mauroy', club: 'Lille OSC', capacity: '50,186' },
+    zones: {
+      '#810707': ['cat1', 'Category 1'],
+      '#C52626': ['cat2', 'Category 2'],
+      '#F18888': ['cat3', 'Category 3'],
+      '#24216A': ['away', 'Away Section'],
+      '#999999': ['na', 'Not Available', true],
+    },
+  },
+  'louis-ii': {
+    meta: { name: 'Stade Louis II', club: 'AS Monaco', capacity: '18,523' },
+    zones: {
+      '#7D0505': ['cat1-ends', 'Category 1 Ends'],
+      '#AC0A0A': ['cat1', 'Category 1'],
+      '#EE2828': ['cat2-central', 'Category 2 Central'],
+      '#FD5C5C': ['cat2', 'Category 2'],
+      '#FF9F9F': ['cat3', 'Category 3'],
+      '#D9AA01': ['vip', 'VIP & Hospitality'],
+      '#979797': ['na', 'Not Available', true],
+    },
+  },
+  gewiss: {
+    meta: { name: 'Gewiss Stadium', club: 'Atalanta', capacity: '24,950' },
+    zones: {
+      '#47476B': ['cat1', 'Category 1'],
+      '#5151C7': ['cat2', 'Category 2'],
+      '#8686F1': ['cat3', 'Category 3'],
     },
   },
 };

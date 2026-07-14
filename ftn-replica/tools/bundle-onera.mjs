@@ -16,6 +16,10 @@ const MAP = [
   ['sansiro-inter', 'INT'], ['maradona', 'NAP'], ['olimpico', 'ROM'],
   ['cruijff',       'AJX'], ['dragao', 'POR'], ['celtic-park', 'CEL'],
   ['olimpico',      'LAZ'], /* Lazio shares the Olimpico with Roma */
+  /* second wave (14 Jul 2026) */
+  ['philips',       'PSV'], ['groupama', 'LYO'], ['luz', 'BEN'],
+  ['alvalade',      'SCP'], ['ibrox', 'RAN'], ['pierre-mauroy', 'LIL'],
+  ['louis-ii',      'MON'], ['gewiss', 'ATA'],
 ];
 
 const bundle = {};

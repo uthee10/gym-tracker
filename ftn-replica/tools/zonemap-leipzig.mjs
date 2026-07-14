@@ -1,4 +1,4 @@
-/* Red Bull Arena zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Red Bull Arena zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   '_1': 'cat1',

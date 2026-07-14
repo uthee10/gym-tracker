@@ -1,4 +1,4 @@
-/* San Siro zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* San Siro zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   '1': 'anello1',

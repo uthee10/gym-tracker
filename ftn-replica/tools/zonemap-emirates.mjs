@@ -1,4 +1,4 @@
-/* Emirates Stadium zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Emirates Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   '1': 'club',

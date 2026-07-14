@@ -25,6 +25,15 @@ const CLUBS = [
   { key: 'cruijff',      slugs: ['afc-ajax', 'ajax'],                     home: 'ajax' },
   { key: 'dragao',       slugs: ['fc-porto', 'porto'],                    home: 'porto' },
   { key: 'celtic-park',  slugs: ['celtic', 'celtic-fc'],                  home: 'celtic' },
+  /* second wave (14 Jul 2026) — clubs added to Onera after the first trace */
+  { key: 'philips',      slugs: ['psv-eindhoven', 'psv'],                 home: 'psv' },
+  { key: 'groupama',     slugs: ['olympique-lyonnais', 'lyon'],           home: 'lyon' },
+  { key: 'luz',          slugs: ['benfica', 'sl-benfica'],                home: 'benfica' },
+  { key: 'alvalade',     slugs: ['sporting-cp', 'sporting-lisbon'],       home: 'sporting' },
+  { key: 'ibrox',        slugs: ['rangers', 'glasgow-rangers'],           home: 'rangers' },
+  { key: 'pierre-mauroy',slugs: ['lille-osc', 'losc-lille', 'lille'],     home: 'lille' },
+  { key: 'louis-ii',     slugs: ['as-monaco', 'monaco'],                  home: 'monaco' },
+  { key: 'gewiss',       slugs: ['atalanta', 'atalanta-bc'],              home: 'atalanta' },
 ];
 
 const only = process.argv[2];

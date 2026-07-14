@@ -1,4 +1,4 @@
-/* Stadio Diego Armando Maradona zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Stadio Diego Armando Maradona zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   'D01': 'tribuna',

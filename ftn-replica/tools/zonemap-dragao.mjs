@@ -1,4 +1,4 @@
-/* Estádio do Dragão zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Estádio do Dragão zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   '2': 'cat1-gold',

@@ -1,4 +1,4 @@
-/* Anfield zone mapping — finalized from FTN fill groups (2026-07-13) */
+/* Anfield zone mapping — finalized from FTN fill groups (2026-07-14) */
 
 const byId = {
   'KG': 'ls-lower',
