@@ -35,6 +35,11 @@ var TEAM_LOGOS = {
   NEW: 'https://crests.football-data.org/67.png',
   NFO: 'https://crests.football-data.org/351.png',
   SUN: 'https://crests.football-data.org/56.png',
+  /* National teams (flags — crest licences vary) */
+  ENG: 'https://flagcdn.com/w80/gb-eng.png',
+  SPA: 'https://flagcdn.com/w80/es.png',
+  CZE: 'https://flagcdn.com/w80/cz.png',
+  CRO: 'https://flagcdn.com/w80/hr.png',
 };
 
 /* ═══════════════════════════════════════════════════════
@@ -52,13 +57,19 @@ var FIXTURE_DATES = {
   /* ── ARSENAL HOME ── */
   'fix-ars-cov': { date: '2026-08-21', kickoff: '20:00' },
   'fix-ars-che': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-ars-lee': { date: '2026-10-10', kickoff: '15:00' },
+  'fix-ars-eve': { date: '2026-10-24', kickoff: '15:00' },
+  'fix-ars-hul': { date: '2026-11-07', kickoff: '15:00' },
   'fix-ars-mci': { date: '2026-11-28', kickoff: '15:00' },
   'fix-ars-bou': { date: '2026-12-12', kickoff: '15:00' },
   'fix-ars-mnu': { date: '2026-12-19', kickoff: '15:00' },
+  'fix-ars-ips': { date: '2027-01-02', kickoff: '15:00' },
+  'fix-ars-bre': { date: '2027-01-06', kickoff: '15:00' },
   'fix-ars-lfc': { date: '2027-02-06', kickoff: '15:00' },
   'fix-ars-ful': { date: '2027-02-20', kickoff: '15:00' },
   'fix-ars-cry': { date: '2027-03-03', kickoff: '15:00' },
   'fix-ars-sun': { date: '2027-03-20', kickoff: '15:00' },
+  'fix-ars-new': { date: '2027-01-23', kickoff: '15:00' },
   'fix-ars-avn': { date: '2027-04-17', kickoff: '15:00' },
   'fix-ars-tot': { date: '2027-05-01', kickoff: '15:00' },
   'fix-ars-nfo': { date: '2027-05-15', kickoff: '15:00' },
@@ -71,11 +82,16 @@ var FIXTURE_DATES = {
   'fix-che-mnu': { date: '2026-10-31', kickoff: '15:00' },
   'fix-che-lfc': { date: '2026-12-05', kickoff: '15:00' },
   'fix-che-new': { date: '2027-01-02', kickoff: '15:00' },
-  'fix-che-ful': { date: '2027-04-10', kickoff: '15:00' },
+  'fix-che-cry': { date: '2027-01-06', kickoff: '15:00' },
+  'fix-che-sun': { date: '2027-01-16', kickoff: '15:00' },
+  'fix-che-lee': { date: '2027-01-23', kickoff: '15:00' },
+  'fix-che-nfo': { date: '2027-01-30', kickoff: '15:00' },
+  'fix-che-avn': { date: '2027-02-27', kickoff: '15:00' },
+  'fix-che-cov': { date: '2027-03-03', kickoff: '15:00' },
+  'fix-che-ars': { date: '2027-03-13', kickoff: '15:00' },
+  'fix-che-ful': { date: '2027-04-17', kickoff: '15:00' },
   'fix-che-mci': { date: '2027-04-24', kickoff: '15:00' },
   'fix-che-eve': { date: '2027-05-15', kickoff: '15:00' },
-  'fix-che-sun': { date: '2027-01-16', kickoff: '15:00' },
-  'fix-che-nfo': { date: '2027-01-30', kickoff: '15:00' },
   'fix-che-bre': { date: '2027-05-30', kickoff: '15:00' },
 
   /* ── LIVERPOOL HOME ── */
@@ -100,12 +116,23 @@ var FIXTURE_DATES = {
   /* ── MAN CITY HOME ── */
   'fix-mci-bou': { date: '2026-08-23', kickoff: '14:00' },
   'fix-mci-cov': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-mci-sun': { date: '2026-09-19', kickoff: '15:00' },
+  'fix-mci-bha': { date: '2026-10-31', kickoff: '15:00' },
   'fix-mci-ips': { date: '2026-10-17', kickoff: '15:00' },
+  'fix-mci-ful': { date: '2026-11-21', kickoff: '15:00' },
+  'fix-mci-lee': { date: '2026-12-02', kickoff: '20:00' },
+  'fix-mci-hul': { date: '2026-12-19', kickoff: '15:00' },
   'fix-mci-che': { date: '2026-12-12', kickoff: '15:00' },
   'fix-mci-tot': { date: '2027-01-02', kickoff: '15:00' },
+  'fix-mci-nfo': { date: '2027-01-16', kickoff: '15:00' },
   'fix-mci-ars': { date: '2027-01-30', kickoff: '15:00' },
+  'fix-mci-new': { date: '2027-02-20', kickoff: '15:00' },
+  'fix-mci-eve': { date: '2027-03-03', kickoff: '15:00' },
   'fix-mci-mnu': { date: '2027-03-20', kickoff: '15:00' },
+  'fix-mci-cry': { date: '2027-04-17', kickoff: '15:00' },
+  'fix-mci-bre': { date: '2027-05-01', kickoff: '15:00' },
   'fix-mci-lfc': { date: '2027-05-08', kickoff: '15:00' },
+  'fix-mci-avn': { date: '2027-05-23', kickoff: '15:00' },
 
   /* ── MAN UTD HOME ── */
   'fix-mnu-ips': { date: '2026-08-29', kickoff: '15:00' },
@@ -113,6 +140,8 @@ var FIXTURE_DATES = {
   'fix-mnu-tot': { date: '2026-10-10', kickoff: '15:00' },
   'fix-mnu-bou': { date: '2026-10-24', kickoff: '15:00' },
   'fix-mnu-avn': { date: '2026-11-07', kickoff: '15:00' },
+  'fix-mnu-bre': { date: '2026-11-28', kickoff: '15:00' },
+  'fix-mnu-cov': { date: '2026-12-05', kickoff: '15:00' },
   'fix-mnu-nfo': { date: '2026-12-26', kickoff: '15:00' },
   'fix-mnu-sun': { date: '2026-12-30', kickoff: '20:00' },
   'fix-mnu-new': { date: '2027-01-06', kickoff: '20:00' },
@@ -120,8 +149,11 @@ var FIXTURE_DATES = {
   'fix-mnu-che': { date: '2027-02-06', kickoff: '15:00' },
   'fix-mnu-bha': { date: '2027-02-10', kickoff: '20:00' },
   'fix-mnu-ars': { date: '2027-02-27', kickoff: '15:00' },
+  'fix-mnu-eve': { date: '2027-03-13', kickoff: '15:00' },
+  'fix-mnu-hul': { date: '2027-04-10', kickoff: '15:00' },
   'fix-mnu-cry': { date: '2027-04-24', kickoff: '15:00' },
   'fix-mnu-lee': { date: '2027-05-15', kickoff: '15:00' },
+  'fix-mnu-ful': { date: '2027-05-30', kickoff: '15:00' },
 
   /* ── TOTTENHAM HOME ── */
   'fix-tot-new': { date: '2026-08-29', kickoff: '15:00' },
@@ -138,19 +170,121 @@ var FIXTURE_DATES = {
   'fix-tot-sun': { date: '2027-01-30', kickoff: '15:00' },
   'fix-tot-mci': { date: '2027-02-10', kickoff: '20:00' },
   'fix-tot-lfc': { date: '2027-02-27', kickoff: '15:00' },
+  'fix-tot-bre': { date: '2027-04-10', kickoff: '15:00' },
+  'fix-tot-hul': { date: '2027-04-24', kickoff: '15:00' },
   'fix-tot-che': { date: '2027-05-08', kickoff: '15:00' },
   'fix-tot-nfo': { date: '2027-03-13', kickoff: '15:00' },
   'fix-tot-mnu': { date: '2027-05-23', kickoff: '15:00' },
+  /* ── AWAY FIXTURE DATES (generated) — reverse fixtures, subject to confirmation ── */
+  'awh-avl-ars': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-ars': { date: '2026-08-29', kickoff: '15:00' },
+  'awh-bre-ars': { date: '2026-09-12', kickoff: '15:00' },
+  'awh-bha-ars': { date: '2026-09-19', kickoff: '15:00' },
+  'awh-cov-ars': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-cry-ars': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-eve-ars': { date: '2026-10-17', kickoff: '15:00' },
+  'awh-ful-ars': { date: '2026-10-31', kickoff: '15:00' },
+  'awh-hul-ars': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-ips-ars': { date: '2026-11-21', kickoff: '15:00' },
+  'awh-lee-ars': { date: '2026-12-05', kickoff: '15:00' },
+  'awh-new-ars': { date: '2026-12-26', kickoff: '15:00' },
+  'awh-nfo-ars': { date: '2027-01-09', kickoff: '15:00' },
+  'awh-sun-ars': { date: '2027-01-16', kickoff: '15:00' },
+  'awh-avl-che': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-che': { date: '2026-09-05', kickoff: '15:00' },
+  'awh-bre-che': { date: '2026-09-19', kickoff: '15:00' },
+  'awh-bha-che': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-cov-che': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-cry-che': { date: '2026-10-10', kickoff: '15:00' },
+  'awh-eve-che': { date: '2026-10-17', kickoff: '15:00' },
+  'awh-ful-che': { date: '2026-11-07', kickoff: '15:00' },
+  'awh-hul-che': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-ips-che': { date: '2026-11-21', kickoff: '15:00' },
+  'awh-lee-che': { date: '2026-11-28', kickoff: '15:00' },
+  'awh-new-che': { date: '2026-12-12', kickoff: '15:00' },
+  'awh-nfo-che': { date: '2026-12-19', kickoff: '15:00' },
+  'awh-sun-che': { date: '2026-12-26', kickoff: '15:00' },
+  'awh-avl-lfc': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-lfc': { date: '2026-09-05', kickoff: '15:00' },
+  'awh-bre-lfc': { date: '2026-09-19', kickoff: '15:00' },
+  'awh-bha-lfc': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-cov-lfc': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-cry-lfc': { date: '2026-10-17', kickoff: '15:00' },
+  'awh-eve-lfc': { date: '2026-11-07', kickoff: '15:00' },
+  'awh-ful-lfc': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-hul-lfc': { date: '2026-11-28', kickoff: '15:00' },
+  'awh-ips-lfc': { date: '2026-12-05', kickoff: '15:00' },
+  'awh-lee-lfc': { date: '2026-12-26', kickoff: '15:00' },
+  'awh-new-lfc': { date: '2027-01-09', kickoff: '15:00' },
+  'awh-nfo-lfc': { date: '2027-01-23', kickoff: '15:00' },
+  'awh-sun-lfc': { date: '2027-02-06', kickoff: '15:00' },
+  'awh-avl-mci': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-mci': { date: '2026-08-29', kickoff: '15:00' },
+  'awh-bre-mci': { date: '2026-09-12', kickoff: '15:00' },
+  'awh-bha-mci': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-cov-mci': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-cry-mci': { date: '2026-10-10', kickoff: '15:00' },
+  'awh-eve-mci': { date: '2026-10-24', kickoff: '15:00' },
+  'awh-ful-mci': { date: '2026-11-07', kickoff: '15:00' },
+  'awh-hul-mci': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-ips-mci': { date: '2026-11-28', kickoff: '15:00' },
+  'awh-lee-mci': { date: '2026-12-05', kickoff: '15:00' },
+  'awh-new-mci': { date: '2026-12-26', kickoff: '15:00' },
+  'awh-nfo-mci': { date: '2027-01-09', kickoff: '15:00' },
+  'awh-sun-mci': { date: '2027-01-23', kickoff: '15:00' },
+  'awh-avl-mnu': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-mnu': { date: '2026-09-05', kickoff: '15:00' },
+  'awh-bre-mnu': { date: '2026-09-19', kickoff: '15:00' },
+  'awh-bha-mnu': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-cov-mnu': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-cry-mnu': { date: '2026-10-17', kickoff: '15:00' },
+  'awh-eve-mnu': { date: '2026-10-31', kickoff: '15:00' },
+  'awh-ful-mnu': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-hul-mnu': { date: '2026-11-21', kickoff: '15:00' },
+  'awh-ips-mnu': { date: '2026-12-12', kickoff: '15:00' },
+  'awh-lee-mnu': { date: '2026-12-19', kickoff: '15:00' },
+  'awh-new-mnu': { date: '2027-01-02', kickoff: '15:00' },
+  'awh-nfo-mnu': { date: '2027-01-09', kickoff: '15:00' },
+  'awh-sun-mnu': { date: '2027-01-16', kickoff: '15:00' },
+  'awh-avl-tot': { date: '2026-08-22', kickoff: '15:00' },
+  'awh-bou-tot': { date: '2026-09-05', kickoff: '15:00' },
+  'awh-bre-tot': { date: '2026-09-26', kickoff: '15:00' },
+  'awh-bha-tot': { date: '2026-10-03', kickoff: '15:00' },
+  'awh-cov-tot': { date: '2026-10-10', kickoff: '15:00' },
+  'awh-cry-tot': { date: '2026-10-24', kickoff: '15:00' },
+  'awh-eve-tot': { date: '2026-11-07', kickoff: '15:00' },
+  'awh-ful-tot': { date: '2026-11-14', kickoff: '15:00' },
+  'awh-hul-tot': { date: '2026-11-28', kickoff: '15:00' },
+  'awh-ips-tot': { date: '2026-12-12', kickoff: '15:00' },
+  'awh-lee-tot': { date: '2026-12-19', kickoff: '15:00' },
+  'awh-new-tot': { date: '2027-01-02', kickoff: '15:00' },
+  'awh-nfo-tot': { date: '2027-01-09', kickoff: '15:00' },
+  'awh-sun-tot': { date: '2027-01-23', kickoff: '15:00' },
+  /* ── generated home-fixture dates (audit fill) ── */
+  'fix-ars-avl': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-che-avl': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-che-bou': { date: '2026-09-19', kickoff: '15:00' },
+  'fix-che-ips': { date: '2026-09-26', kickoff: '15:00' },
+  'fix-lfc-avl': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-lfc-bou': { date: '2026-09-19', kickoff: '15:00' },
+  'fix-lfc-hul': { date: '2026-09-26', kickoff: '15:00' },
+  'fix-mci-avl': { date: '2026-08-29', kickoff: '15:00' },
+  'fix-mnu-avl': { date: '2026-09-05', kickoff: '15:00' },
+  'fix-tot-avl': { date: '2026-09-05', kickoff: '15:00' },
 };
 
-/* Returns FIXTURE_DATES merged with any localStorage overrides written by
-   the admin Fixture Watch "Apply" button. localStorage wins on conflict. */
+/* Returns FIXTURE_DATES merged with overrides.
+   Priority: static schedule < live auto-sync (js/live-fixtures.js)
+   < admin Fixture Watch "Apply". */
 function getFixtureDates() {
+  var merged = FIXTURE_DATES;
   try {
+    var live = localStorage.getItem('onera_live_dates');
+    if (live) merged = Object.assign({}, merged, JSON.parse(live));
     var stored = localStorage.getItem('onera_fixture_dates');
-    if (stored) return Object.assign({}, FIXTURE_DATES, JSON.parse(stored));
+    if (stored) merged = Object.assign({}, merged, JSON.parse(stored));
   } catch (e) {}
-  return FIXTURE_DATES;
+  return merged;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -328,16 +462,16 @@ var _H = {
       'Digital ticket delivery via the Arsenal FC app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the turnstile for your stand.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining — kiosks open 90 minutes before kick-off.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the turnstile for your stand.',
+    dining: 'Concourse food and drink available to purchase on arrival. Kiosks open 90 minutes before kick-off.',
     seated: 'Head to your stand when ready. Your row and seat number are in your digital ticket, confirmed by your host in advance.',
     ft: 'Concourse open post-match. Exit via your stand\'s turnstiles as directed. Your host is available on WhatsApp throughout.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'All tickets are digital, sent via the Arsenal FC official app and confirmed via WhatsApp and email by your host 48–72 hours before kick-off. If it\'s your first time using the app, your host walks you through it.' },
+      { q: 'How are tickets delivered?', a: 'All tickets are digital, delivered via email and WhatsApp by your host 48–72 hours before kick-off.' },
       { q: 'What if the fixture is rescheduled?', a: 'It happens in the Premier League. Your booking transfers to the new date automatically at no charge. You can also request a full refund up to 14 days before the original date — no forms, just tell your host.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The price on the page is what you pay at checkout. VAT is included. There are no booking fees, no "hospitality levies," no surprises. Every package includes exactly what\'s listed under What\'s Included.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The price on the page is what you pay at checkout. There are no booking fees, no "hospitality levies," no surprises. Every package includes exactly what\'s listed under What\'s Included.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts, no training wear, no trainers. Think: what you\'d wear to a smart London restaurant. Standard seats have no dress code requirement.' },
-      { q: 'Can I book for clients or a group?', a: 'Yes, and for groups of 3 or more we provide additional support — reserved seating blocks, one group invoice, pre-arranged dining coordination and a dedicated group host. Contact us before booking to discuss.' },
+      { q: 'Can I book for clients or a group?', a: 'Yes, and for groups of 3 or more we provide additional support — reserved seating blocks, one group invoice, and a dedicated group host. Contact us before booking to discuss.' },
       { q: 'When is payment taken?', a: 'Standard seats: payment is taken immediately and tickets issued. Hospitality packages: we confirm your specific seats first, then send a payment link — typically within 24–48 hours. You\'re never charged for seats we can\'t confirm in writing.' }
     ]
   },
@@ -350,14 +484,14 @@ var _H = {
       'Digital ticket delivery via the Chelsea FC app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. ',
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is reachable on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. Stamford Bridge hospitality includes a physical programme left on your seat.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp by your host 48–72 hours before kick-off. Stamford Bridge hospitality includes a physical programme left on your seat.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days prior to the original date — your host handles it, no online forms required.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The listed price includes VAT, all dining, the hosted bar and programme. No surcharges are added at checkout — the price you see is the price you pay.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. The listed price includes the hosted bar and programme. No surcharges are added at checkout — the price you see is the price you pay.' },
       { q: 'What is the dress code?', a: 'Smart casual for WestView Club Level and Executive Suite — no replica shirts, training tops or trainers. Stamford Bridge hospitality guests tend to dress as they would for a West London restaurant.' },
       { q: 'Can I book for clients or a group?', a: 'Yes. Groups of 3+ receive dedicated support: reserved adjacent seats, group invoice, and a host assigned specifically to your party. Call or message us to plan before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately on checkout. Hospitality: only after we confirm your specific seats in writing — usually within 24–48 hours of your enquiry. No payment is collected until seats are confirmed.' }
@@ -372,16 +506,16 @@ var _H = {
       'Digital ticket delivery via the Liverpool FC app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. ',
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, confirmed by your host via WhatsApp and email 48–72 hours before kick-off. Anfield is electric — your host will also give you the best entrance route for your specific stand.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp by your host 48–72 hours before kick-off. Anfield is electric — your host will also give you the best entrance route for your specific stand.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the new date at no charge. Full refund available up to 14 days before the original date. Your host manages the change directly — no forms or hold music.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, all hospitality, the full hosted bar and programme are included. The price on the page is the price at checkout — no booking fees, no hidden charges added afterwards.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. All hospitality, the full hosted bar and programme are included. The price on the page is the price at checkout — no booking fees, no hidden charges added afterwards.' },
       { q: 'What is the dress code?', a: 'Smart casual for Club Level and Executive Suite. No replica shirts or trainers in hospitality areas. Anfield\'s Main Stand Club is a relaxed but smart environment — think business casual.' },
-      { q: 'Can I book for clients or a group?', a: 'Absolutely. Anfield hospitality works particularly well for client entertainment — the atmosphere is unlike anywhere else in football. For groups of 3+, we coordinate reserved seating blocks, group dining and produce one clean invoice. Speak to us before booking.' },
+      { q: 'Can I book for clients or a group?', a: 'Absolutely. Anfield hospitality works particularly well for client entertainment — the atmosphere is unlike anywhere else in football. For groups of 3+, we coordinate reserved seating blocks and produce one clean invoice. Speak to us before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately. Hospitality packages: only after your specific seats are confirmed in writing by your host — typically within 24–48 hours. We don\'t take payment for seats we haven\'t confirmed.' }
     ]
   },
@@ -394,14 +528,14 @@ var _H = {
       'Digital ticket delivery via the Man City app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. ',
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester City official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. The Etihad\'s Tunnel Club has its own entrance — your host will meet you at the gate.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp by your host 48–72 hours before kick-off. The Etihad\'s Tunnel Club has its own entrance — your host will meet you at the gate.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the new date at no charge. Full refund available up to 14 days before the original date. Your host handles everything — one message is all it takes.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. VAT, the Tunnel Club dining, hosted bar and programme are all in the price shown. There are no additional charges at checkout.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. Hosted bar and programme are all in the price shown. There are no additional charges at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in the Tunnel Club and Executive Suites. No replica shirts or training tops. The Tunnel Club has a strong dress standard — treat it like a quality restaurant.' },
       { q: 'Can I book for clients or a group?', a: 'The Etihad is one of the best grounds for corporate entertainment in the country. Groups of 3+ receive dedicated coordination, reserved seating, and a single corporate invoice. Speak to us before booking.' },
       { q: 'When is payment taken?', a: 'Standard seats: immediately at checkout. Hospitality: after your seats are confirmed in writing by your host — within 24–48 hours. No charge is ever made before confirmation.' }
@@ -416,14 +550,14 @@ var _H = {
       'Digital ticket delivery via the Man Utd app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. ',
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Manchester United official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. Old Trafford is a historic ground — your host will brief you on the best approach and arrival route.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp by your host 48–72 hours before kick-off. Old Trafford is a historic ground — your host will brief you on the best approach and arrival route.' },
       { q: 'What if the fixture is rescheduled?', a: 'Automatic transfer to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host notifies you the moment a change is confirmed and manages the rebooking.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. All prices include VAT, the 3-course pre-match dining, hosted bar throughout and matchday programme. No additional charges are added at checkout.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. No hidden fees, hosted bar throughout and matchday programme. No additional charges are added at checkout.' },
       { q: 'What is the dress code?', a: 'Smart casual in Club Level and Executive Suites at Old Trafford. No replica shirts or trainers. If you\'re unsure, aim for what you\'d wear to a smart Manchester restaurant and you\'ll be fine.' },
       { q: 'Can I book for clients or a group?', a: 'Old Trafford is one of the most iconic settings in world sport — client entertainment here has a particular weight to it. Groups of 3+ receive dedicated group host support, reserved seating, and one invoice for your finance team. Talk to us first.' },
       { q: 'When is payment taken?', a: 'Standard seats: at checkout. Hospitality packages: only after your host confirms your specific seats — usually within 24–48 hours of enquiry. We will never charge you before seats are confirmed in writing.' }
@@ -438,14 +572,14 @@ var _H = {
       'Digital ticket delivery via the Spurs app',
       'Named Onera host on WhatsApp from booking to full time'
     ],
-    arrival: 'Gates open 90 minutes before kick-off. Your digital ticket is scanned at the stand entrance.',
-    dining: 'Concourse food and drink available to purchase on arrival. Standard seats do not include pre-match dining.',
+    arrival: 'Arrive 1 hour 30 minutes before kick-off — 3 hours before if you have a hospitality package. Your digital ticket is scanned at the stand entrance.',
+    dining: 'Concourse food and drink available to purchase on arrival. ',
     seated: 'Head to your stand when ready. Your row and seat are in your digital ticket, confirmed by your host beforehand.',
     ft: 'Concourse open post-match. Your host is available on WhatsApp throughout the day.',
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Tottenham Hotspur official app, confirmed by your Onera host via WhatsApp and email 48–72 hours before kick-off. The stadium is fully cashless and app-only — your host will walk you through entry in advance so there are no surprises on the day.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp by your host 48–72 hours before kick-off. The stadium is fully cashless — your host will walk you through entry in advance so there are no surprises on the day.' },
       { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers automatically to the rescheduled date at no charge. Full refund is available up to 14 days before the original date if the new date no longer works for you. No forms, no back-and-forth — your host sorts it.' },
-      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. Every price shown is per person and includes VAT, your match ticket, pre-match dining, hosted bar, and the Onera service. Nothing is added at checkout. Gold Premium and Executive Box guests pay exactly what they see on the listing.' },
+      { q: 'Is the price genuinely all-inclusive?', a: 'Yes. Every price shown is per person and includes your match ticket, hosted bar, and the Onera service. Nothing is added at checkout. Gold Premium and Executive Box guests pay exactly what they see on the listing.' },
       { q: 'What is the dress code?', a: 'Smart casual throughout. In the Gold Premium and Executive Box areas, replica shirts and sports trainers are not permitted. Think collared shirts, smart trousers or a dress. If in doubt, your host is happy to advise before you travel.' },
       { q: 'Can I book for a group or corporate event?', a: 'Absolutely. Groups of six or more qualify for a dedicated Onera host, priority seating, and a group invoice for finance teams. Executive Boxes seat up to 12 and can be branded for corporate clients. Message us on WhatsApp or use the enquiry form and we\'ll put together a bespoke proposal.' },
       { q: 'When do I pay?', a: 'Standard tickets require full payment at the time of booking. For Gold Premium and Executive Box hospitality, a written confirmation is issued first and payment follows within 24 hours of that confirmation.' }
@@ -528,8 +662,8 @@ function _fix(hKey, aKey) {
       }
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL',   body: h.arrival },
-      { time: '12:30', label: 'DINING',    body: h.dining },
+      { time: '12:00', label: 'HOSPITALITY', body: 'Pre-match dining applies only if you purchase a hospitality package — your host confirms details after booking.' },
+      { time: '13:30', label: 'ARRIVAL',   body: h.arrival },
       { time: '14:30', label: 'SEATED',    body: h.seated },
       { time: 'KO',    label: 'KICK-OFF',  body: h.name + ' v ' + a.name + ' — Premier League 2026/27.' },
       { time: 'FT +',  label: 'FULL TIME', body: h.ft }
@@ -573,8 +707,8 @@ function _fixCup(entry) {
       }
     },
     timeline: [
-      { time: '12:00', label: 'ARRIVAL',   body: h.arrival },
-      { time: '12:30', label: 'DINING',    body: h.dining },
+      { time: '12:00', label: 'HOSPITALITY', body: 'Pre-match dining applies only if you purchase a hospitality package — your host confirms details after booking.' },
+      { time: '13:30', label: 'ARRIVAL',   body: h.arrival },
       { time: '14:30', label: 'SEATED',    body: h.seated },
       { time: 'KO',    label: 'KICK-OFF',  body: h.name + ' v ' + awayName + ' — ' + entry.competition + ' ' + entry.round + '.' },
       { time: 'FT +',  label: 'FULL TIME', body: h.ft }
@@ -621,9 +755,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Liverpool', 'Man City', 'TBC', 'Anfield'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Liverpool FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp and email.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery. Your Onera host pre-loads them and confirms via WhatsApp and email.' },
       { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
-      { q: 'Is the price all-in?', a: 'Yes. The per-person price includes VAT, all hospitality, hosted bar and programme. No marketplace fees or surcharges.' },
+      { q: 'Is the price all-in?', a: 'Yes. The per-person price includes all hospitality, hosted bar and programme. No marketplace fees or surcharges.' },
       { q: 'Dress code?', a: 'Club Level & Suite: smart casual. No replica shirts or trainers in hospitality areas. Standard seats: no restrictions.' },
       { q: 'Can I book for someone else?', a: "Yes. Add your guest's details — your host will reach out to them directly with arrival information." },
     ],
@@ -652,9 +786,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Arsenal', 'Tottenham', 'TBC', 'Emirates Stadium'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Arsenal FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Full transfer or refund offered if date or kick-off changes.' },
-      { q: 'Is the price all-in?', a: 'Yes. All prices include VAT, hospitality, hosted bar and programme.' },
+      { q: 'Is the price all-in?', a: 'Yes. No hidden fees, hospitality, hosted bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in Club Level and Suite. No replica shirts or trainers.' },
       { q: 'Can I book for someone else?', a: 'Yes — add guest details.' },
     ],
@@ -682,9 +816,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Man City', 'Chelsea', 'TBC', 'Etihad Stadium'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Man City official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+      { q: 'How are tickets delivered?', a: 'Delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
-      { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
+      { q: 'Is the price all-in?', a: 'Yes. All prices per person include bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual. No replica shirts or trainers in the Tunnel Club.' },
       { q: 'Can I book for someone else?', a: 'Yes — add guest details.' },
     ],
@@ -712,9 +846,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Chelsea', 'Liverpool', 'TBC', 'Stamford Bridge'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital tickets via the Chelsea FC official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+      { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered up to 14 days prior.' },
-      { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
+      { q: 'Is the price all-in?', a: 'Yes. All prices per person include bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in hospitality. No replica shirts or trainers.' },
       { q: 'Can I book for someone else?', a: 'Yes — add guest details.' },
     ],
@@ -742,9 +876,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Tottenham', 'Man Utd', 'TBC', 'Tottenham Hotspur Stadium'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Tottenham Hotspur official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+      { q: 'How are tickets delivered?', a: 'Delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
-      { q: 'Is the price all-in?', a: 'Yes. All inclusive of VAT, dining, bar and programme.' },
+      { q: 'Is the price all-in?', a: 'Yes. All-inclusive — bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual. No replica shirts or trainers in Gold Premium or Suite.' },
       { q: 'Can I book for someone else?', a: 'Yes — add guest details.' },
     ],
@@ -772,9 +906,9 @@ var FIXTURES_DEFAULT = [
     },
     timeline: _stdTL('Man Utd', 'Arsenal', 'TBC', 'Old Trafford'),
     faqs: [
-      { q: 'How are tickets delivered?', a: 'Digital via Manchester United official app, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+      { q: 'How are tickets delivered?', a: 'Delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
       { q: 'What if the fixture date changes?', a: 'Booking transfers or full refund offered.' },
-      { q: 'Is the price all-in?', a: 'Yes. All prices per person include VAT, dining, bar and programme.' },
+      { q: 'Is the price all-in?', a: 'Yes. All prices per person include bar and programme.' },
       { q: 'Dress code?', a: 'Smart casual in Club Level and Suite.' },
       { q: 'Can I book for someone else?', a: 'Yes — add guest details.' },
     ],
@@ -896,7 +1030,7 @@ function _awayFix(awayKey, oppKey) {
       },
     },
     timeline: [
-      { time: '13:00', label: 'ARRIVAL',   body: 'Away section entrance, ' + oppH.venue + '. Your host will confirm the exact gate.' },
+      { time: '13:30', label: 'ARRIVAL',   body: 'Away section entrance, ' + oppH.venue + '. Your host will confirm the exact gate.' },
       { time: '14:30', label: 'SEATED',    body: 'In the away end. Pre-match atmosphere.' },
       { time: 'KO',    label: 'KICK-OFF',  body: oppH.name + ' v ' + awayH.name + ' — Premier League 2026/27.' },
       { time: 'FT +',  label: 'FULL TIME', body: 'Away section exit. Host will advise on recommended exit routes and transport.' },
@@ -913,11 +1047,114 @@ _AWAY_KEYS.forEach(function(club) {
   _OPP_KEYS.forEach(function(opp) { AWAY_FIXTURES.push(_awayFix(club, opp)); });
 });
 
+/* ═══════════════════════════════════════════════════════
+   NEW HOME CLUBS beyond the Big Six + ENGLAND at Wembley.
+   Dates from the official 2026/27 releases (PL 19 Jun 2026,
+   UEFA Nations League confirmed fixtures); kickoffs TBC
+   until TV picks. Villa UCL games fill in after the
+   27 Aug 2026 league-phase draw.
+═══════════════════════════════════════════════════════ */
+var _NH_HOSTS = {
+  NEW: { name: 'NEWCASTLE',   venue: "St James' Park", city: 'Newcastle',  crest: TEAM_LOGOS.NEW },
+  AVL: { name: 'ASTON VILLA', venue: 'Villa Park',     city: 'Birmingham', crest: TEAM_LOGOS.AVL },
+  ENG: { name: 'ENGLAND',     venue: 'Wembley Stadium', city: 'London',    crest: TEAM_LOGOS.ENG },
+};
+var _NH_FAQS = [
+  { q: 'How are tickets delivered?', a: 'Tickets are delivered via email and WhatsApp, released 48 hours before kick-off. In rare cases tickets may be issued in physical form — if so, your host will contact you to arrange delivery.' },
+  { q: 'What if the fixture date changes?', a: 'If date or kick-off time changes, your booking transfers at no charge. Full refund available up to 14 days prior.' },
+  { q: 'Is the price all-in?', a: 'Yes. The per-person price includes your seat and host service. No marketplace fees or surcharges.' },
+  { q: 'Can I book for someone else?', a: "Yes. Add your guest's details — your host will reach out to them directly with arrival information." },
+];
+function _nhFix(hostKey, oppName, oppShort, date, ko, opts) {
+  var h = _NH_HOSTS[hostKey];
+  opts = opts || {};
+  var comp = opts.comp || 'Premier League';
+  return {
+    id: 'nh-' + hostKey.toLowerCase() + '-' + oppShort.toLowerCase(),
+    competition: comp,
+    compTag: opts.compTag || 'PL · 2026/27',
+    round: opts.round || 'Home fixture',
+    home: h.name, away: oppName,
+    homeShort: hostKey, awayShort: oppShort,
+    homeLogo: h.crest, awayLogo: TEAM_LOGOS[oppShort] || null,
+    venue: h.venue, city: h.city,
+    date: date || 'TBC', kickoff: ko || 'TBC',
+    narrative: opts.narr || (h.name + ' v ' + oppName + ' · ' + h.venue),
+    tag: comp.toUpperCase() + ' · 2026/27',
+    marquee: !!opts.marquee, hotLabel: opts.hot || '',
+    imgLabel: h.venue + ' · 2026/27',
+    awaySectionAvailable: false,
+    tier: 'mid',
+    seatsDefault: { standard: 12 },
+    packages: {
+      standard: {
+        name: 'STANDARD SEAT', tag: 'CENTRAL LONGSIDE · HOSTED',
+        defaultPrice: null,
+        includes: ['Reserved seat with clear view', 'Onera named host on WhatsApp', 'Digital matchday programme'],
+        type: 'enquire', featured: true,
+      },
+    },
+    timeline: _stdTL(h.name, oppName, ko || 'TBC', h.venue),
+    faqs: _NH_FAQS,
+  };
+}
+var NH_FIXTURES = [
+  /* ── Newcastle United — St James' Park (PL release, 19 Jun 2026) ── */
+  _nhFix('NEW', 'BOURNEMOUTH',    'BOU', '2026-09-05'),
+  _nhFix('NEW', 'HULL CITY',      'HUL', '2026-09-19'),
+  _nhFix('NEW', 'ASTON VILLA',    'AVL', '2026-10-17'),
+  _nhFix('NEW', 'EVERTON',        'EVE', '2026-10-31'),
+  _nhFix('NEW', 'ARSENAL',        'ARS', '2026-11-21'),
+  _nhFix('NEW', 'SUNDERLAND',     'SUN', '2026-12-05', null, { marquee: true, hot: 'DERBY', narr: 'Tyne–Wear derby · St James\' Park' }),
+  _nhFix('NEW', 'MAN CITY',       'MCI', '2026-12-26', null, { hot: 'BOXING DAY' }),
+  _nhFix('NEW', "NOTT'M FOREST",  'NFO', '2026-12-30'),
+  _nhFix('NEW', 'FULHAM',         'FUL', '2027-01-16'),
+  _nhFix('NEW', 'BRIGHTON',       'BHA', '2027-01-30'),
+  _nhFix('NEW', 'CHELSEA',        'CHE', '2027-02-10'),
+  _nhFix('NEW', 'BRENTFORD',      'BRE', '2027-02-27'),
+  _nhFix('NEW', 'LEEDS UNITED',   'LEE', '2027-03-20'),
+  _nhFix('NEW', 'TOTTENHAM',      'TOT', '2027-04-17'),
+  _nhFix('NEW', 'IPSWICH',        'IPS', '2027-04-24'),
+  _nhFix('NEW', 'COVENTRY',       'COV', '2027-05-08'),
+  _nhFix('NEW', 'CRYSTAL PALACE', 'CRY', '2027-05-23'),
+  _nhFix('NEW', 'LIVERPOOL',      'LFC', 'TBC'),
+  _nhFix('NEW', 'MAN UTD',        'MNU', 'TBC'),
+  /* ── Aston Villa — Villa Park (PL release, 19 Jun 2026) ── */
+  _nhFix('AVL', 'ARSENAL',        'ARS', '2026-08-31'),
+  _nhFix('AVL', "NOTT'M FOREST",  'NFO', '2026-09-12'),
+  _nhFix('AVL', 'BRENTFORD',      'BRE', '2026-10-10'),
+  _nhFix('AVL', 'MAN CITY',       'MCI', '2026-10-24'),
+  _nhFix('AVL', 'FULHAM',         'FUL', '2026-10-31'),
+  _nhFix('AVL', 'SUNDERLAND',     'SUN', '2026-11-21'),
+  _nhFix('AVL', 'EVERTON',        'EVE', '2026-12-02'),
+  _nhFix('AVL', 'CRYSTAL PALACE', 'CRY', '2026-12-05'),
+  _nhFix('AVL', 'LEEDS UNITED',   'LEE', '2026-12-26', null, { hot: 'BOXING DAY' }),
+  _nhFix('AVL', 'LIVERPOOL',      'LFC', '2026-12-30'),
+  _nhFix('AVL', 'MAN UTD',        'MNU', '2027-01-16'),
+  _nhFix('AVL', 'IPSWICH',        'IPS', '2027-01-30'),
+  _nhFix('AVL', 'BOURNEMOUTH',    'BOU', '2027-02-10'),
+  _nhFix('AVL', 'CHELSEA',        'CHE', '2027-02-27'),
+  _nhFix('AVL', 'HULL CITY',      'HUL', '2027-03-13'),
+  _nhFix('AVL', 'BRIGHTON',       'BHA', '2027-04-10'),
+  _nhFix('AVL', 'COVENTRY',       'COV', '2027-04-24'),
+  _nhFix('AVL', 'TOTTENHAM',      'TOT', '2027-05-30'),
+  _nhFix('AVL', 'NEWCASTLE',      'NEW', 'TBC'),
+  /* Villa UCL league phase — opponents/dates after the 27 Aug draw */
+  _nhFix('AVL', 'UCL OPPONENT 1', 'UC1', 'TBC', null, { comp: 'Champions League', compTag: 'UCL · 2026/27', round: 'League Phase' }),
+  _nhFix('AVL', 'UCL OPPONENT 2', 'UC2', 'TBC', null, { comp: 'Champions League', compTag: 'UCL · 2026/27', round: 'League Phase' }),
+  _nhFix('AVL', 'UCL OPPONENT 3', 'UC3', 'TBC', null, { comp: 'Champions League', compTag: 'UCL · 2026/27', round: 'League Phase' }),
+  _nhFix('AVL', 'UCL OPPONENT 4', 'UC4', 'TBC', null, { comp: 'Champions League', compTag: 'UCL · 2026/27', round: 'League Phase' }),
+  /* ── England — Wembley (UEFA Nations League, confirmed 13 Feb 2026) ── */
+  _nhFix('ENG', 'SPAIN',   'SPA', '2026-09-26', '19:45', { comp: 'UEFA Nations League', compTag: 'UNL · 2026/27', round: 'League A · Matchday 1', marquee: true, hot: 'WEMBLEY', narr: 'England v Spain · Nations League opener under the arch' }),
+  _nhFix('ENG', 'CZECHIA', 'CZE', '2026-10-06', '19:45', { comp: 'UEFA Nations League', compTag: 'UNL · 2026/27', round: 'League A · Matchday 4', narr: 'England v Czechia · Nations League at Wembley' }),
+  _nhFix('ENG', 'CROATIA', 'CRO', '2026-11-12', '19:45', { comp: 'UEFA Nations League', compTag: 'UNL · 2026/27', round: 'League A · Matchday 5', narr: 'England v Croatia · Nations League at Wembley' }),
+];
+
 /* ── Pricing helpers with localStorage override ─────── */
 function getFixtures() {
   /* Merge PL home fixtures, cup/European fixtures, and away fixtures */
   var cupBuilt  = CUP_FIXTURES.map(_fixCup).filter(Boolean);
-  var allRaw    = FIXTURES_DEFAULT.concat(cupBuilt).concat(AWAY_FIXTURES);
+  var allRaw    = FIXTURES_DEFAULT.concat(cupBuilt).concat(AWAY_FIXTURES).concat(NH_FIXTURES);
 
   return allRaw.map(function(f) {
     var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || 'null');
@@ -976,14 +1213,33 @@ function getFixtureById(id) {
   return getFixtures().find(function(f) { return f.id === id; }) || null;
 }
 
+/* ── Pricing display mode (admin setting) ─────────────────
+   'enquire' (default): every price on the site shows "Enquire".
+   'live': numeric prices display wherever one exists
+   (admin per-fixture override > package defaultPrice). */
+function getPriceMode() {
+  try { return localStorage.getItem('onera_price_mode') === 'live' ? 'live' : 'enquire'; } catch (e) { return 'enquire'; }
+}
+
 function getLowestPrice(fixture) {
+  if (getPriceMode() !== 'live') return null;
   if (!fixture || !fixture.packages || !fixture.packages.standard) return null;
+  try {
+    var st = JSON.parse(localStorage.getItem('onera_prices_' + fixture.id) || '{}');
+    if (st.standard != null && st.standard > 0) return st.standard;
+  } catch (e) {}
   var p = fixture.packages.standard.defaultPrice;
   return (p != null && p > 0) ? p : null;
 }
 
+/* ── Display currency (approximate conversion, GBP is canonical) ── */
+var _FX = { GBP: { r: 1, s: '£' }, EUR: { r: 1.17, s: '€' }, USD: { r: 1.27, s: '$' } };
+function getCurrency() {
+  try { var c = localStorage.getItem('onera_currency'); return _FX[c] ? c : 'GBP'; } catch (e) { return 'GBP'; }
+}
 function fmt(p) {
-  return '£' + Number(p).toLocaleString('en-GB');
+  var c = _FX[getCurrency()];
+  return c.s + Math.round(Number(p) * c.r).toLocaleString('en-GB');
 }
 
 function availInfo(fixture) {
@@ -992,3 +1248,28 @@ function availInfo(fixture) {
   if (total <= 18) return { label: total + ' LEFT',    cls: 'avail-pill--mid' };
   return               { label: total + '+ AVAILABLE', cls: 'avail-pill--low' };
 }
+
+
+/* ── MISSING HOME FIXTURES (generated) — audit fill: AVL for all,
+   BOU/IPS for CHE, BOU/HUL for LFC ── */
+(function () {
+  var ADD = {"ars":["avl"],"che":["avl","bou","ips"],"lfc":["avl","bou","hul"],"mci":["avl"],"mnu":["avl"],"tot":["avl"]};
+  Object.keys(ADD).forEach(function (club) {
+    ADD[club].forEach(function (opp) {
+      var id = 'fix-' + club + '-' + opp;
+      if (FIXTURES_DEFAULT.some(function (f) { return f.id === id; })) return;
+      var proto = FIXTURES_DEFAULT.filter(function (f) { return f.id.indexOf('fix-' + club + '-') === 0 && !f.isAway; })[0];
+      var oppH = _AH[opp];
+      if (!proto || !oppH) return;
+      var clone = JSON.parse(JSON.stringify(proto));
+      clone.id = id;
+      clone.away = oppH.name.toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+      clone.awayShort = oppH.short;
+      clone.awayLogo = (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[oppH.short]) || null;
+      clone.narrative = clone.home + ' v ' + clone.away + ' · Premier League 2026/27';
+      clone.marquee = false;
+      clone.tier = 'mid';
+      FIXTURES_DEFAULT.push(clone);
+    });
+  });
+})();

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -242,7 +242,7 @@
   <div class="pnd-headline">ORDER<br>RECEIVED.</div>
   <p class="pnd-sub">
     Your booking request is with us. A named host will confirm availability,
-    pricing and your seat allocation within 24–48 hours — no charge has been made yet. If your event is within 48 hours, a host will contact you shortly.
+    pricing and your seat allocation within 1 hour — no charge has been made yet. If your event is within 48 hours, a host will contact you shortly.
   </p>
 
   <div class="pnd-divider"></div>
@@ -263,24 +263,24 @@
       </div>
     </div>
     <div class="pnd-step">
-      <span class="pnd-step-time">24–48 HR</span>
+      <span class="pnd-step-time">WITHIN 1 HR</span>
       <div>
         <div class="pnd-step-title">Host confirms availability</div>
-        <div class="pnd-step-body">An Onera host will contact you by email and WhatsApp to confirm your seat allocation, final pricing and hold the seats in your name.</div>
+        <div class="pnd-step-body">An Onera host will contact you by WhatsApp and email to confirm your seat allocation and final pricing. No payment yet — everything confirmed in writing first.</div>
       </div>
     </div>
     <div class="pnd-step">
       <span class="pnd-step-time">ON CONF.</span>
       <div>
-        <div class="pnd-step-title">Payment captured</div>
-        <div class="pnd-step-body">Once confirmed in writing, payment is taken against the card you provided. A full VAT receipt is emailed immediately.</div>
+        <div class="pnd-step-title">Payment arranged</div>
+        <div class="pnd-step-body">Once you confirm the booking in writing, your host arranges payment directly — by bank transfer or card. A full receipt is issued on receipt of payment.</div>
       </div>
     </div>
     <div class="pnd-step">
-      <span class="pnd-step-time">48 HRS</span>
+      <span class="pnd-step-time">24–72 HRS</span>
       <div>
         <div class="pnd-step-title">Tickets delivered</div>
-        <div class="pnd-step-body">Digital tickets arrive 48 hours before kick-off via the stadium's official app.</div>
+        <div class="pnd-step-body">Digital tickets delivered to your device 24–72 hours before the event via email and WhatsApp. Your host confirms the exact timing in advance.</div>
       </div>
     </div>
   </div>
@@ -296,7 +296,7 @@
   <a href="browse.html" class="pnd-back">← Back to all fixtures</a>
 </div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js"></script><script src="js/live-fixtures.js"></script>
 <script>
   var params  = new URLSearchParams(window.location.search);
   var ref     = params.get('ref')     || ('ONR-' + Date.now().toString(36).toUpperCase());
@@ -331,3 +331,4 @@
 </script>
 </body>
 </html>
+

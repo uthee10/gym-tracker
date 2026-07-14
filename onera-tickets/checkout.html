@@ -1,9 +1,8 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=enquiry.html" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0E1318" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -445,7 +444,15 @@
       .std-summary { box-shadow: none; border: 1px solid #ccc; }
     }
   </style>
-  <script>window.location.replace('enquiry.html');</script>
+  <script>
+    /* Bare visits go to the enquiry flow; arrivals with booking params
+       (from the seat-map "Reserve selected area" CTA or admin links)
+       get the real checkout. */
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (!q.get('fixture') && !q.get('mode')) window.location.replace('enquiry.html');
+    })();
+  </script>
 </head>
 <body>
 
@@ -489,7 +496,7 @@
 
       <div class="std-guarantee" style="margin-top:32px;">
         <div class="std-guarantee__head">● Onera booking promise</div>
-        <div class="std-guarantee__body">This is a booking hold, not an immediate charge. A named host will confirm your seats within 24–48 hours. If your event is within 48 hours, a host will contact you shortly. Payment is only captured once we confirm availability in writing.</div>
+        <div class="std-guarantee__body">This is a booking hold, not an immediate charge. A named host will confirm your seats within 1 hour. If your event is within 48 hours, a host will contact you shortly. Payment is only captured once we confirm availability in writing.</div>
       </div>
     </div>
 
@@ -515,7 +522,7 @@
       <div id="std-form-block">
         <div class="std-payment__label">Confirm booking request</div>
         <p style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:20px;">
-          Submit your details and a host will confirm availability and send a secure payment link within 24–48 hours.
+          Submit your details and a host will confirm availability and send a secure payment link within 1 hour.
         </p>
 
         <form id="std-payment-form">
@@ -551,7 +558,7 @@
           </button>
 
           <div id="std-booking-success" style="display:none;background:var(--pitch);color:var(--bone);padding:16px;margin-top:12px;font-size:14px;line-height:1.5;">
-            Booking request received. A host will confirm and send your payment link within 24–48 hours.
+            Booking request received. A host will confirm and send your payment link within 1 hour.
           </div>
         </form>
       </div>
@@ -619,20 +626,22 @@
       <div class="cust-hosted-dot"></div>
       <div class="cust-hosted-text">
         <strong>A named host is standing by.</strong><br>
-        Once payment is confirmed, your dedicated Onera host will introduce themselves within 24–48 hours via WhatsApp.
+        Once payment is confirmed, your dedicated Onera host will introduce themselves within 1 hour via WhatsApp.
       </div>
     </div>
   </div>
 </div>
 
 <script src="js/data.js"></script>
-<script src="js/intl-data.js"></script>
+<script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
 <script>
-  /* Extend getFixtureById to fall back to international fixtures */
-  var _origGetFixtureById = getFixtureById;
-  function getFixtureById(id) {
+  /* Extend getFixtureById to fall back to international fixtures.
+     Must be a function expression: a hoisted declaration would shadow
+     the data.js global before we capture it (infinite recursion). */
+  var _origGetFixtureById = window.getFixtureById;
+  window.getFixtureById = function (id) {
     return _origGetFixtureById(id) || (typeof getIntlFixtureById === 'function' ? getIntlFixtureById(id) : null);
-  }
+  };
 
   var params = new URLSearchParams(window.location.search);
   var isCustom = params.get('mode') === 'custom';
@@ -749,6 +758,8 @@
     var pkg  = params.get('package') || 'standard';
     var qty  = parseInt(params.get('qty')  || '2');
     var sec  = params.get('section') || 'Best available';
+    var blk  = params.get('block') || '';
+    if (blk) sec += ' · Block ' + blk;
     var f    = getFixtureById(fId);
 
     var pp = 0, total = 0, pkgName = '', stripeLink = '';
@@ -845,3 +856,4 @@
 </script>
 </body>
 </html>
+

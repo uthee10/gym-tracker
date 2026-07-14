@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Onera — Saved Fixtures &amp; Enquiries · Onera Hospitality</title>
+  <meta name="description" content="Your Onera space: saved fixtures, enquiry history and your contact details — stored privately on this device." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://onera.co.uk/my-onera.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/onera.css" />
+  <style>
+    .mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+    @media(max-width:600px){.mo-grid{grid-template-columns:1fr}}
+    .mo-field{display:flex;flex-direction:column;gap:6px}
+    .mo-field label{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .mo-field input{padding:12px 14px;border:1px solid var(--line);background:var(--bone-soft);font-family:var(--font-body);font-size:14px}
+    .mo-field input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+    .mo-sec{max-width:1100px;margin:0 auto 48px}
+    .mo-h{font-family:var(--font-display);font-size:clamp(22px,3vw,34px);letter-spacing:.02em;text-transform:uppercase;margin:0 0 18px}
+    .mo-empty{padding:32px;border:1px dashed var(--line);text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .mo-enq{border:1px solid var(--line);background:var(--bone-soft);padding:16px 18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  </style>
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span class="breadcrumb__current">My Onera</span></div>
+
+<section style="background:var(--ink);padding:70px var(--gutter,40px) 56px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">&#9679; Your space</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(38px,6vw,68px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:.95;margin:0 0 18px;">My <span style="color:var(--accent);">Onera.</span></h1>
+    <p style="font-size:14px;line-height:1.7;color:rgba(242,238,228,.6);max-width:540px;">Saved fixtures, your enquiry history and your details — stored privately in this browser, never on a server. Clearing your browser data clears this page.</p>
+  </div>
+</section>
+
+<section style="padding:56px var(--gutter,40px);">
+  <div class="mo-sec">
+    <h2 class="mo-h">Saved <span style="color:var(--accent);">fixtures</span></h2>
+    <div class="mo-grid" id="mo-saved"></div>
+  </div>
+
+  <div class="mo-sec">
+    <h2 class="mo-h">Enquiry <span style="color:var(--accent);">history</span></h2>
+    <div id="mo-enquiries" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+
+  <div class="mo-sec" style="max-width:640px;margin-left:0;">
+    <h2 class="mo-h">Your <span style="color:var(--accent);">details</span></h2>
+    <p style="font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 18px;">Pre-fills enquiry and checkout forms on this device.</p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="mo-field"><label for="mo-name">Full name</label><input id="mo-name" type="text" autocomplete="name" /></div>
+      <div class="mo-field"><label for="mo-email">Email</label><input id="mo-email" type="email" autocomplete="email" /></div>
+      <div class="mo-field"><label for="mo-phone">WhatsApp / phone</label><input id="mo-phone" type="tel" autocomplete="tel" /></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn--accent btn--sm" id="mo-save-profile" type="button">Save details</button>
+        <span id="mo-saved-note" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .3s;">Saved &#10003;</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/data.js"></script><script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script><script src="js/nav.js"></script>
+<script>
+  initPage('');
+  (function () {
+    /* saved fixtures */
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem('onera_saved') || '[]'); } catch (e) {}
+    var savedEl = document.getElementById('mo-saved');
+    var cards = saved.map(function (id) {
+      var f = null;
+      try { f = getFixtureById(id); } catch (e) {}
+      if (!f) { try { f = getIntlFixtureById(id); } catch (e) {} }
+      return f ? oneraFixtureCard(f) : '';
+    }).filter(Boolean);
+    savedEl.innerHTML = cards.length ? cards.join('')
+      : '<div class="mo-empty" style="grid-column:1/-1;">Nothing saved yet — use &#9734; Save on any fixture page</div>';
+
+    /* enquiry history */
+    var enqs = [];
+    try { enqs = JSON.parse(localStorage.getItem('onera_enquiries') || '[]'); } catch (e) {}
+    var enqEl = document.getElementById('mo-enquiries');
+    enqEl.innerHTML = enqs.length ? enqs.slice().reverse().map(function (q) {
+      return '<div class="mo-enq"><div><div style="font-family:var(--font-display);font-size:16px;letter-spacing:.03em;text-transform:uppercase;">' + (q.fixture || 'General enquiry') + '</div>'
+        + '<div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:4px;">' + new Date(q.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + (q.type ? ' · ' + q.type : '') + '</div></div>'
+        + '<span class="pkg-mode-badge pkg-mode-badge--std">SENT</span></div>';
+    }).join('') : '<div class="mo-empty">No enquiries from this device yet</div>';
+
+    /* profile */
+    var prof = {};
+    try { prof = JSON.parse(localStorage.getItem('onera_profile') || '{}'); } catch (e) {}
+    var nameI = document.getElementById('mo-name'), emailI = document.getElementById('mo-email'), phoneI = document.getElementById('mo-phone');
+    nameI.value = prof.name || ''; emailI.value = prof.email || ''; phoneI.value = prof.phone || '';
+    document.getElementById('mo-save-profile').addEventListener('click', function () {
+      try { localStorage.setItem('onera_profile', JSON.stringify({ name: nameI.value.trim(), email: emailI.value.trim(), phone: phoneI.value.trim() })); } catch (e) {}
+      var n = document.getElementById('mo-saved-note');
+      n.style.opacity = 1; setTimeout(function () { n.style.opacity = 0; }, 2000);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -87,6 +87,32 @@
 
     <!-- TAB: PRICES -->
     <div id="tab-prices">
+    <!-- Sitewide pricing display mode -->
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:16px;padding:18px 20px;background:var(--ink);color:var(--bone);border:1px solid var(--line);flex-wrap:wrap;">
+      <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--accent);">Sitewide price display</div>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+        <input type="radio" name="price-mode" value="enquire" style="accent-color:var(--accent);" onchange="setPriceMode('enquire')" /> Enquire only (hide all prices)
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+        <input type="radio" name="price-mode" value="live" style="accent-color:var(--accent);" onchange="setPriceMode('live')" /> Live prices (show wherever a price exists)
+      </label>
+      <span id="price-mode-state" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:rgba(242,238,228,.5);margin-left:auto;"></span>
+    </div>
+    <script>
+      function setPriceMode(mode) {
+        try { localStorage.setItem('onera_price_mode', mode); } catch (e) {}
+        _reflectPriceMode();
+      }
+      function _reflectPriceMode() {
+        var mode = 'enquire';
+        try { mode = localStorage.getItem('onera_price_mode') === 'live' ? 'live' : 'enquire'; } catch (e) {}
+        document.querySelectorAll('input[name="price-mode"]').forEach(function (r) { r.checked = r.value === mode; });
+        document.getElementById('price-mode-state').textContent = mode === 'live'
+          ? 'LIVE — prices visible sitewide (fixtures without a price still show Enquire)'
+          : 'ENQUIRE — every price on the site shows "Enquire"';
+      }
+      document.addEventListener('DOMContentLoaded', _reflectPriceMode);
+    </script>
     <!-- Bulk action bar -->
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px;padding:18px 20px;background:var(--bone-soft);border:1px solid var(--line);">
       <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;">Bulk adjustment</div>
@@ -284,7 +310,7 @@
 </div><!-- /admin-panel -->
 
 <script src="js/data.js"></script>
-<script src="js/intl-data.js"></script>
+<script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
 <script src="js/nav.js"></script>
 <script>
   const ADMIN_USER = 'onera';    /* ← Change username here */

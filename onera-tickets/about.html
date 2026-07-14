@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -23,6 +23,8 @@
     .about-hero { padding: 80px var(--gutter) 60px; max-width: 900px; margin: 0 auto; }
     .about-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
     .about-title { font-family: var(--font-display); font-size: clamp(48px, 10vw, 80px); letter-spacing: .02em; text-transform: uppercase; line-height: 1; margin-bottom: 32px; }
+    /* Ensure hero title visible even before reveal-clip JS fires */
+    .about-title.reveal-clip:not(.revealed) { clip-path: none !important; opacity: 1 !important; }
     .about-lead { font-size: 20px; line-height: 1.65; color: var(--muted); max-width: 640px; }
 
     /* ── Stats bar ── */
@@ -123,12 +125,12 @@
       <div class="about-body">
         <p>Onera Hospitality was built on a simple idea: getting a great seat at a big game shouldn't be complicated. We handle the sourcing, the communication, and the delivery — you just turn up and enjoy it. We work with individual supporters, corporate entertainment teams, and concierge services across Europe.</p>
         <p>We work across Premier League football, world-class boxing events, major concerts, Grand Slam tennis, and Formula 1 — sourcing tickets and hospitality packages for events all around the world.</p>
-        <p>Est. 2023, we serve individual buyers, groups, and corporate clients across Europe and beyond — anyone who wants reliable access to the moments that matter.</p>
+        <p>Specialists in Premier League, UCL, La Liga, Bundesliga, Serie A and more — for individual supporters, corporate entertainment teams, and concierge services across Europe and beyond.</p>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:16px;">
       <div style="background:var(--bone-soft);border:1px solid var(--line);padding:28px 28px 24px;">
-        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;color:var(--ink);margin-bottom:4px;">24–48h</div>
+        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:.02em;color:var(--ink);margin-bottom:4px;">&lt; 1h</div>
         <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Response time</div>
         <div style="font-size:13px;color:var(--muted);line-height:1.6;">Every enquiry is handled by a named host, not a call centre. Most come back the same business day.</div>
       </div>
@@ -152,7 +154,7 @@
       <div class="about-body">
         <p>Browse our listed fixtures and packages.</p>
         <p>WhatsApp and email us your preferred fixture, package and guest count.</p>
-        <p>We confirm availability and price in writing within 24–48 hours.</p>
+        <p>We confirm availability and price in writing within 1 hour.</p>
         <p>Tickets delivered digitally before the event — host available on WhatsApp throughout.</p>
       </div>
     </div>
@@ -256,7 +258,7 @@
     <div class="value-item reveal">
       <div class="value-num">06</div>
       <div class="value-title">Rapid response</div>
-      <div class="value-body">All enquiries answered within 24–48 hours. Events within 48 hours are prioritised — same-day response guaranteed.</div>
+      <div class="value-body">All enquiries answered within 1 hour. Events within 48 hours are prioritised — same-day response guaranteed.</div>
     </div>
   </div>
 </div>
@@ -274,7 +276,7 @@
 <!-- ── CTA ── -->
 <div class="about-cta">
   <h2>Ready to find<br>your seat?</h2>
-  <p>Browse our current fixtures or send us an enquiry and an Onera host will get back to you within 24–48 hours.</p>
+  <p>Browse our current fixtures or send us an enquiry and an Onera host will get back to you within 1 hour.</p>
   <div class="cta-btns">
     <a href="browse.html" class="btn btn--dark">Browse fixtures</a>
     <a href="enquiry.html" class="btn btn--accent">Make an enquiry ↗</a>
@@ -282,8 +284,10 @@
 </div>
 
 <div id="site-footer"></div>
-<script src="js/data.js"></script>
+<script src="js/data.js"></script><script src="js/live-fixtures.js"></script>
 <script src="js/nav.js"></script>
 <script>initPage('about');</script>
 </body>
 </html>
+
+

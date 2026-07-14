@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onera Hospitality — Trade Partner Brochure</title>
+  <meta name="description" content="Onera Hospitality trade partner brochure for travel agencies, concierge services, and corporate event planners. Premium football hospitality across the Premier League, UCL, La Liga, Bundesliga and more." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0E1318;
+      --bone: #F2EEE4;
+      --accent: #E8612E;
+      --muted: #6B6D72;
+      --line: #E2DDD5;
+      --font-display: 'Anton', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: #fff;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      body { font-size: 11pt; }
+      .no-print { display: none !important; }
+      .page-break { page-break-before: always; }
+      .avoid-break { page-break-inside: avoid; }
+      @page { margin: 18mm 20mm; size: A4; }
+    }
+
+    /* ── SCREEN WRAPPER ── */
+    .brochure-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 40px;
+    }
+
+    /* ── PRINT BUTTON ── */
+    .print-bar {
+      background: var(--ink);
+      padding: 12px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .print-bar p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.5);
+    }
+    .print-bar button {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--bone);
+      border: none;
+      padding: 10px 24px;
+      cursor: pointer;
+    }
+    .print-bar button:hover { opacity: .88; }
+
+    /* ── COVER ── */
+    .cover {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 64px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,97,46,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cover__kicker {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .cover__title {
+      font-family: var(--font-display);
+      font-size: 64px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      line-height: .92;
+      margin-bottom: 28px;
+    }
+    .cover__title span { color: var(--accent); }
+    .cover__sub {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(242,238,228,.65);
+      max-width: 460px;
+      margin-bottom: 40px;
+    }
+    .cover__contact {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cover__contact-item {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: rgba(242,238,228,.5);
+    }
+    .cover__contact-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--bone);
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+    .cover__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(232,97,46,.35);
+      padding: 6px 14px;
+      margin-bottom: 28px;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .section {
+      padding: 48px 0 0;
+    }
+
+    /* ── TWO-COL ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    @media(max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── THREE-COL ── */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media(max-width: 640px) { .three-col { grid-template-columns: 1fr; } }
+
+    /* ── PRODUCT CARD ── */
+    .product-card {
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .product-card__tier {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .product-card__name {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .product-card__features {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .product-card__features li {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .product-card__features li::before {
+      content: '—';
+      color: var(--accent);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+    }
+
+    /* ── COMPETITION GRID ── */
+    .comp-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .comp-row:first-child { border-top: 1px solid var(--line); }
+    .comp-row__flag {
+      font-size: 24px;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center;
+    }
+    .comp-row__name {
+      font-family: var(--font-display);
+      font-size: 15px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .comp-row__clubs {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .comp-row__tag {
+      margin-left: auto;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(232,97,46,.3);
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    /* ── USP LIST ── */
+    .usp-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .usp-item:last-child { border-bottom: none; }
+    .usp-item__num {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: .02em;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .usp-item__title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .usp-item__body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── PROCESS ── */
+    .process-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .process-step__num {
+      width: 36px;
+      height: 36px;
+      background: var(--ink);
+      color: var(--bone);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: .1em;
+      flex-shrink: 0;
+    }
+    .process-step__title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .process-step__body {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* ── COMMISSION TABLE ── */
+    .comm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .comm-table th {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--bone);
+      border: 1px solid var(--line);
+    }
+    .comm-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .comm-table tr:nth-child(even) td { background: #fafaf8; }
+    .comm-table td:first-child { font-weight: 600; }
+
+    /* ── STAT ROW ── */
+    .stat-row {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+    .stat-row__item {
+      flex: 1;
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+      text-align: center;
+    }
+    .stat-row__item:last-child { border-right: none; }
+    .stat-row__num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      letter-spacing: .02em;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-row__num span { color: var(--accent); }
+    .stat-row__label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--ink);
+      color: var(--bone);
+      padding: 48px 56px;
+      margin-top: 48px;
+    }
+    .cta-band__title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cta-band__body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(242,238,228,.65);
+      max-width: 480px;
+      margin-bottom: 28px;
+    }
+    .cta-band__contacts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .cta-band__contact {
+      padding: 16px 20px;
+      border: 1px solid rgba(242,238,228,.12);
+    }
+    .cta-band__contact-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(242,238,228,.4);
+      margin-bottom: 6px;
+    }
+    .cta-band__contact-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--bone);
+    }
+    .cta-band__contact-value a { color: var(--accent); }
+
+    /* ── FOOTER ── */
+    .brochure-footer {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Print bar (screen only) -->
+<div class="print-bar no-print">
+  <p>Trade partner brochure · For travel agencies, concierge services &amp; corporate event teams</p>
+  <button onclick="window.print()">Print / Save as PDF ↓</button>
+</div>
+
+<div class="brochure-wrap">
+
+  <!-- ── COVER ── -->
+  <div class="cover">
+    <div class="cover__badge">&#9679; Trade Partner Document · Confidential</div>
+    <div class="cover__kicker">Premium football hospitality · 2026/27 season</div>
+    <h1 class="cover__title">Onera<br><span>Hospitality.</span></h1>
+    <p class="cover__sub">Premier League, Champions League, La Liga, Bundesliga, Serie A and more. Standard seats to executive suites — sourced, confirmed, and managed by a named host.</p>
+    <div class="cover__contact">
+      <div class="cover__contact-item">
+        <strong>hosts@onera.co.uk</strong>
+        Trade &amp; agency enquiries
+      </div>
+      <div class="cover__contact-item">
+        <strong>+44 7901 332 218</strong>
+        WhatsApp — responds within 1 hour
+      </div>
+      <div class="cover__contact-item">
+        <strong>onera.co.uk</strong>
+        Full fixture catalogue
+      </div>
+    </div>
+  </div>
+
+  <!-- ── OVERVIEW ── -->
+  <div class="section avoid-break">
+    <div class="section-kicker">01 · Overview</div>
+    <div class="section-title">What Onera Does</div>
+
+    <div class="stat-row">
+      <div class="stat-row__item">
+        <div class="stat-row__num">140<span>+</span></div>
+        <div class="stat-row__label">Fixtures per season</div>
+      </div>
+      <div class="stat-row__item">
+        <div class="stat-row__num">6</div>
+        <div class="stat-row__label">Competitions covered</div>
+      </div>
+      <div class="stat-row__item">
+        <div class="stat-row__num">3</div>
+        <div class="stat-row__label">Package tiers</div>
+      </div>
+      <div class="stat-row__item">
+        <div class="stat-row__num">&lt;1<span>h</span></div>
+        <div class="stat-row__label">Response time</div>
+      </div>
+    </div>
+
+    <p style="font-size:14px;line-height:1.75;color:var(--muted);max-width:680px;">
+      Onera Hospitality sources premium matchday seats and hospitality packages for major football fixtures across Europe. We serve individual buyers, corporate entertainment teams, travel agencies, and concierge services. Every booking is managed by a named host from first enquiry through to matchday.
+    </p>
+  </div>
+
+  <!-- ── WHY PARTNER ── -->
+  <div class="section avoid-break">
+    <div class="section-kicker">02 · Partnership</div>
+    <div class="section-title">Why Work With Onera</div>
+
+    <div class="usp-item">
+      <div class="usp-item__num">01</div>
+      <div>
+        <div class="usp-item__title">Confirmed before your client pays</div>
+        <div class="usp-item__body">We verify seat availability and confirm pricing before asking for any payment — eliminating the risk of selling your client a fixture you cannot fulfil.</div>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-item__num">02</div>
+      <div>
+        <div class="usp-item__title">All groups seated together</div>
+        <div class="usp-item__body">For every group booking, we hold a contiguous block. Your clients will always sit together — we will not confirm a booking where this cannot be achieved.</div>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-item__num">03</div>
+      <div>
+        <div class="usp-item__title">Named host, matchday to full time</div>
+        <div class="usp-item__body">Every booking has a named Onera host reachable on WhatsApp. For premium groups, this includes an on-the-day contact number and lounge access confirmation 48 hours in advance.</div>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-item__num">04</div>
+      <div>
+        <div class="usp-item__title">Transparent, all-inclusive pricing in GBP</div>
+        <div class="usp-item__body">All prices are per person and carry no booking surcharges. International fixtures are also priced in GBP to simplify quoting for your clients.</div>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-item__num">05</div>
+      <div>
+        <div class="usp-item__title">If a match is called off — we sort it</div>
+        <div class="usp-item__body">In the event of cancellation or postponement by the organiser, we rearrange to the rescheduled date or issue a full refund. Your client is never left out of pocket.</div>
+      </div>
+    </div>
+    <div class="usp-item">
+      <div class="usp-item__num">06</div>
+      <div>
+        <div class="usp-item__title">Dietary requirements &amp; gift bookings</div>
+        <div class="usp-item__body">Vegetarian, vegan, halal, kosher, gluten-free and allergen requirements handled with the venue in advance. Gift experiences can be set up in the recipient's name with a printed confirmation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PACKAGES ── -->
+  <div class="section page-break avoid-break">
+    <div class="section-kicker">03 · Product</div>
+    <div class="section-title">Package Tiers</div>
+    <p style="font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:28px;max-width:580px;">All packages are arranged to order — availability is confirmed before any commitment. Exact inclusions vary by venue; this is a representative guide. Prices on request.</p>
+
+    <div class="three-col">
+      <div class="product-card avoid-break">
+        <div class="product-card__tier">Tier 1</div>
+        <div class="product-card__name">Standard Seat</div>
+        <ul class="product-card__features">
+          <li>Premium matchday seat, designated section</li>
+          <li>Digital e-ticket delivery</li>
+          <li>Named host by WhatsApp</li>
+          <li>Group seated together (2+ guests)</li>
+        </ul>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Entry level · PL, UCL, La Liga, Bundesliga</div>
+      </div>
+      <div class="product-card avoid-break">
+        <div class="product-card__tier">Tier 2</div>
+        <div class="product-card__name">Club Level</div>
+        <ul class="product-card__features">
+          <li>Club level or equivalent hospitality seat</li>
+          <li>Pre-match &amp; half-time lounge access</li>
+          <li>Hosted bar (venue dependent)</li>
+          <li>Dedicated hospitality lounge access</li>
+          <li>Named host · matchday welcome</li>
+        </ul>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Mid-tier · all Big Six &amp; European clubs</div>
+      </div>
+      <div class="product-card avoid-break">
+        <div class="product-card__tier">Tier 3</div>
+        <div class="product-card__name">Executive Suite</div>
+        <ul class="product-card__features">
+          <li>Private executive box or suite</li>
+          <li>Full pre-match &amp; matchday lounge access</li>
+          <li>Open or hosted bar</li>
+          <li>Club branded materials available</li>
+          <li>Dedicated host on-site</li>
+          <li>Branded welcome packs for groups</li>
+        </ul>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Premium · marquee fixtures &amp; large groups</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── COMPETITIONS ── -->
+  <div class="section avoid-break">
+    <div class="section-kicker">04 · Coverage</div>
+    <div class="section-title">Competitions &amp; Clubs</div>
+
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+      <div>
+        <div class="comp-row__name">Premier League</div>
+        <div class="comp-row__clubs">Arsenal, Chelsea, Liverpool, Man City, Man United, Tottenham — all six clubs, home &amp; away</div>
+      </div>
+      <div class="comp-row__tag">84+ fixtures</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">⭐</div>
+      <div>
+        <div class="comp-row__name">UEFA Champions League</div>
+        <div class="comp-row__clubs">Real Madrid, Barcelona, Bayern Munich, PSG, Juventus, AC Milan, Inter, Dortmund, Atletico Madrid, Celtic and more</div>
+      </div>
+      <div class="comp-row__tag">40+ fixtures</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🇪🇸</div>
+      <div>
+        <div class="comp-row__name">La Liga</div>
+        <div class="comp-row__clubs">Real Madrid (inc. El Clásico), Barcelona, Atletico Madrid — all Bernabéu &amp; Camp Nou fixtures</div>
+      </div>
+      <div class="comp-row__tag">Available</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🇩🇪</div>
+      <div>
+        <div class="comp-row__name">Bundesliga</div>
+        <div class="comp-row__clubs">Bayern Munich (Allianz Arena), Borussia Dortmund (Signal Iduna Park)</div>
+      </div>
+      <div class="comp-row__tag">Available</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🇮🇹</div>
+      <div>
+        <div class="comp-row__name">Serie A</div>
+        <div class="comp-row__clubs">Juventus, AC Milan, Inter Milan, Napoli, AS Roma</div>
+      </div>
+      <div class="comp-row__tag">Available</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🏆</div>
+      <div>
+        <div class="comp-row__name">FA Cup / Carabao Cup</div>
+        <div class="comp-row__clubs">All Big Six cup runs — Wembley semi-finals and finals on request</div>
+      </div>
+      <div class="comp-row__tag">Available</div>
+    </div>
+    <div class="comp-row avoid-break">
+      <div class="comp-row__flag">🇸🇦</div>
+      <div>
+        <div class="comp-row__name">AFC Champions League Elite</div>
+        <div class="comp-row__clubs">Al Nassr, Al Hilal — Saudi Pro League hospitality packages</div>
+      </div>
+      <div class="comp-row__tag">Available</div>
+    </div>
+  </div>
+
+  <!-- ── HOW TO BOOK ── -->
+  <div class="section page-break avoid-break">
+    <div class="section-kicker">05 · Process</div>
+    <div class="section-title">How to Book as a Trade Partner</div>
+
+    <div class="two-col">
+      <div>
+        <div class="process-step">
+          <div class="process-step__num">01</div>
+          <div>
+            <div class="process-step__title">Send your brief</div>
+            <div class="process-step__body">WhatsApp or email with fixture, guest count, tier preference, and any special requirements (dietary, accessibility, gift experience).</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">02</div>
+          <div>
+            <div class="process-step__title">We confirm availability &amp; price</div>
+            <div class="process-step__body">We check availability and respond with a written confirmation of the exact seat block, package details, and all-inclusive GBP price. No commitment yet.</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">03</div>
+          <div>
+            <div class="process-step__title">You accept — we reserve</div>
+            <div class="process-step__body">On your acceptance, we hold the block and issue an invoice. Payment is due per agreed trade terms (typically 7 days or before matchday -7, whichever is sooner).</div>
+          </div>
+        </div>
+        <div class="process-step">
+          <div class="process-step__num">04</div>
+          <div>
+            <div class="process-step__title">Tickets &amp; briefing pack delivered</div>
+            <div class="process-step__body">Digital tickets issued 24–72 hours before kickoff. Lounge access time, dress code, and host contact confirmed in writing 48 hours out.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fafaf8;border:1px solid var(--line);padding:28px;">
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;">Trade partner notes</div>
+        <ul style="list-style:none;">
+          <li style="font-size:13px;line-height:1.65;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;"><span style="color:var(--accent);font-family:var(--font-mono);">→</span>Net pricing available on request for agencies billing at margin. Contact hosts@onera.co.uk to discuss terms.</li>
+          <li style="font-size:13px;line-height:1.65;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;"><span style="color:var(--accent);font-family:var(--font-mono);">→</span>Multi-fixture / season packages available for agencies placing 3+ bookings per season. Ask about volume pricing.</li>
+          <li style="font-size:13px;line-height:1.65;color:var(--muted);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;"><span style="color:var(--accent);font-family:var(--font-mono);">→</span>We can produce co-branded booking confirmations and itineraries in your agency's name on request.</li>
+          <li style="font-size:13px;line-height:1.65;color:var(--muted);padding:10px 0;display:flex;gap:10px;"><span style="color:var(--accent);font-family:var(--font-mono);">→</span>Invoicing in GBP as standard. Payment by bank transfer (BACS/Faster Payments). Terms confirmed at first booking.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-band avoid-break">
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(232,97,46,.7);margin-bottom:12px;">Ready to talk?</div>
+    <div class="cta-band__title">Start a Partnership Enquiry</div>
+    <p class="cta-band__body">Email or WhatsApp us with your first fixture brief. No minimum volume — we work with agencies handling a single annual event and those placing 30+ bookings per season.</p>
+    <div class="cta-band__contacts">
+      <div class="cta-band__contact">
+        <div class="cta-band__contact-label">Email</div>
+        <div class="cta-band__contact-value"><a href="mailto:hosts@onera.co.uk">hosts@onera.co.uk</a></div>
+      </div>
+      <div class="cta-band__contact">
+        <div class="cta-band__contact-label">WhatsApp</div>
+        <div class="cta-band__contact-value"><a href="https://wa.me/447901332218">+44 7901 332 218</a></div>
+      </div>
+      <div class="cta-band__contact">
+        <div class="cta-band__contact-label">Phone</div>
+        <div class="cta-band__contact-value">+44 20 4538 9100</div>
+      </div>
+      <div class="cta-band__contact">
+        <div class="cta-band__contact-label">Fixture catalogue</div>
+        <div class="cta-band__contact-value"><a href="https://onera.co.uk/browse.html">onera.co.uk/browse</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="brochure-footer">
+    <span>Onera Hospitality · hosts@onera.co.uk · onera.co.uk</span>
+    <span>Trade document · Not for distribution · 2026/27</span>
+  </div>
+
+</div><!-- /brochure-wrap -->
+
+</body>
+</html>

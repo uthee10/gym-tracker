@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tottenham Hospitality | Premier League &amp; UECL Tickets — Onera</title>
-  <meta name="description" content="Premium Tottenham Hotspur hospitality at Tottenham Hotspur Stadium — Premier League and Europa Conference League 2026/27. Standard seats, Club Level dining and Executive Suites. Named host, no hidden fees." />
+  <meta name="description" content="Premium Tottenham Hotspur hospitality at Tottenham Hotspur Stadium — Premier League and Europa Conference League 2026/27. Standard seats, Club Level lounge access and Executive Suites. Named host, no hidden fees." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Tottenham Hospitality | Premier League &amp; UECL Tickets — Onera Hospitality" />
   <meta property="og:description" content="Standard seats to executive suites at Tottenham Hotspur Stadium for Premier League and Conference League fixtures. Named host, all-inclusive pricing." />
@@ -75,9 +75,9 @@
       <span style="color:#00b67a;font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
       <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">4.9 · Client rated</span>
     </div>
-    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Money-back if cancelled</div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Named host · WhatsApp direct</div>
-    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices include VAT</div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">No hidden fees</div>
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Named host from confirmation</div>
   </div>
 </div>
@@ -107,7 +107,7 @@
       <a href="stadium-tottenham.html" class="btn btn--outline btn--sm">Full stadium guide →</a>
     </div>
     <div style="background:rgba(242,238,228,.04);border:1px solid rgba(242,238,228,.1);padding:32px;text-align:center;">
-      <img src="https://placehold.co/480x280/0E1318/F2EEE4?text=Spurs+Stadium" width="480" height="280" style="width:100%;height:auto;display:block;" alt="Tottenham Hotspur Stadium aerial view" />
+      <img src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=960&q=80" width="480" height="280" style="width:100%;height:auto;display:block;" alt="Tottenham Hotspur Stadium aerial view" />
     </div>
   </div>
 </section>
@@ -124,47 +124,14 @@
 
 <div id="site-footer"></div>
 
-<script src="js/data.js"></script>
+<script src="js/data.js"></script><script src="js/live-fixtures.js"></script>
 <script src="js/nav.js"></script>
 <script>
   initPage('football');
 
-  (function() {
-    var fixtures = getFixtures().filter(function(f) { return f.homeShort === 'TOT'; });
-    var el = document.getElementById('club-fixtures');
-    if (!fixtures.length) {
-      el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;">No upcoming fixtures</div>';
-      return;
-    }
-    el.innerHTML = fixtures.map(function(f) {
-      var lo = getLowestPrice(f);
-      var dateStr = f.date && f.date !== 'TBC'
-        ? new Date(f.date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'})
-          + (f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '')
-        : 'Date TBC';
-      return '<a href="event.html?id=' + f.id + '" class="fixture-card">'
-        + '<div class="fixture-card__body">'
-        + '<div class="fixture-card__meta">'
-        + '<span class="fixture-card__tag">' + f.tag + '</span>'
-        + '<span style="opacity:.6;font-size:11px;">' + dateStr + '</span>'
-        + '</div>'
-        + '<div class="fixture-card__teams" style="font-size:20px;">'
-        + '<div>' + f.home + '</div>'
-        + '<div style="margin-top:3px;"><span style="color:var(--muted);font-size:.5em;letter-spacing:.3em;">v</span> ' + f.away + '</div>'
-        + '</div>'
-        
-        + '<div class="fixture-card__venue">' + f.venue + '</div>'
-        + '<div class="fixture-card__footer">'
-        + '<div><span class="pkg-mode-badge pkg-mode-badge--std" style="margin-bottom:4px;display:inline-flex;">' + (lo != null ? 'FROM' : 'ENQUIRE') + '</span><br>'
-        + (lo != null
-          ? '<span class="fixture-card__price">' + fmt(lo) + '<span class="fixture-card__price-pp"> pp</span></span>'
-          : '<span class="fixture-card__price" style="font-size:12px;letter-spacing:.05em;">Enquire</span>')
-        + '</div>'
-        + (f.marquee ? '<div style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:3px 7px;background:rgba(232,97,46,.12);color:var(--accent);border:1px solid rgba(232,97,46,.3);">&#9679; Selling Fast</div>' : '')
-        + '</div>'
-        + '</div></a>';
-    }).join('');
-  })();
+  renderClubFixtures('TOT', 'club-fixtures');
 </script>
 </body>
 </html>
+
+

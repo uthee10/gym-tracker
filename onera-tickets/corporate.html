@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -244,11 +244,17 @@
   <div class="corp-stat reveal">
     <div class="corp-stat__num">3<span>+</span></div>
     <div class="corp-stat__label">Minimum group size</div>
+    <div class="corp-stat__desc">No upper limit — we've handled groups of 50+</div>
   </div>
   <div class="corp-stat reveal reveal-delay-1">
-    <div class="corp-stat__num">2<span>h</span></div>
-    <div class="corp-stat__label">Average response</div>
-    <div class="corp-stat__desc">From enquiry to confirmation</div>
+    <div class="corp-stat__num">1<span>h</span></div>
+    <div class="corp-stat__label">Response time</div>
+    <div class="corp-stat__desc">Mon–Sun, 09:00–22:00</div>
+  </div>
+  <div class="corp-stat reveal reveal-delay-2">
+    <div class="corp-stat__num">100<span>%</span></div>
+    <div class="corp-stat__label">Seats together</div>
+    <div class="corp-stat__desc">Groups always seated as a block</div>
   </div>
 </div>
 
@@ -260,7 +266,7 @@
     <div class="corp-step reveal">
       <div class="corp-step__num">01</div>
       <div class="corp-step__title">Enquire</div>
-      <div class="corp-step__body">Tell us the fixture, guest count, and what you need. WhatsApp and email works; we respond within 2 hours.</div>
+      <div class="corp-step__body">Tell us the fixture, guest count, and what you need. WhatsApp and email works; we respond within 1 hour.</div>
     </div>
     <div class="corp-step reveal reveal-delay-1">
       <div class="corp-step__num">02</div>
@@ -377,10 +383,22 @@
   </div>
 </div>
 
+<!-- ── MULTI-MATCH BAND ── -->
+<div style="background:var(--bone-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px var(--gutter);">
+  <div style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;flex-wrap:wrap;">
+    <div>
+      <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">Repeat clients</div>
+      <h3 style="font-family:var(--font-display);font-size:clamp(22px,3vw,32px);letter-spacing:.02em;text-transform:uppercase;margin-bottom:10px;">Booking multiple fixtures?</h3>
+      <p style="font-size:15px;line-height:1.7;color:var(--muted);max-width:520px;">Travel agencies and corporate clients who book 3 or more fixtures through Onera receive a dedicated account host and preferential allocation access. Ask us about season-long arrangements.</p>
+    </div>
+    <a href="https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27m%20interested%20in%20booking%20multiple%20fixtures%20and%20would%20like%20to%20discuss%20a%20season%20arrangement." class="btn btn--accent" style="white-space:nowrap;">Ask about season rates &rarr;</a>
+  </div>
+</div>
+
 <!-- ── FINAL CTA ── -->
 <div class="corp-cta">
   <h2 class="corp-cta__h2 reveal">Ready to book your group?</h2>
-  <p class="corp-cta__body reveal reveal-delay-1">Tell us the fixture, guest count and what you need. A host will come back within 2 hours with availability and a full price breakdown.</p>
+  <p class="corp-cta__body reveal reveal-delay-1">Tell us the fixture, guest count and what you need. A host will come back within 1 hour with availability and a full price breakdown. Seats always confirmed as a block — your group stays together.</p>
   <div class="corp-cta__actions reveal reveal-delay-2">
     <a href="https://wa.me/447901332218?text=Hi%20Onera%2C%20I%27d%20like%20to%20discuss%20a%20corporate%20group%20booking." class="btn btn--accent">WhatsApp for groups &rarr;</a>
     <a href="tel:+442045389100" class="btn btn--outline-bone">+44 20 4538 9100</a>
@@ -389,7 +407,7 @@
 
 <div id="site-footer"></div>
 <script src="js/data.js"></script>
-<script src="js/intl-data.js"></script>
+<script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
 <script src="js/nav.js"></script>
 <script>
   initPage('about');
@@ -401,3 +419,4 @@
 </script>
 </body>
 </html>
+

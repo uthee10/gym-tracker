@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fixture Detail · Onera Hospitality</title>
-  <meta name="description" content="Premium hospitality packages for this fixture — standard seats, club level dining and executive suites. Named host, no hidden fees, guaranteed seats." />
+  <meta name="description" content="Premium hospitality packages for this fixture — standard seats, club level access and executive suites. Named host, no hidden fees, guaranteed seats." />
   <meta property="og:type" content="event" />
   <meta property="og:title" content="Hospitality Packages · Onera" />
   <meta property="og:description" content="Standard seats to executive suites. Named host, no hidden fees, all-inclusive pricing." />
@@ -22,7 +22,8 @@
       #sticky-cta { padding: 12px 20px; }
     }
     html, body { overflow-x: hidden; }
-    .pkg-with-map { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:44px; align-items:start; }
+    .pkg-with-map { display:grid; grid-template-columns:minmax(0,1fr) 640px; gap:36px; align-items:start; }
+    @media(max-width:1160px) { .pkg-with-map { grid-template-columns:minmax(0,1fr) 480px; } }
     @media(max-width:900px) { .pkg-with-map { grid-template-columns: minmax(0,1fr); } }
     @media(max-width:640px) { .package-comparison__match { font-size: 20px; } }
   </style>
@@ -77,6 +78,9 @@
         <button onclick="shareEvent()" style="flex-shrink:0;padding:11px 18px;background:transparent;border:1px solid var(--line);border-bottom:2px solid var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .12s;white-space:nowrap;" onmouseover="this.style.background='var(--bone-soft)'" onmouseout="this.style.background='transparent'" id="share-btn">Share &#8599;</button>
       </div>
       <div class="package-grid" id="package-grid" style="grid-template-columns:1fr;"><!-- rendered by JS --></div>
+      <div style="margin-top:14px;padding:12px 14px;background:var(--bone-soft);border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55;">
+        <b style="color:var(--ink);">Matchday dining</b> — included only when you purchase a hospitality package. Your named host confirms menus and timings after booking.
+      </div>
     </div>
     <div>
       <!-- ── STADIUM MAP CARD ── -->
@@ -90,6 +94,17 @@
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,19,24,.6) 0%,transparent 60%);pointer-events:none;"></div>
         </div>
         <div id="stad-svg-wrap"></div>
+        <!-- ── Traced-map controls (shown when a traced FTN map exists) ── -->
+        <div id="traced-controls" style="display:none;margin-top:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;border:1px solid var(--line);" role="group" aria-label="Selection mode">
+              <button id="traced-mode-section" type="button" style="padding:7px 14px;border:none;background:var(--accent);color:#0E1318;font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;">By Section</button>
+              <button id="traced-mode-block" type="button" style="padding:7px 14px;border:none;background:transparent;color:var(--muted);font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;">By Block</button>
+            </div>
+            <span id="traced-sel-label" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Tap the map to choose your area</span>
+          </div>
+          <a id="traced-book-btn" href="#" style="display:none;margin-top:10px;padding:12px 16px;background:var(--accent);color:#0E1318;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;text-decoration:none;font-weight:700;">Reserve selected area →</a>
+        </div>
         <div style="display:flex;gap:14px;padding:10px 0 6px;flex-wrap:wrap;" id="stad-legend">
           <span style="display:flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">
             <span style="width:10px;height:10px;background:#3d8b60;display:inline-block;border-radius:1px;flex-shrink:0;"></span>Standard Seat
@@ -194,6 +209,39 @@
   <a href="enquiry.html" class="btn btn--ink btn--lg">Talk to a host →</a>
 </section>
 
+<!-- ── PRACTICAL INFO BAND ───────────────────────── -->
+<section style="border-top:1px solid var(--line);background:var(--bone);">
+  <div style="max-width:1200px;margin:0 auto;padding:40px var(--gutter,40px);">
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:24px;">Good to know</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Dress code</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">Smart casual minimum. Replica shirts and sportswear are not permitted in hospitality areas. Trainers are generally acceptable if smart.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Lounge access</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">Hospitality lounges typically open 2–2.5 hours before kickoff. Your named host will confirm exact access times when your booking is arranged.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">What to bring</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">Your e-ticket (on your phone). Tickets are sent digitally before matchday via email and WhatsApp.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Groups</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">All group bookings are seated as a contiguous block — your guests sit together. Dietary requirements can be accommodated when arranged in advance.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">If the match is cancelled</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">If a match is called off or postponed by the organiser, we will work with you to rearrange or refund — in line with our <a href="legal-refund.html" style="color:var(--ink);text-decoration:underline;">refund policy</a>.</div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Need a hotel?</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--muted);">We don't book hotels directly, but your host can recommend nearby options. Search <a id="hotel-link" href="https://www.google.com/travel/hotels" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline;">Google Hotels</a> for the best real-time rates near the venue.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ── RELATED FIXTURES ────────────────────────────── -->
 <section id="related-fixtures-section" style="background:var(--bone-soft);padding:56px var(--gutter,40px);display:none;">
   <div style="max-width:1200px;margin:0 auto;">
@@ -238,7 +286,9 @@
 <script src="js/emirates-map.js"></script>
 <script src="js/old-trafford-map.js"></script>
 <script src="js/anfield-map.js"></script>
-<script src="js/intl-data.js"></script>
+<script src="js/traced-stadiums.js"></script>
+<script src="js/traced-map.js"></script>
+<script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script><script src="js/social-proof.js"></script>
 <script>
   initPage('football');
 
@@ -252,11 +302,70 @@
     throw new Error('Fixture not found: ' + fixtureId);
   }
 
+  /* ── SEO: SportsEvent structured data (competitor parity) ── */
+  try {
+    var _ld = {
+      '@context': 'https://schema.org', '@type': 'SportsEvent',
+      name: f.home + ' v ' + f.away,
+      sport: 'Football',
+      homeTeam: { '@type': 'SportsTeam', name: f.home },
+      awayTeam: { '@type': 'SportsTeam', name: f.away },
+      location: { '@type': 'StadiumOrArena', name: f.venue, address: f.city || '' },
+      organizer: { '@type': 'Organization', name: 'Onera Hospitality', url: 'https://onera.co.uk' },
+    };
+    if (f.date && f.date !== 'TBC') _ld.startDate = f.date + (f.kickoff && f.kickoff !== 'TBC' ? 'T' + f.kickoff + ':00' : '');
+    var _lo2 = getLowestPrice(f);
+    if (_lo2) _ld.offers = { '@type': 'Offer', price: _lo2, priceCurrency: 'GBP', availability: 'https://schema.org/InStock', url: location.href };
+    var _s = document.createElement('script');
+    _s.type = 'application/ld+json';
+    _s.textContent = JSON.stringify(_ld);
+    document.head.appendChild(_s);
+  } catch (e) {}
+
   /* ── Stadium map — render SVG for home club ── */
   var homeKey = fixtureId.split('-')[1] || '';
   document.getElementById('stad-label').textContent = f.venue + ' · Seating Plan';
   var stadWrap = document.getElementById('stad-svg-wrap');
-  if (homeKey === 'che' && typeof buildStamfordMap === 'function') {
+  /* intl fixture ids are lowercase ('intl-int-…' → 'int') but the
+     traced bundle keys intl clubs uppercase ('INT') */
+  var _traced = (typeof TRACED_STADIUMS !== 'undefined') && !f.isAway
+    && (TRACED_STADIUMS[homeKey] || TRACED_STADIUMS[String(homeKey).toUpperCase()]);
+  if (_traced && typeof renderTracedMap === 'function') {
+    /* Traced FTN-accurate map with section/block selection */
+    renderTracedMap(stadWrap, _traced);
+    var stadLegend0 = document.getElementById('stad-legend');
+    if (stadLegend0) stadLegend0.style.display = 'none';
+    document.getElementById('traced-controls').style.display = 'block';
+    document.getElementById('stad-desc').textContent = 'Choose By Section for a whole area, or By Block for a specific block. Your choice is attached to your booking.';
+
+    (function () {
+      var btnS = document.getElementById('traced-mode-section');
+      var btnB = document.getElementById('traced-mode-block');
+      var lbl  = document.getElementById('traced-sel-label');
+      var cta  = document.getElementById('traced-book-btn');
+      function setBtn(active, inactive) {
+        active.style.background = 'var(--accent)'; active.style.color = '#0E1318';
+        inactive.style.background = 'transparent'; inactive.style.color = 'var(--muted)';
+      }
+      btnS.addEventListener('click', function () { setTracedMode('section'); setBtn(btnS, btnB); });
+      btnB.addEventListener('click', function () { setTracedMode('block'); setBtn(btnB, btnS); });
+      document.addEventListener('onera:seatselect', function (e) {
+        var s = e.detail;
+        if (!s) {
+          lbl.textContent = 'Tap the map to choose your area';
+          cta.style.display = 'none';
+          return;
+        }
+        lbl.textContent = '● ' + s.zoneName + (s.block ? ' · Block ' + s.block : '');
+        lbl.style.color = 'var(--accent)';
+        cta.href = 'checkout.html?fixture=' + encodeURIComponent(f.id)
+          + '&package=standard&qty=2'
+          + '&section=' + encodeURIComponent(s.zoneName)
+          + (s.block ? '&block=' + encodeURIComponent(s.block) : '');
+        cta.style.display = 'block';
+      });
+    })();
+  } else if (homeKey === 'che' && typeof buildStamfordMap === 'function') {
     stadWrap.innerHTML = buildStamfordMap(f);
     sbInit();
     var stadLegend = document.getElementById('stad-legend');
@@ -317,14 +426,36 @@
   };
 
   function buildSectionTags(secData, isAway) {
-    if (!secData) return '';
-    var sections = isAway ? (secData.away || []) : (secData.home || []);
+    /* Traced stadiums: the areas list comes from the map's own zones,
+       so names and highlighting are exact for every ground */
+    var sections, tagAttr = 'data-section';
+    if (_traced && !isAway) {
+      var _visible = _traced.zones.filter(function(z) { return !z.hidden && z.id !== 'away' && z.id !== 'press' && z.id !== 'na'; });
+      var _livePrices = getPriceMode() === 'live';
+      var _cheapest = null;
+      if (_livePrices) {
+        _visible.forEach(function(z) { if (z.from && (_cheapest === null || +z.from < _cheapest)) _cheapest = +z.from; });
+      }
+      sections = _visible.map(function(z) {
+        var label = z.name;
+        if (_livePrices && z.from) {
+          label += ' <span style="color:var(--accent);font-weight:700;">from ' + fmt(Math.round(+z.from)) + '</span>';
+          if (+z.from === _cheapest) label += ' <span style="background:var(--accent);color:#fff;padding:1px 6px;font-size:8px;letter-spacing:.1em;">CHEAPEST</span>';
+        }
+        return { key: z.id, label: label };
+      });
+      tagAttr = 'data-zone-tag';
+    } else {
+      if (!secData) return '';
+      var raw = isAway ? (secData.away || []) : (secData.home || []);
+      sections = raw.map(function(s) { return { key: s, label: s }; });
+    }
     if (!sections.length) return '';
     return '<div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(14,19,24,.1);">'
       + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Available areas</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:5px;">'
+      + '<div style="display:flex;flex-direction:column;gap:5px;align-items:stretch;">'
       + sections.map(function(s) {
-          return '<span data-section="' + s + '" style="padding:3px 8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:border-color .12s,color .12s;">' + s + '</span>';
+          return '<span ' + tagAttr + '="' + s.key + '" style="display:block;padding:6px 10px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:border-color .12s,color .12s;">' + s.label + '</span>';
         }).join('')
       + '</div>'
       + '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--muted);opacity:.65;">Mention your preferred area when you enquire</div>'
@@ -396,7 +527,10 @@
     var p        = f.packages[key];
     var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
     var price    = stored.standard != null ? stored.standard : p.defaultPrice;
-    var priceHtml = '<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">Enquire for pricing →</span>';
+    var _lo      = getLowestPrice(f); /* null in enquire mode */
+    var priceHtml = _lo
+      ? '<span style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;">from ' + fmt(_lo) + '</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);"> pp</span>'
+      : '<span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">Enquire for pricing →</span>';
     var av       = f.seatsDefault.standard;
     var avLabel  = av <= 8 ? av + ' LEFT' : av + ' AVAIL';
     var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
@@ -455,6 +589,27 @@
       mnu: function(t) { if (typeof otFilter==='function') otFilter(t); },
       che: function(t) { if (typeof sbFilter==='function') sbFilter(t); }
     };
+    /* Traced maps: tags carry the zone id directly — hover a tag
+       dims all other zones; clicking a tag selects the zone */
+    if (_traced && typeof tracedFilter === 'function') {
+      document.querySelectorAll('#package-grid [data-zone-tag]').forEach(function(el) {
+        var zid = el.getAttribute('data-zone-tag');
+        el.addEventListener('mouseenter', function() {
+          tracedFilter(zid);
+          el.style.borderColor = 'var(--accent)';
+          el.style.color = 'var(--accent)';
+        });
+        el.addEventListener('mouseleave', function() {
+          tracedFilter('all');
+          el.style.borderColor = 'var(--line)';
+          el.style.color = 'var(--muted)';
+        });
+        el.addEventListener('click', function() {
+          if (typeof selectTracedZone === 'function') selectTracedZone(zid);
+        });
+      });
+      return;
+    }
     var _map = _s2s[homeKey], _fn = _ff[homeKey];
     if (!_map || !_fn) return;
     document.querySelectorAll('#package-grid [data-section]').forEach(function(el) {
@@ -475,7 +630,10 @@
 
   /* ── Match hero ── */
   function _logoTag(logo, name, size) {
-    if (!logo) return '';
+    if (!logo) {
+      var ini = (name || '?').replace(/^(FC|AFC|AS|AC|SSC|SC|RC|CF|1\.)\s+/i, '').trim().charAt(0).toUpperCase();
+      return '<span style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:var(--ink);color:var(--bone);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:' + Math.round(size * 0.45) + 'px;font-weight:700;flex-shrink:0;margin-right:8px;" aria-hidden="true">' + ini + '</span>';
+    }
     return '<img src="' + logo + '" width="' + size + '" height="' + size + '" loading="lazy" style="object-fit:contain;display:inline-block;flex-shrink:0;margin-right:8px;" alt="' + name + '" onerror="this.remove()">';
   }
   document.getElementById('bc-current').textContent    = f.home + ' v ' + f.away + ' — 2026/27';
@@ -510,7 +668,9 @@
   }
 
   var _isIntl = !!f.country;
-  if (_isIntl && (!STADIUM_DEFS || !STADIUM_DEFS[homeKey])) {
+  if (_traced) {
+    /* traced map already rendered — never hide it or overwrite its copy */
+  } else if (_isIntl && (!STADIUM_DEFS || !STADIUM_DEFS[homeKey])) {
     document.getElementById('stadium-map-card').style.display = 'none';
   } else {
     document.getElementById('stad-desc').textContent = 'Click any section on the map to see stand details and make an enquiry.';
@@ -641,6 +801,49 @@
   document.querySelector('meta[property="og:title"]') && (document.querySelector('meta[property="og:title"]').content = f.home + ' v ' + f.away + ' Hospitality — Onera');
   document.querySelector('meta[property="og:description"]') && (document.querySelector('meta[property="og:description"]').content = 'Premium hospitality packages at ' + f.venue + ' — Standard seats with Onera host. Enquire for pricing.');
   document.title = f.home + ' v ' + f.away + ' Hospitality — Onera';
+
+  /* ── My Onera: save this fixture (stored in this browser) ── */
+  (function () {
+    var host = document.getElementById('hero-teams');
+    if (!host) return;
+    var KEY = 'onera_saved';
+    function list() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+    var btn = document.createElement('button');
+    var upd = function () {
+      var on = list().indexOf(f.id) !== -1;
+      btn.innerHTML = on ? '&#9733;&nbsp; Saved to My Onera' : '&#9734;&nbsp; Save fixture';
+      btn.style.color = on ? 'var(--accent)' : 'rgba(242,238,228,.75)';
+    };
+    btn.type = 'button';
+    btn.setAttribute('style', 'margin-top:16px;background:transparent;border:1px solid rgba(242,238,228,.3);padding:8px 14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;');
+    btn.addEventListener('click', function () {
+      var l = list(); var i = l.indexOf(f.id);
+      if (i === -1) l.push(f.id); else l.splice(i, 1);
+      try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {}
+      upd();
+    });
+    upd();
+    host.parentNode.insertBefore(btn, host.nextSibling);
+  })();
+
+  /* ── currency selector beside the prices (live price mode only —
+     footer selector still available everywhere) ── */
+  (function () {
+    if (typeof getPriceMode !== 'function' || getPriceMode() !== 'live') return;
+    var grid = document.getElementById('package-grid');
+    if (!grid) return;
+    var bar = document.createElement('div');
+    bar.setAttribute('style', 'display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 10px;');
+    bar.innerHTML = '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);">Show prices in</span>'
+      + '<select id="ev-ccy" style="background:transparent;border:1px solid var(--line);font-family:var(--font-mono);font-size:10px;padding:4px 8px;cursor:pointer;"><option>GBP</option><option>EUR</option><option>USD</option></select>';
+    grid.parentNode.insertBefore(bar, grid);
+    var sel = bar.querySelector('#ev-ccy');
+    try { sel.value = getCurrency(); } catch (e) {}
+    sel.addEventListener('change', function () {
+      try { localStorage.setItem('onera_currency', sel.value); } catch (e) {}
+      location.reload();
+    });
+  })();
 
   /* ── Schema.org Event markup ── */
   (function() {

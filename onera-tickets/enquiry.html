@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Enquire About Hospitality Packages — Onera</title>
-  <meta name="description" content="Request a hospitality package from Onera. Tell us your fixture, guests and budget — a named host responds within 24–48 hours with pricing and a formal seat hold." />
+  <meta name="description" content="Request a hospitality package from Onera. Tell us your fixture, guests and budget — a named host responds within 1 hour with pricing and a formal seat hold." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Enquire About Hospitality Packages — Onera Hospitality" />
-  <meta property="og:description" content="UK and international football hospitality enquiries — Premier League, La Liga, UCL and more. Named host responds within 24–48 hours." />
+  <meta property="og:description" content="UK and international football hospitality enquiries — Premier League, La Liga, UCL and more. Named host responds within 1 hour." />
   <meta property="og:url" content="https://onera.co.uk/enquiry.html" />
   <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
   <meta property="og:site_name" content="Onera Hospitality" />
@@ -89,7 +89,7 @@
   </div>
   <h1 class="display-lg" style="text-transform:uppercase;">Make an<br>enquiry.</h1>
   <p style="font-size:16px;color:var(--muted);margin-top:14px;max-width:580px;line-height:1.55;">
-    Tell us your fixture, number of guests and preferred package. A named host will respond within 24–48 hours with availability, pricing and a formal hold.
+    Tell us your fixture, number of guests and preferred package. A named host will respond within 1 hour with availability, pricing and a formal hold.
   </p>
 </div>
 
@@ -299,9 +299,31 @@
           </div>
         </div>
 
+        <!-- Booking type -->
+        <div class="form-group">
+          <label class="form-label">Booking for</label>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;"><input type="radio" name="Booking For" value="Personal / group booking" checked style="accent-color:var(--accent);" /> Personal or group booking</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;"><input type="radio" name="Booking For" value="Gift for someone else" style="accent-color:var(--accent);" /> Gift for someone else</label>
+            <label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;"><input type="radio" name="Booking For" value="Client booking (travel agency / concierge)" style="accent-color:var(--accent);" /> Client booking — travel agency / concierge</label>
+          </div>
+        </div>
+
+        <!-- Dietary requirements -->
+        <div class="form-group">
+          <label class="form-label" for="dietary">Dietary requirements</label>
+          <input class="form-input" id="dietary" name="Dietary Requirements" type="text" placeholder="e.g. vegetarian, halal, gluten-free, none" />
+        </div>
+
         <div class="form-group">
           <label class="form-label" for="message">Additional notes</label>
-          <textarea class="form-textarea" id="message" name="Additional Notes" placeholder="Any special requirements, dietary needs, group composition or questions…"></textarea>
+          <textarea class="form-textarea" id="message" name="Additional Notes" placeholder="Section preference, group composition, access requirements, or any other questions…"></textarea>
+        </div>
+
+        <!-- Payment clarity note -->
+        <div style="padding:14px 16px;background:var(--bone-soft);border:1px solid var(--line);border-left:3px solid var(--accent);font-size:13px;line-height:1.6;color:var(--muted);">
+          <strong style="color:var(--ink);display:block;margin-bottom:4px;">No payment until you confirm</strong>
+          We'll reply with availability and pricing within 1 hour. Payment is arranged on confirmation — by bank transfer or card. No charges until you decide to proceed.
         </div>
 
         <!-- Consent -->
@@ -317,7 +339,7 @@
         <!-- Success state -->
         <div id="form-success" style="display:none;background:var(--pitch);color:var(--bone);padding:24px;">
           <div style="font-family:var(--font-display);font-size:32px;letter-spacing:.02em;margin-bottom:10px;">ENQUIRY SENT.</div>
-          <p style="font-size:14px;line-height:1.6;color:#C8C5BE;">A host will confirm your availability and pricing within 24–48 hours. Check your email and WhatsApp — we'll be in touch.</p>
+          <p style="font-size:14px;line-height:1.6;color:#C8C5BE;">A host will confirm your availability and pricing within 1 hour. Check your email and WhatsApp — we'll be in touch.</p>
         </div>
 
       </div>
@@ -327,8 +349,8 @@
   <!-- TRUST ASIDE -->
   <div class="trust-aside">
     <div class="trust-badge">
-      <div class="trust-badge__title">RESPONSE<br>24–48 HRS.</div>
-      <p class="trust-badge__body">Every enquiry goes directly to a named host. They'll respond with availability, a formal price breakdown and an optional seat hold — no obligation. Events within 48 hours will be prioritised.</p>
+      <div class="trust-badge__title">RESPONSE<br>WITHIN 1 HR.</div>
+      <p class="trust-badge__body">Every enquiry goes directly to a named host. They'll respond with availability, a formal price breakdown and an optional seat hold — no obligation, no payment until you confirm.</p>
     </div>
 
     <div style="margin-bottom:16px;">
@@ -340,7 +362,7 @@
         </div>
         <div class="trust-list__item">
           <span class="trust-list__dot">●</span>
-          All prices are per person, VAT-inclusive — no surcharges at checkout
+          All prices are per person — no surcharges at checkout
         </div>
         <div class="trust-list__item">
           <span class="trust-list__dot">●</span>
@@ -371,7 +393,8 @@
 <div id="site-footer"></div>
 
 <script src="js/data.js"></script>
-<script src="js/intl-data.js"></script>
+<script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
+<script src="js/worldcup-data.js"></script>
 <script src="js/nav.js"></script>
 <script>
   initPage('football');
@@ -623,6 +646,37 @@
     }
   })();
 
+  /* World Cup pre-fill — update sport type field and subject */
+  if (params.get('event') && String(params.get('event')).indexOf('wc-') === 0) {
+    var _sportField = document.getElementById('sport-type');
+    if (_sportField) _sportField.value = 'FIFA World Cup 2026';
+    var _wcFixture = params.get('fixture') || '';
+    var _wcRound   = params.get('round')   || 'FIFA World Cup 2026';
+    var _wcCat     = params.get('cat')     ? 'Category ' + params.get('cat') : '';
+    var _wcVenue   = params.get('venue')   || '';
+    var _wcDate    = params.get('date')    || '';
+    var msgEl2 = document.getElementById('message');
+    if (msgEl2 && !msgEl2.value) {
+      msgEl2.value = 'I am interested in FIFA World Cup 2026 tickets.\n\nFixture: ' + (_wcFixture || 'TBC') + '\nRound: ' + _wcRound + (_wcCat ? '\nCategory: ' + _wcCat : '') + (_wcVenue ? '\nVenue: ' + _wcVenue : '') + (_wcDate ? '\nDate: ' + _wcDate : '') + '\n\nPlease advise on availability and pricing.';
+    }
+    /* 48-hour urgency for World Cup */
+    var _wcId = params.get('event');
+    if (typeof WC_FIXTURES !== 'undefined') {
+      var _wf = WC_FIXTURES.filter(function(f){ return f.id === _wcId; })[0];
+      if (_wf && _wf.date && _wf.date !== 'TBC') {
+        var _wko = _wf.kickoff && _wf.kickoff !== 'TBC' ? _wf.kickoff : '23:00';
+        var _wHours = (new Date(_wf.date + 'T' + _wko + ':00') - new Date()) / 3600000;
+        if (_wHours > 0 && _wHours <= 48) {
+          var _wNotice = document.createElement('div');
+          _wNotice.style.cssText = 'background:rgba(232,97,46,.12);border:1px solid rgba(232,97,46,.5);padding:14px 20px;margin-bottom:24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);';
+          _wNotice.innerHTML = '&#9888; This World Cup fixture is within 48 hours — submit now and we will respond urgently.';
+          var _wForm = document.querySelector('form') || document.querySelector('.enq-form');
+          if (_wForm) _wForm.insertBefore(_wNotice, _wForm.firstChild);
+        }
+      }
+    }
+  }
+
   /* International club pre-fill */
   if (params.get('club') && !params.get('fixture')) {
     var _intlClubNames = { rma:'Real Madrid', bar:'FC Barcelona', atm:'Atlético Madrid', bay:'Bayern Munich', bvb:'Borussia Dortmund', juv:'Juventus', mil:'AC Milan', int:'Inter Milan', psg:'Paris Saint-Germain', ajx:'Ajax', cel:'Celtic', por:'Porto' };
@@ -641,12 +695,33 @@
   ───────────────────────────────────────────────────── */
   /* Form submit — builds a mailto: link so the enquiry lands directly in hosts@onera.co.uk
      Replace this with a Formspree ID once set up for a fully seamless experience */
+
+  /* pre-fill from My Onera saved details */
+  (function () {
+    try {
+      var p = JSON.parse(localStorage.getItem('onera_profile') || '{}');
+      var n = document.getElementById('name') || document.querySelector('[name="Full Name"], [name="Name"]');
+      var em = document.getElementById('email'), ph = document.getElementById('phone');
+      if (n && p.name && !n.value) n.value = p.name;
+      if (em && p.email && !em.value) em.value = p.email;
+      if (ph && p.phone && !ph.value) ph.value = p.phone;
+    } catch (e) {}
+  })();
   function handleSubmit(e) {
     e.preventDefault();
     var form     = document.getElementById('enquiry-form');
     var btn      = form.querySelector('button[type=submit]');
     btn.disabled = true;
     btn.textContent = 'Preparing…';
+
+    /* record in My Onera enquiry history (this browser only) */
+    try {
+      var _fx = document.getElementById('fixture');
+      var _hist = JSON.parse(localStorage.getItem('onera_enquiries') || '[]');
+      _hist.push({ at: Date.now(), type: 'Enquiry', fixture: _fx && _fx.selectedIndex > 0 ? _fx.options[_fx.selectedIndex].text : '' });
+      localStorage.setItem('onera_enquiries', JSON.stringify(_hist.slice(-50)));
+    } catch (err) {}
+
 
     /* Collect all named fields */
     var fields = [];
@@ -683,3 +758,5 @@
 </script>
 </body>
 </html>
+
+

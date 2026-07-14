@@ -8,6 +8,7 @@ function renderUtilBar() {
 
 function renderNav(active) {
   const links = [
+    { href: 'world-cup.html',      label: '&#127942; World Cup', key: 'worldcup', highlight: true },
     { href: 'browse.html',         label: 'Football',   key: 'football' },
     { href: 'browse-boxing.html',  label: 'Boxing',     key: 'boxing' },
     { href: 'browse-concerts.html',label: 'Concerts',   key: 'concerts' },
@@ -24,10 +25,11 @@ function renderNav(active) {
         <span class="nav-logo__sub">Hospitality</span>
       </a>
       <ul class="nav-links">
-        ${links.map(l => `<li><a href="${l.href}"${active === l.key ? ' class="active"' : ''}>${l.label}</a></li>`).join('')}
+        ${links.map(l => `<li><a href="${l.href}"${active === l.key ? ' class="active"' : ''}${l.highlight ? ' style="color:#C9A84C;font-weight:600;"' : ''}>${l.label}</a></li>`).join('')}
       </ul>
       <div class="nav-actions">
         <a href="tel:+442045389100" class="nav-phone" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-decoration:none;display:none;" id="nav-phone-link">+44 20 4538 9100</a>
+        <a href="my-onera.html" class="btn btn--outline btn--sm" title="Saved fixtures &amp; enquiry history">My Onera</a>
         <a href="track.html" class="btn btn--outline btn--sm">Track order</a>
         <a href="enquiry.html" class="btn btn--accent btn--sm">Enquire ↗</a>
       </div>
@@ -41,7 +43,7 @@ function renderFooter() {
   return `
     <style>@media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr 1fr!important;}.footer-grid>div:first-child{grid-column:1/-1;}}@media(max-width:600px){.footer-grid{grid-template-columns:1fr 1fr!important;}}</style>
     <footer class="site-footer">
-      <div class="footer-grid" style="display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr 1fr;gap:32px 40px;align-items:start;">
+      <div class="footer-grid" style="display:grid;grid-template-columns:200px 1fr 1fr 1fr 1fr 1fr 1fr;gap:32px 40px;align-items:start;">
         <div>
           <a href="index.html" class="nav-logo" style="display:inline-flex;">
             <span class="nav-logo__wordmark" style="font-size:22px;">onera<span class="nav-logo__dot">.</span></span>
@@ -50,11 +52,11 @@ function renderFooter() {
           <p style="font-size:12px;line-height:1.6;color:var(--muted);margin-top:16px;">
             Football, boxing, tennis, F1 &amp; concerts hospitality worldwide. Premium seats, named host, no hidden fees.
           </p>
-          <p style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,238,228,.25);margin-top:14px;">Est. 2023</p>
         </div>
         <div>
           <div class="footer-col__head">Events</div>
           <div class="footer-col__links">
+            <a href="world-cup.html" style="color:#C9A84C;">&#127942; World Cup 2026</a>
             <a href="browse.html">Football</a>
             <a href="browse-boxing.html">Boxing</a>
             <a href="browse-concerts.html">Concerts</a>
@@ -89,12 +91,26 @@ function renderFooter() {
           <div class="footer-col__head">Company</div>
           <div class="footer-col__links">
             <a href="about.html">About Onera</a>
+            <a href="how-it-works.html">How it works</a>
+            <a href="guarantee.html">Our guarantee</a>
+            <a href="blog.html">Blog</a>
             <a href="corporate.html">Corporate</a>
             <a href="enquiry.html">Contact us</a>
             <a href="faq.html">FAQs</a>
             <a href="legal-terms.html">Terms</a>
             <a href="legal-privacy.html">Privacy</a>
             <a href="legal-refund.html">Refunds</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col__head">Popular</div>
+          <div class="footer-col__links">
+            <a href="event.html?id=fix-che-lfc">Chelsea v Liverpool</a>
+            <a href="event.html?id=fix-lfc-mci">Liverpool v Man City</a>
+            <a href="event.html?id=intl-rma-la1-1">El Clásico</a>
+            <a href="world-cup.html">World Cup Final</a>
+            <a href="browse.html?region=international&country=italy">Serie A tickets</a>
+            <a href="browse.html">Premier League tickets</a>
           </div>
         </div>
         <div>
@@ -107,8 +123,36 @@ function renderFooter() {
           </div>
         </div>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 0;border-top:1px solid var(--line,rgba(242,238,228,.09));margin-top:28px;">
+        <div style="min-width:220px;">
+          <div style="font-family:var(--font-display,'Anton'),sans-serif;font-size:18px;letter-spacing:.02em;text-transform:uppercase;">Never miss a fixture</div>
+          <div style="font-size:11.5px;color:var(--muted,#6B6560);margin-top:2px;">On-sale alerts and fixture announcements. No spam.</div>
+        </div>
+        <form id="onera-newsletter" style="display:flex;gap:8px;flex:1;max-width:400px;min-width:260px;" onsubmit="_oneraNewsletterSubmit(event, this)">
+          <input type="email" required placeholder="you@email.com" aria-label="Email address" style="flex:1;background:transparent;border:1px solid currentColor;color:inherit;padding:10px 14px;font-family:var(--font-body,sans-serif);font-size:13px;min-width:0;" />
+          <button type="submit" style="background:var(--accent,#E8612E);color:#0E1318;border:none;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:10px 18px;cursor:pointer;">Subscribe</button>
+        </form>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line,rgba(242,238,228,.09));">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <a href="guarantee.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#E8612E);border:1px solid rgba(232,97,46,.4);padding:6px 12px;">✓ 150% Booking Guarantee</a>
+          <span style="display:flex;gap:6px;">
+            ${['VISA', 'MASTERCARD', 'AMEX', 'APPLE PAY', 'G PAY'].map(function (p) { return '<span style="font-family:var(--font-mono,monospace);font-size:8px;letter-spacing:.1em;color:var(--muted,#6B6560);border:1px solid rgba(242,238,228,.12);padding:4px 8px;">' + p + '</span>'; }).join('')}
+          </span>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#6B6560);">Currency
+          <select id="onera-currency-sel" style="background:transparent;color:inherit;border:1px solid currentColor;font-family:var(--font-mono,monospace);font-size:10px;padding:4px 8px;cursor:pointer;">
+            <option value="GBP">GBP £</option><option value="EUR">EUR €</option><option value="USD">USD $</option>
+          </select>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#6B6560);">Language
+          <select id="onera-lang-sel" style="background:transparent;color:inherit;border:1px solid currentColor;font-family:var(--font-mono,monospace);font-size:10px;padding:4px 8px;cursor:pointer;">
+            <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option>
+          </select>
+        </label>
+      </div>
       <div class="footer-bottom">
-        <span>© Onera Hospitality 2023 · Every event, handled.</span>
+        <span>© Onera Hospitality ${new Date().getFullYear()} · Every event, handled.</span>
         <div style="display:flex;align-items:center;gap:16px;">
           <a href="https://instagram.com/onerahospitality" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color:var(--muted);transition:color .15s;" onmouseover="this.style.color='var(--bone)'" onmouseout="this.style.color='var(--muted)'">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
@@ -127,11 +171,89 @@ function renderFooter() {
     </footer>`;
 }
 
+/* ── Newsletter signup
+   To make signups actually reach you, create a free form endpoint at
+   formspree.io (or your ESP), then paste the endpoint URL below.
+   Until then, the form validates and confirms but only stores locally.
+── */
+var NEWSLETTER_ENDPOINT = ''; /* e.g. 'https://formspree.io/f/xxxxxxxx' */
+
+function _oneraNewsletterConfirm(form) {
+  form.innerHTML = '<span style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#E8612E);padding:10px 0;">✓ Subscribed — welcome aboard</span>';
+}
+
+function _oneraNewsletterSubmit(evt, form) {
+  if (evt) evt.preventDefault();
+  var input = form.querySelector('input[type="email"]');
+  var email = input ? input.value.trim() : '';
+  if (!email) return false;
+
+  /* Always keep a local copy as a fallback */
+  try { localStorage.setItem('onera_newsletter', email); } catch (e) {}
+
+  if (NEWSLETTER_ENDPOINT) {
+    var btn = form.querySelector('button');
+    if (btn) { btn.disabled = true; btn.textContent = '…'; }
+    fetch(NEWSLETTER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, source: 'footer-newsletter' })
+    }).then(function (r) {
+      if (r.ok) { _oneraNewsletterConfirm(form); }
+      else { if (btn) { btn.disabled = false; btn.textContent = 'Subscribe'; } alert('Something went wrong — please email hosts@onera.co.uk to subscribe.'); }
+    }).catch(function () {
+      if (btn) { btn.disabled = false; btn.textContent = 'Subscribe'; }
+      alert('Something went wrong — please email hosts@onera.co.uk to subscribe.');
+    });
+  } else {
+    /* No endpoint configured yet — confirm to the user, capture locally */
+    _oneraNewsletterConfirm(form);
+  }
+  return false;
+}
+
 function initPage(active) {
   const navEl = document.getElementById('site-nav');
   const footEl = document.getElementById('site-footer');
   if (navEl) navEl.innerHTML = renderNav(active);
   if (footEl) footEl.innerHTML = renderFooter();
+
+  /* currency selector — display-only conversion, reload applies it */
+  var curSel = document.getElementById('onera-currency-sel');
+  if (curSel) {
+    try { curSel.value = (typeof getCurrency === 'function') ? getCurrency() : 'GBP'; } catch (e) {}
+    curSel.addEventListener('change', function () {
+      try { localStorage.setItem('onera_currency', curSel.value); } catch (e) {}
+      location.reload();
+    });
+  }
+
+  /* ── language selector — translates the site chrome (menus, footer
+     headings, action buttons); fixture/venue names stay as-is ── */
+  var _I18N = {
+    es: { 'Football': 'Fútbol', 'Boxing': 'Boxeo', 'Concerts': 'Conciertos', 'Tennis': 'Tenis', 'Formula 1': 'Fórmula 1', 'Corporate': 'Empresas', 'About': 'Nosotros', 'Track order': 'Seguir pedido', 'My Onera': 'Mi Onera', 'Enquire ↗': 'Consultar ↗', 'Events': 'Eventos', 'International': 'Internacional', 'Company': 'Compañía', 'Popular': 'Populares', 'Get in touch': 'Contacto', 'Home': 'Inicio' },
+    fr: { 'Football': 'Football', 'Boxing': 'Boxe', 'Concerts': 'Concerts', 'Tennis': 'Tennis', 'Formula 1': 'Formule 1', 'Corporate': 'Entreprises', 'About': 'À propos', 'Track order': 'Suivre ma commande', 'My Onera': 'Mon Onera', 'Enquire ↗': 'Demander ↗', 'Events': 'Événements', 'International': 'International', 'Company': 'Société', 'Popular': 'Populaires', 'Get in touch': 'Contact', 'Home': 'Accueil' },
+    de: { 'Football': 'Fußball', 'Boxing': 'Boxen', 'Concerts': 'Konzerte', 'Tennis': 'Tennis', 'Formula 1': 'Formel 1', 'Corporate': 'Firmen', 'About': 'Über uns', 'Track order': 'Bestellung verfolgen', 'My Onera': 'Mein Onera', 'Enquire ↗': 'Anfragen ↗', 'Events': 'Events', 'International': 'International', 'Company': 'Unternehmen', 'Popular': 'Beliebt', 'Get in touch': 'Kontakt', 'Home': 'Start' },
+    it: { 'Football': 'Calcio', 'Boxing': 'Boxe', 'Concerts': 'Concerti', 'Tennis': 'Tennis', 'Formula 1': 'Formula 1', 'Corporate': 'Aziende', 'About': 'Chi siamo', 'Track order': 'Traccia ordine', 'My Onera': 'Il mio Onera', 'Enquire ↗': 'Richiedi ↗', 'Events': 'Eventi', 'International': 'Internazionale', 'Company': 'Azienda', 'Popular': 'Popolari', 'Get in touch': 'Contatti', 'Home': 'Home' },
+    pt: { 'Football': 'Futebol', 'Boxing': 'Boxe', 'Concerts': 'Concertos', 'Tennis': 'Ténis', 'Formula 1': 'Fórmula 1', 'Corporate': 'Empresas', 'About': 'Sobre nós', 'Track order': 'Acompanhar pedido', 'My Onera': 'O meu Onera', 'Enquire ↗': 'Contactar ↗', 'Events': 'Eventos', 'International': 'Internacional', 'Company': 'Empresa', 'Popular': 'Populares', 'Get in touch': 'Contacto', 'Home': 'Início' },
+  };
+  var langSel = document.getElementById('onera-lang-sel');
+  var _lang = 'en';
+  try { _lang = localStorage.getItem('onera_lang') || 'en'; } catch (e) {}
+  if (langSel) {
+    langSel.value = _I18N[_lang] || _lang === 'en' ? _lang : 'en';
+    langSel.addEventListener('change', function () {
+      try { localStorage.setItem('onera_lang', langSel.value); } catch (e) {}
+      location.reload();
+    });
+  }
+  if (_lang !== 'en' && _I18N[_lang]) {
+    var _dict = _I18N[_lang];
+    document.querySelectorAll('.nav-links a, .nav-actions a, .footer-col__head, .mobile-nav a, .breadcrumb a, #site-footer a').forEach(function (el) {
+      var t = el.textContent.trim();
+      if (_dict[t]) el.textContent = _dict[t];
+    });
+  }
 
   /* Show phone on wider screens */
   var phoneLink = document.getElementById('nav-phone-link');
@@ -292,6 +414,7 @@ function _injectMobileNav(active) {
     '</nav>',
     '<div class="mob-actions">',
       '<a href="enquiry.html" class="btn btn--accent btn--full">Enquire ↗</a>',
+      '<a href="my-onera.html" class="btn btn--outline-bone btn--full">My Onera</a>',
       '<a href="track.html" class="btn btn--outline-bone btn--full">Track order</a>',
       '<div class="mob-contact">+44 20 4538 9100<br>hosts@onera.co.uk</div>',
     '</div>',
@@ -477,7 +600,7 @@ function _injectScrollAnimations() {
   document.head.appendChild(style);
 
   var STAT_SEL = '.stat-num,.sport-stat__num,.corp-stat__num';
-  var CARD_SEL = '.fixture-card,.artist-item,.club-pill';
+  var CARD_SEL = '.fixture-card,.artist-item,.club-pill,.wc-card,.catguide-card,.why-item';
 
   function runObserver() {
     /* ── Reveal observer (handles .reveal, .reveal-left, .reveal-scale, .reveal-clip, .reveal-line) ── */
@@ -537,4 +660,58 @@ function _injectScrollAnimations() {
   } else {
     setTimeout(runObserver, 100);
   }
+}
+
+/* ═══════════════════════════════════════════════════════
+   SHARED FIXTURE CARD RENDERER — one implementation for
+   every club page, with club crests on each card (crests
+   were previously only on the event page). Falls back to
+   an initial-letter badge when no crest exists.
+═══════════════════════════════════════════════════════ */
+function oneraLogoImg(logo, name, size, style) {
+  size = size || 24;
+  if (!logo) {
+    var ini = (name || '?').replace(/^(FC|AFC|AS|AC|SSC|SC|RC|CF|1\.)\s+/i, '').trim().charAt(0).toUpperCase();
+    return '<span style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:var(--ink);color:var(--bone);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:' + Math.round(size * 0.45) + 'px;font-weight:700;flex-shrink:0;' + (style || '') + '" aria-hidden="true">' + ini + '</span>';
+  }
+  return '<img src="' + logo + '" width="' + size + '" height="' + size + '" loading="lazy" style="object-fit:contain;flex-shrink:0;display:inline-block;vertical-align:middle;' + (style || '') + '" alt="' + (name || '') + '" onerror="this.remove()">';
+}
+
+function oneraFixtureCard(f) {
+  var lo = (typeof getLowestPrice === 'function') ? getLowestPrice(f) : null;
+  var d = f.date && f.date !== 'TBC'
+    ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + (f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '')
+    : 'Date TBC';
+  var hCrest = oneraLogoImg(f.homeLogo || (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[f.homeShort]) || null, f.home, 22, 'margin-right:8px;');
+  var aCrest = oneraLogoImg(f.awayLogo || (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[f.awayShort]) || null, f.away, 22, 'margin-right:8px;');
+  return '<a href="event.html?id=' + f.id + '" class="fixture-card"><div class="fixture-card__body">'
+    + '<div class="fixture-card__meta"><span class="fixture-card__tag">' + (f.tag || f.compTag || '') + '</span><span style="opacity:.6;font-size:11px;">' + d + '</span></div>'
+    + '<div class="fixture-card__teams" style="font-size:20px;">'
+    + '<div style="display:flex;align-items:center;">' + hCrest + '<span>' + f.home + '</span></div>'
+    + '<div style="margin-top:5px;display:flex;align-items:center;">' + aCrest + '<span><span style="color:var(--muted);font-size:.5em;letter-spacing:.3em;">v</span> ' + f.away + '</span></div>'
+    + '</div>'
+    + '<div class="fixture-card__narrative">' + (f.narrative || '') + '</div>'
+    + '<div class="fixture-card__venue">' + (f.venue || '') + '</div>'
+    + '<div class="fixture-card__footer"><div><span class="pkg-mode-badge pkg-mode-badge--std" style="margin-bottom:4px;display:inline-flex;">' + (lo ? 'FROM' : 'ENQUIRE') + '</span><br>'
+    + (lo ? '<span class="fixture-card__price">' + fmt(lo) + '<span class="fixture-card__price-pp"> pp</span></span>' : '<span class="fixture-card__price" style="font-size:12px;letter-spacing:.05em;">Enquire</span>')
+    + '</div></div></div></a>';
+}
+
+function renderClubFixtures(clubKey, elId) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var fixtures = [];
+  try { fixtures = getFixtures().filter(function (f) { return f.homeShort === clubKey; }); } catch (e) {}
+  if (!fixtures.length && typeof getIntlFixturesByClub === 'function') {
+    try { fixtures = getIntlFixturesByClub(clubKey); } catch (e) {}
+  }
+  if (!fixtures.length) {
+    el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;">No upcoming fixtures</div>';
+    return;
+  }
+  fixtures.sort(function (a, b) {
+    var da = a.date === 'TBC' ? '9999' : a.date, db = b.date === 'TBC' ? '9999' : b.date;
+    return da < db ? -1 : da > db ? 1 : 0;
+  });
+  el.innerHTML = fixtures.map(oneraFixtureCard).join('');
 }
