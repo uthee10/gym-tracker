@@ -25,7 +25,7 @@ const MAP = [
   ['elland',        'LEE'], ['light', 'SUN'], ['vitality', 'BOU'],
   ['gtech',         'BRE'], ['selhurst', 'CRY'], ['wembley', 'ENG'],
   ['villa-park',    'AVL'], ['everton', 'EVE'], ['craven', 'FUL'],
-  /* amex→BHA, city-ground→NFO, cbs→COV pending — FTN bot-block cooldown */
+  ['amex',          'BHA'], ['city-ground', 'NFO'], ['cbs', 'COV'],
 ];
 
 const bundle = {};

@@ -639,6 +639,40 @@ const S = {
       '#649955': ['na', 'Not Available', true],
     },
   },
+  amex: {
+    meta: { name: 'Amex Stadium', club: 'Brighton & Hove Albion', capacity: '31,876' },
+    zones: {
+      '#546DB6': ['cat1', 'Category 1'],
+      '#DF5FB4': ['cat2', 'Category 2'],
+      '#9962CF': ['cat3', 'Category 3'],
+      '#0E5520': ['away', 'Away Section'],
+      '#383838': ['na', 'Not Available', true],
+      '#005AA9': ['na', 'Not Available', true],
+      '#F2F2F2': ['na', 'Not Available', true],
+    },
+  },
+  'city-ground': {
+    meta: { name: 'City Ground', club: 'Nottingham Forest', capacity: '30,404' },
+    zones: {
+      '#578547': ['cat1', 'Category 1'],
+      '#DB9B28': ['cat2', 'Category 2'],
+      '#A1A145': ['vip', 'Hospitality'],
+      '#70527A': ['cat3', 'Category 3'],
+      '#955050': ['boxes', 'Executive Boxes'],
+      '#433333': ['na', 'Not Available', true],
+      '#C8102E': ['na', 'Not Available', true],
+    },
+  },
+  cbs: {
+    meta: { name: 'Coventry Building Society Arena', club: 'Coventry City', capacity: '32,609' },
+    zones: {
+      '#4763EB': ['cat1', 'Category 1'],
+      '#368149': ['cat2', 'Category 2'],
+      '#EB4747': ['away', 'Away Section'],
+      '#383838': ['na', 'Not Available', true],
+      '#FCFCFC': ['na', 'Not Available', true],
+    },
+  },
 };
 
 const PRICE = { /* guide from-prices by zone flavour, replica listings only */
