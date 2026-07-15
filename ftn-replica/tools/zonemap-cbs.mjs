@@ -1,4 +1,4 @@
-/* Coventry Building Society Arena zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Coventry Building Society Arena zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '_1': 'cat1',

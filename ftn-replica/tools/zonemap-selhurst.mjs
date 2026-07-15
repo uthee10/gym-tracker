@@ -1,4 +1,4 @@
-/* Selhurst Park zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Selhurst Park zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'East_R': 'vip',
@@ -8,8 +8,8 @@ const byId = {
   'East_V': 'cat1',
   'East_W': 'cat1',
   'East_X': 'cat1',
-  'East_Y': 'cat1',
-  'East_Z': 'cat1',
+  'East_Y': 'away',
+  'East_Z': 'away',
   'South_A': 'cat2',
   'South_B': 'cat2',
   'South_C': 'cat2',
@@ -72,6 +72,7 @@ export default {
   zones: [
     { id: 'vip', name: 'Hospitality', from: '340.00' },
     { id: 'cat1', name: 'Category 1', from: '250.00' },
+    { id: 'away', name: 'Away Section', from: null },
     { id: 'cat2', name: 'Category 2', from: '264.00' },
     { id: 'cat3', name: 'Category 3', from: '278.00' },
     { id: 'na', name: 'Not Available', from: null, hidden: true },

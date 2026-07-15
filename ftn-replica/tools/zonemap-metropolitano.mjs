@@ -1,4 +1,4 @@
-/* Riyadh Air Metropolitano zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Riyadh Air Metropolitano zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '_100': 'cat1',

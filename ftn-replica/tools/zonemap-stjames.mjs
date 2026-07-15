@@ -1,4 +1,4 @@
-/* St James' Park zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* St James' Park zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'A-1': 'l1',
@@ -166,8 +166,8 @@ const byId = {
   'L7H': 'l7',
   'L7J': 'l7',
   'L7K': 'l7',
-  'L7L': 'l7',
-  'L7M': 'l7',
+  'L7L': 'away',
+  'L7M': 'away',
   'A': 'lower',
   'A_1_': 'lower',
   'A_2_': 'lower',
@@ -254,6 +254,7 @@ export default {
     { id: 'boxes', name: 'Boxes & Suites', from: '460.00' },
     { id: 'l7-corner', name: 'Level 7 Corner', from: '306.00' },
     { id: 'l7-north', name: 'Level 7 North', from: '320.00' },
+    { id: 'away', name: 'Away Section', from: null },
     { id: 'na', name: 'Not Available', from: null, hidden: true },
   ],
   listings: [

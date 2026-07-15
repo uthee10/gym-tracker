@@ -1,4 +1,4 @@
-/* Philips Stadion zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Philips Stadion zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'A': 'cat2',

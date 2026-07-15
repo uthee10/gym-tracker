@@ -1,4 +1,4 @@
-/* Groupama Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Groupama Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '10': 'cat4',

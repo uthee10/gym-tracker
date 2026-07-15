@@ -1,4 +1,4 @@
-/* Santiago Bernabéu zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Santiago Bernabéu zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'BOX': 'cat1',

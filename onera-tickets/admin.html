@@ -527,12 +527,17 @@
      FIXTURE WATCH
   ══════════════════════════════════════════════════════ */
 
-  /* ── TBC list ── */
+  /* ── TBC list ──
+     placeholderOpp is set by data.js on any fixture launched before
+     its draw (FA Cup / Carabao Cup rounds, UCL/UEL/UECL league-phase
+     slots) — this is the reliable flag, not the display text, since
+     the placeholder opponent reads "FA Cup Opponent" etc, not the
+     literal string "TBC". */
   function fwRenderTBC() {
     var all = getFixtures().concat(
       typeof getIntlFixtures === 'function' ? getIntlFixtures() : []
     );
-    var tbcFix = all.filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
+    var tbcFix = all.filter(function(f) { return f.placeholderOpp; });
     var countEl = document.getElementById('fw-tbc-count');
     var listEl  = document.getElementById('fw-tbc-list');
     countEl.textContent = tbcFix.length + ' fixture' + (tbcFix.length !== 1 ? 's' : '') + ' need updating';
@@ -550,7 +555,7 @@
         : 'Draw TBC';
       return '<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:var(--bone-soft);border:1px solid var(--line);border-left:3px solid var(--accent);">'
         + '<div style="flex:1;">'
-        + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;">' + f.home + ' v TBC</div>'
+        + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;">' + f.home + ' v ' + f.away + '</div>'
         + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:2px;">' + f.tag + ' · ' + (f.date !== 'TBC' ? f.date : 'Date TBC') + '</div>'
         + '</div>'
         + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;padding:4px 8px;border:1px solid rgba(232,97,46,.3);color:var(--accent);">' + drawDate + '</div>'
@@ -561,6 +566,35 @@
 
   /* ── Auto-sync state ── */
   var _fwAutoResults = null;
+
+  /* ── Shared matcher: for every fixture (TBC-opponent placeholders
+     matched by home club id; already-dated fixtures matched by home
+     club id + kick-off date) find its counterpart in a football-data.org
+     match list and build the same {fix, awayName, awayShort, matchDate,
+     kickoff, comp, isPlaceholder} shape fwRenderAutoResults()/
+     fwApplySelected() already know how to render and apply. ── */
+  function fwMatchAgainstApi(apiMatches) {
+    var found = [];
+    var placeholders = getFixtures().filter(function(f) { return f.placeholderOpp; });
+    placeholders.forEach(function(f) {
+      var homeId = FW_CLUB_IDS[f.homeShort];
+      if (!homeId) return;
+      apiMatches
+        .filter(function(m) { return m.homeTeam && m.homeTeam.id === homeId; })
+        .forEach(function(m) {
+          found.push({
+            fix:        f,
+            isPlaceholder: true,
+            awayName:   m.awayTeam ? m.awayTeam.name.toUpperCase() : '?',
+            awayShort:  m.awayTeam ? (m.awayTeam.tla || null) : null,
+            matchDate:  m.utcDate  ? m.utcDate.slice(0, 10) : 'TBC',
+            kickoff:    m.utcDate  ? m.utcDate.slice(11, 16) : 'TBC',
+            comp:       m.competition ? m.competition.name : '',
+          });
+        });
+    });
+    return found;
+  }
 
   /* ── Called on login: silently runs sync if API key is saved ── */
   function fwAutoSync() {
@@ -587,25 +621,7 @@
       });
       if (!apiMatches.length) return;
 
-      var tbcFix = getFixtures().filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
-      var found  = [];
-
-      tbcFix.forEach(function(f) {
-        var homeId = FW_CLUB_IDS[f.homeShort];
-        if (!homeId) return;
-        apiMatches
-          .filter(function(m) { return m.homeTeam && m.homeTeam.id === homeId; })
-          .forEach(function(m) {
-            found.push({
-              fix:       f,
-              awayName:  m.awayTeam ? m.awayTeam.name.toUpperCase() : '?',
-              matchDate: m.utcDate  ? m.utcDate.slice(0, 10) : 'TBC',
-              kickoff:   m.utcDate  ? m.utcDate.slice(11, 16) : 'TBC',
-              comp:      m.competition ? m.competition.name : '',
-            });
-          });
-      });
-
+      var found = fwMatchAgainstApi(apiMatches);
       if (!found.length) return;
 
       _fwAutoResults = found;
@@ -627,15 +643,18 @@
     if (!_fwAutoResults || !_fwAutoResults.length) return;
     var statusEl  = document.getElementById('fw-status');
     var resultsEl = document.getElementById('fw-results');
-    statusEl.textContent = _fwAutoResults.length + ' confirmed date(s) found — select and apply below:';
+    statusEl.textContent = _fwAutoResults.length + ' confirmed opponent/date pair(s) found — select and apply below:';
     resultsEl.innerHTML =
-      '<button class="btn btn--accent btn--sm" style="margin-bottom:16px;" onclick="fwApplySelected()">Apply selected dates</button>' +
+      '<button class="btn btn--accent btn--sm" style="margin-bottom:16px;" onclick="fwApplySelected()">Apply selected</button>' +
       _fwAutoResults.map(function(item, i) {
         return '<div style="padding:14px 16px;background:rgba(0,120,60,.06);border:1px solid rgba(0,120,60,.2);border-left:3px solid #1a7a3c;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px;">'
           + '<input type="checkbox" id="fw-cb-' + i + '"'
           + ' data-fix-id="' + item.fix.id + '"'
           + ' data-date="' + item.matchDate + '"'
           + ' data-kickoff="' + item.kickoff + '"'
+          + ' data-away-name="' + item.awayName + '"'
+          + ' data-away-short="' + (item.awayShort || '') + '"'
+          + ' data-placeholder="' + (item.isPlaceholder ? '1' : '0') + '"'
           + ' checked style="margin-top:3px;accent-color:var(--accent);" />'
           + '<label for="fw-cb-' + i + '" style="cursor:pointer;flex:1;">'
           + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;margin-bottom:4px;">'
@@ -646,22 +665,36 @@
       }).join('');
   }
 
-  /* ── Write selected dates to localStorage ── */
+  /* ── Write selected dates + opponents to localStorage.
+     Placeholder fixtures (cup/European draws) go to the cup-override
+     store, which also carries the opponent identity — everything
+     else is a plain date/kick-off update. Both stores are read by
+     data.js's getFixtures() on every page load, so the site updates
+     immediately without touching data.js. ── */
   function fwApplySelected() {
-    var stored  = JSON.parse(localStorage.getItem('onera_fixture_dates') || '{}');
+    var dates = JSON.parse(localStorage.getItem('onera_fixture_dates') || '{}');
+    var cups  = JSON.parse(localStorage.getItem('onera_cup_overrides') || '{}');
     var applied = 0;
     document.querySelectorAll('[id^="fw-cb-"]').forEach(function(cb) {
-      if (cb.checked) {
-        stored[cb.dataset.fixId] = { date: cb.dataset.date, kickoff: cb.dataset.kickoff };
-        applied++;
+      if (!cb.checked) return;
+      if (cb.dataset.placeholder === '1') {
+        cups[cb.dataset.fixId] = {
+          away: cb.dataset.awayName, awayShort: cb.dataset.awayShort || null,
+          date: cb.dataset.date, kickoff: cb.dataset.kickoff,
+        };
+      } else {
+        dates[cb.dataset.fixId] = { date: cb.dataset.date, kickoff: cb.dataset.kickoff };
       }
+      applied++;
     });
-    localStorage.setItem('onera_fixture_dates', JSON.stringify(stored));
+    localStorage.setItem('onera_fixture_dates', JSON.stringify(dates));
+    localStorage.setItem('onera_cup_overrides', JSON.stringify(cups));
     /* Hide badge */
     document.getElementById('fw-badge').style.display = 'none';
     _fwAutoResults = null;
-    document.getElementById('fw-status').textContent = '✓ ' + applied + ' date(s) applied. Changes are now live across the site.';
+    document.getElementById('fw-status').textContent = '✓ ' + applied + ' fixture(s) updated. Changes are now live across the site.';
     document.getElementById('fw-results').innerHTML  = '';
+    fwRenderTBC();
   }
 
   /* ── football-data.org sync ── */
@@ -673,7 +706,11 @@
     RMA:86, BAR:81, ATM:78, BAY:5, BVB:4, JUV:109,
     MIL:98, INT:108, PSG:524, AJX:674, CEL:732, POR:503,
   };
-  var FW_COMP_CODES = ['CL','EL','EC','FAC','ELC']; /* UCL, UEL, UECL, FA Cup, Carabao */
+  /* football-data.org's free tier does not cover FA Cup or Carabao
+     Cup — CL/EL/EC (UCL/UEL/UECL) are the only draws this key can
+     confirm automatically. Those two stay TBC until you paste in a
+     result manually or upgrade the plan. */
+  var FW_COMP_CODES = ['CL','EL','EC'];
   var FW_API_KEY_K  = 'onera_fw_apikey';
 
   (function() {
@@ -711,46 +748,14 @@
         return;
       }
 
-      /* Find our TBC fixtures and look for a match in the API data */
-      var tbcFix = getFixtures().filter(function(f) { return !f.awayShort && f.away === 'TBC'; });
-      var found  = [];
-
-      tbcFix.forEach(function(f) {
-        var homeCode = f.homeShort; /* e.g. 'ARS', 'LFC' */
-        var homeId   = FW_CLUB_IDS[homeCode];
-        if (!homeId) return;
-
-        /* Find matches in the API for this home team */
-        var candidates = apiMatches.filter(function(m) {
-          return m.homeTeam && m.homeTeam.id === homeId;
-        });
-
-        if (candidates.length) {
-          candidates.forEach(function(m) {
-            found.push({
-              fix: f,
-              apiMatch: m,
-              awayName: m.awayTeam ? m.awayTeam.name.toUpperCase() : '?',
-              matchDate: m.utcDate ? m.utcDate.slice(0, 10) : 'TBC',
-              comp: m.competition ? m.competition.name : '',
-            });
-          });
-        }
-      });
-
+      var found = fwMatchAgainstApi(apiMatches);
       if (!found.length) {
         status.textContent = 'API returned data but no new confirmed opponents found yet. Check back after the draws.';
         return;
       }
 
-      status.textContent = found.length + ' confirmed opponent(s) found — update data.js with the details below:';
-      results.innerHTML = found.map(function(item) {
-        return '<div style="padding:14px 16px;background:rgba(0,120,60,.06);border:1px solid rgba(0,120,60,.2);border-left:3px solid #1a7a3c;margin-bottom:8px;">'
-          + '<div style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;margin-bottom:4px;">' + item.fix.home + ' v ' + item.awayName + ' · ' + item.comp + '</div>'
-          + '<div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-bottom:8px;">' + item.matchDate + ' · Fixture ID: ' + item.fix.id + '</div>'
-          + '<div style="font-family:var(--font-mono);font-size:10px;color:var(--muted);">Update in data.js: <code>away:{name:\'' + item.awayName + '\'}</code> and <code>date:\'' + item.matchDate + '\'</code></div>'
-          + '</div>';
-      }).join('');
+      _fwAutoResults = found;
+      fwRenderAutoResults();
     });
   }
 

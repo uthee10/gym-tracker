@@ -1,4 +1,4 @@
-/* Estádio José Alvalade zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Estádio José Alvalade zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'A1': 'cat1-central',

@@ -1,4 +1,4 @@
-/* Signal Iduna Park zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Signal Iduna Park zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '1-1': 'l1',

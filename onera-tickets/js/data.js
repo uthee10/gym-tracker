@@ -203,6 +203,23 @@ function getFixtureDates() {
   return merged;
 }
 
+/* ── Cup/European draw results — real opponents for fixtures that
+   launched as placeholders ("FA Cup Opponent", "UCL Opponent 1"...).
+   Keyed by fixture id: { away, awayShort, awayLogo, date, kickoff }.
+   Two writers merge in, live sync (zero-input, competitions covered
+   by the openfootball dataset — currently Champions League) always
+   loses to an explicit admin Fixture Watch apply for the same id. */
+function getCupOverrides() {
+  var merged = {};
+  try {
+    var live = localStorage.getItem('onera_live_cup_draws');
+    if (live) merged = Object.assign({}, merged, JSON.parse(live));
+    var stored = localStorage.getItem('onera_cup_overrides');
+    if (stored) merged = Object.assign({}, merged, JSON.parse(stored));
+  } catch (e) {}
+  return merged;
+}
+
 /* ═══════════════════════════════════════════════════════
    CUP & EUROPEAN FIXTURES
    ───────────────────────────────────────────────────────
@@ -545,6 +562,22 @@ var _S = {
   new: { standard: 24 }
 };
 
+/* ── AWAY SECTION package — offered alongside the home standard
+   seat on every PL fixture page, for fans of the visiting club.
+   Away allocations are a fixed Category 2 product, not tiered
+   by opponent, so this is shared across every fixture. ── */
+function _awayPackage() {
+  return {
+    name: 'AWAY SECTION', tag: 'AWAY SECTION · Category 2',
+    defaultPrice: null,
+    includes: [
+      'Away section match ticket',
+      'Stadium access with away supporters',
+    ],
+    type: 'enquire', featured: false, stripeLink: ''
+  };
+}
+
 /* ── FIXTURE FACTORY ─────────────────────────────────── */
 function _fix(hKey, aKey) {
   var h = _H[hKey];
@@ -569,13 +602,14 @@ function _fix(hKey, aKey) {
     marquee: false, hotLabel: null,
     imgLabel: h.venue + ' · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: seats.standard },
+    seatsDefault: { standard: seats.standard, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: h.stdTag, defaultPrice: null,
         includes: h.stdIncludes, type: 'enquire', featured: true,
         stripeLink: ''
-      }
+      },
+      away: _awayPackage()
     },
     timeline: [
       { time: '12:00', label: 'HOSPITALITY', body: 'Pre-match dining applies only if you purchase a hospitality package — your host confirms details after booking.' },
@@ -607,6 +641,9 @@ function _fixCup(entry) {
     venue:     h.venue, city: h.city,
     date:      entry.date    || 'TBC',
     kickoff:   entry.kickoff || 'TBC',
+    /* true until the draw is made — Fixture Watch (admin or live sync)
+       fills in the real opponent once one exists */
+    placeholderOpp: !awayShort,
     tier:      tier,
     narrative: entry.competition + ' · ' + entry.round,
     tag:       entry.compTag,
@@ -660,7 +697,7 @@ var FIXTURES_DEFAULT = [
     marquee: true, hotLabel: 'TITLE RACE',
     imgLabel: 'Anfield · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 8 },
+    seatsDefault: { standard: 8, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.lfc.stdTag,
@@ -668,6 +705,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.lfc.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Liverpool', 'Man City', 'TBC', 'Anfield'),
     faqs: [
@@ -691,7 +729,7 @@ var FIXTURES_DEFAULT = [
     marquee: true, hotLabel: 'LONDON DERBY',
     imgLabel: 'Emirates · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 12 },
+    seatsDefault: { standard: 12, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.ars.stdTag,
@@ -699,6 +737,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.ars.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Arsenal', 'Tottenham', 'TBC', 'Emirates Stadium'),
     faqs: [
@@ -721,7 +760,7 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Etihad · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 16 },
+    seatsDefault: { standard: 16, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.mci.stdTag,
@@ -729,6 +768,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.mci.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Man City', 'Chelsea', 'TBC', 'Etihad Stadium'),
     faqs: [
@@ -751,7 +791,7 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Stamford Bridge · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 14 },
+    seatsDefault: { standard: 14, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.che.stdTag,
@@ -759,6 +799,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.che.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Chelsea', 'Liverpool', 'TBC', 'Stamford Bridge'),
     faqs: [
@@ -781,7 +822,7 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'TH Stadium · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 18 },
+    seatsDefault: { standard: 18, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.tot.stdTag,
@@ -789,6 +830,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.tot.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Tottenham', 'Man Utd', 'TBC', 'Tottenham Hotspur Stadium'),
     faqs: [
@@ -811,7 +853,7 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Old Trafford · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 22 },
+    seatsDefault: { standard: 22, away: 22 },
     packages: {
       standard: {
         name: 'STANDARD SEAT', tag: _H.mnu.stdTag,
@@ -819,6 +861,7 @@ var FIXTURES_DEFAULT = [
         includes: _H.mnu.stdIncludes,
         type: 'enquire', featured: true,
       },
+      away: _awayPackage(),
     },
     timeline: _stdTL('Man Utd', 'Arsenal', 'TBC', 'Old Trafford'),
     faqs: [
@@ -880,9 +923,9 @@ var FIXTURES_DEFAULT = [
 var BIG_SIX = ['ARS', 'CHE', 'LFC', 'MCI', 'MNU', 'TOT'];
 
 /* ═══════════════════════════════════════════════════════
-   AWAY FIXTURES — Big Six away at non-Big-Six PL grounds
-   Package: Away Section only (no Club Level / Suite).
-   Dates are TBC until PL publishes the 2026/27 schedule.
+   AWAY HOST REGISTRY — venue/city data for non-Big-Six PL
+   clubs. Used by _nhFix() (their home fixtures) and by the
+   Big Six "missing home fixture" audit fill below.
 ═══════════════════════════════════════════════════════ */
 var _AH = {
   avl: { name: 'ASTON VILLA',    short: 'AVL', venue: 'Villa Park',                    city: 'Birmingham'  },
@@ -900,74 +943,6 @@ var _AH = {
   nfo: { name: "NOTT'M FOREST",  short: 'NFO', venue: 'City Ground',                    city: 'Nottingham'  },
   sun: { name: 'SUNDERLAND',     short: 'SUN', venue: 'Stadium of Light',               city: 'Sunderland'  },
 };
-
-var _AWAY_FAQS = [
-  { q: 'How are tickets delivered?', a: 'Away section tickets are digital, sent via WhatsApp and email by your Onera host 48–72 hours before kick-off along with entrance gate details and travel advice.' },
-  { q: 'Is this an away section seat?', a: 'Yes — you will be seated in the visiting supporters area. Away allocations are limited and subject to availability. Your host will confirm your specific block and row.' },
-  { q: 'What if the fixture is rescheduled?', a: 'Your booking transfers to the rescheduled date at no charge. Full refund available up to 14 days before the original date. Your host handles the change.' },
-  { q: 'Are hospitality options available away?', a: 'Away packages include a standard Category 2 away section seat. Club Level and Executive Suite hospitality is available for this club\'s home games — see their club page.' },
-];
-
-function _awayFix(awayKey, oppKey) {
-  /* both tables share name/short/venue/city — any club can now be the
-     visitor at any ground */
-  var awayH = _H[awayKey] || _AH[awayKey];
-  var oppH  = _AH[oppKey] || _H[oppKey];
-  return {
-    id:        'awh-' + oppKey + '-' + awayKey,
-    competition: 'Premier League',
-    compTag:   'PL · 2026/27',
-    round:     'Away fixture',
-    home:      oppH.name,
-    away:      awayH.name,
-    homeShort: oppH.short,
-    awayShort: awayH.short,
-    homeLogo:  TEAM_LOGOS[oppH.short] || null,
-    awayLogo:  TEAM_LOGOS[awayH.short] || null,
-    venue:     oppH.venue,
-    city:      oppH.city,
-    date:      'TBC',
-    kickoff:   'TBC',
-    narrative: awayH.name + ' away · Premier League 2026/27',
-    tag:       'PREMIER LEAGUE · 2026/27',
-    marquee:   false,
-    hotLabel:  'AWAY',
-    imgLabel:  oppH.venue + ' · Premier League',
-    isAway:    true,
-    tier:      'mid',
-    seatsDefault: { standard: 22 },
-    packages: {
-      standard: {
-        name: 'AWAY SECTION', tag: 'AWAY SECTION · £85',
-        defaultPrice: null,
-        includes: [
-          'Away section match ticket',
-          'Stadium access with away supporters',
-        ],
-        type: 'enquire', featured: true, stripeLink: '',
-      },
-    },
-    timeline: [
-      { time: '13:30', label: 'ARRIVAL',   body: 'Away section entrance, ' + oppH.venue + '. Your host will confirm the exact gate.' },
-      { time: '14:30', label: 'SEATED',    body: 'In the away end. Pre-match atmosphere.' },
-      { time: 'KO',    label: 'KICK-OFF',  body: oppH.name + ' v ' + awayH.name + ' — Premier League 2026/27.' },
-      { time: 'FT +',  label: 'FULL TIME', body: 'Away section exit. Host will advise on recommended exit routes and transport.' },
-    ],
-    faqs: _AWAY_FAQS,
-  };
-}
-
-/* Generate all 84 away PL fixtures (6 Big Six × 14 opponents) */
-/* every PL club sells an away-section product at every other ground —
-   380 pairings, ids stable with the original awh-<host>-<visitor> scheme */
-var _ALL_CLUB_KEYS = Object.keys(_H).concat(Object.keys(_AH));
-var AWAY_FIXTURES = [];
-_ALL_CLUB_KEYS.forEach(function(host) {
-  _ALL_CLUB_KEYS.forEach(function(visitor) {
-    if (host === visitor) return;
-    AWAY_FIXTURES.push(_awayFix(visitor, host));
-  });
-});
 
 /* ═══════════════════════════════════════════════════════
    NEW HOME CLUBS beyond the Big Six + ENGLAND at Wembley.
@@ -996,6 +971,18 @@ function _nhFix(hostKey, oppName, oppShort, date, ko, opts) {
   var h = _NH_HOSTS[hostKey];
   opts = opts || {};
   var comp = opts.comp || 'Premier League';
+  var pkgs = {
+    standard: {
+      name: 'STANDARD SEAT', tag: 'CENTRAL LONGSIDE · HOSTED',
+      defaultPrice: null,
+      includes: ['Reserved seat with clear view', 'Onera named host on WhatsApp', 'Digital matchday programme'],
+      type: 'enquire', featured: true,
+    },
+  };
+  var seats = { standard: 12 };
+  /* Away Section is a PL-only product — European/cup opponents here
+     are still TBC placeholders with no real travelling allocation yet */
+  if (comp === 'Premier League') { pkgs.away = _awayPackage(); seats.away = 22; }
   return {
     id: 'nh-' + hostKey.toLowerCase() + '-' + oppShort.toLowerCase(),
     competition: comp,
@@ -1005,22 +992,25 @@ function _nhFix(hostKey, oppName, oppShort, date, ko, opts) {
     homeShort: hostKey, awayShort: oppShort,
     homeLogo: h.crest, awayLogo: TEAM_LOGOS[oppShort] || null,
     venue: h.venue, city: h.city,
-    date: date || 'TBC', kickoff: ko || 'TBC',
+    /* Kick-off time follows the Premier League's own placeholder
+       convention: once a matchday's date is fixed, every game not
+       yet hand-picked for live TV defaults to the standard 15:00
+       slot, and only moves once a broadcaster selection (opts.ko
+       passed above) is confirmed. A date of 'TBC' means the fixture
+       itself isn't fixed yet (cup draw pending), so the kickoff
+       stays 'TBC' too. */
+    date: date || 'TBC', kickoff: ko || (date && date !== 'TBC' ? '15:00' : 'TBC'),
+    /* every stub call here (UCL/UEL/UECL opponents pending a draw)
+       passes date:'TBC' — no real fixture ever does */
+    placeholderOpp: (date || 'TBC') === 'TBC',
     narrative: opts.narr || (h.name + ' v ' + oppName + ' · ' + h.venue),
     tag: comp.toUpperCase() + ' · 2026/27',
     marquee: !!opts.marquee, hotLabel: opts.hot || '',
     imgLabel: h.venue + ' · 2026/27',
     awaySectionAvailable: false,
     tier: 'mid',
-    seatsDefault: { standard: 12 },
-    packages: {
-      standard: {
-        name: 'STANDARD SEAT', tag: 'CENTRAL LONGSIDE · HOSTED',
-        defaultPrice: null,
-        includes: ['Reserved seat with clear view', 'Onera named host on WhatsApp', 'Digital matchday programme'],
-        type: 'enquire', featured: true,
-      },
-    },
+    seatsDefault: seats,
+    packages: pkgs,
     timeline: _stdTL(h.name, oppName, ko || 'TBC', h.venue),
     faqs: _NH_FAQS,
   };
@@ -1111,21 +1101,13 @@ for (var i = 1; i <= 4; i++) NH_FIXTURES.push(_nhFix('BHA', 'UECL OPPONENT ' + i
 
 /* ── Pricing helpers with localStorage override ─────── */
 function getFixtures() {
-  /* Merge PL home fixtures, cup/European fixtures, and away fixtures */
+  /* Merge PL home fixtures (each with its own Standard Seat + Away
+     Section packages) with cup/European fixtures. Every match now
+     has exactly one page, owned by the home club. */
   var cupBuilt  = CUP_FIXTURES.map(_fixCup).filter(Boolean);
-  var allRaw    = FIXTURES_DEFAULT.concat(cupBuilt).concat(AWAY_FIXTURES).concat(NH_FIXTURES);
-
-  /* away products inherit dates from the matching home fixture */
-  var _pairDate = {};
-  allRaw.forEach(function(f) {
-    if (!f.isAway && f.date && f.date !== 'TBC') _pairDate[f.homeShort + '|' + f.awayShort] = { date: f.date, kickoff: f.kickoff };
-  });
+  var allRaw    = FIXTURES_DEFAULT.concat(cupBuilt).concat(NH_FIXTURES);
 
   return allRaw.map(function(f) {
-    if (f.isAway && (!f.date || f.date === 'TBC')) {
-      var _pd = _pairDate[f.homeShort + '|' + f.awayShort];
-      if (_pd) f = Object.assign({}, f, { date: _pd.date, kickoff: _pd.kickoff });
-    }
     var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || 'null');
     /* FIXTURE_DATES can override dates for any fixture (PL or cup) */
     var sched  = getFixtureDates()[f.id] || null;
@@ -1136,13 +1118,33 @@ function getFixtures() {
       tier:    f.tier || 'b6',
     });
 
+    /* Cup/European draw result — fills in the real opponent once one
+       exists, from live sync or an admin Fixture Watch apply. Once
+       filled, the fixture behaves exactly like any other. */
+    if (base.placeholderOpp) {
+      var draw = getCupOverrides()[f.id];
+      if (draw) {
+        base = Object.assign({}, base, {
+          away:      draw.away,
+          awayShort: draw.awayShort || '',
+          awayLogo:  draw.awayLogo || (draw.awayShort ? (TEAM_LOGOS[draw.awayShort] || null) : null),
+          date:      draw.date    || base.date,
+          kickoff:   draw.kickoff || base.kickoff,
+          narrative: base.home + ' v ' + draw.away + ' · ' + (base.competition || base.tag),
+          placeholderOpp: false,
+        });
+      }
+    }
+
     if (!stored) return base;
-    var pkgs = { standard: Object.assign({}, base.packages.standard, { defaultPrice: stored.standard != null ? stored.standard : base.packages.standard.defaultPrice }) };
+    var pkgs = Object.assign({}, base.packages, {
+      standard: Object.assign({}, base.packages.standard, { defaultPrice: stored.standard != null ? stored.standard : base.packages.standard.defaultPrice }),
+    });
     return Object.assign({}, base, {
       packages: pkgs,
-      seatsDefault: {
+      seatsDefault: Object.assign({}, base.seatsDefault, {
         standard: stored.seatsStd != null ? stored.seatsStd : base.seatsDefault.standard,
-      },
+      }),
     });
   });
 }

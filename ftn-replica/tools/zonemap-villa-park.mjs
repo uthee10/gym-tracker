@@ -1,4 +1,4 @@
-/* Villa Park zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Villa Park zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '1': 'cat2',
@@ -10,8 +10,8 @@ const byId = {
   'K4': 'vip',
   'K5': 'vip',
   'K6': 'vip',
-  'T1': 'cat3',
-  'T2': 'cat3',
+  'T1': 'away',
+  'T2': 'away',
   'T3': 'cat3',
   'T4': 'cat3',
   'T5': 'cat3',
@@ -93,6 +93,7 @@ export default {
   synth: [{"id":"L3","rect":[785.6,204.4,170.9,84.6],"fill":"#808040"}],
   zones: [
     { id: 'vip', name: 'Hospitality', from: '340.00' },
+    { id: 'away', name: 'Away Section', from: null },
     { id: 'cat3', name: 'Category 3', from: '250.00' },
     { id: 'cat2', name: 'Category 2', from: '264.00' },
     { id: 'cat1', name: 'Category 1', from: '278.00' },

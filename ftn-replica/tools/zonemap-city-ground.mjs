@@ -1,8 +1,8 @@
-/* City Ground zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* City Ground zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
-  'A1': 'cat2',
-  'A2': 'cat2',
+  'A1': 'away',
+  'A2': 'away',
   'A3': 'cat1',
   'A4': 'cat1',
   'B1': 'cat2',
@@ -78,16 +78,17 @@ export default {
   pitchVerbatim: true,
   synth: null,
   zones: [
-    { id: 'cat2', name: 'Category 2', from: '250.00' },
-    { id: 'cat1', name: 'Category 1', from: '264.00' },
+    { id: 'away', name: 'Away Section', from: null },
+    { id: 'cat1', name: 'Category 1', from: '250.00' },
+    { id: 'cat2', name: 'Category 2', from: '264.00' },
     { id: 'na', name: 'Not Available', from: null, hidden: true },
     { id: 'vip', name: 'Hospitality', from: '340.00' },
     { id: 'cat3', name: 'Category 3', from: '278.00' },
     { id: 'boxes', name: 'Executive Boxes', from: '460.00' },
   ],
   listings: [
-    { zone: 'cat2', price: 250.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
-    { zone: 'cat1', price: 264.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'cat1', price: 250.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'cat2', price: 264.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'vip', price: 340.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'cat3', price: 278.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'boxes', price: 460.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },

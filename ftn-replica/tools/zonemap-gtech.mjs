@@ -1,4 +1,4 @@
-/* Gtech Community Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Gtech Community Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'N127_text': 'cat1',
@@ -42,8 +42,8 @@ const byId = {
   'S203_text': 'cat1',
   'S202_text': 'cat1',
   'S201_text': 'cat1',
-  'S308_text': 'cat1',
-  'S307_text': 'cat1',
+  'S308_text': 'away',
+  'S307_text': 'away',
   'S306_text': 'cat1',
   'S305_text': 'cat1',
   'S304_text': 'cat1',
@@ -147,6 +147,7 @@ export default {
   synth: null,
   zones: [
     { id: 'cat1', name: 'Category 1', from: '250.00' },
+    { id: 'away', name: 'Away Section', from: null },
     { id: 'na', name: 'Not Available', from: null, hidden: true },
   ],
   listings: [

@@ -1,4 +1,4 @@
-/* Stadium of Light zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Stadium of Light zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'L1': 'cat1',
@@ -113,8 +113,8 @@ const byId = {
   'P10': 'cat4',
   'P9': 'cat4',
   'P3': 'cat4',
-  'P2': 'cat4',
-  'P1': 'cat4',
+  'P2': 'away',
+  'P1': 'away',
   'P14': 'cat4',
   'P16': 'cat3',
   'P18': 'cat3',
@@ -151,6 +151,7 @@ export default {
     { id: 'cat3', name: 'Category 3', from: '278.00' },
     { id: 'cat4', name: 'Category 4', from: '292.00' },
     { id: 'premium', name: 'Premium Seats', from: '300.00' },
+    { id: 'away', name: 'Away Section', from: null },
   ],
   listings: [
     { zone: 'cat1', price: 250.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },

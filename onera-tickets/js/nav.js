@@ -674,20 +674,34 @@ function oneraLogoImg(logo, name, size, style) {
   return '<img src="' + logo + '" width="' + size + '" height="' + size + '" loading="lazy" style="object-fit:contain;flex-shrink:0;display:inline-block;vertical-align:middle;' + (style || '') + '" alt="' + (name || '') + '" onerror="this.remove()">';
 }
 
-function oneraFixtureCard(f) {
+function oneraFixtureCard(f, viewClubKey) {
   var lo = (typeof getLowestPrice === 'function') ? getLowestPrice(f) : null;
+  var isAwayForViewer = !!viewClubKey && f.awayShort === viewClubKey && f.homeShort !== viewClubKey;
   var d = f.date && f.date !== 'TBC'
     ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + (f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '')
     : 'Date TBC';
   var hCrest = oneraLogoImg(f.homeLogo || (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[f.homeShort]) || null, f.home, 22, 'margin-right:8px;');
   var aCrest = oneraLogoImg(f.awayLogo || (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[f.awayShort]) || null, f.away, 22, 'margin-right:8px;');
-  return '<a href="event.html?id=' + f.id + '" class="fixture-card"><div class="fixture-card__body">'
-    + '<div class="fixture-card__meta"><span class="fixture-card__tag">' + (f.tag || f.compTag || '') + '</span><span style="opacity:.6;font-size:11px;">' + d + '</span></div>'
+  /* Away fixtures link to the same page as everyone else — the home
+     club's page — there is no separate "away" page to route to. A
+     small tag sits in the meta row (in its own flex group with the
+     date, so it never collides with it) to mark it as an away
+     fixture, and the viewer's own club is weighted so it reads at a
+     glance which side of the fixture this club page belongs to. */
+  var homeNameHtml = isAwayForViewer ? '<span style="font-weight:700;">' + f.home + '</span>' : '<span>' + f.home + '</span>';
+  var awayNameHtml = (!isAwayForViewer && viewClubKey && f.homeShort === viewClubKey)
+    ? '<span style="font-weight:700;">' + f.away + '</span>' : '<span>' + f.away + '</span>';
+  return '<a href="event.html?id=' + f.id + '" class="fixture-card">'
+    + '<div class="fixture-card__body">'
+    + '<div class="fixture-card__meta"><span class="fixture-card__tag">' + (f.tag || f.compTag || '') + '</span>'
+    + '<span style="display:flex;align-items:center;gap:8px;">'
+    +   (isAwayForViewer ? '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:3px 7px;flex-shrink:0;">Away</span>' : '')
+    +   '<span style="opacity:.6;font-size:11px;white-space:nowrap;">' + d + '</span>'
+    + '</span></div>'
     + '<div class="fixture-card__teams" style="font-size:20px;">'
-    + '<div style="display:flex;align-items:center;">' + hCrest + '<span>' + f.home + '</span></div>'
-    + '<div style="margin-top:5px;display:flex;align-items:center;">' + aCrest + '<span><span style="color:var(--muted);font-size:.5em;letter-spacing:.3em;">v</span> ' + f.away + '</span></div>'
+    + '<div style="display:flex;align-items:center;">' + hCrest + homeNameHtml + '</div>'
+    + '<div style="margin-top:5px;display:flex;align-items:center;">' + aCrest + '<span><span style="color:var(--muted);font-size:.5em;letter-spacing:.3em;">v</span> </span>' + awayNameHtml + '</div>'
     + '</div>'
-    + '<div class="fixture-card__narrative">' + (f.narrative || '') + '</div>'
     + '<div class="fixture-card__venue">' + (f.venue || '') + '</div>'
     + '<div class="fixture-card__footer"><div><span class="pkg-mode-badge pkg-mode-badge--std" style="margin-bottom:4px;display:inline-flex;">' + (lo ? 'FROM' : 'ENQUIRE') + '</span><br>'
     + (lo ? '<span class="fixture-card__price">' + fmt(lo) + '<span class="fixture-card__price-pp"> pp</span></span>' : '<span class="fixture-card__price" style="font-size:12px;letter-spacing:.05em;">Enquire</span>')
@@ -698,7 +712,11 @@ function renderClubFixtures(clubKey, elId) {
   var el = document.getElementById(elId);
   if (!el) return;
   var fixtures = [];
-  try { fixtures = getFixtures().filter(function (f) { return f.homeShort === clubKey; }); } catch (e) {}
+  /* A club's own page shows both its home fixtures and its away
+     fixtures. Every fixture still has exactly one underlying page —
+     owned by the home club — so an away fixture card here links to
+     that same home-club page rather than a separate one. */
+  try { fixtures = getFixtures().filter(function (f) { return f.homeShort === clubKey || f.awayShort === clubKey; }); } catch (e) {}
   if (!fixtures.length && typeof getIntlFixturesByClub === 'function') {
     try { fixtures = getIntlFixturesByClub(clubKey); } catch (e) {}
   }
@@ -710,5 +728,5 @@ function renderClubFixtures(clubKey, elId) {
     var da = a.date === 'TBC' ? '9999' : a.date, db = b.date === 'TBC' ? '9999' : b.date;
     return da < db ? -1 : da > db ? 1 : 0;
   });
-  el.innerHTML = fixtures.map(oneraFixtureCard).join('');
+  el.innerHTML = fixtures.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('');
 }

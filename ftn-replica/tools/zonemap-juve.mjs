@@ -1,4 +1,4 @@
-/* Allianz Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Allianz Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '_201': 'cat2',

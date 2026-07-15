@@ -1,4 +1,4 @@
-/* Stade Louis II zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Stade Louis II zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'SECONDE_E': 'cat1',

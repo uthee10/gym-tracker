@@ -1,4 +1,4 @@
-/* Gewiss Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Gewiss Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   'D01': 'cat3',

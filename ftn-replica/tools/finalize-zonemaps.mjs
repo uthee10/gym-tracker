@@ -712,6 +712,16 @@ const AWAY = {
   'sansiro-milan': ['_355', '_356', '_357', '_358'],
   'sansiro-inter': ['_355', '_356', '_357', '_358'],
   dragao:          ['_22', '_23', '_24'],
+  /* PL grounds whose FTN generic map doesn't colour an away block —
+     designate the real-world away allocation corner (15 Jul 2026) */
+  stjames:         ['L7L', 'L7M'],                 /* Leazes upper corner */
+  'villa-park':    ['T1', 'T2'],                   /* North Stand (Doug Ellis) */
+  gtech:           ['S308_text', 'S307_text'],     /* Brook Road end corner */
+  selhurst:        ['East_Y', 'East_Z'],           /* Arthur Wait corner */
+  mkm:             ['_N3', '_N4'],                 /* North Stand corner */
+  elland:          ['SE1', 'SE2', 'SE3'],          /* South-East corner */
+  'city-ground':   ['A1', 'A2'],                   /* Bridgford corner */
+  light:           ['P1', 'P2'],                   /* North Stand corner */
 };
 
 for (const [key, cfg] of Object.entries(S)) {

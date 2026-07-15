@@ -1,4 +1,4 @@
-/* MKM Stadium zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* MKM Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '_WSP1': 'cat1',
@@ -34,8 +34,8 @@ const byId = {
   '_N1': 'cat2',
   '_N2': 'cat2',
   '_NSW2': 'cat2',
-  '_N3': 'cat2',
-  '_N4': 'cat2',
+  '_N3': 'away',
+  '_N4': 'away',
   '_N5': 'cat2',
   '_N6': 'cat4',
   '_N7': 'cat4',
@@ -90,6 +90,7 @@ export default {
     { id: 'cat1', name: 'Category 1', from: '250.00' },
     { id: 'cat3', name: 'Category 3', from: '264.00' },
     { id: 'cat2', name: 'Category 2', from: '278.00' },
+    { id: 'away', name: 'Away Section', from: null },
     { id: 'cat4', name: 'Category 4', from: '292.00' },
   ],
   listings: [

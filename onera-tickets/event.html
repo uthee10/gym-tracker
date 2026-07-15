@@ -429,6 +429,19 @@
     /* Traced stadiums: the areas list comes from the map's own zones,
        so names and highlighting are exact for every ground */
     var sections, tagAttr = 'data-section';
+    /* Away package on a traced map: emit a zone-tag pointing at the
+       map's 'away' zone so hovering/selecting it highlights the real
+       away corner (every English ground now carries an away zone). */
+    if (_traced && isAway) {
+      var _hasAway = _traced.zones.some(function(z) { return z.id === 'away'; });
+      if (_hasAway) {
+        return '<div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(14,19,24,.1);">'
+          + '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Away allocation</div>'
+          + '<span data-zone-tag="away" style="display:block;padding:6px 10px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--muted);cursor:pointer;transition:border-color .12s,color .12s;">Away Section · visiting supporters</span>'
+          + '<div style="margin-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--muted);opacity:.65;">Hover to see the away end on the map</div>'
+          + '</div>';
+      }
+    }
     if (_traced && !isAway) {
       var _visible = _traced.zones.filter(function(z) { return !z.hidden && z.id !== 'away' && z.id !== 'press' && z.id !== 'na'; });
       var _livePrices = getPriceMode() === 'live';
@@ -518,25 +531,33 @@
     return 'mailto:hosts@onera.co.uk?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
   }
 
-  /* ── Render package cards ── */
-  var pkgOrder        = ['standard'];
+  /* ── Render package cards ──
+     pkgOrder is derived from the fixture's own packages object, so a
+     match with only a Standard Seat shows one card, and a match that
+     also sells an Away Section (packages.away) shows two — both under
+     this one page, instead of the away product living on a separate
+     fixture/page. */
+  var pkgOrder        = Object.keys(f.packages);
   var homeKey = fixtureId.split('-')[1]; /* e.g. 'fix-ars-tot' → 'ars' */
   var fixturesSections = VENUE_SECTIONS[homeKey] || {};
 
   document.getElementById('package-grid').innerHTML = pkgOrder.map(function(key) {
     var p        = f.packages[key];
+    var isAwayPkg = key === 'away';
     var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
     var price    = stored.standard != null ? stored.standard : p.defaultPrice;
-    var _lo      = getLowestPrice(f); /* null in enquire mode */
+    /* Away Section is always enquire-only — live pricing only ever
+       applies to the home standard seat */
+    var _lo      = isAwayPkg ? null : getLowestPrice(f); /* null in enquire mode */
     var priceHtml = _lo
       ? '<span style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;">from ' + fmt(_lo) + '</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);"> pp</span>'
       : '<a href="enquiry.html?fixture=' + encodeURIComponent(f.id) + '&package=' + encodeURIComponent(p.name) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Enquire for pricing →</a>';
-    var av       = f.seatsDefault.standard;
+    var av       = (f.seatsDefault[key] != null ? f.seatsDefault[key] : f.seatsDefault.standard);
     /* no seat counts — availability confirmed on enquiry */
     var avLabel  = av <= 8 ? 'LIMITED' : 'ENQUIRE TO CONFIRM';
     var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
     var featured = !!p.featured;
-    var secData  = fixturesSections[key] || ['Best available'];
+    var secData  = isAwayPkg ? ['Away Section'] : (fixturesSections[key] || ['Best available']);
     var secOpts  = buildSectionOptions(secData, f.home, f.away);
     var btnLabel = p.type === 'buy' ? 'Buy now →' : 'Enquire &amp; hold seats →';
     var btnCls   = featured ? 'btn--accent' : 'btn--ink';
@@ -553,7 +574,7 @@
             return '<div class="package-card__include"><span class="package-card__dash">—</span><span class="package-card__include-text">' + inc + '</span></div>';
           }).join('')
       + '</div>'
-      + buildSectionTags(fixturesSections[key], f.isAway)
+      + (isAwayPkg ? buildSectionTags({ away: ['Away Section'] }, true) : buildSectionTags(fixturesSections[key], false))
       + '<div class="package-card__footer">'
         + '<div class="package-card__price-row">'
           + '<div>' + priceHtml + '</div>'
@@ -644,7 +665,7 @@
   document.getElementById('pkg-match-name').innerHTML  = _logoTag(f.homeLogo,f.home,22) + f.home + ' v ' + _logoTag(f.awayLogo,f.away,22) + f.away;
   var _subDate = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Date TBC';
   document.getElementById('pkg-match-sub').textContent  = f.venue + ' · ' + _subDate;
-  document.getElementById('hero-tag').textContent       = f.tag + ' · ' + f.narrative;
+  document.getElementById('hero-tag').textContent       = f.tag;
   document.getElementById('hero-teams').innerHTML       = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:8px;">' + _logoTag(f.homeLogo,f.home,52) + f.home + '</div><span class="match-hero__vs">vs</span><div style="display:flex;align-items:center;gap:16px;margin-top:8px;">' + _logoTag(f.awayLogo,f.away,52) + f.away + '</div>';
   var _metaDate = f.date && f.date !== 'TBC' ? new Date(f.date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric'}) : 'TBC';
   document.getElementById('meta-date').textContent      = _metaDate;

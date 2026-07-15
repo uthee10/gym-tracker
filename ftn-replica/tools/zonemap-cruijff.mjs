@@ -1,4 +1,4 @@
-/* Johan Cruijff ArenA zone mapping — finalized from FTN fill groups (2026-07-14) */
+/* Johan Cruijff ArenA zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
   '1': 'vip',

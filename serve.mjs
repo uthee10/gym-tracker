@@ -43,7 +43,14 @@ const server = createServer((req, res) => {
   if (existsSync(filePath) && statSync(filePath).isFile()) {
     const ext = extname(filePath).toLowerCase();
     const mime = MIME[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': mime });
+    // Dev server: never let the browser cache — stale HTML/JS has caused
+    // repeated "I can't see the changes" confusion.
+    res.writeHead(200, {
+      'Content-Type': mime,
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
+    });
     res.end(readFileSync(filePath));
   } else {
     res.writeHead(404, { 'Content-Type': 'text/html' });
