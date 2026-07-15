@@ -109,9 +109,14 @@ const S = {
       '#070707': ['boxes', 'Executive Boxes'],
       '#66B34D': ['saf-upper', 'Sir Alex Ferguson Upper'],
       '#B18CFE': ['north-upper', 'North Stand Upper'],
-      '#FF9300': ['east-upper', 'East Stand Upper'],
+      /* FTN's orange = the away section (East Stand upper tier +
+         corner wedges) — confirmed against the club's own product,
+         15 Jul 2026. Was mislabelled 'East Stand Upper'. */
+      '#FF9300': ['away', 'Away Section'],
       '#4D4DB3': ['east', 'East Stand'],
-      '#506B47': ['premium', 'Away Fans'],
+      /* dark-green corner (E132/E230-232) is a premium home category,
+         NOT a second away section */
+      '#506B47': ['premium', 'East Stand Corner'],
       '#9F9E9E': ['vip', 'Central Longside Lower'],
       '#14A6D8': ['stretford', 'Stretford End (West)'],
       '#040404': ['boxes', 'Executive Boxes'],
@@ -698,8 +703,13 @@ const PRICE = { /* guide from-prices by zone flavour, replica listings only */
    to the user as best-effort approximations. */
 const AWAY = {
   /* emirates: away comes from its teal fill (blocks 20-22) */
-  oldtrafford:     ['E134', 'E135', 'E136', 'E237', 'E238'],
-  tottenham:       ['_114-2', '_115-2', '_116-2', '_117-2', '_118-2', '_414', '_415', '_416', '_417'],
+  /* oldtrafford: away comes from its orange fill (#FF9300 — E33x upper
+     tier + NE/NW corner wedges); E134-6/E237-8 were a wrong guess */
+  /* tottenham: away = blocks 114-118 only — the -BG entries are the
+     visible red block shapes, the -2 entries their number labels.
+     414-417 were a wrong guess (they're west-side na/ss-upper blocks). */
+  tottenham:       ['_114-2', '_115-2', '_116-2', '_117-2', '_118-2',
+                    '_114-BG', '_115-BG', '_116-BG', '_117-BG', '_118-BG'],
   bernabeu:        ['_617', '_618'],
   campnou:         ['_439', '_440', '_441'],
   metropolitano:   ['_505', '_505B', '_506', '_506B'],
@@ -722,9 +732,14 @@ const AWAY = {
   gtech:           ['E218-BG', 'E117-BG', 'E116-BG', 'E216-BG', 'E217-BG',      /* FTN blue NE corner */
                     'E218_text', 'E117_text', 'E116_text', 'E216_text', 'E217_texxt'],
   elland:          ['SE1', 'SE2', 'SE3'],          /* real away — SE corner 'cheese wedge' */
-  stjames:         ['L7L', 'L7M'],                 /* real away — Leazes upper corner */
-  'villa-park':    ['T1', 'T2'],                   /* real away — North Stand */
-  light:           ['P1', 'P2'],                   /* real away — North corner */
+  /* read off fixtures that DO list an Away Section (FTN's map colours
+     are static per stadium — one fixed colour per category): Newcastle
+     v Man Utd, Villa v Liverpool, Sunderland v Arsenal */
+  stjames:         ['L7H', 'L7J', 'L7K', 'L7L', 'L7M',                          /* FTN green Leazes L7 */
+                    'LL7H', 'LL7J', 'LL7K', 'LL7L', 'LL7M'],
+  'villa-park':    ['P9', 'P10', 'P11', 'RR'],                                  /* FTN blue corner */
+  light:           ['P24', 'P25', 'P26', 'P27', 'P28', 'P29', 'P30', 'P31',     /* FTN pink corner */
+                    'P32', 'P33', 'P34', 'P35', 'P36', 'P37', 'P38'],
 };
 
 for (const [key, cfg] of Object.entries(S)) {
