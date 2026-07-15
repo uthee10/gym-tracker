@@ -1,15 +1,15 @@
 /* Selhurst Park zone mapping — finalized from FTN fill groups (2026-07-15) */
 
 const byId = {
-  'East_R': 'vip',
-  'East_S': 'vip',
-  'East_T': 'vip',
+  'East_R': 'away',
+  'East_S': 'away',
+  'East_T': 'away',
   'East_U': 'cat1',
   'East_V': 'cat1',
   'East_W': 'cat1',
   'East_X': 'cat1',
-  'East_Y': 'away',
-  'East_Z': 'away',
+  'East_Y': 'cat1',
+  'East_Z': 'cat1',
   'South_A': 'cat2',
   'South_B': 'cat2',
   'South_C': 'cat2',
@@ -70,19 +70,19 @@ export default {
   pitchVerbatim: false,
   synth: null,
   zones: [
-    { id: 'vip', name: 'Hospitality', from: '340.00' },
-    { id: 'cat1', name: 'Category 1', from: '250.00' },
     { id: 'away', name: 'Away Section', from: null },
+    { id: 'cat1', name: 'Category 1', from: '250.00' },
     { id: 'cat2', name: 'Category 2', from: '264.00' },
     { id: 'cat3', name: 'Category 3', from: '278.00' },
     { id: 'na', name: 'Not Available', from: null, hidden: true },
     { id: 'boxes', name: 'Executive Boxes', from: '460.00' },
+    { id: 'vip', name: 'Hospitality', from: '340.00' },
   ],
   listings: [
-    { zone: 'vip', price: 340.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'cat1', price: 250.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'cat2', price: 264.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'cat3', price: 278.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
     { zone: 'boxes', price: 460.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
+    { zone: 'vip', price: 340.00, notes: ['Up To 2 Seats Together', 'Adult Tickets', 'Clear View'] },
   ],
 };

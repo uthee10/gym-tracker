@@ -712,16 +712,19 @@ const AWAY = {
   'sansiro-milan': ['_355', '_356', '_357', '_358'],
   'sansiro-inter': ['_355', '_356', '_357', '_358'],
   dragao:          ['_22', '_23', '_24'],
-  /* PL grounds whose FTN generic map doesn't colour an away block —
-     designate the real-world away allocation corner (15 Jul 2026) */
-  stjames:         ['L7L', 'L7M'],                 /* Leazes upper corner */
-  'villa-park':    ['T1', 'T2'],                   /* North Stand (Doug Ellis) */
-  gtech:           ['S308_text', 'S307_text'],     /* Brook Road end corner */
-  selhurst:        ['East_Y', 'East_Z'],           /* Arthur Wait corner */
-  mkm:             ['_N3', '_N4'],                 /* North Stand corner */
-  elland:          ['SE1', 'SE2', 'SE3'],          /* South-East corner */
-  'city-ground':   ['A1', 'A2'],                   /* Bridgford corner */
-  light:           ['P1', 'P2'],                   /* North Stand corner */
+  /* PL away sections read from FTN's own map (15 Jul 2026): where FTN
+     colours a distinct away cluster we use those exact blocks; where the
+     captured fixture had no away tickets (no marking) we use the real
+     away end. */
+  mkm:             ['_N6', '_N7', '_NSW7', '_N8', '_EN', '_E0', '_E1', '_E2'],  /* FTN blue SE corner */
+  selhurst:        ['East_R', 'East_S', 'East_T'],                              /* FTN orange corner */
+  'city-ground':   ['W', 'X1', 'X2', 'Y1'],                                     /* FTN maroon Bridgford */
+  gtech:           ['E218-BG', 'E117-BG', 'E116-BG', 'E216-BG', 'E217-BG',      /* FTN blue NE corner */
+                    'E218_text', 'E117_text', 'E116_text', 'E216_text', 'E217_texxt'],
+  elland:          ['SE1', 'SE2', 'SE3'],          /* real away — SE corner 'cheese wedge' */
+  stjames:         ['L7L', 'L7M'],                 /* real away — Leazes upper corner */
+  'villa-park':    ['T1', 'T2'],                   /* real away — North Stand */
+  light:           ['P1', 'P2'],                   /* real away — North corner */
 };
 
 for (const [key, cfg] of Object.entries(S)) {
