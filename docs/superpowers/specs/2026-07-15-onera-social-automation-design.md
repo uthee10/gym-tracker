@@ -1,15 +1,15 @@
 # Onera Social Automation — Design Spec
 
-**Date:** 2026-07-15
-**Status:** Approved by user (approach A, "free-first pipeline")
-**Scope:** Phase 1 build. Phase 2 is outlined for upgrade-path compatibility only.
+**Date:** 2026-07-15 (revised same day: user switched to fully free + fully automated)
+**Status:** Approved by user
+**Scope:** Single-phase build — £0/month, automated end-to-end where officially possible.
 
 ## Goal
 
 Automate Onera Hospitality's social content across Instagram, TikTok and WhatsApp:
-content creation + cross-platform posting, with a human review queue before anything
-publishes. Start at £0/month; upgrade to fully automatic publishing (~£5/month VPS)
-only once the content demonstrably drives enquiries.
+content creation + cross-platform auto-publishing at £0/month. Official free APIs
+only where they exist (Instagram, TikTok); zero ban-risk to the user's own WhatsApp
+number (assisted-manual Status by default, optional dedicated-number bridge).
 
 ## Decisions made (with user)
 
@@ -19,9 +19,10 @@ only once the content demonstrably drives enquiries.
 | Accounts | Instagram, TikTok, WhatsApp Business all exist (@onerahospitality) |
 | Content types | Match-day graphics, captions + hashtags, template-based reels; content mix informed by niche research |
 | WhatsApp role | Status (stories) posting + filterable customer views |
-| Approval flow | Review queue — nothing auto-publishes in Phase 1 |
-| Budget | Free first; paid (~£5/mo VPS) only after traction |
-| Approach | A — free-first two-phase pipeline |
+| WhatsApp risk | User accepts NO risk on their number → assisted-manual Status default; dedicated-number bridge optional |
+| Approval flow | Veto model — auto-publish by default, "Hold" in sheet skips a row |
+| Budget | £0/month, fully free tooling |
+| Scheduler | GitHub Actions (private repo), free cron |
 
 ## Niche research findings (drives the content calendar)
 
@@ -40,21 +41,27 @@ only once the content demonstrably drives enquiries.
 Sources: contentstadium.com football content guide, Sportico ticket-sales social
 strategies, Deloitte Digital sports social report.
 
-## Architecture (Phase 1)
+## Architecture
 
-New folder: `onera-social/` in the repo root.
+New folder: `onera-social/` in the repo (mirrored to a **private** GitHub repo so
+Actions can run it and tokens stay in repo secrets).
 
-A Node content engine, run once a week by one command, that:
+Two scheduled GitHub Actions jobs:
 
-1. Reads fixture data from `onera-tickets/js/data.js` (+ `intl-data.js`) — the same
-   source of truth as the website.
-2. Generates a week of platform-ready content into `onera-social/output/<week>/`.
-3. Appends one row per post to a `ContentQueue` tab in the existing OneraCRM Google
-   Sheet (status: Draft → Approved → Posted).
-4. User reviews on phone, flips rows to Approved, then follows a 10-minute posting
-   runbook using free native schedulers.
+1. **Weekly generator job** — reads fixture data from `onera-tickets/js/data.js`
+   (+ `intl-data.js`), generates the coming week's content (graphics, captions,
+   reel packs) as workflow artifacts + commits assets to the private repo, and
+   appends one row per post to a `ContentQueue` tab in the existing OneraCRM
+   Google Sheet (status: Scheduled / Hold / Posted). Every post is scheduled
+   ≥24h ahead, giving a veto window.
+2. **Publisher job** (cron, several times daily) — for each due row not marked
+   Hold: publishes to Instagram via the official Graph API (feed, reels,
+   stories), publishes to TikTok via the official Content Posting API (drafts
+   pushed to the app inbox pre-audit → one in-app tap; fully direct post once
+   TikTok audits the app), and emails the user the day's WhatsApp Status asset +
+   caption for a one-tap manual post. Marks rows Posted.
 
-No servers, no paid APIs, no developer-app approvals in Phase 1.
+£0/month: GitHub Actions free tier, official free APIs, Google Sheets, Gmail.
 
 ## Components
 
@@ -87,25 +94,32 @@ No servers, no paid APIs, no developer-app approvals in Phase 1.
 - Free and deterministic; AI-polished variants are an optional extra during a
   Claude session, not a dependency.
 
-### 4. Review queue
+### 4. Queue with veto window
 - `ContentQueue` tab added to the existing OneraCRM Google Sheet.
-- Columns: PostID, ScheduledDate, Platform, PostType, Caption, AssetFile, Status
-  (Draft/Approved/Posted), Notes.
-- Assets referenced by filename in `onera-social/output/<week>/`.
-- Queue rows are written by the engine via the sheet's Apps Script web app
-  endpoint (same doPost pattern OneraCRM already uses) or CSV import fallback.
+- Columns: PostID, ScheduledDateTime, Platform, PostType, Caption, AssetFile,
+  Status (Scheduled/Hold/Posted/Failed), Notes.
+- Every post is queued ≥24h before its slot. Default = auto-publish; user flips
+  Status to Hold to veto a row. No action needed for normal operation.
+- Rows written/read via a Google service account with edit access to the sheet
+  (free; credentials in GitHub repo secrets).
 
-### 5. Posting runbook (Phase 1 distribution)
-One-page checklist, ~10 min/week after approval:
-- Instagram: bulk-schedule approved posts in Meta Business Suite (free).
-- TikTok: schedule in TikTok Studio (free).
-- WhatsApp Status: post 9:16 assets from phone.
-- Mark rows Posted.
+### 5. Publishers
+- **Instagram** — official Graph API (free): feed images, carousels, reels,
+  stories. One-time setup: Meta developer app + IG Business login, long-lived
+  token stored in repo secrets (auto-refreshed by the workflow).
+- **TikTok** — official Content Posting API (free): pre-audit, video/carousel is
+  pushed to the user's TikTok inbox as a ready draft (push notification → one
+  tap to publish). Post-audit (application submitted during setup): direct
+  fully-automatic publish.
+- **WhatsApp Status** — no official API exists. Default: publisher emails the
+  9:16 asset + caption to the user at post time for a one-tap manual Status
+  post; zero risk to the business number. Optional drop-in upgrade (documented,
+  not built until user gets a spare number): whatsapp-web.js bridge on a
+  dedicated throwaway number, run on the user's PC via Task Scheduler.
 
 ### 6. Customer filtering (WhatsApp CRM ask)
 Already exists in OneraCRM.gs: Customers sheet with Teams, TrustTier and
 EngagementLevel (Enquired/Quoted/Bought) columns and sheet filters. No new build.
-Phase 2 adds automatic contact capture via WAHA instead of Twilio.
 
 ## Content calendar logic
 
@@ -124,29 +138,36 @@ Rule-driven, generated from data — not guesswork:
 - Missing/zero price → "Enquire" rendering, never £0.
 - Dates formatted from the same data files as the site, so social can never
   contradict the website.
-- Engine is idempotent per week: re-running regenerates assets without
+- Generator is idempotent per week: re-running regenerates assets without
   duplicating queue rows (PostID = hash of fixture+type+date).
+- Publisher failures (API error, expired token): row marked Failed with the
+  error in Notes, user emailed; next cron run retries Failed rows once.
+- Token expiry guarded: workflow refreshes the IG long-lived token before it
+  lapses and alerts by email if refresh fails.
 
 ## Testing
 
-- First run produces a full sample week for user review before anything is
-  scheduled anywhere.
+- First generator run produces a full sample week committed for user review;
+  publisher runs in dry-run mode (logs what it would post) until the user
+  flips a repo variable to live.
 - Graphics are screenshot-verified against the brand look per the project's
   CLAUDE.md screenshot-comparison workflow (≥2 rounds).
 - Data guards unit-tested against known TBC/£0 fixtures in data.js.
+- First live posts: one test post per platform, verified visually in each app.
 
-## Phase 2 (outline only — not in scope now)
+## One-time setup the user must do (guided, all free)
 
-Trigger: content demonstrably driving enquiries.
-- ~£5/mo VPS (Hetzner/DigitalOcean) running Docker: Postiz (open-source scheduler;
-  auto-publish to IG + TikTok via its API) + WAHA (WhatsApp Status auto-posting +
-  contact sync into the CRM; dedicated number to contain ban risk).
-- The content engine already emits queue rows + assets; Phase 2 swaps the manual
-  runbook for API calls to Postiz/WAHA. No changes to generation or review flow.
+- Convert/confirm Instagram as a Professional (Business) account linked to a
+  Facebook Page; approve the Meta developer app connection.
+- Approve the TikTok developer app connection; audit application submitted
+  (pre-audit, TikTok posts arrive as one-tap drafts in the app).
+- Create the private GitHub repo (or grant access) and add secrets.
+- Share the OneraCRM Google Sheet with the service account email.
 
 ## Out of scope
 
-- Auto-publishing of any kind in Phase 1.
 - WhatsApp 1:1 auto-replies (official Business API) — separate future project.
 - Paid ads, analytics dashboards, follower-growth tactics.
 - Fully AI-generated video.
+- WhatsApp bridge on a dedicated number — documented as an upgrade, built only
+  when the user obtains a spare number.
