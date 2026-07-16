@@ -2,6 +2,48 @@
    ONERA HOSPITALITY — Shared Nav & Footer injection
 ═══════════════════════════════════════════════════════ */
 
+/* ── Google Analytics 4 ──────────────────────────────────
+   PASTE YOUR MEASUREMENT ID BELOW (looks like "G-XXXXXXXXXX",
+   from GA4 → Admin → Data Streams → Web). Analytics stays OFF
+   until this is filled in — nothing loads and no cookies are
+   set while it's blank, so the site is safe to ship as-is.
+   Conversion events fired automatically once live:
+     · enquiry_submit  (enquiry form sent)
+     · whatsapp_click  (any WhatsApp CTA clicked)
+     · fixture_view    (an event/fixture page viewed)
+═══════════════════════════════════════════════════════ */
+var ONERA_GA4_ID = ''; /* e.g. 'G-XXXXXXXXXX' */
+
+function oneraTrack(eventName, params) {
+  try { if (typeof gtag === 'function') gtag('event', eventName, params || {}); } catch (e) {}
+}
+
+(function initAnalytics() {
+  if (!ONERA_GA4_ID || !/^G-/.test(ONERA_GA4_ID)) return; /* off until an ID is set */
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ONERA_GA4_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', ONERA_GA4_ID);
+
+  /* fixture_view — event pages carry ?id= */
+  try {
+    if (/event\.html/.test(location.pathname)) {
+      var fid = new URLSearchParams(location.search).get('id');
+      if (fid) oneraTrack('fixture_view', { fixture_id: fid });
+    }
+  } catch (e) {}
+
+  /* whatsapp_click — any wa.me / WhatsApp link, present or future */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest && ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp"], a[href*="whatsapp://"]');
+    if (a) oneraTrack('whatsapp_click', { location: location.pathname });
+  }, true);
+})();
+
 function renderUtilBar() {
   return '';
 }

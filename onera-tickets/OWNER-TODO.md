@@ -3,6 +3,7 @@
 Things only you can do. Everything else on the competitor-parity list is built and live.
 
 ## Critical before launch
+- [ ] **Google Analytics (GA4)**: create a property, copy the Measurement ID (`G-XXXXXXXXXX`), and paste it into `ONERA_GA4_ID` at the top of `js/nav.js`. Analytics stays fully off (no tag, no cookies) until you do. Conversion events (enquiry_submit, whatsapp_click, fixture_view) then fire automatically.
 - [ ] **Stripe**: replace `pk_test_REPLACE_WITH_YOUR_KEY` in `checkout.html` and add real `stripeLink` values per fixture (or leave the Formspree booking-request flow as primary).
 - [ ] **Formspree**: create two forms and set the IDs in `enquiry.html` (`FORMSPREE_ID`) and `checkout.html` (`CHECKOUT_FORMSPREE_ID`). Until then no form actually sends.
 - [x] **Phone numbers**: DONE 16 Jul 2026 — WhatsApp +44 7359 915354 is wired into every WhatsApp button/link. No phone number is displayed anywhere on the site by design (the old placeholder landline was removed).

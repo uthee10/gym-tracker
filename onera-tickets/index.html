@@ -66,6 +66,17 @@
 
 <div id="site-nav"></div>
 
+<!-- ── FIXTURE SEARCH — directly under the main nav ───── -->
+<div style="border-bottom:1px solid var(--line);padding:14px var(--gutter,32px);background:var(--bone);">
+  <div style="max-width:720px;margin:0 auto;position:relative;">
+    <input type="text" id="home-search" placeholder="Search any fixture — team, stadium, city…" autocomplete="off"
+      style="width:100%;box-sizing:border-box;background:var(--bone);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:13px 16px 13px 40px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s;"
+      onfocus="this.style.borderBottomColor='var(--accent)'" onblur="this.style.borderBottomColor='var(--ink)'" />
+    <span style="position:absolute;left:14px;top:13px;font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
+    <div id="home-search-results" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:var(--bone);border:1px solid var(--ink);border-top:none;max-height:340px;overflow-y:auto;box-shadow:0 12px 32px rgba(14,19,24,.14);"></div>
+  </div>
+</div>
+
 <!-- ── HERO ──────────────────────────────────────────── -->
 <section class="hero">
   <div class="hero__bg"></div>
@@ -99,17 +110,6 @@
 <!-- ── TANGERINE TICKER ───────────────────────────────── -->
 <div class="ticker-strip">
   <div class="ticker-strip__inner" id="ticker-inner"></div>
-</div>
-
-<!-- ── FIXTURE SEARCH ─────────────────────────────────── -->
-<div style="border-bottom:1px solid var(--line);padding:18px var(--gutter,32px);">
-  <div style="max-width:720px;margin:0 auto;position:relative;">
-    <input type="text" id="home-search" placeholder="Search any fixture — team, stadium, city…" autocomplete="off"
-      style="width:100%;box-sizing:border-box;background:var(--bone);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:13px 16px 13px 40px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s;"
-      onfocus="this.style.borderBottomColor='var(--accent)'" onblur="this.style.borderBottomColor='var(--ink)'" />
-    <span style="position:absolute;left:14px;top:13px;font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
-    <div id="home-search-results" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:var(--bone);border:1px solid var(--ink);border-top:none;max-height:340px;overflow-y:auto;box-shadow:0 12px 32px rgba(14,19,24,.14);"></div>
-  </div>
 </div>
 
 <!-- ── TRENDING NOW ──────────────────────────────────── -->

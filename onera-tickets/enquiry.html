@@ -707,9 +707,12 @@
     /* record in My Onera enquiry history (this browser only) */
     try {
       var _fx = document.getElementById('fixture');
+      var _fxName = _fx && _fx.selectedIndex > 0 ? _fx.options[_fx.selectedIndex].text : '';
       var _hist = JSON.parse(localStorage.getItem('onera_enquiries') || '[]');
-      _hist.push({ at: Date.now(), type: 'Enquiry', fixture: _fx && _fx.selectedIndex > 0 ? _fx.options[_fx.selectedIndex].text : '' });
+      _hist.push({ at: Date.now(), type: 'Enquiry', fixture: _fxName });
       localStorage.setItem('onera_enquiries', JSON.stringify(_hist.slice(-50)));
+      /* GA4 conversion (no-op until a Measurement ID is set in nav.js) */
+      if (typeof oneraTrack === 'function') oneraTrack('enquiry_submit', { fixture: _fxName || '(unspecified)' });
     } catch (err) {}
 
 
