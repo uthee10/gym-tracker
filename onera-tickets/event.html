@@ -820,10 +820,32 @@
   if (_sidebarEmail) _sidebarEmail.href = buildEmailLink('hospitality enquiry');
   if (_stickyWa)   _stickyWa.href   = buildWaLink('hospitality enquiry');
 
-  /* ── Update OG title dynamically ── */
-  document.querySelector('meta[property="og:title"]') && (document.querySelector('meta[property="og:title"]').content = f.home + ' v ' + f.away + ' Hospitality — Onera');
-  document.querySelector('meta[property="og:description"]') && (document.querySelector('meta[property="og:description"]').content = 'Premium hospitality packages at ' + f.venue + ' — Standard seats with Onera host. Enquire for pricing.');
-  document.title = f.home + ' v ' + f.away + ' Hospitality — Onera';
+  /* ── Per-fixture SEO: keyword-rich title, meta description, canonical,
+     and a robots hint. Placeholder/TBC fixtures are noindex'd so thin
+     stub pages don't dilute the site's crawl quality. ── */
+  var _when = (f.date && f.date !== 'TBC')
+    ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+  var _isStub = (f.date === 'TBC') || /Opponent|Home - Game|^TBC$/i.test(f.away || '');
+  var _seoTitle = f.home + ' v ' + f.away + ' Tickets & Hospitality'
+    + (f.venue ? ' — ' + f.venue : '') + (_when ? ', ' + _when : '') + ' | Onera';
+  var _seoDesc = f.home + ' v ' + f.away + (f.venue ? ' at ' + f.venue : '') + (_when ? ' on ' + _when : '')
+    + ' — tickets & hospitality with a named host. Confirmed before you pay, all-in pricing, 150% Booking Guarantee.';
+  document.title = _seoTitle;
+  var _setMeta = function (sel, val) { var m = document.querySelector(sel); if (m) m.content = val; };
+  _setMeta('meta[name="description"]', _seoDesc);
+  _setMeta('meta[property="og:title"]', _seoTitle);
+  _setMeta('meta[property="og:description"]', _seoDesc);
+  _setMeta('meta[name="twitter:title"]', _seoTitle);
+  _setMeta('meta[name="twitter:description"]', _seoDesc);
+  /* self-referencing canonical for this fixture */
+  (function () {
+    var link = document.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
+    link.setAttribute('rel', 'canonical');
+    link.setAttribute('href', 'https://onera.co.uk/event.html?id=' + encodeURIComponent(f.id));
+    _setMeta('meta[property="og:url"]', 'https://onera.co.uk/event.html?id=' + encodeURIComponent(f.id));
+    if (_isStub) { var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex,follow'; document.head.appendChild(r); }
+  })();
 
   /* ── My Onera: save this fixture (stored in this browser) ── */
   (function () {
@@ -898,6 +920,32 @@
     tag.type = 'application/ld+json';
     tag.textContent = JSON.stringify(schema);
     document.head.appendChild(tag);
+
+    /* BreadcrumbList — Home › Fixtures › this match */
+    var crumbs = {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://onera.co.uk/' },
+        { '@type': 'ListItem', 'position': 2, 'name': 'Fixtures', 'item': 'https://onera.co.uk/browse.html' },
+        { '@type': 'ListItem', 'position': 3, 'name': f.home + ' v ' + f.away, 'item': 'https://onera.co.uk/event.html?id=' + encodeURIComponent(f.id) }
+      ]
+    };
+    var cTag = document.createElement('script');
+    cTag.type = 'application/ld+json'; cTag.textContent = JSON.stringify(crumbs);
+    document.head.appendChild(cTag);
+
+    /* FAQPage — from the fixture's own FAQ list (eligible for rich results) */
+    if (f.faqs && f.faqs.length) {
+      var faq = {
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        'mainEntity': f.faqs.map(function (q) {
+          return { '@type': 'Question', 'name': q.q, 'acceptedAnswer': { '@type': 'Answer', 'text': q.a } };
+        })
+      };
+      var fTag = document.createElement('script');
+      fTag.type = 'application/ld+json'; fTag.textContent = JSON.stringify(faq);
+      document.head.appendChild(fTag);
+    }
   })();
 
 

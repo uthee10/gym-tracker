@@ -66,17 +66,6 @@
 
 <div id="site-nav"></div>
 
-<!-- ── FIXTURE SEARCH — directly under the main nav ───── -->
-<div style="border-bottom:1px solid var(--line);padding:14px var(--gutter,32px);background:var(--bone);">
-  <div style="max-width:720px;margin:0 auto;position:relative;">
-    <input type="text" id="home-search" placeholder="Search any fixture — team, stadium, city…" autocomplete="off"
-      style="width:100%;box-sizing:border-box;background:var(--bone);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:13px 16px 13px 40px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;transition:border-color .15s;"
-      onfocus="this.style.borderBottomColor='var(--accent)'" onblur="this.style.borderBottomColor='var(--ink)'" />
-    <span style="position:absolute;left:14px;top:13px;font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
-    <div id="home-search-results" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:var(--bone);border:1px solid var(--ink);border-top:none;max-height:340px;overflow-y:auto;box-shadow:0 12px 32px rgba(14,19,24,.14);"></div>
-  </div>
-</div>
-
 <!-- ── HERO ──────────────────────────────────────────── -->
 <section class="hero">
   <div class="hero__bg"></div>
@@ -619,64 +608,6 @@
   document.getElementById('bottom-row').innerHTML = botIds
     .map(id => { const f = findFixture(id); return f ? fixtureCardHTML(f, 'sm') : ''; }).join('');
 
-  /* ── HOME FIXTURE SEARCH — searches every game (UK + international),
-     accent-insensitive, with live suggestions. Enter or "see all"
-     hands off to browse.html?q= which runs the same global search. ── */
-  (function () {
-    var input = document.getElementById('home-search');
-    var box   = document.getElementById('home-search-results');
-    if (!input || !box) return;
-
-    function fold(s) {
-      s = (s || '').toLowerCase();
-      try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
-      return s;
-    }
-    var pool = fixtures.slice();
-    try { if (typeof getIntlFixtures === 'function') pool = pool.concat(getIntlFixtures()); } catch (e) {}
-    pool.forEach(function (f) {
-      f._hs = fold([f.home, f.away, f.venue, f.city, f.country, f.tag, f.competition].join(' '));
-    });
-
-    function fmtDate(f) {
-      return f.date && f.date !== 'TBC'
-        ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        : 'Date TBC';
-    }
-
-    function rowHTML(f) {
-      return '<a href="event.html?id=' + f.id + '" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--bone-soft);" '
-        + 'onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'\'">'
-        + '<span style="font-family:var(--font-display);font-size:15px;letter-spacing:.02em;text-transform:uppercase;">' + f.home + ' <span style="color:var(--muted);font-size:.7em;">v</span> ' + f.away + '</span>'
-        + '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;">' + (f.venue || '') + ' · ' + fmtDate(f) + '</span>'
-        + '</a>';
-    }
-
-    function update() {
-      var q = fold(input.value).replace(/^\s+|\s+$/g, '');
-      if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
-      var hits = pool.filter(function (f) { return f._hs.indexOf(q) !== -1; });
-      if (!hits.length) {
-        box.innerHTML = '<div style="padding:14px 16px;font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">No fixtures match</div>';
-      } else {
-        box.innerHTML = hits.slice(0, 7).map(rowHTML).join('')
-          + '<a href="browse.html?q=' + encodeURIComponent(input.value.trim()) + '" style="display:block;padding:11px 16px;text-decoration:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);">See all ' + hits.length + ' result' + (hits.length !== 1 ? 's' : '') + ' →</a>';
-      }
-      box.style.display = 'block';
-    }
-
-    input.addEventListener('input', update);
-    input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && input.value.trim()) {
-        window.location.href = 'browse.html?q=' + encodeURIComponent(input.value.trim());
-      }
-      if (e.key === 'Escape') { box.style.display = 'none'; }
-    });
-    document.addEventListener('click', function (e) {
-      if (!box.contains(e.target) && e.target !== input) box.style.display = 'none';
-    });
-    input.addEventListener('focus', function () { if (input.value.trim()) update(); });
-  })();
 </script>
 </body>
 </html>

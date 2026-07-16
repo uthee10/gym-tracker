@@ -77,7 +77,122 @@ function renderNav(active) {
       <button class="nav-burger" id="nav-burger" aria-label="Open navigation menu" onclick="_toggleMobileNav()">
         <span></span><span></span><span></span>
       </button>
-    </nav>`;
+    </nav>
+    <div style="border-bottom:1px solid var(--line,rgba(14,19,24,.1));padding:12px var(--gutter,32px);background:var(--bone,#F2EEE4);">
+      <div style="max-width:720px;margin:0 auto;position:relative;">
+        <input type="text" id="onera-nav-search" placeholder="Search any fixture — team, stadium, city…" autocomplete="off"
+          style="width:100%;box-sizing:border-box;background:var(--bone,#F2EEE4);border:1px solid var(--line,rgba(14,19,24,.12));border-bottom:2px solid var(--ink,#0E1318);padding:12px 16px 12px 40px;font-family:var(--font-body,sans-serif);font-size:14px;color:var(--ink,#0E1318);outline:none;transition:border-color .15s;" />
+        <span style="position:absolute;left:14px;top:12px;font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
+        <div id="onera-nav-search-results" style="display:none;position:absolute;top:100%;left:0;right:0;z-index:300;background:var(--bone,#F2EEE4);border:1px solid var(--ink,#0E1318);border-top:none;max-height:340px;overflow-y:auto;box-shadow:0 12px 32px rgba(14,19,24,.14);"></div>
+      </div>
+    </div>`;
+}
+
+/* ── Sitewide fixture search (rendered under the nav on every page).
+   Searches every game — UK + international — accent-insensitively,
+   with live suggestions. Enter / "see all" goes to browse.html?q=…
+   (on browse itself it proxies straight into the page's own search).
+   Pages that don't load data.js still get the bar; it simply skips
+   suggestions and hands the query to browse. ── */
+function _initNavSearch() {
+  var input = document.getElementById('onera-nav-search');
+  var box   = document.getElementById('onera-nav-search-results');
+  if (!input || !box) return;
+
+  function fold(s) {
+    s = (s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+    return s;
+  }
+
+  /* not every page includes data.js/intl-data.js — lazily pull in
+     whichever is missing the first time the user searches, then
+     rebuild the pool and re-render the suggestions */
+  var _loading = {};
+  function ensureData() {
+    var need = [];
+    if (typeof getFixtures !== 'function') need.push('js/data.js');
+    if (typeof getIntlFixtures !== 'function') need.push('js/intl-data.js');
+    need.forEach(function (src) {
+      if (_loading[src]) return;
+      _loading[src] = true;
+      var sc = document.createElement('script');
+      sc.src = src;
+      sc.onload = function () { _pool = null; update(); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  var _pool = null;
+  function pool() {
+    if (_pool) return _pool;
+    _pool = [];
+    try { if (typeof getFixtures === 'function') _pool = getFixtures().slice(); } catch (e) {}
+    try { if (typeof getIntlFixtures === 'function') _pool = _pool.concat(getIntlFixtures()); } catch (e) {}
+    _pool.forEach(function (f) {
+      f._navHs = fold([f.home, f.away, f.venue, f.city, f.country, f.tag, f.competition].join(' '));
+    });
+    return _pool;
+  }
+
+  function fmtD(f) {
+    return f.date && f.date !== 'TBC'
+      ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      : 'Date TBC';
+  }
+
+  function go(q) {
+    /* on browse.html, feed the page's own instant search instead of reloading */
+    var fi = document.getElementById('fixture-search');
+    if (fi && typeof window.onSearch === 'function') {
+      fi.value = q;
+      window.onSearch(q);
+      box.style.display = 'none';
+      fi.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
+    window.location.href = 'browse.html?q=' + encodeURIComponent(q);
+  }
+
+  function update() {
+    var raw = input.value.replace(/^\s+|\s+$/g, '');
+    var q = fold(raw);
+    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    ensureData();
+    var hits = pool().filter(function (f) { return f._navHs.indexOf(q) !== -1; });
+    var html = hits.slice(0, 7).map(function (f) {
+      return '<a href="event.html?id=' + f.id + '" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink,#0E1318);border-bottom:1px solid var(--bone-soft,rgba(14,19,24,.06));" '
+        + 'onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'\'">'
+        + '<span style="font-family:var(--font-display,sans-serif);font-size:15px;letter-spacing:.02em;text-transform:uppercase;">' + f.home + ' <span style="color:var(--muted,#6B6560);font-size:.7em;">v</span> ' + f.away + '</span>'
+        + '<span style="font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#6B6560);white-space:nowrap;">' + (f.venue || '') + ' · ' + fmtD(f) + '</span>'
+        + '</a>';
+    }).join('');
+    if (hits.length) {
+      html += '<a href="browse.html?q=' + encodeURIComponent(raw) + '" data-nav-search-all style="display:block;padding:11px 16px;text-decoration:none;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#E8612E);">See all ' + hits.length + ' result' + (hits.length !== 1 ? 's' : '') + ' →</a>';
+    } else if (pool().length) {
+      html = '<div style="padding:14px 16px;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted,#6B6560);">No fixtures match</div>';
+    } else {
+      html = '<a href="browse.html?q=' + encodeURIComponent(raw) + '" data-nav-search-all style="display:block;padding:11px 16px;text-decoration:none;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#E8612E);">Search fixtures for “' + raw + '” →</a>';
+    }
+    box.innerHTML = html;
+    box.style.display = 'block';
+    /* "see all" proxies into browse's inline search when already there */
+    var all = box.querySelector('[data-nav-search-all]');
+    if (all) all.addEventListener('click', function (e) {
+      var fi = document.getElementById('fixture-search');
+      if (fi && typeof window.onSearch === 'function') { e.preventDefault(); go(raw); }
+    });
+  }
+
+  input.addEventListener('input', update);
+  input.addEventListener('focus', function () { if (input.value.replace(/^\s+|\s+$/g, '')) update(); });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && input.value.replace(/^\s+|\s+$/g, '')) go(input.value.replace(/^\s+|\s+$/g, ''));
+    if (e.key === 'Escape') box.style.display = 'none';
+  });
+  document.addEventListener('click', function (e) {
+    if (!box.contains(e.target) && e.target !== input) box.style.display = 'none';
+  });
 }
 
 function renderFooter() {
@@ -309,6 +424,7 @@ function initPage(active) {
   _injectMobileNav(active);
   _injectWhatsApp();
   _injectCookieConsent();
+  _initNavSearch();
 
   /* ── Back to top button ── */
   var btt = document.createElement('button');
