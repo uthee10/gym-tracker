@@ -5,7 +5,7 @@ Things only you can do. Everything else on the competitor-parity list is built a
 ## Critical before launch
 - [ ] **Stripe**: replace `pk_test_REPLACE_WITH_YOUR_KEY` in `checkout.html` and add real `stripeLink` values per fixture (or leave the Formspree booking-request flow as primary).
 - [ ] **Formspree**: create two forms and set the IDs in `enquiry.html` (`FORMSPREE_ID`) and `checkout.html` (`CHECKOUT_FORMSPREE_ID`). Until then no form actually sends.
-- [ ] **Phone numbers**: +44 20 4538 9100 and the WhatsApp +44 7901 332 218 appear sitewide — make these live lines you control.
+- [x] **Phone numbers**: DONE 16 Jul 2026 — WhatsApp +44 7359 915354 is wired into every WhatsApp button/link. No phone number is displayed anywhere on the site by design (the old placeholder landline was removed).
 - [ ] **Company details**: registration number + registered address are missing from the legal pages.
 - [ ] **Social accounts**: register @onerahospitality (Instagram/X/Facebook) or update the links in `js/nav.js`.
 

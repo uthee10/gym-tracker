@@ -167,7 +167,7 @@
     <div style="border:1px solid var(--ink);padding:24px;">
       <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:10px;">Enquire about this fixture</div>
       <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:18px;">Speak directly with a host for availability and guide pricing. We typically respond within a few hours.</p>
-      <a id="sidebar-wa-link" href="https://wa.me/447901332218" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="display:block;text-align:center;margin-bottom:10px;">WhatsApp a host →</a>
+      <a id="sidebar-wa-link" href="https://wa.me/447359915354" target="_blank" rel="noopener" class="btn btn--accent btn--full" style="display:block;text-align:center;margin-bottom:10px;">WhatsApp a host →</a>
       <a id="sidebar-email-link" href="mailto:hosts@onera.co.uk" class="btn btn--ink btn--full" style="display:block;text-align:center;">Email hosts@onera.co.uk →</a>
     </div>
   </div>
@@ -183,9 +183,8 @@
   </div>
   <div class="host-contact">
     <div class="host-contact__label">Contact your host</div>
-    <div class="host-contact__item">WhatsApp · +44 7901 332 218</div>
+    <div class="host-contact__item"><a href="https://wa.me/447359915354" target="_blank" rel="noopener" style="color:inherit;">WhatsApp · message your host →</a></div>
     <div class="host-contact__item">Email · hosts@onera.co.uk</div>
-    <div class="host-contact__item">Office · +44 20 4538 9100</div>
   </div>
 </section>
 
@@ -262,7 +261,7 @@
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,238,228,.45);margin-bottom:2px;" id="sticky-teams">Loading…</div>
     <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;" id="sticky-price">Enquire for pricing</div>
   </div>
-  <a id="sticky-wa-btn" href="https://wa.me/447901332218" target="_blank" rel="noopener" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Enquire via WhatsApp →</a>
+  <a id="sticky-wa-btn" href="https://wa.me/447359915354" target="_blank" rel="noopener" style="flex-shrink:0;padding:12px 22px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;text-decoration:none;transition:opacity .15s;white-space:nowrap;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Enquire via WhatsApp →</a>
 </div>
 
 <!-- ── RECENTLY VIEWED ─────────────────────────────────── -->
@@ -358,8 +357,10 @@
         }
         lbl.textContent = '● ' + s.zoneName + (s.block ? ' · Block ' + s.block : '');
         lbl.style.color = 'var(--accent)';
+        /* selecting the away end books the Away Section package */
+        var _pkg = (s.zone === 'away' && f.packages && f.packages.away) ? 'away' : 'standard';
         cta.href = 'checkout.html?fixture=' + encodeURIComponent(f.id)
-          + '&package=standard&qty=2'
+          + '&package=' + _pkg + '&qty=2'
           + '&section=' + encodeURIComponent(s.zoneName)
           + (s.block ? '&block=' + encodeURIComponent(s.block) : '');
         cta.style.display = 'block';
@@ -522,7 +523,7 @@
 
   function buildWaLink(pkgName) {
     var msg = 'Hi Onera, I\'m interested in the ' + pkgName + ' package for ' + f.home + ' v ' + f.away + ' at ' + f.venue + '. Could you let me know availability and pricing?';
-    return 'https://wa.me/447901332218?text=' + encodeURIComponent(msg);
+    return 'https://wa.me/447359915354?text=' + encodeURIComponent(msg);
   }
 
   function buildEmailLink(pkgName) {

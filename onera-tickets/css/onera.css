@@ -265,7 +265,9 @@ img { display: block; max-width: 100%; }
 .browse-header__title { font-family: var(--font-display); font-size: clamp(40px, 5vw, 72px); letter-spacing: .02em; line-height: .9; }
 .browse-header__subtitle { font-size: 15px; color: var(--muted); margin-top: 10px; }
 
-.chip-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 24px var(--gutter); border-bottom: 1px solid var(--bone-soft); background: var(--bone); position: sticky; top: 68px; z-index: 100; }
+/* not sticky — pinning this below the nav caused visible lag while
+   scrolling the fixture grids, and it hid content on small screens */
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 24px var(--gutter); border-bottom: 1px solid var(--bone-soft); background: var(--bone); }
 .chip { padding: 9px 16px; border: 1px solid var(--line); font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; background: transparent; color: var(--ink); cursor: pointer; transition: all .15s; }
 .chip.active, .chip:hover { background: var(--ink); color: var(--bone); border-color: var(--ink); }
 

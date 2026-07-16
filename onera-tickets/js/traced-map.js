@@ -25,7 +25,6 @@
     '.tblk--away .tblk__shape{stroke-dasharray:3 2;stroke:rgba(14,19,24,.45);}' +
     '.tblk--na{cursor:default;}' +
     '.tblk--na.hover .tblk__shape{fill:#3B4149;}' +
-    '.tblk--away.hover .tblk__shape{fill:#54565C;}' +
     '[data-zone-tag].tag-hl{border-color:#E8612E!important;color:#E8612E!important;}' +
     '[data-zone-tag].tag-sel{background:#E8612E!important;border-color:#E8612E!important;color:#0E1318!important;font-weight:700;}';
   document.head.appendChild(css);
@@ -307,8 +306,11 @@
 
     DEF.blocks.forEach(function (b) {
       var zdef = DEF.zones.filter(function (z) { return z.id === b.zone; })[0];
-      /* press/NA/away render but can't be selected */
-      var na = b.zone === 'press' || b.zone === 'away' || (zdef && zdef.hidden);
+      /* press/NA render but can't be selected. Away IS selectable —
+         every event page sells an Away Section package, so clicking
+         the away blocks must select it like any other area (it keeps
+         its dashed away styling via tblk--away). */
+      var na = b.zone === 'press' || (zdef && zdef.hidden);
       var grp = el('g', { class: 'tblk' + (na ? ' tblk--na' : '') + (b.zone === 'away' ? ' tblk--away' : ''), 'data-zone': b.zone, 'data-block': b.id }, g);
       if (b.t) grp.setAttribute('transform', b.t);
       /* original FTN block colour — the maps look exactly like the

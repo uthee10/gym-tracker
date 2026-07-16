@@ -185,10 +185,10 @@
 <div style="background:var(--bone-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);">
   <div style="max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;">
     <div style="display:flex;align-items:center;gap:10px;">
-      <div style="display:flex;gap:2px;color:#00b67a;font-size:17px;line-height:1;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div style="color:#00b67a;font-size:17px;line-height:1;">&#128737;</div>
       <div>
-        <div style="font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink);">4.9 / 5</div>
-        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Client recommended</div>
+        <div style="font-family:var(--font-display);font-size:13px;letter-spacing:.02em;color:var(--ink);">150% Guarantee</div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Confirmed before you pay</div>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
@@ -315,7 +315,7 @@
         All prices are per person with no hidden fees. Named host from confirmation to full time.
       </div>
       <div style="margin-top:14px;font-family:var(--font-mono);font-size:11px;color:var(--accent-deep);letter-spacing:.12em;">
-        +44 20 4538 9100
+        <a href="https://wa.me/447359915354" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">WhatsApp us →</a>
       </div>
     </div>
   </aside>
@@ -433,7 +433,7 @@
     <p style="font-size:14px;line-height:1.7;color:rgba(242,238,228,.65);max-width:420px;">For groups of 3 or more, we build a bespoke matchday package — reserved seating blocks, dedicated host and full documentation. Used by travel agencies, tour operators and concierge services as a reliable hospitality partner for their clients.</p>
     <div style="display:flex;gap:16px;margin-top:28px;flex-wrap:wrap;">
       <a href="enquiry.html" class="btn btn--accent btn--lg">Enquire for groups →</a>
-      <a href="tel:+442045389100" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:rgba(242,238,228,.5);text-decoration:none;align-self:center;">+44 20 4538 9100</a>
+      <a href="https://wa.me/447359915354" target="_blank" rel="noopener" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:rgba(242,238,228,.5);text-decoration:none;align-self:center;">WhatsApp us →</a>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:16px;">
@@ -669,16 +669,22 @@
     });
   }
 
+  /* Accent-insensitive lowercase fold — "atletico" must match
+     "Atlético", "munchen" must match "München" */
+  function _fold(s) {
+    s = (s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+    return s;
+  }
+
+  function _matchesQuery(f, q) {
+    return _fold([f.home, f.away, f.venue, f.tag, f.narrative, f.country, f.city].join(' ')).indexOf(q) !== -1;
+  }
+
   function applySearch(fixtures) {
     if (!searchQuery) return fixtures;
-    return fixtures.filter(function(f) {
-      var s = searchQuery;
-      return (f.home  || '').toLowerCase().indexOf(s) !== -1
-          || (f.away  || '').toLowerCase().indexOf(s) !== -1
-          || (f.venue || '').toLowerCase().indexOf(s) !== -1
-          || (f.tag   || '').toLowerCase().indexOf(s) !== -1
-          || (f.narrative || '').toLowerCase().indexOf(s) !== -1;
-    });
+    var q = _fold(searchQuery);
+    return fixtures.filter(function(f) { return _matchesQuery(f, q); });
   }
 
   /* chronological order, undated (TBC) fixtures last */
@@ -691,19 +697,25 @@
   }
 
   function visibleFixtures() {
+    /* An active search is GLOBAL: it looks across every game on the
+       site — UK and international — regardless of which region tab,
+       club chip, or sidebar filters are active. Without this, the
+       default UK/Featured scope meant a search only ever surfaced
+       English fixtures. */
+    if (searchQuery) {
+      var pool = allFixtures.slice();
+      try { if (typeof getIntlFixtures === 'function') pool = pool.concat(getIntlFixtures()); } catch (e) {}
+      var q = _fold(searchQuery);
+      var found = pool.filter(function(f) { return _matchesQuery(f, q); });
+      if (sortField === 'price-asc')       return found.sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
+      if (sortField === 'price-desc')      return found.sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
+      return sortByDate(found);
+    }
     if (currentRegion === 'international') {
       var base = currentCountry === 'all' ? getIntlFixtures() : getIntlFixturesByCountry(currentCountry);
       /* Filter by specific club name within the country */
       if (currentIntlClubFilter) {
         base = base.filter(function(f) { return f.home === currentIntlClubFilter; });
-      }
-      if (searchQuery) {
-        var s = searchQuery;
-        base = base.filter(function(f) {
-          return (f.home||'').toLowerCase().indexOf(s)!==-1||(f.away||'').toLowerCase().indexOf(s)!==-1
-              ||(f.venue||'').toLowerCase().indexOf(s)!==-1||(f.tag||'').toLowerCase().indexOf(s)!==-1
-              ||(f.country||'').toLowerCase().indexOf(s)!==-1;
-        });
       }
       if (sortField === 'price-asc')       base = base.slice().sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
       else if (sortField === 'price-desc') base = base.slice().sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
@@ -714,7 +726,7 @@
     if (currentClub === 'featured') base = getFeaturedFixtures();
     else if (currentClub === 'all') base = allFixtures;
     else { var _code = _clubShort[currentClub]; base = allFixtures.filter(function(f) { return f.homeShort === _code || f.awayShort === _code; }); }
-    base = applySearch(applyFilters(applyCompFilter(base)));
+    base = applyFilters(applyCompFilter(base));
     if (sortField === 'price-asc')       base = base.slice().sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
     else if (sortField === 'price-desc') base = base.slice().sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
     else if (sortField === 'avail')      base = base.slice().sort(function(a,b){return (a.seatsDefault.standard||99)-(b.seatsDefault.standard||99);});
@@ -829,6 +841,10 @@
     var total = _allVisible.length;
     var countEl = document.getElementById('result-count');
     if (!countEl) return;
+    if (searchQuery) {
+      countEl.textContent = total + ' fixture' + (total !== 1 ? 's' : '') + ' · all games · “' + searchQuery + '”';
+      return;
+    }
     if (currentRegion === 'international') {
       countEl.textContent = total + ' fixture' + (total !== 1 ? 's' : '') + ' · International · 2026/27';
     } else {
@@ -1021,6 +1037,7 @@
   /* Initialise — now safe: _COUNTRY_CLUBS and _populateClubRow are both defined */
   var _urlRegion  = new URLSearchParams(window.location.search).get('region');
   var _urlCountry = new URLSearchParams(window.location.search).get('country');
+  var _urlQuery   = new URLSearchParams(window.location.search).get('q');
   if (_urlRegion === 'international') {
     var _startCountry = 'spain';
     if (_urlCountry) { var _lc = _urlCountry.toLowerCase(); if (_COUNTRY_CLUBS[_lc]) _startCountry = _lc; }
@@ -1028,6 +1045,13 @@
   } else {
     _populateClubRow('england');
     render();
+  }
+  /* ?q= deep link (home-page search bar) — pre-fill and run the
+     global search after the normal init render */
+  if (_urlQuery) {
+    var _si = document.getElementById('fixture-search');
+    if (_si) _si.value = _urlQuery;
+    onSearch(_urlQuery);
   }
   updateChipCounts();
 

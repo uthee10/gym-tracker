@@ -47,7 +47,7 @@
 
   <!-- Right side contact -->
   <text x="1120" y="540" font-family="'Courier New',monospace" font-size="13" fill="#F2EEE4" fill-opacity="0.3" text-anchor="end" letter-spacing="2">onera.co.uk</text>
-  <text x="1120" y="570" font-family="'Courier New',monospace" font-size="13" fill="#F2EEE4" fill-opacity="0.2" text-anchor="end" letter-spacing="2">+44 20 4538 9100</text>
+  <text x="1120" y="570" font-family="'Courier New',monospace" font-size="13" fill="#F2EEE4" fill-opacity="0.2" text-anchor="end" letter-spacing="2">@onerahospitality</text>
 
   <!-- Bottom accent bar -->
   <rect x="0" y="626" width="1200" height="4" fill="#E8612E" opacity="0.3"/>
