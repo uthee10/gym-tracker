@@ -58,7 +58,7 @@
 
   <p style="max-width:900px;margin:24px auto 0;font-size:12px;line-height:1.6;color:var(--muted);">Onera Buyer Protection applies to confirmed bookings and is subject to the conditions and exclusions set out in our <a href="legal-refund.html" style="color:var(--accent);">Refund Policy</a> and <a href="legal-terms.html" style="color:var(--accent);">Terms &amp; Conditions</a>. Your statutory rights are not affected. <span style="opacity:.7;">[REQUIRED BEFORE LAUNCH: confirm operational and financial capacity to honour Buyer Protection]</span></p>
   <p style="max-width:900px;margin:12px auto 0;font-size:11px;line-height:1.6;color:var(--muted);opacity:.75;" id="bp-disclosure"></p>
-  <script>document.getElementById('bp-disclosure').textContent = (typeof oneraCoreDisclosure === 'function') ? oneraCoreDisclosure() : '';</script>
+  <script>(function(){function setDisc(){var el=document.getElementById('bp-disclosure');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();}if(document.readyState!=='loading')setDisc();else document.addEventListener('DOMContentLoaded',setDisc);})();</script>
 </section>
 
 <div id="site-footer"></div>
