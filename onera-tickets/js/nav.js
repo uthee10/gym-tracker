@@ -105,6 +105,19 @@ function _initNavSearch() {
     return s;
   }
 
+  /* tokenised AND-match: "chelsea v arsenal" → every word must appear
+     in the fixture haystack ("v"/"vs" connectors ignored), so club-vs-
+     club queries find the fixture in either home/away order */
+  function tokens(q) {
+    return fold(q).split(/\s+/).filter(function (t) {
+      return t && t !== 'v' && t !== 'vs' && t !== 'x' && t !== '-';
+    });
+  }
+  function matches(hay, toks) {
+    for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) === -1) return false;
+    return true;
+  }
+
   /* not every page includes data.js/intl-data.js — lazily pull in
      whichever is missing the first time the user searches, then
      rebuild the pool and re-render the suggestions */
@@ -143,12 +156,11 @@ function _initNavSearch() {
 
   function go(q) {
     /* on browse.html, feed the page's own instant search instead of reloading */
-    var fi = document.getElementById('fixture-search');
-    if (fi && typeof window.onSearch === 'function') {
-      fi.value = q;
+    if (typeof window.onSearch === 'function') {
       window.onSearch(q);
       box.style.display = 'none';
-      fi.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      var grid = document.getElementById('result-count') || document.getElementById('fixture-grid');
+      if (grid) grid.scrollIntoView({ block: 'start', behavior: 'smooth' });
       return;
     }
     window.location.href = 'browse.html?q=' + encodeURIComponent(q);
@@ -156,10 +168,12 @@ function _initNavSearch() {
 
   function update() {
     var raw = input.value.replace(/^\s+|\s+$/g, '');
-    var q = fold(raw);
-    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (!raw) { box.style.display = 'none'; box.innerHTML = ''; return; }
     ensureData();
-    var hits = pool().filter(function (f) { return f._navHs.indexOf(q) !== -1; });
+    var toks = tokens(raw);
+    var hits = toks.length
+      ? pool().filter(function (f) { return matches(f._navHs, toks); })
+      : [];
     var html = hits.slice(0, 7).map(function (f) {
       return '<a href="event.html?id=' + f.id + '" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 16px;text-decoration:none;color:var(--ink,#0E1318);border-bottom:1px solid var(--bone-soft,rgba(14,19,24,.06));" '
         + 'onmouseover="this.style.background=\'var(--bone-soft)\'" onmouseout="this.style.background=\'\'">'
@@ -176,11 +190,10 @@ function _initNavSearch() {
     }
     box.innerHTML = html;
     box.style.display = 'block';
-    /* "see all" proxies into browse's inline search when already there */
+    /* "see all" proxies into browse's own search when already there */
     var all = box.querySelector('[data-nav-search-all]');
     if (all) all.addEventListener('click', function (e) {
-      var fi = document.getElementById('fixture-search');
-      if (fi && typeof window.onSearch === 'function') { e.preventDefault(); go(raw); }
+      if (typeof window.onSearch === 'function') { e.preventDefault(); go(raw); }
     });
   }
 
@@ -262,11 +275,12 @@ function renderFooter() {
         <div>
           <div class="footer-col__head">Popular</div>
           <div class="footer-col__links">
-            <a href="premier-league.html">Premier League hospitality</a>
-            <a href="guide-el-clasico.html">El Clásico 2026/27</a>
-            <a href="event.html?id=fix-lfc-mci">Liverpool v Man City</a>
-            <a href="browse.html?region=international&country=italy">Serie A tickets</a>
-            <a href="browse.html">All fixtures</a>
+            <a href="premier-league.html">Premier League</a>
+            <a href="champions-league.html">Champions League</a>
+            <a href="la-liga.html">La Liga</a>
+            <a href="serie-a.html">Serie A</a>
+            <a href="bundesliga.html">Bundesliga</a>
+            <a href="ligue-1.html">Ligue 1</a>
           </div>
         </div>
         <div>
@@ -885,6 +899,11 @@ function renderClubFixtures(clubKey, elId) {
     return da < db ? -1 : da > db ? 1 : 0;
   });
 
+  /* club's display name, for the filter placeholder + empty state */
+  var clubDisplayName = fixtures[0]
+    ? (fixtures[0].homeShort === clubKey ? fixtures[0].home : fixtures[0].away)
+    : clubKey;
+
   /* Accent-insensitive lowercase fold — typing "atletico" must match
      "Atlético", "munchen" must match "München" */
   function _foldSearch(s) {
@@ -904,16 +923,34 @@ function renderClubFixtures(clubKey, elId) {
   }
   for (var i = 0; i < fixtures.length; i++) { fixtures[i]._search = fixtureHaystack(fixtures[i]); }
 
+  /* this input FILTERS the club's own list — anyone expecting a
+     sitewide search gets an explicit escape hatch to browse?q= */
+  function _allGamesLink(q) {
+    return '<div style="grid-column:1/-1;padding:14px 0 0;text-align:center;">'
+      + '<a href="browse.html?q=' + encodeURIComponent(q) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Search all fixtures for “' + q + '” →</a>'
+      + '</div>';
+  }
+
   function renderList(q) {
-    var query = _foldSearch(q).replace(/^\s+|\s+$/g, '');
-    var shown = query
-      ? fixtures.filter(function (f) { return f._search.indexOf(query) !== -1; })
+    var raw = (q || '').replace(/^\s+|\s+$/g, '');
+    /* tokenised AND-match, "v"/"vs" connectors ignored — so
+       "arsenal v chelsea" works the same as "chelsea" here */
+    var toks = _foldSearch(raw).split(/\s+/).filter(function (t) {
+      return t && t !== 'v' && t !== 'vs' && t !== 'x' && t !== '-';
+    });
+    var shown = toks.length
+      ? fixtures.filter(function (f) {
+          for (var ti = 0; ti < toks.length; ti++) if (f._search.indexOf(toks[ti]) === -1) return false;
+          return true;
+        })
       : fixtures;
     if (!shown.length) {
-      el.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;">No fixtures match “' + (q || '') + '”</div>';
+      el.innerHTML = '<div style="grid-column:1/-1;padding:40px 0 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;">No ' + clubDisplayName + ' fixtures match “' + raw + '”</div>'
+        + _allGamesLink(raw);
       return;
     }
-    el.innerHTML = shown.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('');
+    el.innerHTML = shown.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('')
+      + (query ? _allGamesLink(raw) : '');
   }
 
   /* Inject the search bar once, immediately before the fixtures grid,
@@ -927,7 +964,7 @@ function renderClubFixtures(clubKey, elId) {
     input.type = 'text';
     input.id = searchId;
     input.setAttribute('autocomplete', 'off');
-    input.placeholder = 'SEARCH FIXTURES — TEAM, VENUE, DATE…';
+    input.placeholder = 'FILTER ' + clubDisplayName.toUpperCase() + ' FIXTURES — OPPONENT, VENUE, DATE…';
     input.style.cssText = 'width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);padding:12px 14px 12px 38px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);outline:none;';
     input.addEventListener('focus', function () { input.style.borderColor = 'var(--accent)'; });
     input.addEventListener('blur', function () { input.style.borderColor = 'var(--line)'; });

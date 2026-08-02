@@ -108,6 +108,39 @@
   <a href="browse.html" style="flex-shrink:0;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;padding:7px 4px;">All fixtures →</a>
 </div>
 
+<!-- ── BROWSE BY COMPETITION ──────────────────────────── -->
+<section style="background:var(--ink);padding:52px var(--gutter,32px);border-bottom:1px solid var(--line);">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px;">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;">● Start here</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(26px,4vw,40px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:1;margin:0;">Browse by competition.</h2>
+      </div>
+      <p style="font-size:13px;line-height:1.6;color:rgba(242,238,228,.6);max-width:340px;margin:0;">Pick a competition, choose your club, then the exact fixture — hospitality and tickets across Europe's biggest leagues.</p>
+    </div>
+    <div class="comp-grid">
+      <a class="comp-card" href="premier-league.html"><span class="comp-card__kick">England · 20 clubs</span><span class="comp-card__name">Premier<br>League</span><span class="comp-card__go">View fixtures →</span></a>
+      <a class="comp-card" href="champions-league.html"><span class="comp-card__kick">Europe · Midweek nights</span><span class="comp-card__name">Champions<br>League</span><span class="comp-card__go">View fixtures →</span></a>
+      <a class="comp-card" href="la-liga.html"><span class="comp-card__kick">Spain · El Clásico</span><span class="comp-card__name">La<br>Liga</span><span class="comp-card__go">View fixtures →</span></a>
+      <a class="comp-card" href="serie-a.html"><span class="comp-card__kick">Italy · The Derbies</span><span class="comp-card__name">Serie<br>A</span><span class="comp-card__go">View fixtures →</span></a>
+      <a class="comp-card" href="bundesliga.html"><span class="comp-card__kick">Germany · Der Klassiker</span><span class="comp-card__name">Bundes<br>liga</span><span class="comp-card__go">View fixtures →</span></a>
+      <a class="comp-card" href="ligue-1.html"><span class="comp-card__kick">France · PSG &amp; more</span><span class="comp-card__name">Ligue<br>1</span><span class="comp-card__go">View fixtures →</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+  .comp-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:186px;padding:20px 20px 18px;background:rgba(242,238,228,.03);border:1px solid rgba(242,238,228,.14);text-decoration:none;overflow:hidden;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,background .18s;}
+  .comp-card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.8,.2,1);}
+  .comp-card:hover,.comp-card:focus-visible{transform:translateY(-4px);border-color:rgba(242,238,228,.34);background:rgba(242,238,228,.06);outline:none;}
+  .comp-card:hover::after,.comp-card:focus-visible::after{transform:scaleX(1);}
+  .comp-card:active{transform:translateY(-1px);}
+  .comp-card__kick{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+  .comp-card__name{font-family:var(--font-display);font-size:clamp(24px,2.4vw,30px);line-height:.92;letter-spacing:.02em;text-transform:uppercase;color:var(--bone);margin-top:14px;}
+  .comp-card__go{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.55);transition:color .18s;}
+  .comp-card:hover .comp-card__go,.comp-card:focus-visible .comp-card__go{color:var(--accent);}
+</style>
+
 <!-- ── WHY BOOK WITH US ──────────────────────────────── -->
 <section style="padding:44px var(--gutter,32px);border-bottom:1px solid var(--line);">
   <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">

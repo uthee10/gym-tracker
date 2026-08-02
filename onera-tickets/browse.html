@@ -323,13 +323,8 @@
   <!-- Main content -->
   <div class="browse-main">
 
-    <!-- Search bar -->
-    <div style="position:relative;margin-bottom:16px;">
-      <input type="text" id="fixture-search" placeholder="Search fixtures — e.g. Arsenal, Liverpool, Wembley…" autocomplete="off"
-        style="width:100%;background:var(--bone);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:13px 16px 13px 40px;font-family:var(--font-body);font-size:14px;color:var(--ink);outline:none;box-sizing:border-box;transition:border-color .15s;"
-        onfocus="this.style.borderBottomColor='var(--accent)'" onblur="this.style.borderBottomColor='var(--ink)'" oninput="onSearch(this.value)" />
-      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.35;pointer-events:none;">⌕</span>
-    </div>
+    <!-- Search lives in the shared nav bar (one search sitewide) —
+         it proxies straight into onSearch() on this page -->
 
     <!-- Mobile filter toggle (hidden on desktop via CSS) -->
     <button type="button" id="mobile-filter-toggle"
@@ -677,14 +672,26 @@
     return s;
   }
 
-  function _matchesQuery(f, q) {
-    return _fold([f.home, f.away, f.venue, f.tag, f.narrative, f.country, f.city].join(' ')).indexOf(q) !== -1;
+  /* tokenised AND-match: "chelsea v arsenal" → every word must appear
+     ("v"/"vs" connectors ignored) so club-vs-club queries find the
+     fixture in either home/away order */
+  function _queryTokens(q) {
+    return _fold(q).split(/\s+/).filter(function(t) {
+      return t && t !== 'v' && t !== 'vs' && t !== 'x' && t !== '-';
+    });
+  }
+
+  function _matchesQuery(f, toks) {
+    var hay = _fold([f.home, f.away, f.venue, f.tag, f.narrative, f.country, f.city].join(' '));
+    for (var i = 0; i < toks.length; i++) if (hay.indexOf(toks[i]) === -1) return false;
+    return true;
   }
 
   function applySearch(fixtures) {
     if (!searchQuery) return fixtures;
-    var q = _fold(searchQuery);
-    return fixtures.filter(function(f) { return _matchesQuery(f, q); });
+    var toks = _queryTokens(searchQuery);
+    if (!toks.length) return fixtures;
+    return fixtures.filter(function(f) { return _matchesQuery(f, toks); });
   }
 
   /* chronological order, undated (TBC) fixtures last */
@@ -705,8 +712,8 @@
     if (searchQuery) {
       var pool = allFixtures.slice();
       try { if (typeof getIntlFixtures === 'function') pool = pool.concat(getIntlFixtures()); } catch (e) {}
-      var q = _fold(searchQuery);
-      var found = pool.filter(function(f) { return _matchesQuery(f, q); });
+      var toks = _queryTokens(searchQuery);
+      var found = toks.length ? pool.filter(function(f) { return _matchesQuery(f, toks); }) : pool;
       if (sortField === 'price-asc')       return found.sort(function(a,b){return getLowestPrice(a)-getLowestPrice(b);});
       if (sortField === 'price-desc')      return found.sort(function(a,b){return getLowestPrice(b)-getLowestPrice(a);});
       return sortByDate(found);
@@ -1046,10 +1053,10 @@
     _populateClubRow('england');
     render();
   }
-  /* ?q= deep link (home-page search bar) — pre-fill and run the
-     global search after the normal init render */
+  /* ?q= deep link (nav search bar on other pages) — pre-fill the nav
+     bar and run the global search after the normal init render */
   if (_urlQuery) {
-    var _si = document.getElementById('fixture-search');
+    var _si = document.getElementById('onera-nav-search');
     if (_si) _si.value = _urlQuery;
     onSearch(_urlQuery);
   }
