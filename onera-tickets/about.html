@@ -114,6 +114,32 @@
 <!-- ── CONTENT ── -->
 <div class="about-content">
 
+  <div style="max-width:900px;margin:0 auto 40px;padding:24px 28px;background:var(--bone-soft);border:1px solid var(--line);" id="about-legal-panel"></div>
+  <script>
+    (function () {
+      function renderLegalPanel() {
+        var el = document.getElementById('about-legal-panel');
+        if (!el || typeof ONERA_CONFIG === 'undefined') return;
+        var c = ONERA_CONFIG;
+        var rows = [
+          ['Legal operator', c.legalName],
+          ['Trading as', c.tradingName],
+          ['Company number', c.companyNumber],
+          ['Jurisdiction', c.jurisdiction],
+          ['Registered / service address', c.registeredAddress],
+          ['VAT', c.vatRegistered ? c.vatNumber : 'Not VAT registered'],
+          ['Support email', c.supportEmail]
+        ];
+        el.innerHTML = '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Legal identity</div>'
+          + rows.map(function (r) {
+              return '<div style="display:flex;gap:16px;padding:6px 0;font-size:12.5px;line-height:1.5;border-top:1px solid var(--line);"><span style="min-width:200px;color:var(--muted);">' + r[0] + '</span><span>' + r[1] + '</span></div>';
+            }).join('');
+      }
+      if (document.readyState !== 'loading') renderLegalPanel();
+      else document.addEventListener('DOMContentLoaded', renderLegalPanel);
+    })();
+  </script>
+
   <div class="about-grid">
     <div>
       <div class="about-section-label">Who we are</div>
