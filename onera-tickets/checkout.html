@@ -658,22 +658,34 @@
 
     /* ─────────────────────────────────────────────────────
        STRIPE CONFIGURATION (custom payment link mode only)
-       Replace with your Stripe publishable key.
-       Get it from: https://dashboard.stripe.com/apikeys
+       Real key + backend PaymentIntent endpoint required before
+       ONERA_CONFIG.stripe.configured is set true. See
+       INTEGRATION-GUIDE.md for the wiring steps. Until then this
+       falls back to a Formspree booking request, same as standard
+       checkout — it must NEVER appear to take payment it can't
+       actually capture and confirm server-side.
     ───────────────────────────────────────────────────── */
-    var STRIPE_PUBLISHABLE_KEY = 'pk_test_REPLACE_WITH_YOUR_KEY';
+    var stripeReady = (typeof ONERA_CONFIG !== 'undefined' && ONERA_CONFIG.stripe && ONERA_CONFIG.stripe.configured && ONERA_CONFIG.stripe.publishableKey);
     var stripe, elements, custCard;
-    try {
-      stripe   = Stripe(STRIPE_PUBLISHABLE_KEY);
-      elements = stripe.elements();
-      custCard = elements.create('card', {
-        style: {
-          base: { color:'#F2EEE4', fontFamily:'"Space Grotesk",sans-serif', fontSize:'14px', '::placeholder':{ color:'rgba(242,238,228,0.3)' }, iconColor:'#E8612E' },
-          invalid: { color:'#e74c3c' }
-        }
-      });
-    } catch(err) {
-      document.getElementById('cust-card-element').innerHTML = '<p style="color:rgba(242,238,228,.4);font-size:12px;">Card payment unavailable — contact hosts@onera.co.uk</p>';
+    if (stripeReady) {
+      try {
+        stripe   = Stripe(ONERA_CONFIG.stripe.publishableKey);
+        elements = stripe.elements();
+        custCard = elements.create('card', {
+          style: {
+            base: { color:'#F2EEE4', fontFamily:'"Space Grotesk",sans-serif', fontSize:'14px', '::placeholder':{ color:'rgba(242,238,228,0.3)' }, iconColor:'#E8612E' },
+            invalid: { color:'#e74c3c' }
+          }
+        });
+        custCard.mount('#cust-card-element');
+      } catch(err) {
+        stripeReady = false;
+      }
+    }
+    if (!stripeReady) {
+      document.getElementById('cust-card-element').innerHTML = '<p style="color:rgba(242,238,228,.4);font-size:12px;">Card payment isn\'t set up yet — submit below and a host will send a secure payment link directly.</p>';
+      var payBtnEl = document.getElementById('cust-pay-btn');
+      if (payBtnEl) payBtnEl.textContent = 'Request confirmed booking →';
     }
     document.title = 'Confirm Your Booking · Onera Hospitality';
 
@@ -717,35 +729,71 @@
       e.preventDefault();
       var btn = document.getElementById('cust-pay-btn');
       btn.disabled = true;
-      btn.textContent = 'Processing…';
 
-      stripe.createPaymentMethod({
-        type: 'card',
-        card: custCard,
-        billing_details: {
-          name: document.getElementById('cust-fname').value + ' ' + document.getElementById('cust-lname').value,
-          email: document.getElementById('cust-email').value,
-        },
-      }).then(function(result) {
-        if (result.error) {
-          document.getElementById('cust-card-errors').textContent = result.error.message;
-          btn.disabled = false;
-          btn.textContent = 'Confirm booking →';
+      var goToPending = function () {
+        var pending = 'pending.html?ref=' + encodeURIComponent(ref)
+          + '&name=' + encodeURIComponent(document.getElementById('cust-fname').value)
+          + '&email=' + encodeURIComponent(document.getElementById('cust-email').value)
+          + '&amount=' + price
+          + (f ? '&fixture=' + f.id : '');
+        window.location.href = pending;
+      };
+
+      if (stripeReady) {
+        btn.textContent = 'Processing…';
+        /* ── BACKEND INTEGRATION POINT ──────────────────────────
+           createPaymentMethod alone does NOT take payment. Before
+           enabling ONERA_CONFIG.stripe.configured, this must POST
+           result.paymentMethod.id to a backend endpoint that creates
+           a PaymentIntent (manual capture) and confirms it — only
+           navigate to pending.html after that backend call succeeds.
+           See INTEGRATION-GUIDE.md.
+        ─────────────────────────────────────────────────────── */
+        stripe.createPaymentMethod({
+          type: 'card',
+          card: custCard,
+          billing_details: {
+            name: document.getElementById('cust-fname').value + ' ' + document.getElementById('cust-lname').value,
+            email: document.getElementById('cust-email').value,
+          },
+        }).then(function(result) {
+          if (result.error) {
+            document.getElementById('cust-card-errors').textContent = result.error.message;
+            btn.disabled = false;
+            btn.textContent = 'Confirm booking →';
+          } else {
+            document.getElementById('cust-card-errors').textContent = 'Card payment isn\'t fully connected yet — please email hosts@onera.co.uk to complete this booking.';
+            btn.disabled = false;
+            btn.textContent = 'Confirm booking →';
+          }
+        });
+      } else {
+        /* No Stripe configured — this is a booking request, not a payment. */
+        btn.textContent = 'Sending…';
+        if (ONERA_CONFIG && ONERA_CONFIG.formspree && ONERA_CONFIG.formspree.checkoutFormId) {
+          fetch('https://formspree.io/f/' + ONERA_CONFIG.formspree.checkoutFormId, {
+            method: 'POST',
+            body: new FormData(e.target),
+            headers: { 'Accept': 'application/json' }
+          }).then(function (res) {
+            if (res.ok) { goToPending(); }
+            else {
+              btn.disabled = false;
+              btn.textContent = 'Request confirmed booking →';
+              document.getElementById('cust-card-errors').textContent = 'Something went wrong. Please email hosts@onera.co.uk directly.';
+            }
+          }).catch(function () {
+            btn.disabled = false;
+            btn.textContent = 'Request confirmed booking →';
+            document.getElementById('cust-card-errors').textContent = 'Something went wrong. Please email hosts@onera.co.uk directly.';
+          });
         } else {
-          /* ── BACKEND INTEGRATION POINT ──────────────────────────
-             Pass result.paymentMethod.id to your backend endpoint,
-             which creates a PaymentIntent with manual capture and
-             returns a client_secret for confirmCardPayment.
-             Example: POST /api/create-intent { pmId, amount, ref }
-          ─────────────────────────────────────────────────────── */
-          var pending = 'pending.html?ref=' + encodeURIComponent(ref)
-            + '&name=' + encodeURIComponent(document.getElementById('cust-fname').value)
-            + '&email=' + encodeURIComponent(document.getElementById('cust-email').value)
-            + '&amount=' + price
-            + (f ? '&fixture=' + f.id : '');
-          window.location.href = pending;
+          /* No Formspree configured either — mailto fallback, no fake success. */
+          window.location.href = 'mailto:hosts@onera.co.uk?subject=' + encodeURIComponent('Booking request: ' + ref);
+          btn.disabled = false;
+          btn.textContent = 'Request confirmed booking →';
         }
-      });
+      }
     });
 
   } else {
