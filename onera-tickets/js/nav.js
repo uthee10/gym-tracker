@@ -304,9 +304,9 @@ function renderFooter() {
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line,rgba(242,238,228,.09));">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-          <a href="guarantee.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#E8612E);border:1px solid rgba(232,97,46,.4);padding:6px 12px;">✓ 150% Booking Guarantee</a>
+          <a href="guarantee.html" style="display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent,#E8612E);border:1px solid rgba(232,97,46,.4);padding:6px 12px;">✓ Onera Buyer Protection</a>
           <span style="display:flex;gap:6px;">
-            ${['VISA', 'MASTERCARD', 'AMEX', 'APPLE PAY', 'G PAY'].map(function (p) { return '<span style="font-family:var(--font-mono,monospace);font-size:8px;letter-spacing:.1em;color:var(--muted,#6B6560);border:1px solid rgba(242,238,228,.12);padding:4px 8px;">' + p + '</span>'; }).join('')}
+            ${(typeof ONERA_CONFIG !== 'undefined' && ONERA_CONFIG.flags.paymentLogosEnabled) ? ['VISA', 'MASTERCARD', 'AMEX', 'APPLE PAY', 'G PAY'].map(function (p) { return '<span style="font-family:var(--font-mono,monospace);font-size:8px;letter-spacing:.1em;color:var(--muted,#6B6560);border:1px solid rgba(242,238,228,.12);padding:4px 8px;">' + p + '</span>'; }).join('') : ''}
           </span>
         </div>
         <label style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono,monospace);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#6B6560);">Currency
@@ -320,6 +320,7 @@ function renderFooter() {
           </select>
         </label>
       </div>
+      <p style="font-size:10.5px;line-height:1.6;color:var(--muted,#6B6560);max-width:900px;margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line,rgba(242,238,228,.09));">${(typeof oneraCoreDisclosure === 'function') ? oneraCoreDisclosure() : ''}</p>
       <div class="footer-bottom">
         <span>© Onera Hospitality ${new Date().getFullYear()} · Every event, handled.</span>
         <div style="display:flex;align-items:center;gap:16px;">
