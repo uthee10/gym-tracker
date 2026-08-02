@@ -951,7 +951,7 @@ function renderClubFixtures(clubKey, elId) {
       return;
     }
     el.innerHTML = shown.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('')
-      + (query ? _allGamesLink(raw) : '');
+      + (raw ? _allGamesLink(raw) : '');
   }
 
   /* Inject the search bar once, immediately before the fixtures grid,
