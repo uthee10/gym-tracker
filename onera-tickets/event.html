@@ -66,7 +66,7 @@
 
 <!-- ── PACKAGE COMPARISON ──────────────────────────── -->
 <div style="max-width:1280px;margin:0 auto;padding:10px var(--gutter,40px) 0;font-size:11px;line-height:1.6;color:var(--muted);" id="event-disclosure"></div>
-<script>(function(){var el=document.getElementById('event-disclosure');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();})();</script>
+<script>(function(){function setDisc(){var el=document.getElementById('event-disclosure');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();}if(document.readyState!=='loading')setDisc();else document.addEventListener('DOMContentLoaded',setDisc);})();</script>
 
 <section class="package-comparison">
   <div class="pkg-with-map">

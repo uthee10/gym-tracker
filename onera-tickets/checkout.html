@@ -503,7 +503,7 @@
     <!-- Right: payment / booking form -->
     <div class="std-payment">
       <p style="font-size:11px;line-height:1.6;color:#6B6560;margin:0 0 16px;" id="checkout-disclosure"></p>
-      <script>(function(){var el=document.getElementById('checkout-disclosure');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();})();</script>
+      <script>(function(){function setDisc(){var el=document.getElementById('checkout-disclosure');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();}if(document.readyState!=='loading')setDisc();else document.addEventListener('DOMContentLoaded',setDisc);})();</script>
 
       <!-- Stripe Payment Link mode (shown when stripeLink is set for this package) -->
       <div id="std-stripe-block" style="display:none;">
@@ -593,7 +593,7 @@
       <div class="cust-form-label">Complete your payment to confirm this booking</div>
 
       <p style="font-size:11px;line-height:1.6;color:#6B6560;margin:0 0 16px;" id="checkout-disclosure-custom"></p>
-      <script>(function(){var el=document.getElementById('checkout-disclosure-custom');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();})();</script>
+      <script>(function(){function setDisc(){var el=document.getElementById('checkout-disclosure-custom');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();}if(document.readyState!=='loading')setDisc();else document.addEventListener('DOMContentLoaded',setDisc);})();</script>
 
       <form id="cust-payment-form">
         <div class="cust-row-2">
