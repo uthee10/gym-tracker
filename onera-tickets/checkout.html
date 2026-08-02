@@ -616,6 +616,10 @@
           <div id="cust-card-errors"></div>
         </div>
 
+        <input type="hidden" name="Reference" id="cust-hidden-ref" />
+        <input type="hidden" name="Amount" id="cust-hidden-amount" />
+        <input type="hidden" name="Fixture" id="cust-hidden-fixture" />
+
         <button type="submit" class="btn-cust-pay" id="cust-pay-btn">
           Confirm booking →
         </button>
@@ -686,15 +690,18 @@
       document.getElementById('cust-card-element').innerHTML = '<p style="color:rgba(242,238,228,.4);font-size:12px;">Card payment isn\'t set up yet — submit below and a host will send a secure payment link directly.</p>';
       var payBtnEl = document.getElementById('cust-pay-btn');
       if (payBtnEl) payBtnEl.textContent = 'Request confirmed booking →';
-      var totalLabelEl = document.getElementById('cust-total-label');
-      if (totalLabelEl) totalLabelEl.textContent = 'Total';
-      var formLabelEl = document.getElementById('cust-form-label');
-      if (formLabelEl) formLabelEl.textContent = 'Submit your details to request this booking';
-      var noticeEl = document.getElementById('cust-notice');
-      if (noticeEl) noticeEl.innerHTML = 'Your host will contact you to arrange secure payment.<br>By submitting, you agree to Onera\'s booking terms. This is a booking request, not a confirmed booking.';
-      var hostedTextEl = document.getElementById('cust-hosted-text');
-      if (hostedTextEl) hostedTextEl.innerHTML = '<strong>A named host is standing by.</strong><br>Once your request is received, your dedicated Onera host will introduce themselves within 1 hour via WhatsApp.';
     }
+    /* These describe the booking-request flow honestly regardless of whether
+       Stripe initializes — no backend exists yet to actually capture payment
+       or send a receipt, so this copy must not depend on stripeReady alone. */
+    var totalLabelEl = document.getElementById('cust-total-label');
+    if (totalLabelEl) totalLabelEl.textContent = 'Total';
+    var formLabelEl = document.getElementById('cust-form-label');
+    if (formLabelEl) formLabelEl.textContent = 'Submit your details to request this booking';
+    var noticeEl = document.getElementById('cust-notice');
+    if (noticeEl) noticeEl.innerHTML = 'Your host will contact you to arrange secure payment.<br>By submitting, you agree to Onera\'s booking terms. This is a booking request, not a confirmed booking.';
+    var hostedTextEl = document.getElementById('cust-hosted-text');
+    if (hostedTextEl) hostedTextEl.innerHTML = '<strong>A named host is standing by.</strong><br>Once your request is received, your dedicated Onera host will introduce themselves within 1 hour via WhatsApp.';
     document.title = 'Confirm Your Booking · Onera Hospitality';
 
     var ref     = params.get('ref')    || 'ONR-2026';
@@ -709,6 +716,9 @@
     document.getElementById('cust-ref').textContent = 'REF: ' + ref;
     document.getElementById('cust-client').textContent = client ? 'Prepared exclusively for ' + client : 'Prepared exclusively for you';
     document.getElementById('cust-total').textContent = '£' + Number(price).toLocaleString('en-GB');
+    document.getElementById('cust-hidden-ref').value = ref;
+    document.getElementById('cust-hidden-amount').value = '£' + Number(price).toLocaleString('en-GB');
+    document.getElementById('cust-hidden-fixture').value = f ? (f.home + ' v ' + f.away) : '';
 
     /* Prefill client name if provided */
     if (client) {
