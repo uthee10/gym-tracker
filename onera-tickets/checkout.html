@@ -585,12 +585,12 @@
     </div>
 
     <div class="cust-total-row">
-      <span class="cust-total-label">Total due today</span>
+      <span class="cust-total-label" id="cust-total-label">Total due today</span>
       <span class="cust-total-amount" id="cust-total">—</span>
     </div>
 
     <div class="cust-form">
-      <div class="cust-form-label">Complete your payment to confirm this booking</div>
+      <div class="cust-form-label" id="cust-form-label">Complete your payment to confirm this booking</div>
 
       <p style="font-size:11px;line-height:1.6;color:#6B6560;margin:0 0 16px;" id="checkout-disclosure-custom"></p>
       <script>(function(){function setDisc(){var el=document.getElementById('checkout-disclosure-custom');if(el&&typeof oneraCoreDisclosure==='function')el.textContent=oneraCoreDisclosure();}if(document.readyState!=='loading')setDisc();else document.addEventListener('DOMContentLoaded',setDisc);})();</script>
@@ -599,16 +599,16 @@
         <div class="cust-row-2">
           <div class="cust-field">
             <label for="cust-fname">First name *</label>
-            <input type="text" id="cust-fname" placeholder="James" required />
+            <input type="text" id="cust-fname" name="First Name" placeholder="James" required />
           </div>
           <div class="cust-field">
             <label for="cust-lname">Last name *</label>
-            <input type="text" id="cust-lname" placeholder="Pellow" required />
+            <input type="text" id="cust-lname" name="Last Name" placeholder="Pellow" required />
           </div>
         </div>
         <div class="cust-field">
           <label for="cust-email">Email address *</label>
-          <input type="email" id="cust-email" placeholder="james@email.com" required />
+          <input type="email" id="cust-email" name="Email" placeholder="james@email.com" required />
         </div>
         <div class="cust-field">
           <label>Card details *</label>
@@ -620,7 +620,7 @@
           Confirm booking →
         </button>
 
-        <p class="cust-notice">
+        <p class="cust-notice" id="cust-notice">
           Secured by Stripe · 256-bit SSL encryption · PCI DSS compliant<br>
           By confirming, you agree to Onera's booking terms. A receipt will be emailed immediately.
         </p>
@@ -629,7 +629,7 @@
 
     <div class="cust-hosted-by">
       <div class="cust-hosted-dot"></div>
-      <div class="cust-hosted-text">
+      <div class="cust-hosted-text" id="cust-hosted-text">
         <strong>A named host is standing by.</strong><br>
         Once payment is confirmed, your dedicated Onera host will introduce themselves within 1 hour via WhatsApp.
       </div>
@@ -660,7 +660,7 @@
        STRIPE CONFIGURATION (custom payment link mode only)
        Real key + backend PaymentIntent endpoint required before
        ONERA_CONFIG.stripe.configured is set true. See
-       INTEGRATION-GUIDE.md for the wiring steps. Until then this
+       OWNER-TODO.md for the wiring steps. Until then this
        falls back to a Formspree booking request, same as standard
        checkout — it must NEVER appear to take payment it can't
        actually capture and confirm server-side.
@@ -686,6 +686,14 @@
       document.getElementById('cust-card-element').innerHTML = '<p style="color:rgba(242,238,228,.4);font-size:12px;">Card payment isn\'t set up yet — submit below and a host will send a secure payment link directly.</p>';
       var payBtnEl = document.getElementById('cust-pay-btn');
       if (payBtnEl) payBtnEl.textContent = 'Request confirmed booking →';
+      var totalLabelEl = document.getElementById('cust-total-label');
+      if (totalLabelEl) totalLabelEl.textContent = 'Total';
+      var formLabelEl = document.getElementById('cust-form-label');
+      if (formLabelEl) formLabelEl.textContent = 'Submit your details to request this booking';
+      var noticeEl = document.getElementById('cust-notice');
+      if (noticeEl) noticeEl.innerHTML = 'Your host will contact you to arrange secure payment.<br>By submitting, you agree to Onera\'s booking terms. This is a booking request, not a confirmed booking.';
+      var hostedTextEl = document.getElementById('cust-hosted-text');
+      if (hostedTextEl) hostedTextEl.innerHTML = '<strong>A named host is standing by.</strong><br>Once your request is received, your dedicated Onera host will introduce themselves within 1 hour via WhatsApp.';
     }
     document.title = 'Confirm Your Booking · Onera Hospitality';
 
@@ -747,7 +755,7 @@
            result.paymentMethod.id to a backend endpoint that creates
            a PaymentIntent (manual capture) and confirms it — only
            navigate to pending.html after that backend call succeeds.
-           See INTEGRATION-GUIDE.md.
+           See OWNER-TODO.md.
         ─────────────────────────────────────────────────────── */
         stripe.createPaymentMethod({
           type: 'card',
@@ -766,6 +774,10 @@
             btn.disabled = false;
             btn.textContent = 'Confirm booking →';
           }
+        }).catch(function (err) {
+          document.getElementById('cust-card-errors').textContent = 'Something went wrong — please email hosts@onera.co.uk.';
+          btn.disabled = false;
+          btn.textContent = 'Confirm booking →';
         });
       } else {
         /* No Stripe configured — this is a booking request, not a payment. */
@@ -789,9 +801,15 @@
           });
         } else {
           /* No Formspree configured either — mailto fallback, no fake success. */
-          window.location.href = 'mailto:hosts@onera.co.uk?subject=' + encodeURIComponent('Booking request: ' + ref);
+          var mailBody = 'Reference: ' + ref
+            + '\nName: ' + document.getElementById('cust-fname').value + ' ' + document.getElementById('cust-lname').value
+            + '\nEmail: ' + document.getElementById('cust-email').value
+            + '\nAmount: £' + price
+            + (f ? '\nFixture: ' + f.home + ' v ' + f.away : '');
+          window.location.href = 'mailto:hosts@onera.co.uk?subject=' + encodeURIComponent('Booking request: ' + ref) + '&body=' + encodeURIComponent(mailBody);
           btn.disabled = false;
           btn.textContent = 'Request confirmed booking →';
+          document.getElementById('cust-card-errors').textContent = 'An email draft should have opened — if it didn\'t, please email hosts@onera.co.uk with reference ' + ref + '.';
         }
       }
     });
