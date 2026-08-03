@@ -1153,11 +1153,14 @@ function getFixtures() {
     var stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || 'null');
     /* FIXTURE_DATES can override dates for any fixture (PL or cup) */
     var sched  = getFixtureDates()[f.id] || null;
+    var sellerOverride = null;
+    try { sellerOverride = localStorage.getItem('onera_seller_' + f.id); } catch (e) {}
 
     var base = Object.assign({}, f, {
-      date:    sched ? sched.date    : (f.date    || 'TBC'),
-      kickoff: sched ? sched.kickoff : (f.kickoff || 'TBC'),
-      tier:    f.tier || 'b6',
+      date:     sched ? sched.date    : (f.date    || 'TBC'),
+      kickoff:  sched ? sched.kickoff : (f.kickoff || 'TBC'),
+      tier:     f.tier || 'b6',
+      sellerId: sellerOverride || f.sellerId || 'seller-primary',
     });
 
     /* Cup/European draw result — fills in the real opponent once one
