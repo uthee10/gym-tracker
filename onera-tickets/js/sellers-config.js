@@ -7,8 +7,13 @@
    [REQUIRED BEFORE LAUNCH] placeholders — never fabricate
    a seller name, licence number, or address.
 
-   Loaded before js/data.js and admin.html's inline scripts.
-   No dependencies.
+   No dependencies, and no load-order dependency on js/data.js or
+   js/business-config.js — this file only needs to load before any
+   code that calls oneraGetSeller() or reads ONERA_SELLERS. In
+   admin.html that's the inline Sellers-tab scripts, which only run
+   on tab-click (well after all <script> tags have parsed), so it is
+   safe to include this after data.js/business-config.js as admin.html
+   currently does.
 ═══════════════════════════════════════════════════════ */
 
 var ONERA_SELLERS = [

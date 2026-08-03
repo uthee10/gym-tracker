@@ -512,14 +512,19 @@
 
   function renderSellerFixtureList() {
     const el = document.getElementById('seller-fixture-list');
-    const fixtures = FIXTURES_DEFAULT;
+    /* getFixtures() merges FIXTURES_DEFAULT + CUP_FIXTURES + NH_FIXTURES so
+       every fixture that gets a resolved sellerId (see js/data.js) has an
+       admin override row here — not just the PL home fixtures. */
+    const fixtures = getFixtures();
     el.innerHTML = '<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Assign seller per fixture</div>'
       + fixtures.map(f => {
           const current = (() => { try { return localStorage.getItem('onera_seller_' + f.id) || 'seller-primary'; } catch (e) { return 'seller-primary'; } })();
           const options = ONERA_SELLERS.map(s => `<option value="${s.id}" ${s.id === current ? 'selected' : ''}>${s.id}</option>`).join('');
+          const homeName = f.home || '?';
+          const awayName = f.away || 'TBC';
           return `
             <div style="display:flex;align-items:center;gap:14px;padding:8px 14px;border-top:1px solid var(--line);font-size:13px;">
-              <span style="min-width:220px;">${f.home} vs ${f.away}</span>
+              <span style="min-width:220px;">${homeName} vs ${awayName}</span>
               <select onchange="setFixtureSeller('${f.id}', this.value)" style="font-family:var(--font-body);font-size:13px;padding:4px 8px;">${options}</select>
             </div>
           `;
