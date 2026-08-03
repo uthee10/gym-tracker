@@ -20,7 +20,8 @@ Things only you can do. Everything else on the competitor-parity list is built a
 - [ ] **Formspree**: create two forms and set the IDs in `enquiry.html` (`FORMSPREE_ID`) and `checkout.html` (`CHECKOUT_FORMSPREE_ID`). Until then no form actually sends.
 - [x] **Phone numbers**: DONE 16 Jul 2026 — WhatsApp +44 7359 915354 is wired into every WhatsApp button/link. No phone number is displayed anywhere on the site by design (the old placeholder landline was removed).
 - [ ] **Company details**: registration number + registered address are missing from the legal pages.
-- [x] **Social accounts**: DONE — @onerahospitality registered on Instagram, WhatsApp Business, TikTok and X/Twitter.
+- [x] **Instagram + TikTok**: confirmed live at @onerahospitality — wired into the footer and schema.org sameAs.
+- [ ] **X / Facebook**: intentionally not linked — handles unconfirmed/unregistered. Re-add the icons to `js/nav.js` footer and `index.html`'s sameAs list if/when you register them.
 - [ ] **Track Instagram → WhatsApp conversion**: once GA4 is wired (above), watch the `whatsapp_click` event by traffic source in GA4 to see whether Instagram bio-link visitors are actually clicking through to WhatsApp — not just following/liking. No setup needed beyond the GA4 ID; the event already fires on every WhatsApp link sitewide.
 
 ## Trust & reviews
