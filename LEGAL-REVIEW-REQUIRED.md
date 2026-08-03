@@ -24,7 +24,7 @@ Needs review for: enforceability as a "sole and exclusive remedy" clause, intera
 
 ## 4. Terms & Conditions / Refund Policy / Delivery Policy
 
-All rewritten sections in this phase are marked as requiring review at the top of each legal page (existing `DRAFT` banners — confirm they're still present after edits). Specific clauses to flag for the solicitor:
+All four legal pages (legal-terms.html, legal-refund.html, legal-privacy.html, legal-cookies.html) now carry a `DRAFT — REQUIRES REVIEW BY A QUALIFIED SOLICITOR BEFORE PUBLICATION` banner directly under the "Last updated" line — added in the final fix wave of this phase (they did not exist before that; an earlier draft of this document incorrectly assumed they already did). Confirm they're still present after any future edits. Specific clauses to flag for the solicitor:
 - The "sole and exclusive remedy" language in both legal-refund.html and legal-terms.html section 12.
 - The exclusions list (ID, dress code, conduct, app-transfer failure) — confirm enforceable and not an unfair contract term under CRA 2015.
 - Governing law / jurisdiction clause (legal-terms.html section 13) — confirm correct once the legal operator's actual jurisdiction is known.
