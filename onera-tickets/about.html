@@ -127,7 +127,7 @@
           ['Company number', c.companyNumber],
           ['Jurisdiction', c.jurisdiction],
           ['Registered / service address', c.registeredAddress],
-          ['VAT', c.vatRegistered ? c.vatNumber : 'Not VAT registered'],
+          ['VAT', c.vatStatusConfirmed ? (c.vatRegistered ? c.vatNumber : 'Not VAT registered') : '[REQUIRED BEFORE LAUNCH: confirm VAT registration status]'],
           ['Support email', c.supportEmail]
         ];
         el.innerHTML = '<div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;">Legal identity</div>'
@@ -145,7 +145,7 @@
       <div class="about-section-label">Who we are</div>
       <h2 class="about-h2">Specialists in live events</h2>
       <div class="about-body">
-        <p>Onera Hospitality was built on a simple idea: getting a great seat at a big game shouldn't be complicated. We handle the sourcing, the communication, and the delivery — you just turn up and enjoy it. We work with individual supporters, corporate entertainment teams, and concierge services across Europe.</p>
+        <p>Onera Hospitality was built on a simple idea: getting a great seat at a big game shouldn't be complicated. We handle the sourcing, the communication, and the delivery — you just turn up and enjoy it. We're built to serve individual supporters, corporate entertainment teams, and concierge services across Europe.</p>
         <p>We work across Premier League football, world-class boxing events, major concerts, Grand Slam tennis, and Formula 1 — sourcing tickets and hospitality packages for events all around the world.</p>
         <p>Specialists in Premier League, UCL, La Liga, Bundesliga, Serie A and more — for individual supporters, corporate entertainment teams, and concierge services across Europe and beyond.</p>
       </div>
@@ -289,7 +289,7 @@
 <div style="background:var(--ink);color:var(--bone);padding:80px var(--gutter);">
   <div style="max-width:900px;margin:0 auto;">
     <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;">● Trade partners</div>
-    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:20px;">Used by travel agencies,<br>tour operators &amp; concierge services</h2>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;line-height:1.05;margin-bottom:20px;">Built for travel agencies,<br>tour operators &amp; concierge services</h2>
     <p style="font-size:15px;line-height:1.75;color:rgba(242,238,228,.65);max-width:560px;margin-bottom:32px;">Group football hospitality for your clients — from 3 guests, guaranteed seating, dedicated host. One contact from enquiry to full time.</p>
     <a href="corporate.html" style="display:inline-block;padding:14px 28px;background:var(--accent);color:var(--ink);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:opacity .15s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Corporate enquiry →</a>
   </div>

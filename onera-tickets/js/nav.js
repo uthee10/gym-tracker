@@ -343,10 +343,14 @@ function renderFooter() {
    formspree.io (or your ESP), then paste the endpoint URL below.
    Until then, the form validates and confirms but only stores locally.
 ── */
-var NEWSLETTER_ENDPOINT = ''; /* e.g. 'https://formspree.io/f/xxxxxxxx' */
+var NEWSLETTER_ENDPOINT = (typeof ONERA_CONFIG !== 'undefined' && ONERA_CONFIG.formspree && ONERA_CONFIG.formspree.newsletterEndpoint) ? ONERA_CONFIG.formspree.newsletterEndpoint : '';
 
 function _oneraNewsletterConfirm(form) {
   form.innerHTML = '<span style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,#E8612E);padding:10px 0;">✓ Subscribed — welcome aboard</span>';
+}
+
+function _oneraNewsletterHonestFallback(form) {
+  form.innerHTML = '<span style="font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.1em;color:var(--muted,#6B6560);padding:10px 0;">Saved — email hosts@onera.co.uk to be added to our list.</span>';
 }
 
 function _oneraNewsletterSubmit(evt, form) {
@@ -373,8 +377,8 @@ function _oneraNewsletterSubmit(evt, form) {
       alert('Something went wrong — please email hosts@onera.co.uk to subscribe.');
     });
   } else {
-    /* No endpoint configured yet — confirm to the user, capture locally */
-    _oneraNewsletterConfirm(form);
+    /* No endpoint configured yet — do NOT claim success, capture locally only */
+    _oneraNewsletterHonestFallback(form);
   }
   return false;
 }

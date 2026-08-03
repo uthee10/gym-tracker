@@ -7,8 +7,7 @@
    count. Flip a feature flag to false to hide a claim
    sitewide until the underlying thing is real.
 
-   Loaded before js/nav.js on every page (see index of pages
-   in PRE-LAUNCH-CHECKLIST.md). No dependencies.
+   Loaded before js/nav.js on every page. No dependencies.
 ═══════════════════════════════════════════════════════ */
 
 var ONERA_CONFIG = {
@@ -20,6 +19,7 @@ var ONERA_CONFIG = {
   customerServiceAddress:   '[REQUIRED BEFORE LAUNCH: registered or legally compliant service address]',
   vatNumber:                '',
   vatRegistered:            false,
+  vatStatusConfirmed:       false,   // set true once the owner has actually confirmed VAT status either way
 
   supportEmail:             'hosts@onera.co.uk',
   whatsapp:                 '+447359915354',

@@ -9,7 +9,8 @@
    RE-ENABLE REAL SOCIAL PROOF LATER: once Trustpilot has real
    reviews, replace the trust strip below with the TrustBox
    widget (or a genuine "recent bookings" feed backed by real
-   data). Do NOT reintroduce invented numbers. See OWNER-TODO.md.
+   data). Do NOT reintroduce invented numbers. See OWNER-TODO.md
+   (repo root).
 ═══════════════════════════════════════════════════════ */
 
 (function () {

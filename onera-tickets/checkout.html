@@ -664,7 +664,7 @@
        STRIPE CONFIGURATION (custom payment link mode only)
        Real key + backend PaymentIntent endpoint required before
        ONERA_CONFIG.stripe.configured is set true. See
-       OWNER-TODO.md for the wiring steps. Until then this
+       OWNER-TODO.md (repo root) for the wiring steps. Until then this
        falls back to a Formspree booking request, same as standard
        checkout — it must NEVER appear to take payment it can't
        actually capture and confirm server-side.
@@ -765,7 +765,7 @@
            result.paymentMethod.id to a backend endpoint that creates
            a PaymentIntent (manual capture) and confirms it — only
            navigate to pending.html after that backend call succeeds.
-           See OWNER-TODO.md.
+           See OWNER-TODO.md (repo root).
         ─────────────────────────────────────────────────────── */
         stripe.createPaymentMethod({
           type: 'card',
@@ -830,11 +830,10 @@
 
     /* ─────────────────────────────────────────────────────
        FORMSPREE CONFIGURATION (for booking requests)
-       1. Sign up free at https://formspree.io
-       2. Create a new form → copy your Form ID
-       3. Replace the placeholder below with your Form ID
+       Set ONERA_CONFIG.formspree.checkoutFormId in
+       js/business-config.js (shared with custom-mode checkout).
     ───────────────────────────────────────────────────── */
-    var CHECKOUT_FORMSPREE_ID = 'YOUR_FORM_ID';
+    var CHECKOUT_FORMSPREE_ID = (typeof ONERA_CONFIG !== 'undefined' && ONERA_CONFIG.formspree && ONERA_CONFIG.formspree.checkoutFormId) ? ONERA_CONFIG.formspree.checkoutFormId : '';
 
     var fId  = params.get('fixture') || 'fix-lfc-mci';
     var pkg  = params.get('package') || 'standard';
