@@ -11,15 +11,15 @@
 ═══════════════════════════════════════════════════════ */
 
 var ONERA_CONFIG = {
-  legalName:               '[REQUIRED BEFORE LAUNCH: legal business name]',
+  legalName:               '[REQUIRED BEFORE LAUNCH: legal business name of the UAE-registered entity]',
   tradingName:              'Onera Hospitality',
-  companyNumber:            '[REQUIRED BEFORE LAUNCH: Companies House number]',
-  jurisdiction:             'England and Wales',
-  registeredAddress:        '[REQUIRED BEFORE LAUNCH: registered or legally compliant service address]',
-  customerServiceAddress:   '[REQUIRED BEFORE LAUNCH: registered or legally compliant service address]',
+  companyNumber:            '[REQUIRED BEFORE LAUNCH: UAE trade licence number]',
+  jurisdiction:             '[REQUIRED BEFORE LAUNCH: UAE jurisdiction — e.g. specific emirate or free zone]',
+  registeredAddress:        '[REQUIRED BEFORE LAUNCH: UAE registered address]',
+  customerServiceAddress:   '[REQUIRED BEFORE LAUNCH: UAE or legally compliant service address]',
   vatNumber:                '',
   vatRegistered:            false,
-  vatStatusConfirmed:       false,   // set true once the owner has actually confirmed VAT status either way
+  vatStatusConfirmed:       false,   // set true once the owner has actually confirmed VAT/tax status either way
 
   supportEmail:             'hosts@onera.co.uk',
   whatsapp:                 '+447359915354',
