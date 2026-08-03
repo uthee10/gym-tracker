@@ -80,6 +80,103 @@ function renderNavMenu(key) {
     + '</div>';
 }
 
+/* ═══════════════════════════════════════════════════════
+   INTERNATIONAL SUB-NAV — sticky bar (competition links +
+   country chips + club pills) shared by browse-europe.html,
+   every league hub page, and every international club page,
+   so the "browse by country/club" context never disappears
+   as you drill from the European hub into a specific league
+   or team. Sticks directly under the 68px main nav.
+═══════════════════════════════════════════════════════ */
+var INTL_CLUB_PAGE = {
+  RMA: 'real-madrid', BAR: 'barcelona', ATM: 'atletico',
+  BAY: 'bayern',      BVB: 'dortmund',  JUV: 'juventus',
+  MIL: 'acmilan',     INT: 'inter',     PSG: 'psg',
+  AJX: 'ajax',        CEL: 'celtic',    POR: 'porto',
+  RBL: 'rb-leipzig',  NAP: 'napoli',    ROM: 'roma',
+  ATA: 'atalanta',    MON: 'monaco',    PSV: 'psv',
+  RAN: 'rangers',     SCP: 'sporting',  BEN: 'benfica',
+  LAZ: 'lazio',       LIL: 'lille',     LYO: 'lyon',
+  COM: 'como',
+  /* No dedicated pages — fall back to browse-europe */
+  ALN: 'browse-europe', ALH: 'browse-europe'
+};
+
+var INTL_SUBNAV_COMPETITIONS = [
+  { href: 'champions-league.html',  label: 'Champions League' },
+  { href: 'europa-league.html',     label: 'Europa League' },
+  { href: 'conference-league.html', label: 'Conference League' },
+  { href: 'la-liga.html',           label: 'La Liga' },
+  { href: 'serie-a.html',           label: 'Serie A' },
+  { href: 'bundesliga.html',        label: 'Bundesliga' },
+  { href: 'ligue-1.html',          label: 'Ligue 1' },
+];
+
+var INTL_SUBNAV_COUNTRIES = [
+  { val: 'all',           label: 'All countries', flag: '' },
+  { val: 'Spain',         label: 'Spain',        flag: '🇪🇸' },
+  { val: 'Germany',       label: 'Germany',      flag: '🇩🇪' },
+  { val: 'Italy',         label: 'Italy',        flag: '🇮🇹' },
+  { val: 'France',        label: 'France',       flag: '🇫🇷' },
+  { val: 'Netherlands',   label: 'Netherlands',  flag: '🇳🇱' },
+  { val: 'Scotland',      label: 'Scotland',     flag: '🏴' },
+  { val: 'Portugal',      label: 'Portugal',     flag: '🇵🇹' },
+];
+
+function renderIntlSubNav() {
+  return '<div id="intl-subnav" style="position:sticky;top:68px;z-index:190;background:var(--bone);border-bottom:1px solid var(--line);">'
+    + '<div style="padding:10px var(--gutter,40px);border-bottom:1px solid var(--bone-soft);display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;align-items:center;">'
+    +   '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Competitions:</span>'
+    +   INTL_SUBNAV_COMPETITIONS.map(function (c) {
+          return '<a href="' + c.href + '" style="flex-shrink:0;display:inline-flex;padding:6px 12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--bone-soft);border:1px solid var(--line);color:var(--ink);text-decoration:none;white-space:nowrap;">' + c.label + '</a>';
+        }).join('')
+    +   '<span style="width:1px;align-self:stretch;background:var(--line);flex-shrink:0;margin:0 4px;"></span>'
+    +   INTL_SUBNAV_COUNTRIES.map(function (c) {
+          return '<a href="browse-europe.html' + (c.val === 'all' ? '' : '?country=' + encodeURIComponent(c.val)) + '" data-intl-country="' + c.val + '" style="flex-shrink:0;display:inline-flex;gap:5px;align-items:center;padding:6px 12px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);color:var(--ink);text-decoration:none;white-space:nowrap;">' + (c.flag ? c.flag + ' ' : '') + c.label + '</a>';
+        }).join('')
+    + '</div>'
+    + '<div style="padding:10px var(--gutter,40px);display:flex;gap:10px;align-items:center;overflow-x:auto;" id="intl-subnav-clubs">'
+    +   '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Clubs:</span>'
+    + '</div>'
+    + '</div>';
+}
+
+/* Populates the club-pill row from INTL_CLUBS. `country` narrows it
+   (e.g. called with the current league's country on a hub page);
+   omitted/'all' shows every club. Highlights the current page's own
+   country chip and club pill when `activeCountry`/`activeClubKey` are
+   passed, so the bar reflects where you already are, not just a reset
+   default every time. */
+function initIntlSubNav(opts) {
+  opts = opts || {};
+  var wrap = document.getElementById('intl-subnav-clubs');
+  if (!wrap || typeof INTL_CLUBS === 'undefined') return;
+  var label = wrap.querySelector('span');
+  wrap.innerHTML = '';
+  if (label) wrap.appendChild(label);
+  Object.keys(INTL_CLUBS).forEach(function (key) {
+    var club = INTL_CLUBS[key];
+    if (opts.country && opts.country !== 'all' && club.country !== opts.country) return;
+    var page = (INTL_CLUB_PAGE[key] || 'browse-europe') + '.html';
+    var a = document.createElement('a');
+    a.href = page;
+    a.style.cssText = 'flex-shrink:0;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);text-decoration:none;' + (opts.activeClubKey === key ? 'background:var(--ink);' : '');
+    var nameColor = opts.activeClubKey === key ? 'var(--bone)' : 'var(--ink)';
+    a.innerHTML = (club.logo
+      ? '<img src="' + club.logo + '" width="20" height="20" style="object-fit:contain;" alt="" onerror="this.remove()" />'
+      : '')
+      + '<span style="font-family:var(--font-mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:' + nameColor + ';white-space:nowrap;">' + club.name + '</span>';
+    wrap.appendChild(a);
+  });
+  if (opts.activeCountry) {
+    document.querySelectorAll('#intl-subnav [data-intl-country]').forEach(function (el) {
+      if (el.getAttribute('data-intl-country') === opts.activeCountry) {
+        el.style.background = 'var(--ink)'; el.style.color = 'var(--bone)';
+      }
+    });
+  }
+}
+
 function renderNav(active) {
   const links = [
     { href: 'browse.html',         label: 'Football',   key: 'football' },
@@ -1540,6 +1637,234 @@ function renderCompetitionFixtures(competition, elId) {
           blocks[i].previousElementSibling.className === 'onera-qty') continue;
       build(blocks[i], i);
     }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   Filter bar for the single-sport pages (boxing, tennis, F1).
+   Football has one already via oneraRenderFixtureList, but those
+   pages are data-driven; these three are static markup, so this
+   reads the rendered cards and filters the DOM in place. Every
+   option is derived from what is actually on the page, so the bar
+   can never offer a choice that returns nothing.
+═══════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  function css() {
+    if (document.getElementById('onera-sfilter-css')) return;
+    var s = document.createElement('style');
+    s.id = 'onera-sfilter-css';
+    s.textContent = [
+      '.onera-sfilter{display:flex;flex-direction:column;gap:12px;margin:0 0 26px;}',
+      '.onera-sfilter__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}',
+      '.onera-sfilter__search{position:relative;}',
+      '.onera-sfilter__input{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);padding:12px 14px 12px 38px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);outline:none;transition:border-color .15s ease;}',
+      '.onera-sfilter__input:hover{border-color:var(--ink);}',
+      '.onera-sfilter__input:focus{border-color:var(--accent);}',
+      '.onera-sfilter__input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+      '.onera-sfilter__icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.4;pointer-events:none;}',
+      '.onera-sfilter__sel{background:transparent;border:1px solid var(--line);padding:9px 12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;outline:none;transition:border-color .15s ease;}',
+      '.onera-sfilter__sel:hover{border-color:var(--ink);}',
+      '.onera-sfilter__sel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+      '.onera-sfilter__sel[data-on="1"]{border-color:var(--accent);color:var(--accent-deep);}',
+      '.onera-sfilter__meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}',
+      '.onera-sfilter__count{color:var(--ink);}',
+      '.onera-sfilter__reset{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:opacity .15s ease;}',
+      '.onera-sfilter__reset:hover{opacity:.72;}',
+      '.onera-sfilter__reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+      '.onera-sfilter__empty{padding:40px 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;line-height:1.8;}',
+      '@media(max-width:600px){.onera-sfilter__sel{width:100%;}}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  var ACCENTS = /[̀-ͯ]/g;
+
+  function fold(s) {
+    s = (s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(ACCENTS, ''); } catch (e) {}
+    return s;
+  }
+
+  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+  /* "8 Aug 2026" and "30 October - 1 November 2026" both fold to a
+     sortable YYYY-MM key; ranges take their first month. */
+  function monthKey(text) {
+    var t = fold(text);
+    var year = (t.match(/20\d\d/) || [])[0];
+    if (!year) return null;
+    var best = -1, at = Infinity;
+    for (var i = 0; i < MONTHS.length; i++) {
+      var idx = t.indexOf(MONTHS[i]);
+      if (idx !== -1 && idx < at) { at = idx; best = i; }
+    }
+    return best === -1 ? null : year + '-' + ('0' + (best + 1)).slice(-2);
+  }
+
+  function monthLabel(key) {
+    var p = key.split('-');
+    return MONTHS[+p[1] - 1].toUpperCase() + ' ' + p[0];
+  }
+
+  function init() {
+    var section = document.querySelector('.roster-section');
+    if (!section) return;
+    var items = section.querySelectorAll('.event-item');
+    if (items.length < 4) return;
+
+    css();
+
+    var recs = [];
+    for (var i = 0; i < items.length; i++) {
+      var el = items[i];
+      var d = el.querySelector('.event-item__date, .gp-row__date');
+      var v = el.querySelector('.event-item__venue, .event-item__tour, .gp-row__circuit');
+      var c = el.querySelector('.event-item__sport');
+      recs.push({
+        el: el,
+        month: monthKey(d ? d.textContent : ''),
+        venue: v ? v.textContent.trim() : '',
+        cat: c ? c.textContent.trim() : '',
+        search: fold(el.textContent)
+      });
+    }
+
+    var months = [], venues = [], cats = [];
+    recs.forEach(function (r) {
+      if (r.month && months.indexOf(r.month) === -1) months.push(r.month);
+      if (r.venue && venues.indexOf(r.venue) === -1) venues.push(r.venue);
+      if (r.cat && cats.indexOf(r.cat) === -1) cats.push(r.cat);
+    });
+    months.sort();
+    venues.sort();
+    cats.sort();
+
+    var state = { q: '', month: '', venue: '', cat: '' };
+
+    var bar = document.createElement('div');
+    bar.className = 'onera-sfilter';
+
+    var sw = document.createElement('div');
+    sw.className = 'onera-sfilter__search';
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'onera-sfilter__input';
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('aria-label', 'Filter events');
+    input.placeholder = 'FILTER - NAME, VENUE, DATE...';
+    var ic = document.createElement('span');
+    ic.className = 'onera-sfilter__icon';
+    ic.textContent = '⌕';
+    ic.setAttribute('aria-hidden', 'true');
+    sw.appendChild(input);
+    sw.appendChild(ic);
+    bar.appendChild(sw);
+
+    var row = document.createElement('div');
+    row.className = 'onera-sfilter__row';
+
+    function addSel(list, key, allLabel, labeller) {
+      if (list.length < 2) return null;
+      var sel = document.createElement('select');
+      sel.className = 'onera-sfilter__sel';
+      sel.setAttribute('aria-label', allLabel);
+      var o0 = document.createElement('option');
+      o0.value = '';
+      o0.textContent = allLabel;
+      sel.appendChild(o0);
+      list.forEach(function (val) {
+        var o = document.createElement('option');
+        o.value = val;
+        o.textContent = labeller ? labeller(val) : val;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        state[key] = sel.value;
+        sel.setAttribute('data-on', sel.value ? '1' : '0');
+        apply();
+      });
+      row.appendChild(sel);
+      return sel;
+    }
+
+    var catSel = addSel(cats, 'cat', 'All categories');
+    var venSel = addSel(venues, 'venue', 'All venues');
+    var monSel = addSel(months, 'month', 'All months', monthLabel);
+    if (row.children.length) bar.appendChild(row);
+
+    var meta = document.createElement('div');
+    meta.className = 'onera-sfilter__meta';
+    var count = document.createElement('span');
+    count.className = 'onera-sfilter__count';
+    count.setAttribute('aria-live', 'polite');
+    var reset = document.createElement('button');
+    reset.type = 'button';
+    reset.className = 'onera-sfilter__reset';
+    reset.textContent = 'Reset filters';
+    reset.style.display = 'none';
+    reset.addEventListener('click', function () {
+      state = { q: '', month: '', venue: '', cat: '' };
+      input.value = '';
+      [catSel, venSel, monSel].forEach(function (s) {
+        if (s) { s.value = ''; s.setAttribute('data-on', '0'); }
+      });
+      apply();
+      input.focus();
+    });
+    meta.appendChild(count);
+    meta.appendChild(reset);
+    bar.appendChild(meta);
+
+    var empty = document.createElement('div');
+    empty.className = 'onera-sfilter__empty';
+    empty.style.display = 'none';
+
+    input.addEventListener('input', function () {
+      state.q = input.value.replace(/^\s+|\s+$/g, '');
+      apply();
+    });
+
+    function apply() {
+      var toks = fold(state.q).split(/\s+/).filter(function (t) {
+        return t && t !== 'v' && t !== 'vs';
+      });
+      var shown = 0;
+      recs.forEach(function (r) {
+        var ok = true;
+        if (state.month && r.month !== state.month) ok = false;
+        if (ok && state.venue && r.venue !== state.venue) ok = false;
+        if (ok && state.cat && r.cat !== state.cat) ok = false;
+        if (ok) {
+          for (var t = 0; t < toks.length; t++) {
+            if (r.search.indexOf(toks[t]) === -1) { ok = false; break; }
+          }
+        }
+        r.el.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      count.textContent = shown === recs.length
+        ? recs.length + (recs.length === 1 ? ' event' : ' events')
+        : 'Showing ' + shown + ' of ' + recs.length;
+      var active = [];
+      if (state.cat) active.push(state.cat);
+      if (state.venue) active.push(state.venue);
+      if (state.month) active.push(monthLabel(state.month));
+      if (state.q) active.push('"' + state.q + '"');
+      reset.style.display = active.length ? '' : 'none';
+      empty.style.display = shown ? 'none' : '';
+      empty.textContent = 'Nothing matches: ' + active.join(' · ');
+    }
+
+    var head = section.querySelector('.roster-head');
+    if (head && head.nextSibling) section.insertBefore(bar, head.nextSibling);
+    else section.insertBefore(bar, section.firstChild);
+    section.appendChild(empty);
+    apply();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -66,7 +66,9 @@ const HUBS = [
     intro: 'Champions League tickets are among the hardest in club football to get officially — allocations are tiny and members come first. Onera sources seats and hospitality for the clubs below whenever they play in Europe. Fixtures, opponents and dates for the league phase and knockouts are confirmed after UEFA’s draws — check each club’s page for their latest schedule.', extra: '' },
 ];
 
-const trustStrip = '<div style="background:var(--bone-soft);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;"><div style="display:flex;align-items:center;gap:8px;"><span style="color:#00b67a;font-size:15px;">&#128737;</span><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">150% Booking Guarantee</span></div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices in GBP · No surcharges</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Host assigned from booking</div></div></div>';
+/* Guarantee wording must match guarantee.html. The 150% claim was
+   retired sitewide for ASA/CAP reasons — do not reintroduce it. */
+const trustStrip = '<div style="background:var(--bone-soft);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;"><div style="display:flex;align-items:center;gap:8px;"><span style="color:#00b67a;font-size:15px;">&#128737;</span><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Onera Buyer Protection</span></div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices in GBP · No surcharges</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Host assigned from booking</div></div></div>';
 
 function cell(c) {
   return `      <a class="club-cell" href="${c.page}"><img src="${c.logo}" alt="${c.name} crest" loading="lazy"><span>${c.name}</span></a>`;
@@ -78,7 +80,7 @@ for (const h of HUBS) {
   const clubs = keys.map(club).filter((c) => c.logo && PAGE[c.key]);
   const faq = [
     { q: `Can I get hospitality for ${h.name} matches?`, a: `Yes. Onera covers the ${h.name} clubs below for 2026/27, from standard seats to premium and VIP hospitality. Pick a club, choose a fixture, and a named host confirms availability and price before you pay.` },
-    { q: 'How do I know the tickets are genuine?', a: 'A named host confirms your exact seats in writing before any payment is taken, and every booking carries our 150% Booking Guarantee. Tickets arrive by email and WhatsApp with entry details.' },
+    { q: 'How do I know the tickets are genuine?', a: 'A named host confirms your exact seats in writing before any payment is taken, and every booking carries Onera Buyer Protection — if confirmed tickets cannot be delivered in time we source an equivalent or upgraded replacement first, and refund under our Terms if that is not possible. Tickets arrive by email and WhatsApp with entry details.' },
     { q: 'Is the price all-in?', a: 'Yes — the quote is the price you pay, with no marketplace fees or surcharges. Prices cover the ticket or package; travel and accommodation are not included.' },
   ];
   const jsonld = [
@@ -92,7 +94,7 @@ for (const h of HUBS) {
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${h.name} Hospitality & Tickets 2026/27 — Onera</title>
-  <meta name="description" content="Hospitality and tickets for ${h.name} 2026/27. ${h.blurb} Interactive stadium maps, a named host, confirmed before you pay, 150% Booking Guarantee." />
+  <meta name="description" content="Hospitality and tickets for ${h.name} 2026/27. ${h.blurb} Interactive stadium maps, a named host, confirmed before you pay, Onera Buyer Protection." />
   <meta property="og:type" content="website" /><meta property="og:title" content="${h.name} Hospitality & Tickets 2026/27 — Onera Hospitality" />
   <meta property="og:description" content="${h.blurb}" />
   <meta property="og:url" content="https://onera.co.uk/${h.file}" /><meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" /><meta property="og:site_name" content="Onera Hospitality" />
