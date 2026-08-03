@@ -1,5 +1,17 @@
 # Onera — Owner To-Do
 
+## Phase 1 (trust & legal honesty) — status as of 2026-08-02
+
+Done in code: 150% guarantee replaced sitewide with Onera Buyer Protection — this cleanup wasn't limited to the handful of central pages (home, about, guarantee, refund policy, event/checkout templates); the same stale "150% Booking Guarantee" claim was also found baked into every individual club page and competition hub page and was fixed across ~59 files in total. Central `js/business-config.js` created; core marketplace/pricing disclosure added to footer, event pages, checkout, FAQ; legal identity panel added to about.html; custom checkout no longer implies fake payment success; one unsupported "authorised channels" claim removed from faq.html.
+
+Still needs YOU (the owner) before this can go live for real money:
+- Fill in `js/business-config.js`: legal business name, company number, registered address, customer-service address, VAT status.
+- Decide and instruct on the "secondary ticket marketplace" wording — flagged in `LEGAL-REVIEW-REQUIRED.md` as a deliberate departure from how the site actually operates (no seller accounts exist). Get this reviewed by a solicitor before relying on it commercially.
+- Confirm Onera can operationally and financially honour Buyer Protection (replacement-first, refund-second) before removing the `[REQUIRED BEFORE LAUNCH]` marker on guarantee.html / legal-refund.html.
+- See `LEGAL-REVIEW-REQUIRED.md` for the full list of wording needing solicitor sign-off.
+- **Fix before next use:** `tools/build-hubs.mjs` (the competition hub page generator) still has the old "150% Booking Guarantee" text hardcoded in its template strings. It belongs to other, unrelated in-progress work in this repo, but if it's ever re-run to regenerate bundesliga.html / champions-league.html / la-liga.html / ligue-1.html / serie-a.html / premier-league.html, it will silently reintroduce the stale claim on those pages and undo this fix. The same stale text was also found in `tools/ig-highlight.html` (the Instagram highlight-cover generator — a noindex tool page, not part of the live site, but it will produce graphics carrying the old claim if used as-is). Fix both generator scripts before either is next run.
+- Phases 2–4 (delivery page, order tracking rebuild, browse/search polish, performance/accessibility/SEO) are planned but not yet built — see `docs/superpowers/specs/2026-08-02-onera-trust-overhaul-design.md`.
+
 Things only you can do. Everything else on the competitor-parity list is built and live.
 
 ## Critical before launch
@@ -8,11 +20,12 @@ Things only you can do. Everything else on the competitor-parity list is built a
 - [ ] **Formspree**: create two forms and set the IDs in `enquiry.html` (`FORMSPREE_ID`) and `checkout.html` (`CHECKOUT_FORMSPREE_ID`). Until then no form actually sends.
 - [x] **Phone numbers**: DONE 16 Jul 2026 — WhatsApp +44 7359 915354 is wired into every WhatsApp button/link. No phone number is displayed anywhere on the site by design (the old placeholder landline was removed).
 - [ ] **Company details**: registration number + registered address are missing from the legal pages.
-- [ ] **Social accounts**: register @onerahospitality (Instagram/X/Facebook) or update the links in `js/nav.js`.
+- [x] **Social accounts**: DONE — @onerahospitality registered on Instagram, WhatsApp Business, TikTok and X/Twitter.
+- [ ] **Track Instagram → WhatsApp conversion**: once GA4 is wired (above), watch the `whatsapp_click` event by traffic source in GA4 to see whether Instagram bio-link visitors are actually clicking through to WhatsApp — not just following/liking. No setup needed beyond the GA4 ID; the event already fires on every WhatsApp link sitewide.
 
 ## Trust & reviews
 - [ ] **Trustpilot**: open a business account, collect first real reviews, then tell Claude to embed the TrustBox widget (home + event pages). The current testimonials and the "recent booking" toasts are placeholders — replace with real activity once you have volume.
-- [ ] **Guarantee terms**: the new `guarantee.html` promises **150% money-back** (competitor-standard). Confirm you're happy honouring this, or tell Claude a different number/wording.
+- [ ] **Guarantee terms**: `guarantee.html` no longer promises a 150% money-back figure — it now describes **Onera Buyer Protection** (replacement offered first; refund only if a suitable replacement can't be supplied in time). Confirm you can operationally and financially honour this before the `[REQUIRED BEFORE LAUNCH]` marker is removed (see the Phase 1 section at the top of this file).
 - [ ] **Longevity stats**: decide real numbers for "matchdays hosted / guests served" claims (currently not shown anywhere to avoid fabrication).
 
 ## Pricing
