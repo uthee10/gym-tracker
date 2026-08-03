@@ -6,7 +6,9 @@ import { resolve } from 'path';
 import { pathToFileURL } from 'url';
 import { buildStadium } from './lib-build.mjs';
 
-/* stadium key → Onera fixture homeKey (event.html: fixtureId.split('-')[1]) */
+/* stadium key → Onera fixture homeKey (event.html: fixtureId.split('-')[1])
+   optional 3rd element = metadata override, merged over the built stadium
+   (lets a shared zonemap ship under a different club name) */
 const MAP = [
   ['stamford',      'che'], ['emirates', 'ars'], ['anfield', 'lfc'],
   ['etihad',        'mci'], ['oldtrafford', 'mnu'], ['tottenham', 'tot'],
@@ -15,7 +17,7 @@ const MAP = [
   ['parc',          'PSG'], ['juve', 'JUV'], ['sansiro-milan', 'MIL'],
   ['sansiro-inter', 'INT'], ['maradona', 'NAP'], ['olimpico', 'ROM'],
   ['cruijff',       'AJX'], ['dragao', 'POR'], ['celtic-park', 'CEL'],
-  ['olimpico',      'LAZ'], /* Lazio shares the Olimpico with Roma */
+  ['olimpico',      'LAZ', { club: 'SS Lazio' }], /* Lazio shares the Olimpico with Roma */
   /* second wave (14 Jul 2026) */
   ['philips',       'PSV'], ['groupama', 'LYO'], ['luz', 'BEN'],
   ['alvalade',      'SCP'], ['ibrox', 'RAN'], ['pierre-mauroy', 'LIL'],
@@ -26,11 +28,13 @@ const MAP = [
   ['gtech',         'BRE'], ['selhurst', 'CRY'], ['wembley', 'ENG'],
   ['villa-park',    'AVL'], ['everton', 'EVE'], ['craven', 'FUL'],
   ['amex',          'BHA'], ['city-ground', 'NFO'], ['cbs', 'COV'],
+  /* fifth wave (3 Aug 2026) */
+  ['sinigaglia',    'COM'],
 ];
 
 const bundle = {};
 const missing = [];
-for (const [key, oneraKey] of MAP) {
+for (const [key, oneraKey, override] of MAP) {
   const jsonPath = `ftn-replica/data/${key}-blocks.json`;
   const mapPath = `ftn-replica/tools/zonemap-${key}.mjs`;
   if (!existsSync(jsonPath) || !existsSync(mapPath)) { missing.push(key); continue; }
@@ -39,6 +43,7 @@ for (const [key, oneraKey] of MAP) {
   const { out, warnings } = buildStadium(data, cfg);
   warnings.forEach(w => console.warn(`[${key}] ${w}`));
   delete out.listings; /* Onera uses its own package data */
+  if (override) Object.assign(out, override); /* per-entry meta override */
   bundle[oneraKey] = out;
   console.log(`[ok] ${key} → ${oneraKey}: ${out.blocks.length} blocks, ${out.zones.length} zones`);
 }

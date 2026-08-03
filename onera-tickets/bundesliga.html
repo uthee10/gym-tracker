@@ -29,6 +29,8 @@
     .prose{max-width:760px;margin:0 auto;}
     .prose p{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 16px;}
     .prose h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);text-transform:uppercase;letter-spacing:.02em;margin:36px 0 14px;}
+    .club-fixture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+    @media(max-width:600px){.club-fixture-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -38,12 +40,23 @@
 <section class="comp-hero">
   <div class="comp-hero__inner">
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">&#9679; Bundesliga · 2026/27 · Germany</div>
-    <h1 style="font-family:var(--font-display);font-size:clamp(38px,7vw,72px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:.95;margin:0 0 20px;">Bundesliga<br><span style="color:var(--accent);">hospitality.</span></h1>
+    <h1 style="font-family:var(--font-display);font-size:clamp(38px,7vw,72px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:.95;margin:0 0 20px;">Bundesliga</h1>
     <p style="font-size:16px;line-height:1.7;color:rgba(242,238,228,.65);max-width:560px;">Der Klassiker, the Yellow Wall and every home game at the Allianz Arena, Signal Iduna Park and Red Bull Arena.</p>
   </div>
 </section>
 
 <div style="background:var(--bone-soft);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;"><div style="display:flex;align-items:center;gap:8px;"><span style="color:#00b67a;font-size:15px;">&#128737;</span><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Onera Buyer Protection</span></div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices in GBP · No surcharges</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Host assigned from booking</div></div></div>
+
+<!-- ── FIXTURES ───────────────────────────────── -->
+<section id="fixtures" style="padding:56px var(--gutter,40px) 0;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="margin-bottom:28px;">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">2026/27 Season</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;margin:0;">All Bundesliga<br><span style="color:var(--accent);">Fixtures</span></h2>
+    </div>
+    <div class="club-fixture-grid" id="comp-fixtures"></div>
+  </div>
+</section>
 
 <section style="padding:56px var(--gutter,40px);">
   <div style="max-width:1100px;margin:0 auto;">
@@ -71,6 +84,10 @@
 
 <div id="site-footer"></div>
 <script src="js/data.js"></script><script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script><script src="js/business-config.js"></script><script src="js/nav.js"></script>
-<script>initPage('football');</script>
+<script>
+  initPage('football');
+
+  renderCompetitionFixtures('Bundesliga', 'comp-fixtures');
+</script>
 </body>
 </html>

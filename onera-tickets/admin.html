@@ -344,11 +344,9 @@
     document.getElementById('fixture-blocks').innerHTML = fixtures.map(f => {
       const stored = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
       const stdPrice  = stored.standard  ?? f.packages.standard.defaultPrice;
-      const clubPrice = stored.club      ?? f.packages.club.defaultPrice;
-      const stePrice  = stored.suite     ?? f.packages.suite.defaultPrice;
+      const hospPrice = stored.hospitality ?? f.packages.hospitality.defaultPrice;
       const seatsStd  = stored.seatsStd  ?? f.seatsDefault.standard;
-      const seatsClub = stored.seatsClub ?? f.seatsDefault.club;
-      const seatsSte  = stored.seatsSte  ?? f.seatsDefault.suite;
+      const seatsHosp = stored.seatsHosp ?? f.seatsDefault.hospitality;
 
       return `
         <div class="admin-fixture-block" id="block-${f.id}">
@@ -380,33 +378,18 @@
               </div>
             </div>
 
-            <!-- Club -->
+            <!-- Hospitality -->
             <div class="admin-field">
-              <div class="admin-field__label">Club level price</div>
-              <div class="admin-field__sublabel">${f.packages.club.name} · Enquire</div>
+              <div class="admin-field__label">Hospitality guide price</div>
+              <div class="admin-field__sublabel">${f.packages.hospitality.name} · Talk to a host, not tied to one map section</div>
               <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
                 <span style="font-size:16px;">£</span>
-                <input class="admin-input" type="number" id="${f.id}-club" value="${clubPrice}" min="1" step="5" />
+                <input class="admin-input" type="number" id="${f.id}-hosp" value="${hospPrice}" min="1" step="5" />
                 <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">pp</span>
               </div>
               <div style="margin-top:10px;">
                 <div class="admin-field__label" style="margin-bottom:6px;">Seats available</div>
-                <input class="admin-input" type="number" id="${f.id}-seats-club" value="${seatsClub}" min="0" style="width:80px;" />
-              </div>
-            </div>
-
-            <!-- Suite -->
-            <div class="admin-field">
-              <div class="admin-field__label">Suite / box price</div>
-              <div class="admin-field__sublabel">${f.packages.suite.name} · Enquire</div>
-              <div style="display:flex;align-items:center;gap:6px;margin-top:8px;">
-                <span style="font-size:16px;">£</span>
-                <input class="admin-input" type="number" id="${f.id}-suite" value="${stePrice}" min="1" step="5" />
-                <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;">pp</span>
-              </div>
-              <div style="margin-top:10px;">
-                <div class="admin-field__label" style="margin-bottom:6px;">Suites available</div>
-                <input class="admin-input" type="number" id="${f.id}-seats-suite" value="${seatsSte}" min="0" style="width:80px;" />
+                <input class="admin-input" type="number" id="${f.id}-seats-hosp" value="${seatsHosp}" min="0" style="width:80px;" />
               </div>
             </div>
 
@@ -415,8 +398,7 @@
               <div class="admin-field__label">Preview</div>
               <div style="margin-top:10px;font-size:13px;line-height:1.8;color:var(--muted);" id="preview-${f.id}">
                 From: £${stdPrice} (std)<br>
-                Club: £${clubPrice} pp<br>
-                Suite: £${stePrice} pp
+                Hospitality: £${hospPrice} pp (guide only — always shown as Enquire)
               </div>
               <div style="margin-top:12px;">
                 <a href="event.html?id=${f.id}" target="_blank" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-deep);">View page ↗</a>
@@ -428,7 +410,7 @@
 
     /* Live preview update */
     FIXTURES_DEFAULT.forEach(f => {
-      ['std','club','suite','seats-std','seats-club','seats-suite'].forEach(key => {
+      ['std','hosp','seats-std','seats-hosp'].forEach(key => {
         const el = document.getElementById(f.id + '-' + key);
         if (el) el.addEventListener('input', () => updatePreview(f.id));
       });
@@ -436,22 +418,19 @@
   }
 
   function updatePreview(id) {
-    const std   = document.getElementById(id + '-std')?.value || '—';
-    const club  = document.getElementById(id + '-club')?.value || '—';
-    const suite = document.getElementById(id + '-suite')?.value || '—';
-    const prev  = document.getElementById('preview-' + id);
-    if (prev) prev.innerHTML = `From: £${std} (std)<br>Club: £${club} pp<br>Suite: £${suite} pp`;
+    const std  = document.getElementById(id + '-std')?.value || '—';
+    const hosp = document.getElementById(id + '-hosp')?.value || '—';
+    const prev = document.getElementById('preview-' + id);
+    if (prev) prev.innerHTML = `From: £${std} (std)<br>Hospitality: £${hosp} pp (guide only — always shown as Enquire)`;
   }
 
   function saveFixture(id) {
-    const std   = parseInt(document.getElementById(id + '-std')?.value);
-    const club  = parseInt(document.getElementById(id + '-club')?.value);
-    const suite = parseInt(document.getElementById(id + '-suite')?.value);
+    const std  = parseInt(document.getElementById(id + '-std')?.value);
+    const hospitality = parseInt(document.getElementById(id + '-hosp')?.value);
     const seatsStd  = parseInt(document.getElementById(id + '-seats-std')?.value);
-    const seatsClub = parseInt(document.getElementById(id + '-seats-club')?.value);
-    const seatsSte  = parseInt(document.getElementById(id + '-seats-suite')?.value);
+    const seatsHosp = parseInt(document.getElementById(id + '-seats-hosp')?.value);
 
-    localStorage.setItem('onera_prices_' + id, JSON.stringify({ standard: std, club, suite, seatsStd, seatsClub, seatsSte }));
+    localStorage.setItem('onera_prices_' + id, JSON.stringify({ standard: std, hospitality, seatsStd, seatsHosp }));
 
     const badge = document.getElementById('saved-' + id);
     badge.classList.add('show');
@@ -483,7 +462,7 @@
     if (isNaN(pct)) { alert('Enter a valid percentage.'); return; }
     const mult = 1 + (pct / 100);
     FIXTURES_DEFAULT.forEach(f => {
-      ['std','club','suite'].forEach(key => {
+      ['std','hosp'].forEach(key => {
         const el = document.getElementById(f.id + '-' + key);
         if (el) {
           const current = parseFloat(el.value) || 0;

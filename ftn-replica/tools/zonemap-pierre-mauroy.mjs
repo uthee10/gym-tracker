@@ -1,4 +1,4 @@
-/* Stade Pierre-Mauroy zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Stade Pierre-Mauroy zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'A01': 'cat3',

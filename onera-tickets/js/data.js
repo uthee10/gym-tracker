@@ -384,6 +384,11 @@ var CUP_FIXTURES = [
 
 ];
 
+/* ── Generic hospitality package includes — every fixture gets one
+   Hospitality tab; exact tier/lounge/suite is discussed with a host
+   rather than pinned to a fixed package name or map section. ── */
+var ENG_HOSP_INC = ['Hospitality package for this fixture', 'Exact options (lounge, suite, seat category) discussed with your host', 'Named Onera host on WhatsApp from booking to full time', 'Official programme where available'];
+
 /* ── HOME VENUE REGISTRY ─────────────────────────────── */
 var _H = {
   ars: {
@@ -598,16 +603,25 @@ function _fix(hKey, aKey) {
     kickoff: sched ? sched.kickoff : 'TBC',
     tier: tier,
     narrative: a.narr,
+    /* `tag` is the card's display badge; `competition` is the machine
+       value filters group by. Without this the PL factory fixtures fell
+       back to the badge text and showed up as a second, duplicate
+       "PREMIER LEAGUE · 2026/27" option alongside 'Premier League'. */
+    competition: 'Premier League',
     tag: 'PREMIER LEAGUE · 2026/27',
     marquee: false, hotLabel: null,
     imgLabel: h.venue + ' · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: seats.standard, away: 22 },
+    seatsDefault: { standard: seats.standard, hospitality: seats.standard, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: h.stdTag, defaultPrice: null,
+        name: 'STANDARD SEAT', tag: '', defaultPrice: null,
         includes: h.stdIncludes, type: 'enquire', featured: true,
         stripeLink: ''
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire', stripeLink: ''
       },
       away: _awayPackage()
     },
@@ -652,11 +666,15 @@ function _fixCup(entry) {
     marquee:   entry.marquee  || false,
     hotLabel:  entry.hotLabel || null,
     imgLabel:  h.venue + ' · ' + entry.competition,
-    seatsDefault: { standard: seats.standard },
+    seatsDefault: { standard: seats.standard, hospitality: seats.standard },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: h.stdTag, defaultPrice: null,
+        name: 'STANDARD SEAT', tag: '', defaultPrice: null,
         includes: h.stdIncludes, type: 'enquire', featured: true, stripeLink: ''
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire', stripeLink: ''
       }
     },
     timeline: [
@@ -697,13 +715,17 @@ var FIXTURES_DEFAULT = [
     marquee: true, hotLabel: 'TITLE RACE',
     imgLabel: 'Anfield · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 8, away: 22 },
+    seatsDefault: { standard: 8, hospitality: 8, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.lfc.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.lfc.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },
@@ -729,13 +751,17 @@ var FIXTURES_DEFAULT = [
     marquee: true, hotLabel: 'LONDON DERBY',
     imgLabel: 'Emirates · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 12, away: 22 },
+    seatsDefault: { standard: 12, hospitality: 12, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.ars.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.ars.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },
@@ -760,13 +786,17 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Etihad · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 16, away: 22 },
+    seatsDefault: { standard: 16, hospitality: 16, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.mci.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.mci.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },
@@ -791,13 +821,17 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Stamford Bridge · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 14, away: 22 },
+    seatsDefault: { standard: 14, hospitality: 14, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.che.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.che.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },
@@ -822,13 +856,17 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'TH Stadium · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 18, away: 22 },
+    seatsDefault: { standard: 18, hospitality: 18, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.tot.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.tot.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },
@@ -853,13 +891,17 @@ var FIXTURES_DEFAULT = [
     tag: 'PREMIER LEAGUE · 2026/27',
     imgLabel: 'Old Trafford · 2026/27',
     awaySectionAvailable: false,
-    seatsDefault: { standard: 22, away: 22 },
+    seatsDefault: { standard: 22, hospitality: 22, away: 22 },
     packages: {
       standard: {
-        name: 'STANDARD SEAT', tag: _H.mnu.stdTag,
+        name: 'STANDARD SEAT', tag: '',
         defaultPrice: null,
         includes: _H.mnu.stdIncludes,
         type: 'enquire', featured: true,
+      },
+      hospitality: {
+        name: 'HOSPITALITY', tag: '', defaultPrice: null,
+        includes: ENG_HOSP_INC, type: 'enquire',
       },
       away: _awayPackage(),
     },

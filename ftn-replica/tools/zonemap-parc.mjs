@@ -1,4 +1,4 @@
-/* Parc des Princes zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Parc des Princes zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   '_101': 'cat2',

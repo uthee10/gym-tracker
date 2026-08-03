@@ -3,9 +3,12 @@
    each category's blocks share a computed fill. */
 
 const Z = {
-  'ss-lower': ['L08','L09','L10','L11','L12','L13','L14','L15','L16','SL2','SL3','SL4','SL5','SL6','SL7','SL8'],
-  'ss-upper': ['U08','U09','U10','U11','U12','U13','U14','U15','U16','U17','SU2','SU3','SU4','SU5','SU6','SU7','SU8'],
-  'away':     ['SL1','SU1'],
+  /* SL4/SU4 are split in half via synth below: the -A halves (nearer
+     SL3/SU3) are away, the -H halves stay home shortside */
+  'ss-lower': ['L08','L09','L10','L11','L12','L13','L14','L15','L16','SL4-H','SL5','SL6','SL7','SL8'],
+  'ss-upper': ['U08','U09','U10','U11','U12','U13','U14','U15','U16','U17','SU4-H','SU5','SU6','SU7','SU8'],
+  /* away section = Shed End: SU1-SU3 + half SU4 upper, SL1-SL3 + half SL4 lower */
+  'away':     ['SL1','SL2','SL3','SL4-A','SU1','SU2','SU3','SU4-A'],
   'ls-lower': ['ELS4-1','ELS4-2','ELS4-3','ELN6-2','ELN6-3','ELN6-4','WL1','WL2','WL6','WL7','WL8'],
   /* halfway-line blocks: WL3-5 plus the ELS4/ELN6 blocks flanking the
      dugout/tunnel strip (ELS4-4 left of PRESS, ELN6-1 right of it) */
@@ -20,13 +23,23 @@ const Z = {
 };
 const byId = {};
 for (const [zone, ids] of Object.entries(Z)) ids.forEach(id => (byId[id] = zone));
+/* source SL4/SU4 are replaced by the synth halves — skip the originals */
+byId['SL4'] = null;
+byId['SU4'] = null;
 
 const LABELS = {
   'UTB-1': 'UTB', 'UTB-2': 'UTB',
   'CAPTIANS': "CAPTAINS'", 'DIRECTORS': "DIRECTORS'", 'OSSIES': "OSSIE'S",
   'CANALETTOS': "CANALETTO'S", 'CHAMPIONS': "CHAMPIONS'", 'MANAGERS': "MANAGERS'",
   'PRESS-3': 'PRESS',
+  /* one label per split block — the away half stays unlabelled */
+  'SL4-H': 'SL4', 'SU4-H': 'SU4', 'SL4-A': '', 'SU4-A': '',
 };
+
+/* away red used by FTN for SL1/SU1 — recolour the newly-away Shed End
+   blocks to match (their FTN source fill is home blue) */
+const AWAY_RED = '#F63C3C';
+const FILL_OVERRIDES = { SL2: AWAY_RED, SL3: AWAY_RED, SU2: AWAY_RED, SU3: AWAY_RED };
 
 export default {
   varName: 'STAMFORD_BRIDGE',
@@ -37,7 +50,8 @@ export default {
     ] },
   skip: ['LogoFTN', 'LogoFC'],
   zoneOf: id => byId[id],
-  label: id => LABELS[id] || id.replace(/^(WESTVIEW|CANOVILLE)-(\d)$/, '$1 $2').replace(/^(ELS4|ELN6)-\d$/, '$1').replace(/-/g, ' '),
+  fillOf: id => FILL_OVERRIDES[id],
+  label: id => LABELS[id] !== undefined ? LABELS[id] : id.replace(/^(WESTVIEW|CANOVILLE)-(\d)$/, '$1 $2').replace(/^(ELS4|ELN6)-\d$/, '$1').replace(/-/g, ' '),
   rotate: id => (id === 'CANOVILLE-2' || id === 'CHAMPIONS-CLUB-BOX') ? -45 : 0,
   fs: { 'CHAMPIONS-CLUB-BOX': 7, 'CANOVILLE-2': 8, 'SL7': 7, 'SL8': 7, 'WESTVIEW-1': 10, 'WESTVIEW-8': 10, 'UTB-1': 9, 'UTB-2': 9, 'L16': 9, 'U08': 10, 'L08': 10, 'CAPTIANS': 8 },
   nudge: {
@@ -47,6 +61,16 @@ export default {
     'WESTVIEW-1': [0, 8.3], 'WESTVIEW-8': [0, 8.3],
     'WL1': [0, 3.2], 'WL7': [0, 2.9], 'WL8': [0, 3.2],
   },
+
+  /* SL4/SU4 split into home/away halves: source rects
+     SL4 = 84.61,381.71 59.16×101.63 · SU4 = 1.77,381.71 82.84×101.77.
+     Lower halves (larger y, adjacent to SL3/SU3) are the away portion. */
+  synth: [
+    { id: 'SL4-H', rect: [84.61, 381.71, 59.16, 50.81], fill: '#4040BF' },
+    { id: 'SL4-A', rect: [84.61, 432.52, 59.16, 50.82], fill: '#F63C3C' },
+    { id: 'SU4-H', rect: [1.77, 381.71, 82.84, 50.88],  fill: '#4545A1' },
+    { id: 'SU4-A', rect: [1.77, 432.59, 82.84, 50.89],  fill: '#F63C3C' },
+  ],
 
   /* inner edges that enclose the pitch surround */
   surround: {

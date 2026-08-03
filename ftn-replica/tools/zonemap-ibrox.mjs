@@ -1,4 +1,4 @@
-/* Ibrox Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Ibrox Stadium zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'GF-GF1': 'cat1',

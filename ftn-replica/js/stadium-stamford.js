@@ -3,6 +3,24 @@ var STAMFORD_BRIDGE = {
  "name": "Stamford Bridge",
  "club": "Chelsea",
  "capacity": "41,798",
+ "standLabels": [
+  {
+   "text": "WEST STAND",
+   "side": "top"
+  },
+  {
+   "text": "EAST STAND",
+   "side": "bottom"
+  },
+  {
+   "text": "SHED END",
+   "side": "left"
+  },
+  {
+   "text": "MATTHEW HARDING",
+   "side": "right"
+  }
+ ],
  "viewBox": [
   922,
   783
@@ -30,8 +48,18 @@ var STAMFORD_BRIDGE = {
    "from": "252.40"
   },
   {
+   "id": "ls-lower-central",
+   "name": "Central Longside Lower",
+   "from": "252.40"
+  },
+  {
    "id": "ls-upper",
    "name": "Longside Upper Level",
+   "from": "281.64"
+  },
+  {
+   "id": "ls-upper-central",
+   "name": "Central Longside Upper",
    "from": "281.64"
   },
   {
@@ -78,7 +106,7 @@ var STAMFORD_BRIDGE = {
     }
    ],
    "lx": 228.5,
-   "ly": 207.8,
+   "ly": 211,
    "fs": 12,
    "rot": 0
   },
@@ -105,7 +133,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WL3",
    "label": "WL3",
-   "zone": "ls-lower",
+   "zone": "ls-lower-central",
    "fill": "#7A5252",
    "shapes": [
     {
@@ -125,7 +153,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WL4",
    "label": "WL4",
-   "zone": "ls-lower",
+   "zone": "ls-lower-central",
    "fill": "#7A5252",
    "shapes": [
     {
@@ -145,7 +173,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WL5",
    "label": "WL5",
-   "zone": "ls-lower",
+   "zone": "ls-lower-central",
    "fill": "#7A5252",
    "shapes": [
     {
@@ -193,7 +221,7 @@ var STAMFORD_BRIDGE = {
     }
    ],
    "lx": 675.2,
-   "ly": 208.1,
+   "ly": 211,
    "fs": 12,
    "rot": 0
   },
@@ -208,7 +236,7 @@ var STAMFORD_BRIDGE = {
     }
    ],
    "lx": 720.5,
-   "ly": 207.8,
+   "ly": 211,
    "fs": 12,
    "rot": 0
   },
@@ -423,7 +451,7 @@ var STAMFORD_BRIDGE = {
     }
    ],
    "lx": 168.2,
-   "ly": 34.1,
+   "ly": 42.4,
    "fs": 10,
    "rot": 0
   },
@@ -450,7 +478,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WESTVIEW-3",
    "label": "WESTVIEW 3",
-   "zone": "westview",
+   "zone": "ls-upper-central",
    "fill": "#506B47",
    "shapes": [
     {
@@ -470,7 +498,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WESTVIEW-4",
    "label": "WESTVIEW 4",
-   "zone": "westview",
+   "zone": "ls-upper-central",
    "fill": "#506B47",
    "shapes": [
     {
@@ -490,7 +518,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WESTVIEW-5",
    "label": "WESTVIEW 5",
-   "zone": "westview",
+   "zone": "ls-upper-central",
    "fill": "#506B47",
    "shapes": [
     {
@@ -510,7 +538,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "WESTVIEW-6",
    "label": "WESTVIEW 6",
-   "zone": "westview",
+   "zone": "ls-upper-central",
    "fill": "#506B47",
    "shapes": [
     {
@@ -558,7 +586,7 @@ var STAMFORD_BRIDGE = {
     }
    ],
    "lx": 773.6,
-   "ly": 34.1,
+   "ly": 42.4,
    "fs": 10,
    "rot": 0
   },
@@ -567,14 +595,14 @@ var STAMFORD_BRIDGE = {
    "label": "L08",
    "zone": "ss-lower",
    "fill": "#4040BF",
+   "t": "matrix(1 0 0 1 -24 -24)",
    "shapes": [
     {
-     "d": "M860.93,275.33v.14L841.2,283.6l-9.85,4-9.86,4.07-19.72,8.12-50-50,8.17-19.71,4.08-9.87,4.08-9.86,8.17-19.72Z",
-     "t": "translate(-24 -24)"
+     "d": "M860.93,275.33v.14L841.2,283.6l-9.85,4-9.86,4.07-19.72,8.12-50-50,8.17-19.71,4.08-9.87,4.08-9.86,8.17-19.72Z"
     }
    ],
-   "lx": 782.4,
-   "ly": 221.2,
+   "lx": 806.4,
+   "ly": 245.2,
    "fs": 10,
    "rot": 0
   },
@@ -713,14 +741,14 @@ var STAMFORD_BRIDGE = {
    "label": "L16",
    "zone": "ss-lower",
    "fill": "#4040BF",
+   "t": "matrix(1 0 0 1 -24 -24)",
    "shapes": [
     {
-     "d": "M860.93,637.21v.13L818.6,679.67l-13.9-13.9-36.58,36.57,0-.06L764,692.42l-4.08-9.86h0l-8.17-19.71,25-25,25-25L821.49,621l9.86,4.07,9.85,4.05.07,0Z",
-     "t": "translate(-24 -24)"
+     "d": "M860.93,637.21v.13L818.6,679.67l-13.9-13.9-36.58,36.57,0-.06L764,692.42l-4.08-9.86h0l-8.17-19.71,25-25,25-25L821.49,621l9.86,4.07,9.85,4.05.07,0Z"
     }
    ],
-   "lx": 782.4,
-   "ly": 633.5,
+   "lx": 806.4,
+   "ly": 657.5,
    "fs": 9,
    "rot": 0
   },
@@ -972,7 +1000,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "ELS4-4",
    "label": "ELS4",
-   "zone": "ls-lower",
+   "zone": "ls-lower-central",
    "fill": "#CA851C",
    "shapes": [
     {
@@ -1012,7 +1040,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "ELN6-1",
    "label": "ELN6",
-   "zone": "ls-lower",
+   "zone": "ls-lower-central",
    "fill": "#CA851C",
    "shapes": [
     {
@@ -1247,7 +1275,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "EU3",
    "label": "EU3",
-   "zone": "ls-upper",
+   "zone": "ls-upper-central",
    "fill": "#5C7A52",
    "shapes": [
     {
@@ -1262,7 +1290,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "EU5",
    "label": "EU5",
-   "zone": "ls-upper",
+   "zone": "ls-upper-central",
    "fill": "#5C7A52",
    "shapes": [
     {
@@ -1290,25 +1318,41 @@ var STAMFORD_BRIDGE = {
    "rot": 0
   },
   {
+   "id": "PRESS-3",
+   "label": "PRESS",
+   "zone": "press",
+   "fill": "#FFFFFF",
+   "t": "matrix(1 0 0 1 -24 -24)",
+   "shapes": [
+    {
+     "d": "M469.3,796.61V785.16h4.87a8.14,8.14,0,0,1,2.66.31,2.61,2.61,0,0,1,1.34,1.1,3.29,3.29,0,0,1,.5,1.8,3.09,3.09,0,0,1-.76,2.13,3.67,3.67,0,0,1-2.27,1.06,5.22,5.22,0,0,1,1.24,1,13.41,13.41,0,0,1,1.32,1.86l1.4,2.23h-2.77l-1.67-2.49a16.57,16.57,0,0,0-1.22-1.68,1.73,1.73,0,0,0-.7-.48,3.64,3.64,0,0,0-1.16-.13h-.47v4.78Zm2.31-6.61h1.71a8.54,8.54,0,0,0,2.08-.14,1.22,1.22,0,0,0,.65-.48,1.55,1.55,0,0,0,.23-.86,1.37,1.37,0,0,0-.31-.94,1.4,1.4,0,0,0-.87-.44c-.18,0-.75,0-1.68,0h-1.81Z"
+    }
+   ],
+   "lx": 474.4,
+   "ly": 791,
+   "fs": 7,
+   "rot": 0
+  },
+  {
    "id": "SL1",
    "label": "SL1",
    "zone": "away",
    "fill": "#F63C3C",
+   "t": "matrix(1 0 0 1 -24 -24)",
    "shapes": [
     {
-     "d": "M217.77,662.84l-8.17,19.72-4.08,9.86-4.09,9.86L193.26,722l-84.65-84.66,19.72-8.16,9.86-4.09,9.86-4.08,19.72-8.17Z",
-     "t": "translate(-24 -24)"
+     "d": "M217.77,662.84l-8.17,19.72-4.08,9.86-4.09,9.86L193.26,722l-84.65-84.66,19.72-8.16,9.86-4.09,9.86-4.08,19.72-8.17Z"
     }
    ],
-   "lx": 139.2,
-   "ly": 643.4,
+   "lx": 163.2,
+   "ly": 667.4,
    "fs": 12,
    "rot": 0
   },
   {
    "id": "SL2",
    "label": "SL2",
-   "zone": "ss-lower",
+   "zone": "away",
    "fill": "#4040BF",
    "shapes": [
     {
@@ -1323,7 +1367,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "SL3",
    "label": "SL3",
-   "zone": "ss-lower",
+   "zone": "away",
    "fill": "#4040BF",
    "shapes": [
     {
@@ -1343,7 +1387,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "SL4",
    "label": "SL4",
-   "zone": "ss-lower",
+   "zone": null,
    "fill": "#4040BF",
    "shapes": [
     {
@@ -1400,14 +1444,14 @@ var STAMFORD_BRIDGE = {
    "label": "SL7",
    "zone": "ss-lower",
    "fill": "#4040BF",
+   "t": "matrix(1 0 0 1 -24 -24)",
    "shapes": [
     {
-     "d": "M197.18,270.43l-29.41,29.41-19.72-8.17-9.86-4.08,37.15-37.16,7.28,6.67Z",
-     "t": "translate(-24 -24)"
+     "d": "M197.18,270.43l-29.41,29.41-19.72-8.17-9.86-4.08,37.15-37.16,7.28,6.67Z"
     }
    ],
-   "lx": 143.7,
-   "ly": 251.1,
+   "lx": 167.7,
+   "ly": 275.1,
    "fs": 7,
    "rot": 0
   },
@@ -1416,14 +1460,14 @@ var STAMFORD_BRIDGE = {
    "label": "SL8",
    "zone": "ss-lower",
    "fill": "#4040BF",
+   "t": "matrix(1 0 0 1 -24 -24)",
    "shapes": [
     {
-     "d": "M217.77,249.84l-20.59,20.59L182.62,257.1l-7.28-6.67,30.17-30.17h0l4.08,9.86Z",
-     "t": "translate(-24 -24)"
+     "d": "M217.77,249.84l-20.59,20.59L182.62,257.1l-7.28-6.67,30.17-30.17h0l4.08,9.86Z"
     }
    ],
-   "lx": 172.5,
-   "ly": 221.4,
+   "lx": 196.5,
+   "ly": 245.4,
    "fs": 7,
    "rot": 0
   },
@@ -1460,7 +1504,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "SU2",
    "label": "SU2",
-   "zone": "ss-upper",
+   "zone": "away",
    "fill": "#4545A1",
    "shapes": [
     {
@@ -1475,7 +1519,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "SU3",
    "label": "SU3",
-   "zone": "ss-upper",
+   "zone": "away",
    "fill": "#4545A1",
    "shapes": [
     {
@@ -1495,7 +1539,7 @@ var STAMFORD_BRIDGE = {
   {
    "id": "SU4",
    "label": "SU4",
-   "zone": "ss-upper",
+   "zone": null,
    "fill": "#4545A1",
    "shapes": [
     {

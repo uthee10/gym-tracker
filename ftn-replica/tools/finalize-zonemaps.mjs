@@ -125,9 +125,15 @@ const S = {
        the solid body so it clears the neighbouring block. N2406 sits on
        N2408's baseline, pulled left clear of N2405. S125 aligns with
        S124. N3403's label centres in the top part of its L. */
+    /* S128 is the same L: body x879.87-918.87 / y822-927 with a foot out
+       to x945.87 along the bottom. Its POLY vertex centroid (919.3, 889.7)
+       lands ON the notch corner, so "S128" printed half outside the block,
+       floating in the gap where FTN paints its grey stair decor. FTN
+       centres the label in the solid body (899.4, 874.5) — verified against
+       the live map's own glyph bboxes, 2 Aug 2026. */
     nudge: {
       'N2405': [4, 15], 'N2409': [-4, 15], 'N2406': [-26, 0],
-      'S125': [0, 5.7], 'N3403': [-9.2, -29.7],
+      'S125': [0, 5.7], 'N3403': [-9.2, -29.7], 'S128': [-19.9, -15.2],
     },
     /* FTN paints N3403's green in a shared layer, not its id group —
        rebuild it spanning the gap between N3404 (ends 719.6) and N3402
@@ -155,6 +161,15 @@ const S = {
       '#F09E0B': ['l5-central', 'Central Longside Upper'],
       '#F9F9F9': ['na', 'Not Available', true],
     },
+    /* _101 is an L: a 17.3-wide strip (x572.57-589.88) with a short foot
+       out to x599.57 along its bottom. lib-build has no vertex centroid for
+       PATH shapes, so it fell back to the L's bbox centre (586.07) and sized
+       the label off the 27-wide bbox — "101" rendered 18.2 wide from x577 to
+       x595.2, spilling past the strip's 589.88 edge into empty space. FTN
+       draws it 10.25 wide centred on the strip at 580.5 (live glyph bboxes,
+       2 Aug 2026); fs 7 + dx -4.9 reproduces that. */
+    fs: { '_101': 7 },
+    nudge: { '_101': [-4.9, 0] },
   },
   bernabeu: {
     meta: { name: 'Santiago Bernabéu', club: 'Real Madrid', capacity: '78,297' },
@@ -689,6 +704,20 @@ const S = {
       '#EB4747': ['away', 'Away Section'],
       '#383838': ['na', 'Not Available', true],
       '#FCFCFC': ['na', 'Not Available', true],
+    },
+  },
+  /* fifth wave (3 Aug 2026) — Como, first-ever European qualification.
+     New FTN map format (data-ftn-seating-map, no svg-pan-zoom viewport) —
+     extracted from a locally saved page, not a live scrape. Real Como
+     stand names (Curva/Tribuna Coperta/Tribuna d'Onore/Distinti Parterre)
+     confirm FTN's own two visible prices: north stand (Tribuna Coperta,
+     block 1) at 90 EUR, south stand+Tribuna d'Onore at 150 EUR. */
+  sinigaglia: {
+    meta: { name: 'Stadio Giuseppe Sinigaglia', club: 'Como 1907', capacity: '13,602' },
+    zones: {
+      '#458AA1': ['cat1', 'Category 1'],  /* Tribuna Coperta (north) — 90 EUR on FTN */
+      '#477585': ['cat2', 'Category 2'],  /* Curva x2 + east-side boxes */
+      '#409FBF': ['cat3', 'Category 3'],  /* Distinti Parterre + Tribuna d'Onore + south stand — 150 EUR on FTN */
     },
   },
 };

@@ -70,7 +70,7 @@ function renderedBBox(b) {
   return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
 }
 
-function autoSurround(data, includedIds) {
+function autoSurround(data, includedIds, synth) {
   const R = data.rootBB;
   const cx = R.x + R.w / 2, cy = R.y + R.h / 2;
   const boxes = [];
@@ -80,6 +80,24 @@ function autoSurround(data, includedIds) {
     if (includedIds && !includedIds.has(b.id.replace(/^_0/, ''))) continue;
     const bb = renderedBBox(b);
     if (bb) boxes.push(bb);
+  }
+  /* synth blocks replace real ones the zonemap nulls out (Chelsea's Shed
+     End SL4/SU4 → home/away halves). They live only in cfg, not in the
+     raw trace, so without them a side whose ONLY centre-axis blocks were
+     replaced looks empty and falls back to a proportional guess */
+  if (synth) for (const s of synth) {
+    if (includedIds && !includedIds.has(s.id)) continue;
+    if (s.rect) {
+      boxes.push({ x: s.rect[0], y: s.rect[1], w: s.rect[2], h: s.rect[3] });
+      continue;
+    }
+    const nums = s.poly.trim().split(/[\s,]+/).map(Number);
+    let px1 = Infinity, py1 = Infinity, px2 = -Infinity, py2 = -Infinity;
+    for (let i = 0; i + 1 < nums.length; i += 2) {
+      if (nums[i] < px1) px1 = nums[i]; if (nums[i] > px2) px2 = nums[i];
+      if (nums[i + 1] < py1) py1 = nums[i + 1]; if (nums[i + 1] > py2) py2 = nums[i + 1];
+    }
+    boxes.push({ x: px1, y: py1, w: px2 - px1, h: py2 - py1 });
   }
 
   /* pass 1: centre-axis-straddling blocks give a first estimate */
@@ -179,8 +197,14 @@ export function buildStadium(data, cfg) {
     if (zone === null) continue; /* explicit skip */
     if (!b.shapes.length) { warnings.push('NO direct shapes, skipped: ' + rawId); continue; }
     /* pattern/null fills (Tottenham's -2 lower blocks) stay on the map
-       as neutral not-available blocks instead of vanishing */
-    const safeFill = (b.fill && !String(b.fill).startsWith('url')) ? rgbToHex(b.fill) : '#3B4149';
+       as neutral not-available blocks instead of vanishing.
+       cfg.fillOf overrides the traced fill for blocks whose FTN source
+       colour disagrees with the club's real category (e.g. Chelsea
+       Shed End blocks that are away-section in reality but home-blue
+       on FTN) — the renderer prefers block fill over zone colour, so
+       recategorised blocks must recolour here. */
+    const safeFill = (cfg.fillOf && cfg.fillOf(rawId)) ||
+      ((b.fill && !String(b.fill).startsWith('url')) ? rgbToHex(b.fill) : '#3B4149');
     /* first direct shape = block outline; later siblings are usually
        label glyph paths (they render as ghost lettering if kept) */
     /* background/outline layers keep ALL shapes (each is a block
@@ -239,7 +263,7 @@ export function buildStadium(data, cfg) {
   /* outline layers render UNDER the label groups */
   blocks.sort((a, b) => (b.bg ? 1 : 0) - (a.bg ? 1 : 0));
 
-  const surround = cfg.surroundRect || autoSurround(data, new Set(blocks.map(b => b.id)));
+  const surround = cfg.surroundRect || autoSurround(data, new Set(blocks.map(b => b.id)), cfg.synth);
 
   /* real FTN pitch graphic (all shapes, verbatim) when the extractor
      found one — reject implausible candidates (tiny strays, off-centre

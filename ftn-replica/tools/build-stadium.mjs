@@ -68,16 +68,22 @@ function rgbToHex(rgb) {
   return '#' + m.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-/* pitch surround = the void enclosed by the inner block edges */
-function edge(pred, pick) {
-  const vals = data.blocks.filter(b => pred(b.id.replace(/^_0/, ''))).map(pick);
-  return vals.length ? vals : null;
+/* pitch surround = the void enclosed by the inner block edges.
+   bbox is in each block's local (pre-transform) space, so corner
+   wedges carrying a translate (e.g. matrix(1 0 0 1 -24 -24)) must be
+   shifted before comparing them against untransformed blocks. */
+function transformedBBox(b) {
+  const bb = b.bbox;
+  let dx = 0, dy = 0;
+  const m = b.transform && b.transform.match(/matrix\(([^)]+)\)/);
+  if (m) { const p = m[1].trim().split(/[\s,]+/).map(Number); dx = p[4]; dy = p[5]; }
+  return { x: bb.x + dx, y: bb.y + dy, w: bb.w, h: bb.h };
 }
 const s = cfg.surround;
-const x1 = Math.max(...edge(s.left, b => 0) ? data.blocks.filter(b => s.left(b.id.replace(/^_0/, ''))).map(b => b.bbox.x + b.bbox.w) : [0]);
-const x2 = Math.min(...data.blocks.filter(b => s.right(b.id.replace(/^_0/, ''))).map(b => b.bbox.x));
-const y1 = Math.max(...data.blocks.filter(b => s.top(b.id.replace(/^_0/, ''))).map(b => b.bbox.y + b.bbox.h));
-const y2 = Math.min(...data.blocks.filter(b => s.bottom(b.id.replace(/^_0/, ''))).map(b => b.bbox.y));
+const x1 = Math.max(...data.blocks.filter(b => s.left(b.id.replace(/^_0/, ''))).map(b => { const bb = transformedBBox(b); return bb.x + bb.w; }));
+const x2 = Math.min(...data.blocks.filter(b => s.right(b.id.replace(/^_0/, ''))).map(b => transformedBBox(b).x));
+const y1 = Math.max(...data.blocks.filter(b => s.top(b.id.replace(/^_0/, ''))).map(b => { const bb = transformedBBox(b); return bb.y + bb.h; }));
+const y2 = Math.min(...data.blocks.filter(b => s.bottom(b.id.replace(/^_0/, ''))).map(b => transformedBBox(b).y));
 
 const out = {
   ...cfg.meta,

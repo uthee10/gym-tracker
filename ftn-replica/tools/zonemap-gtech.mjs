@@ -1,4 +1,4 @@
-/* Gtech Community Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Gtech Community Stadium zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'N127_text': 'cat1',

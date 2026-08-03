@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Onera — Instagram Highlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ═══════════════════════════════════════════════════════
+     ONERA — Instagram highlight covers + intro slides
+     Renders ONE 9:16 frame as 540×960 CSS px.
+     Screenshot #frame at device_scale_factor=2 → 1080×1920 PNG.
+     ?key=<highlight>&type=cover|slide
+     Additive tool page: touches nothing on the live site.
+  ═══════════════════════════════════════════════════════ */
+  :root {
+    --ink:         #0E1318;
+    --ink-soft:    #1B2230;
+    --bone:        #F2EEE4;
+    --bone-soft:   #E6E1D3;
+    --accent:      #E8612E;
+    --accent-deep: #B0431C;
+    --muted:       #8C9099;
+
+    --pad:   58px;   /* slide side gutter */
+    --icon:  176px;  /* cover icon box, CSS px */
+    --safe:  310px;  /* IG circular safe zone (620px exported) */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #C9C3B4;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { display: flex; align-items: flex-start; justify-content: flex-start; }
+
+  /* ── the exported 9:16 frame ───────────────────────── */
+  #frame {
+    position: relative;
+    width: 540px;
+    height: 960px;
+    overflow: hidden;
+    background: var(--bone);
+    color: var(--ink);
+  }
+
+  /* faint structural grid — mirrors the site's restraint */
+  .grid { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .grid i { position: absolute; background: var(--ink); opacity: .04; }
+  .grid .h { left: 0; right: 0; height: 1px; }
+  .grid .v { top: 0; bottom: 0; width: 1px; }
+
+  /* soft accent wash, layered radials — never a flat fill */
+  .wash { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+
+  /* ══════════ COVER ══════════ */
+  #frame.is-cover .wash {
+    background:
+      radial-gradient(38% 21% at 50% 50%, rgba(232,97,46,.11) 0%, rgba(232,97,46,0) 72%),
+      radial-gradient(70% 40% at 50% 50%, rgba(30,58,42,.05) 0%, rgba(30,58,42,0) 78%);
+  }
+  .cover-core {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: var(--safe);
+    height: var(--safe);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .cover-icon {
+    width: var(--icon);
+    height: var(--icon);
+    flex: 0 0 auto;
+  }
+  .cover-icon svg { display: block; width: 100%; height: 100%; }
+  .cover-label {
+    flex: 0 0 auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: .26em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+    text-indent: .26em; /* re-centre against trailing tracking */
+  }
+  .cover-label span { color: var(--accent); }
+
+  /* ══════════ SLIDE ══════════ */
+  #frame.is-slide .wash {
+    background:
+      radial-gradient(64% 30% at 50% 12%, rgba(232,97,46,.10) 0%, rgba(232,97,46,0) 76%),
+      radial-gradient(80% 34% at 50% 92%, rgba(30,58,42,.06) 0%, rgba(30,58,42,0) 80%);
+  }
+  .bar-top {
+    position: absolute; left: 0; right: 0; top: 0;
+    height: 6px; background: var(--accent); z-index: 3;
+  }
+  .bar-bot {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 5px; background: var(--accent); opacity: .3; z-index: 3;
+  }
+  .rule-left {
+    position: absolute;
+    left: 26px; top: 84px; bottom: 84px;
+    width: 3px; background: var(--accent); opacity: .26; z-index: 3;
+  }
+
+  .slide-body {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 86px var(--pad) 74px;
+  }
+
+  .wordmark {
+    font-family: 'Sora', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 1;
+    letter-spacing: -.045em;
+    color: var(--ink);
+  }
+  .wordmark span { color: var(--accent); }
+  .kicker {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .slide-mid {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #title {
+    font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 84px;
+    line-height: .95;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rule {
+    margin: 32px 0 28px;
+    width: 76px; height: 6px;
+    background: var(--accent);
+  }
+  #blurb {
+    max-width: 396px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.7;
+    letter-spacing: -.005em;
+    color: var(--muted);
+  }
+
+  .slide-foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .handle {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: .16em;
+    color: var(--ink);
+  }
+  .foot-mark {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ══════════ QUOTE TEMPLATE ══════════
+     type=quote — a branded, ready-to-fill frame for a REAL customer
+     review. Ships blank on purpose: the copy is supplied by the user
+     from a completed booking. Nothing here asserts social proof.
+  ─────────────────────────────────────────────────── */
+  #frame.is-quote .wash {
+    background:
+      radial-gradient(70% 32% at 50% 8%, rgba(232,97,46,.10) 0%, rgba(232,97,46,0) 76%),
+      radial-gradient(84% 36% at 50% 96%, rgba(30,58,42,.06) 0%, rgba(30,58,42,0) 80%);
+  }
+  .quote-body {
+    position: relative; z-index: 2;
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 86px var(--pad) 74px;
+  }
+  .quote-mid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 0;
+  }
+  .quote-glyph {
+    flex: 0 0 auto;
+    width: 104px; height: 66px;
+    margin-bottom: 26px;
+  }
+  .quote-glyph svg { display: block; width: 100%; height: 100%; }
+  #qtext {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.5;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .quote-foot { flex: 0 0 auto; }
+  #qauthor {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.3;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  #qfixture {
+    margin-top: 10px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: .005em;
+    color: var(--muted);
+  }
+  .q-rule {
+    margin: 26px 0 20px;
+    width: 76px; height: 6px;
+    background: var(--accent);
+  }
+
+  .err {
+    position: absolute; inset: 0; z-index: 9;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 16px;
+    color: var(--accent); background: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<div id="frame">
+  <div class="grid">
+    <i class="h" style="top:240px"></i>
+    <i class="h" style="top:480px"></i>
+    <i class="h" style="top:720px"></i>
+    <i class="v" style="left:135px"></i>
+    <i class="v" style="left:270px"></i>
+    <i class="v" style="left:405px"></i>
+  </div>
+  <div class="wash"></div>
+  <div id="stage"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  window.__cardReady = false;
+  window.__cardError = null;
+
+  /* ── icon set ───────────────────────────────────────────
+     Hand-authored line art, 100×100 user units, rendered at
+     176 CSS px → stroke-width 4.2u ≈ 15px at 1080 export.
+     Geometric, rounded caps/joins, one orange dot each —
+     the Onera signature. No trademarked crests or badges.
+  ─────────────────────────────────────────────────────── */
+  var A = '#E8612E';
+
+  /* Open-quote marks ("66" form) — two outline bowls with rising tails.
+     Shared by the reviews cover icon and the quote template glyph.
+     Deliberately NOT stars: a row of stars would imply a rating, and
+     Onera has no completed fixtures and therefore no ratings yet. */
+  var COMMA =
+    '<path d="M32 -1 C30 9 26 20 24 32 A12 12 0 1 1 1.61 26 C3 14 16 3 32 -1 Z"/>';
+  var QUOTE_MARKS =
+    '<g transform="translate(13 19)">' + COMMA + '</g>' +
+    '<g transform="translate(55 19)">' + COMMA + '</g>';
+
+  var ICONS = {
+
+    /* stadium bowl: rounded oval ring, inner pitch, centre line + spot */
+    'stadiums':
+      '<rect x="7" y="24" width="86" height="52" rx="26"/>' +
+      '<rect x="26" y="38" width="48" height="24" rx="3"/>' +
+      '<path d="M50 38 V62"/>' +
+      '<circle cx="50" cy="50" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* calendar: body, header rule, two hangers, date dots */
+    'fixtures':
+      '<rect x="13" y="22" width="74" height="64" rx="8"/>' +
+      '<path d="M13 41 H87"/>' +
+      '<path d="M34 14 V29"/>' +
+      '<path d="M66 14 V29"/>' +
+      '<circle cx="32" cy="56" r="3.4" fill="#0E1318" stroke="none"/>' +
+      '<circle cx="50" cy="56" r="3.4" fill="#0E1318" stroke="none"/>' +
+      '<circle cx="68" cy="56" r="3.4" fill="#0E1318" stroke="none"/>' +
+      '<circle cx="32" cy="71" r="3.4" fill="#0E1318" stroke="none"/>' +
+      '<circle cx="50" cy="71" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* three ascending steps + a check */
+    'how-to-book':
+      '<rect x="14" y="66" width="22" height="20" rx="3"/>' +
+      '<rect x="42" y="50" width="22" height="36" rx="3"/>' +
+      '<rect x="70" y="34" width="22" height="52" rx="3"/>' +
+      '<path d="M10 30 L21 41 L42 18"/>' +
+      '<circle cx="81" cy="22" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* package: box with lid seam + centre seam, orange seal */
+    'packages':
+      '<rect x="13" y="32" width="74" height="54" rx="6"/>' +
+      '<path d="M13 51 H87"/>' +
+      '<path d="M50 51 V86"/>' +
+      '<path d="M34 32 C34 20 50 20 50 32 C50 20 66 20 66 32"/>' +
+      '<circle cx="50" cy="41.5" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* shield + check, orange rivet */
+    'guarantee':
+      '<path d="M50 11 L85 24 V51 C85 70 69 82 50 89 C31 82 15 70 15 51 V24 Z"/>' +
+      '<path d="M35 51 L46 62 L67 39"/>' +
+      '<circle cx="50" cy="27" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* speech bubble + question mark, orange dot as the QM point */
+    'faqs':
+      '<path d="M26 14 H74 A14 14 0 0 1 88 28 V58 A14 14 0 0 1 74 72 H52 L34 87 V72 H26 ' +
+        'A14 14 0 0 1 12 58 V28 A14 14 0 0 1 26 14 Z"/>' +
+      '<path d="M39 34 A11 11 0 1 1 50 45 V51"/>' +
+      '<circle cx="50" cy="61" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* chat bubble with tail + three message dots (middle orange) */
+    'contact':
+      '<path d="M50 15 C74 15 90 29 90 46 C90 63 74 77 50 77 C44 77 39 76.4 34 75 ' +
+        'L17 86 L22 71 C15 65 10 56 10 46 C10 29 26 15 50 15 Z"/>' +
+      '<circle cx="35" cy="46" r="4.2" fill="#0E1318" stroke="none"/>' +
+      '<circle cx="50" cy="46" r="4.4" fill="' + A + '" stroke="none"/>' +
+      '<circle cx="65" cy="46" r="4.2" fill="#0E1318" stroke="none"/>',
+
+    /* the Onera mark: rounded ink tile, lowercase o, orange dot */
+    'about':
+      '<rect x="11" y="11" width="78" height="78" rx="19"/>' +
+      '<circle cx="42" cy="53" r="15"/>' +
+      '<circle cx="68" cy="63" r="5.6" fill="' + A + '" stroke="none"/>',
+
+    /* generic trophy — no competition mark of any kind */
+    'premier-league':
+      '<path d="M32 17 H68 V40 C68 54 60 62 50 62 C40 62 32 54 32 40 Z"/>' +
+      '<path d="M32 25 C20 25 16 33 20 40 C22 44 26 47 31 48"/>' +
+      '<path d="M68 25 C80 25 84 33 80 40 C78 44 74 47 69 48"/>' +
+      '<path d="M50 62 V73"/>' +
+      '<rect x="33" y="73" width="34" height="11" rx="3"/>' +
+      '<circle cx="50" cy="36" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* generic five-point star + generic football — no starball, no crest */
+    'champions-league':
+      '<path d="M50 11 L54.5 23.9 L68.1 24.1 L54.5 32.4 L61.2 45.4 L50 37.6 ' +
+        'L38.8 45.4 L45.5 32.4 L31.9 24.1 L45.5 23.9 Z"/>' +
+      '<circle cx="50" cy="70" r="17"/>' +
+      '<path d="M50 63.5 L56.2 68 L53.8 75.3 L46.2 75.3 L43.8 68 Z"/>' +
+      '<path d="M50 63.5 V53"/>' +
+      '<path d="M56.2 68 L66.2 64.8"/>' +
+      '<path d="M53.8 75.3 L60 83.8"/>' +
+      '<path d="M46.2 75.3 L40 83.8"/>' +
+      '<path d="M43.8 68 L33.8 64.8"/>' +
+      '<circle cx="50" cy="30" r="4.4" fill="' + A + '" stroke="none"/>',
+
+    /* open quotation marks + the Onera orange full stop.
+       No stars, no filled rating row — see QUOTE_MARKS note above. */
+    'reviews':
+      QUOTE_MARKS +
+      '<circle cx="50" cy="77" r="4.8" fill="' + A + '" stroke="none"/>'
+  };
+
+  /* ── highlight copy ─────────────────────────────────────
+     Every claim below is taken from a page in this repo.
+     No invented statistics, review counts or social proof.
+  ─────────────────────────────────────────────────────── */
+  var HIGHLIGHTS = {
+    'stadiums': {
+      label: 'STADIUMS',
+      title: 'STADIUMS',
+      blurb: 'Interactive seating plans traced from 45 real grounds — ' +
+             'choose your area by section, or by block, before you enquire.'
+    },
+    'fixtures': {
+      label: 'FIXTURES',
+      title: 'FIXTURES',
+      blurb: 'Premier League, Champions League, La Liga, Bundesliga, Serie A ' +
+             'and Ligue 1 — UK and international, across the 2026/27 season.'
+    },
+    'how-to-book': {
+      label: 'HOW TO BOOK',
+      title: 'HOW TO<br>BOOK',
+      blurb: 'Four steps. Pick your fixture and area, reserve with nothing charged, ' +
+             'tickets by email and WhatsApp, your host to full time.'
+    },
+    'packages': {
+      label: 'PACKAGES',
+      title: 'PACKAGES',
+      blurb: 'Standard seats through to executive suites. Prices are per person, ' +
+             'in GBP, with no surcharges added after the quote.'
+    },
+    'guarantee': {
+      label: 'GUARANTEE',
+      title: 'GUARANTEE',
+      blurb: 'The 150% Booking Guarantee. If tickets we supply are not valid for ' +
+             'entry, you get a full refund plus 50% on top. Conditions apply.'
+    },
+    'faqs': {
+      label: 'FAQS',
+      title: 'FAQS',
+      blurb: 'Booking, payment, delivery, group sizes and what happens when a ' +
+             'fixture moves — answered in plain English on one page.'
+    },
+    'contact': {
+      label: 'CONTACT',
+      title: 'CONTACT',
+      blurb: 'A named host on WhatsApp, 09:00–22:00 daily. Enquiries are ' +
+             'answered within the hour, and always within 24.'
+    },
+    'about': {
+      label: 'ABOUT',
+      title: 'ABOUT',
+      blurb: 'A premium ticket sourcing and live event service. We handle the ' +
+             'sourcing, the communication and the delivery — you turn up.'
+    },
+    'premier-league': {
+      label: 'PREMIER LEAGUE',
+      title: 'PREMIER<br>LEAGUE',
+      blurb: 'Hospitality and match tickets for every Premier League club this ' +
+             'season, each with its own club page and traced stadium plan.'
+    },
+    'champions-league': {
+      label: 'CHAMPIONS LEAGUE',
+      title: 'CHAMPIONS<br>LEAGUE',
+      blurb: 'Europe’s biggest nights. Opponents and dates follow UEFA’s ' +
+             'draws — every club page carries its latest schedule.'
+    },
+    'reviews': {
+      label: 'REVIEWS',
+      title: 'REVIEWS',
+      blurb: 'Every review here comes from a completed booking, published ' +
+             'word for word. Nothing bought, nothing invented — the first ' +
+             'appear once our opening fixtures have been played.'
+    }
+  };
+
+  window.__HIGHLIGHT_KEYS = Object.keys(HIGHLIGHTS);
+
+  var frame = document.getElementById('frame');
+  var stage = document.getElementById('stage');
+
+  function fail(msg) {
+    window.__cardError = msg;
+    var d = document.createElement('div');
+    d.className = 'err';
+    d.textContent = msg;
+    frame.appendChild(d);
+    window.__cardReady = true;
+  }
+
+  var q    = new URLSearchParams(location.search);
+  var key  = q.get('key')  || 'stadiums';
+  var type = q.get('type') || 'cover';
+
+  function svgBox(box, inner) {
+    return '<svg viewBox="' + box + '" fill="none" stroke="#0E1318" ' +
+           'stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">' +
+           inner + '</svg>';
+  }
+  function svg(inner) { return svgBox('0 0 100 100', inner); }
+
+  /* ══════════ type=quote — reusable real-review template ══════════
+     Reads ?quote=&author=&fixture= (URL-encoded). With no params it
+     renders bracketed placeholders so an unfilled template can never
+     be mistaken for a genuine review. */
+  if (type === 'quote') {
+    frame.className = 'is-quote';
+    stage.outerHTML =
+      '<div class="bar-top"></div>' +
+      '<div class="rule-left"></div>' +
+      '<div class="quote-body">' +
+        '<header>' +
+          '<div class="wordmark">onera<span>.</span></div>' +
+          '<div class="kicker">Hospitality</div>' +
+        '</header>' +
+        '<div class="quote-mid" id="qmid">' +
+          '<div class="quote-glyph">' + svgBox('10 15 80 51', QUOTE_MARKS) + '</div>' +
+          '<p id="qtext"></p>' +
+        '</div>' +
+        '<footer class="quote-foot">' +
+          '<div id="qauthor"></div>' +
+          '<div id="qfixture"></div>' +
+          '<div class="q-rule"></div>' +
+          '<div class="handle">@onerahospitality</div>' +
+        '</footer>' +
+      '</div>' +
+      '<div class="bar-bot"></div>';
+
+    /* textContent, never innerHTML — user copy is data, not markup */
+    document.getElementById('qtext').textContent =
+      q.get('quote')   || '[ QUOTE TEXT ]';
+    document.getElementById('qauthor').textContent =
+      q.get('author')  || '[ NAME ]';
+    document.getElementById('qfixture').textContent =
+      q.get('fixture') || '[ FIXTURE ]';
+
+    ready(fitQuote);
+    return;
+  }
+
+  var H = HIGHLIGHTS[key];
+  if (!H) { fail('Unknown highlight key: ' + key); return; }
+  if (type !== 'cover' && type !== 'slide') { fail('Unknown type: ' + type); return; }
+
+  if (type === 'cover') {
+    frame.className = 'is-cover';
+    stage.outerHTML =
+      '<div class="cover-core">' +
+        '<div class="cover-icon">' + svg(ICONS[key]) + '</div>' +
+        '<div class="cover-label">' + H.label + '<span>.</span></div>' +
+      '</div>';
+  } else {
+    frame.className = 'is-slide';
+    stage.outerHTML =
+      '<div class="bar-top"></div>' +
+      '<div class="rule-left"></div>' +
+      '<div class="slide-body">' +
+        '<header>' +
+          '<div class="wordmark">onera<span>.</span></div>' +
+          '<div class="kicker">Hospitality</div>' +
+        '</header>' +
+        '<div class="slide-mid">' +
+          '<h1 id="title">' + H.title + '</h1>' +
+          '<div class="rule"></div>' +
+          '<p id="blurb">' + H.blurb + '</p>' +
+        '</div>' +
+        '<footer class="slide-foot">' +
+          '<div class="handle">@onerahospitality</div>' +
+          '<div class="foot-mark">' + H.label + '</div>' +
+        '</footer>' +
+      '</div>' +
+      '<div class="bar-bot"></div>';
+  }
+
+  /* shrink-to-fit so no Anton line ever overflows the gutter */
+  function fitTitle() {
+    var el = document.getElementById('title');
+    if (!el) return;
+    var avail = el.parentNode.clientWidth;
+    var size = 84;
+    el.style.fontSize = size + 'px';
+    while (el.scrollWidth > avail && size > 40) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+  }
+
+  /* shrink-to-fit the review text so even a long quote clears the
+     glyph, the footer and the frame without clipping */
+  function fitQuote() {
+    var mid = document.getElementById('qmid');
+    var el  = document.getElementById('qtext');
+    if (!mid || !el) return;
+    var glyph = mid.querySelector('.quote-glyph');
+    var avail = mid.clientHeight
+              - 36                                /* .quote-mid padding */
+              - glyph.getBoundingClientRect().height
+              - 26;                               /* glyph margin-bottom */
+    var size = 34;
+    el.style.fontSize = size + 'px';
+    while (el.scrollHeight > avail && size > 14) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+  }
+
+  function ready(fit) {
+    var faces = [
+      '800 44px Sora',
+      '400 84px Anton',
+      '700 12px "JetBrains Mono"',
+      '500 11px "JetBrains Mono"',
+      '400 17px "Space Grotesk"',
+      '500 34px "Space Grotesk"'
+    ];
+    Promise.all(faces.map(function (f) {
+      return document.fonts.load(f).catch(function () {});
+    }))
+      .then(function () { return document.fonts.ready; })
+      .then(function () {
+        fit();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { window.__cardReady = true; });
+        });
+      });
+  }
+
+  ready(fitTitle);
+})();
+</script>
+</body>
+</html>

@@ -548,11 +548,14 @@
   document.getElementById('package-grid').innerHTML = pkgOrder.map(function(key) {
     var p        = f.packages[key];
     var isAwayPkg = key === 'away';
+    var isHospPkg = key === 'hospitality';
     var stored   = JSON.parse(localStorage.getItem('onera_prices_' + f.id) || '{}');
     var price    = stored.standard != null ? stored.standard : p.defaultPrice;
-    /* Away Section is always enquire-only — live pricing only ever
-       applies to the home standard seat */
-    var _lo      = isAwayPkg ? null : getLowestPrice(f); /* null in enquire mode */
+    /* Away Section and Hospitality are always enquire-only — live pricing
+       only ever applies to the home standard/match seat, and hospitality
+       is discussed directly with a host rather than shown as a fixed
+       from-price or tied to one map zone. */
+    var _lo      = (isAwayPkg || isHospPkg) ? null : getLowestPrice(f); /* null in enquire mode */
     var priceHtml = _lo
       ? '<span style="font-family:var(--font-display);font-size:26px;letter-spacing:.02em;">from ' + fmt(_lo) + '</span><span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);"> pp</span>'
       : '<a href="enquiry.html?fixture=' + encodeURIComponent(f.id) + '&package=' + encodeURIComponent(p.name) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Enquire for pricing →</a>';
@@ -561,24 +564,27 @@
     var avLabel  = av <= 8 ? 'LIMITED' : 'ENQUIRE TO CONFIRM';
     var avCls    = av <= 3 ? 'avail-pill--hot' : av <= 8 ? 'avail-pill--mid' : 'avail-pill--low';
     var featured = !!p.featured;
-    var secData  = isAwayPkg ? ['Away Section'] : (fixturesSections[key] || ['Best available']);
-    var secOpts  = buildSectionOptions(secData, f.home, f.away);
     var btnLabel = p.type === 'buy' ? 'Buy now →' : 'Enquire &amp; hold seats →';
     var btnCls   = featured ? 'btn--accent' : 'btn--ink';
 
     var waLink    = buildWaLink(p.name);
     var emailLink = buildEmailLink(p.name);
 
+    /* Hospitality never highlights a map zone — options are talked
+       through with a host rather than pinned to one section. */
+    var sectionBlock = isAwayPkg ? buildSectionTags({ away: ['Away Section'] }, true)
+      : isHospPkg ? '<div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(14,19,24,.1);font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);">Talk to a host about hospitality options for this fixture</div>'
+      : buildSectionTags(fixturesSections[key], false);
+
     return '<div class="package-card ' + (featured ? 'package-card--featured' : '') + '">'
       + (featured ? '<div class="package-card__badge">★ BEST SELLER</div>' : '')
-      + '<div class="package-card__tier">' + p.tag + '</div>'
       + '<div class="package-card__name">' + p.name + '</div>'
       + '<div class="package-card__includes">'
       +   p.includes.map(function(inc) {
             return '<div class="package-card__include"><span class="package-card__dash">—</span><span class="package-card__include-text">' + inc + '</span></div>';
           }).join('')
       + '</div>'
-      + (isAwayPkg ? buildSectionTags({ away: ['Away Section'] }, true) : buildSectionTags(fixturesSections[key], false))
+      + sectionBlock
       + '<div class="package-card__footer">'
         + '<div class="package-card__price-row">'
           + '<div>' + priceHtml + '</div>'

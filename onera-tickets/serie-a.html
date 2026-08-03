@@ -29,6 +29,8 @@
     .prose{max-width:760px;margin:0 auto;}
     .prose p{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 16px;}
     .prose h2{font-family:var(--font-display);font-size:clamp(22px,3vw,30px);text-transform:uppercase;letter-spacing:.02em;margin:36px 0 14px;}
+    .club-fixture-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+    @media(max-width:600px){.club-fixture-grid{grid-template-columns:1fr;}}
   </style>
 </head>
 <body>
@@ -38,12 +40,23 @@
 <section class="comp-hero">
   <div class="comp-hero__inner">
     <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;">&#9679; Serie A · 2026/27 · Italy</div>
-    <h1 style="font-family:var(--font-display);font-size:clamp(38px,7vw,72px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:.95;margin:0 0 20px;">Serie A<br><span style="color:var(--accent);">hospitality.</span></h1>
+    <h1 style="font-family:var(--font-display);font-size:clamp(38px,7vw,72px);letter-spacing:.02em;text-transform:uppercase;color:var(--bone);line-height:.95;margin:0 0 20px;">Serie A</h1>
     <p style="font-size:16px;line-height:1.7;color:rgba(242,238,228,.65);max-width:560px;">The Derby della Madonnina at San Siro, the Rome derby at the Olimpico, and every home game across Italy.</p>
   </div>
 </section>
 
 <div style="background:var(--bone-soft);border-bottom:1px solid var(--line);padding:14px var(--gutter,40px);"><div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 28px;"><div style="display:flex;align-items:center;gap:8px;"><span style="color:#00b67a;font-size:15px;">&#128737;</span><span style="font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);">Onera Buyer Protection</span></div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">&#8635; Confirmed before you pay</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">All prices in GBP · No surcharges</div><div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);">Host assigned from booking</div></div></div>
+
+<!-- ── FIXTURES ───────────────────────────────── -->
+<section id="fixtures" style="padding:56px var(--gutter,40px) 0;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="margin-bottom:28px;">
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">2026/27 Season</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);letter-spacing:.02em;text-transform:uppercase;margin:0;">All Serie A<br><span style="color:var(--accent);">Fixtures</span></h2>
+    </div>
+    <div class="club-fixture-grid" id="comp-fixtures"></div>
+  </div>
+</section>
 
 <section style="padding:56px var(--gutter,40px);">
   <div style="max-width:1100px;margin:0 auto;">
@@ -56,6 +69,7 @@
       <a class="club-cell" href="roma.html"><img src="https://crests.football-data.org/100.png" alt="AS Roma crest" loading="lazy"><span>AS Roma</span></a>
       <a class="club-cell" href="lazio.html"><img src="https://crests.football-data.org/110.png" alt="Lazio crest" loading="lazy"><span>Lazio</span></a>
       <a class="club-cell" href="atalanta.html"><img src="https://crests.football-data.org/102.png" alt="Atalanta crest" loading="lazy"><span>Atalanta</span></a>
+      <a class="club-cell" href="como.html"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Logo_Como_1907_2019.png" alt="Como crest" loading="lazy"><span>Como</span></a>
     </div>
     <div style="margin-top:28px;"><a href="browse-europe.html" class="btn btn--accent">Browse all international fixtures →</a></div>
   </div>
@@ -75,6 +89,10 @@
 
 <div id="site-footer"></div>
 <script src="js/data.js"></script><script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script><script src="js/business-config.js"></script><script src="js/nav.js"></script>
-<script>initPage('football');</script>
+<script>
+  initPage('football');
+
+  renderCompetitionFixtures('Serie A', 'comp-fixtures');
+</script>
 </body>
 </html>

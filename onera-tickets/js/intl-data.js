@@ -37,6 +37,7 @@ var INTL_CLUBS = {
   BEN: { name: 'Benfica',             venue: 'Estádio da Luz',                city: 'Lisbon',      country: 'Portugal',     logo: 'https://crests.football-data.org/1903.png' },
   ALN: { name: 'Al Nassr',            venue: 'Al-Awwal Park',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: 'https://r2.thesportsdb.com/images/media/team/badge/84yvqi1748524565.png/tiny'                                        },
   ALH: { name: 'Al Hilal',            venue: 'Kingdom Arena',                 city: 'Riyadh',      country: 'Saudi Arabia', logo: 'https://r2.thesportsdb.com/images/media/team/badge/w0b80d1661656916.png/tiny'                                        },
+  COM: { name: 'Como 1907',           venue: 'Stadio Giuseppe Sinigaglia',    city: 'Como',        country: 'Italy',        logo: 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Logo_Como_1907_2019.png'                                          },
 };
 
 /* Away team logos — football-data.org IDs */
@@ -456,8 +457,7 @@ var _IL = {
 };
 
 var INTL_STD_INC  = ['Match ticket in your chosen stand', 'Section confirmed before matchday — specify preference at enquiry', 'Digital ticket delivery via WhatsApp and email by your host', 'Named Onera host on WhatsApp from booking to full time'];
-var INTL_CLUB_INC = ['Hospitality seat in Club section', 'Club level access and lounge', 'Official programme', 'Onera host on-site'];
-var INTL_SUITE_INC= ['Private suite (up to 12 guests)', 'Dedicated Onera host', 'Official programme', 'VIP car parking'];
+var INTL_HOSP_INC = ['Hospitality package for this fixture', 'Exact options (lounge, suite, seat category) discussed with your host', 'Named Onera host on WhatsApp from booking to full time', 'Official programme where available'];
 
 var INTL_FAQS = [
   { q: 'Are these home fixtures?', a: 'Yes — all Onera international packages are for the club\'s home fixtures at their own stadium. You attend as a hospitality guest of the home club.' },
@@ -495,11 +495,10 @@ function _mf(id, homeKey, awayName, awayKey, date, kickoff, comp, round, compTag
     marquee: marquee || false,
     tier: 'b6',
     imgLabel: h.venue + ' · ' + comp,
-    seatsDefault: { standard: seats[0], club: seats[1], suite: seats[2] },
+    seatsDefault: { standard: seats[0], hospitality: seats[1] },
     packages: {
-      standard: { name: 'MATCH SEAT',      tag: 'Category 1',          defaultPrice: prices[0], includes: INTL_STD_INC,   type: 'enquire', featured: true, stripeLink: '' },
-      club:     { name: 'CLUB LEVEL',       tag: 'Hospitality Package', defaultPrice: prices[1], includes: INTL_CLUB_INC,  type: 'enquire', stripeLink: '' },
-      suite:    { name: 'EXECUTIVE SUITE',  tag: 'Private Box',         defaultPrice: prices[2], includes: INTL_SUITE_INC, type: 'enquire', stripeLink: '' }
+      standard:    { name: 'MATCH SEAT',  tag: '', defaultPrice: prices[0], includes: INTL_STD_INC,  type: 'enquire', featured: true, stripeLink: '' },
+      hospitality: { name: 'HOSPITALITY', tag: '', defaultPrice: null,      includes: INTL_HOSP_INC, type: 'enquire', stripeLink: '' }
     },
     timeline: _intlTimeline(h.name, awayName, comp, kickoff, h.venue),
     faqs: INTL_FAQS
@@ -545,15 +544,15 @@ var INTL_FIXTURES = [
   _mf('intl-bvb-bun-2', 'BVB', 'Bayer Leverkusen',  'LEV', '2026-10-18', '18:30', 'Bundesliga',       'Matchday 9',       'Bundesliga · 2026/27', false, [200,  440, 1050], [18,10, 5]),
 
   /* ── Juventus ── */
-  _mf('intl-juv-ucl-1', 'JUV', 'UCL Home - Game 1', null, '2026-10-23', '21:00', 'Champions League', 'League Phase MD3', 'UCL · 2026/27', false, [340,  760, 1850], [14, 8, 4]),
-  _mf('intl-juv-ucl-2', 'JUV', 'UCL Home - Game 2', null, '2026-12-03', '21:00', 'Champions League', 'League Phase MD6', 'UCL · 2026/27', false, [340,  760, 1850], [12, 7, 3]),
+  _mf('intl-juv-uel-1', 'JUV', 'UEL Home - Game 1', null, 'TBC', '21:00', 'Europa League', 'League Phase MD3', 'UEL · 2026/27', false, [340,  760, 1850], [14, 8, 4]),
+  _mf('intl-juv-uel-2', 'JUV', 'UEL Home - Game 2', null, 'TBC', '21:00', 'Europa League', 'League Phase MD6', 'UEL · 2026/27', false, [340,  760, 1850], [12, 7, 3]),
   _mf('intl-juv-sa-1',  'JUV', 'Inter Milan',       'INT', '2027-05-16', '20:45', 'Serie A',          'Derby d\'Italia',  'Serie A · 2026/27', true,  [340,  760, 1850], [14, 8, 4]),
   _mf('intl-juv-sa-2',  'JUV', 'AC Milan',          'MIL', '2026-09-06', '18:45', 'Serie A',          'Matchday 3',       'Serie A · 2026/27', false, [260,  580, 1400], [16, 9, 4]),
   _mf('intl-juv-sa-3',  'JUV', 'Napoli',            'NAP', '2027-01-17', '20:45', 'Serie A',          'Matchday 21',      'Serie A · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
 
   /* ── AC Milan ── */
-  _mf('intl-mil-ucl-1', 'MIL', 'UCL Home - Game 1', null, '2026-09-30', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [360,  820, 2000], [14, 8, 4]),
-  _mf('intl-mil-ucl-2', 'MIL', 'UCL Home - Game 2', null, '2026-11-26', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [320,  720, 1750], [14, 8, 4]),
+  _mf('intl-mil-uel-1', 'MIL', 'UEL Home - Game 1', null, 'TBC', '21:00', 'Europa League', 'League Phase MD2', 'UEL · 2026/27', false, [360,  820, 2000], [14, 8, 4]),
+  _mf('intl-mil-uel-2', 'MIL', 'UEL Home - Game 2', null, 'TBC', '21:00', 'Europa League', 'League Phase MD5', 'UEL · 2026/27', false, [320,  720, 1750], [14, 8, 4]),
   _mf('intl-mil-sa-1',  'MIL', 'Inter Milan',       'INT', '2026-11-01', '20:45', 'Serie A',          'Derby della Madonnina', 'Serie A · 2026/27', true, [360, 820, 2000], [12, 7, 3]),
   _mf('intl-mil-sa-2',  'MIL', 'Juventus',          'JUV', '2026-11-22', '20:45', 'Serie A',          'Matchday 14',      'Serie A · 2026/27', false, [260,  580, 1400], [16, 9, 4]),
   _mf('intl-mil-sa-3',  'MIL', 'Napoli',            'NAP', '2027-01-10', '20:45', 'Serie A',          'Matchday 20',      'Serie A · 2026/27', false, [240,  540, 1300], [16, 9, 4]),
@@ -609,21 +608,30 @@ var INTL_FIXTURES = [
   _mf('intl-rom-sa-1',  'ROM', 'Lazio',             'LAZ', 'TBC', '18:00', 'Serie A',          'Derby della Capitale', 'Serie A · 2026/27', true,  [280, 720, 1800], [14, 8, 4]),
   _mf('intl-rom-sa-2',  'ROM', 'Juventus',          'JUV', 'TBC', '20:45', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [240, 600, 1500], [18,10, 4]),
   _mf('intl-rom-sa-3',  'ROM', 'Inter Milan',       'INT', 'TBC', '20:45', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [240, 600, 1500], [18,10, 4]),
-  _mf('intl-rom-uel-1', 'ROM', 'UEL Home - Game 1',               null,  'TBC', '21:00', 'Europa League',    'League Phase MD2', 'UEL · 2026/27', false, [260, 650, 1600], [16, 9, 4]),
-  _mf('intl-rom-uel-2', 'ROM', 'UEL Home - Game 2',               null,  'TBC', '21:00', 'Europa League',    'League Phase MD5', 'UEL · 2026/27', false, [260, 650, 1600], [16, 9, 4]),
+  _mf('intl-rom-ucl-1', 'ROM', 'UCL Home - Game 1',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [260, 650, 1600], [16, 9, 4]),
+  _mf('intl-rom-ucl-2', 'ROM', 'UCL Home - Game 2',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [260, 650, 1600], [16, 9, 4]),
 
   /* ── Atalanta ── */
   _mf('intl-ata-sa-1',  'ATA', 'Inter Milan',       'INT', 'TBC', '20:45', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', true,  [240, 600, 1500], [16, 9, 4]),
   _mf('intl-ata-sa-2',  'ATA', 'Juventus',          'JUV', 'TBC', '20:45', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [200, 500, 1250], [18,10, 5]),
   _mf('intl-ata-sa-3',  'ATA', 'AC Milan',          'MIL', 'TBC', '15:00', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [200, 500, 1250], [18,10, 5]),
-  _mf('intl-ata-ucl-1', 'ATA', 'UCL Home - Game 1',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
-  _mf('intl-ata-ucl-2', 'ATA', 'UCL Home - Game 2',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
+  _mf('intl-ata-uecl-1', 'ATA', 'UECL Home - Game 1',               null,  'TBC', '21:00', 'Conference League', 'League Phase MD2', 'UECL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
+  _mf('intl-ata-uecl-2', 'ATA', 'UECL Home - Game 2',               null,  'TBC', '21:00', 'Conference League', 'League Phase MD5', 'UECL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
+
+  /* ── Como 1907 — first-ever Champions League qualification, 2025/26
+     Serie A finish. No confirmed fixture list yet; opponents below are
+     illustrative Serie A rivals, not a real released calendar. ── */
+  _mf('intl-com-sa-1',  'COM', 'Inter Milan',       'INT', 'TBC', 'TBC', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', true,  [180, 420, 1050], [18,10, 5]),
+  _mf('intl-com-sa-2',  'COM', 'AC Milan',          'MIL', 'TBC', 'TBC', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [180, 420, 1050], [18,10, 5]),
+  _mf('intl-com-sa-3',  'COM', 'Juventus',          'JUV', 'TBC', 'TBC', 'Serie A',          'Matchday TBC',     'Serie A · 2026/27', false, [180, 420, 1050], [18,10, 5]),
+  _mf('intl-com-ucl-1', 'COM', 'UCL Home - Game 1',               null,  'TBC', 'TBC', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [220, 520, 1300], [16, 9, 4]),
+  _mf('intl-com-ucl-2', 'COM', 'UCL Home - Game 2',               null,  'TBC', 'TBC', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [220, 520, 1300], [16, 9, 4]),
 
   /* ── AS Monaco ── */
   _mf('intl-mon-l1-1',  'MON', 'Paris Saint-Germain','PSG','TBC', '21:00', 'Ligue 1',          'Matchday TBC',     'Ligue 1 · 2026/27', true,  [380, 950, 2600], [10, 6, 3]),
   _mf('intl-mon-l1-2',  'MON', 'Olympique Marseille','MAR','TBC', '17:05', 'Ligue 1',          'Matchday TBC',     'Ligue 1 · 2026/27', false, [320, 800, 2200], [12, 7, 3]),
-  _mf('intl-mon-ucl-1', 'MON', 'UCL Home - Game 1',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [400,1000, 2800], [10, 6, 3]),
-  _mf('intl-mon-ucl-2', 'MON', 'UCL Home - Game 2',               null,  'TBC', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [400,1000, 2800], [10, 6, 3]),
+  _mf('intl-mon-uecl-1', 'MON', 'UECL Home - Game 1',               null,  'TBC', '21:00', 'Conference League', 'League Phase MD2', 'UECL · 2026/27', false, [400,1000, 2800], [10, 6, 3]),
+  _mf('intl-mon-uecl-2', 'MON', 'UECL Home - Game 2',               null,  'TBC', '21:00', 'Conference League', 'League Phase MD5', 'UECL · 2026/27', false, [400,1000, 2800], [10, 6, 3]),
 
   /* ── PSV Eindhoven ── */
   _mf('intl-psv-ere-1', 'PSV', 'Ajax',              'AJX', '2027-04-24', '18:45', 'Eredivisie',       'De Topper',        'Eredivisie · 2026/27', true,  [200, 500, 1200], [16, 9, 5]),
@@ -917,6 +925,8 @@ var INTL_FIXTURES = [
   _mf('intl-lil-lgx-15', 'LIL', 'FC Metz', 'FC14', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lil-lgx-16', 'LIL', 'FC Lorient', 'FC15', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lil-lgx-17', 'LIL', 'Paris FC', 'PA11', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
+  _mf('intl-lil-ucl-1', 'LIL', 'UCL Home - Game 1', null, 'TBC', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
+  _mf('intl-lil-ucl-2', 'LIL', 'UCL Home - Game 2', null, 'TBC', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
   _mf('intl-lyo-lgx-1', 'LYO', 'Paris Saint-Germain', 'PA12', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lyo-lgx-2', 'LYO', 'AS Monaco', 'AS7', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lyo-lgx-3', 'LYO', 'Lille OSC', 'LI3', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
@@ -934,6 +944,8 @@ var INTL_FIXTURES = [
   _mf('intl-lyo-lgx-15', 'LYO', 'FC Metz', 'FC17', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lyo-lgx-16', 'LYO', 'FC Lorient', 'FC18', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-lyo-lgx-17', 'LYO', 'Paris FC', 'PA13', 'TBC', 'TBC', 'Ligue 1', 'Matchday TBC', 'Ligue 1 · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
+  _mf('intl-lyo-ucl-1', 'LYO', 'UCL Home - Game 1', null, 'TBC', '21:00', 'Champions League', 'League Phase MD2', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
+  _mf('intl-lyo-ucl-2', 'LYO', 'UCL Home - Game 2', null, 'TBC', '21:00', 'Champions League', 'League Phase MD5', 'UCL · 2026/27', false, [240, 600, 1500], [14, 8, 4]),
   _mf('intl-ajx-lgx-1', 'AJX', 'AZ Alkmaar', 'AZA', '2026-10-31', '21:00', 'Eredivisie', 'Matchday 11', 'Eredivisie · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-ajx-lgx-2', 'AJX', 'FC Twente', 'FCT', '2027-04-03', 'TBC', 'Eredivisie', 'Matchday 28', 'Eredivisie · 2026/27', false, [220,  520, 1300], [16, 9, 4]),
   _mf('intl-ajx-lgx-3', 'AJX', 'FC Utrecht', 'FCU', '2026-12-05', 'TBC', 'Eredivisie', 'Matchday 15', 'Eredivisie · 2026/27', false, [220,  520, 1300], [16, 9, 4]),

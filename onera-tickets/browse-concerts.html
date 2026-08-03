@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Concert Tickets &amp; VIP Hospitality 2026 — Onera</title>
-  <meta name="description" content="Premium seats and VIP hospitality for the world's biggest stadium and arena tours — Lady Gaga, Ed Sheeran, Taylor Swift, Beyoncé, Coldplay and more. UK, US and European dates." />
+  <title>Concert Tickets 2026/27 — Floor, Seated &amp; Premium | Onera</title>
+  <meta name="description" content="Floor, seated and premium tickets for the world's biggest stadium and arena tours — The Weeknd, Ariana Grande, BTS, BIGBANG, Olivia Rodrigo and more. UK, US, European and Asian dates." />
   <meta property="og:title" content="Concert Tickets &amp; VIP Hospitality 2026 — Onera Hospitality" />
-  <meta property="og:description" content="Floor tickets, VIP hospitality and premium packages for the biggest stadium and arena tours worldwide." />
+  <meta property="og:description" content="Floor, seated and premium tickets for the biggest stadium and arena tours worldwide." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://onera.co.uk/browse-concerts.html" />
   <meta property="og:image" content="https://onera.co.uk/brand_assets/og-image.jpg" />
@@ -91,6 +91,21 @@
     .tier-option__name { font-family:var(--font-display); font-size:14px; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); margin-bottom:4px; }
     .tier-option__cta { font-family:var(--font-mono); font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
 
+    /* Pick a section and a ticket count, then enquire — the two things
+       every concert enquiry needs before a host can quote anything. */
+    .gig-enquire { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+    .gig-enquire__field { display:flex; flex-direction:column; gap:6px; }
+    .gig-enquire__label { font-family:var(--font-mono); font-size:8px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); }
+    .gig-enquire__sel { min-width:190px; background:transparent; border:1px solid var(--line); padding:11px 12px; font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); cursor:pointer; outline:none; transition:border-color .15s ease; }
+    .gig-enquire__sel--qty { min-width:88px; }
+    .gig-enquire__sel:hover { border-color:var(--ink); }
+    .gig-enquire__sel:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .gig-enquire__btn { background:var(--accent); border:1px solid var(--accent); padding:12px 26px; font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink); cursor:pointer; transition:background-color .15s ease, transform .15s cubic-bezier(.2,.8,.3,1); }
+    .gig-enquire__btn:hover { background:#F0722F; }
+    .gig-enquire__btn:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+    .gig-enquire__btn:active { transform:translateY(1px); }
+    @media (max-width:600px) { .gig-enquire__sel, .gig-enquire__field, .gig-enquire__btn { width:100%; } }
+
     .enquiry-band { background:var(--ink); padding:60px var(--gutter,40px); }
     .enquiry-band-inner { max-width:760px; margin:0 auto; text-align:center; }
     .enquiry-band h2 { font-family:var(--font-display); font-size:clamp(26px,4vw,42px); text-transform:uppercase; letter-spacing:.02em; color:var(--bone); margin-bottom:12px; }
@@ -120,7 +135,7 @@
 <div class="sport-hero">
   <div class="sport-hero__kicker reveal"><span class="live-dot"></span>Concerts · Stadium &amp; Arena · Global</div>
   <h1 class="sport-hero__title reveal-clip">Concerts</h1>
-  <p class="sport-hero__sub reveal reveal-delay-2">Floor tickets, seated and VIP hospitality for the world's biggest touring acts — UK, US, Europe and beyond. Standard seat or full VIP package with pre-show access. Every sold-out tour, we can still source.</p>
+  <p class="sport-hero__sub reveal reveal-delay-2">Floor, seated and premium tickets for the world's biggest touring acts — UK, US, Europe, Asia and beyond. Choose your section and how many tickets you need, and a named host confirms availability before you pay.</p>
   <div class="sport-hero__stats reveal reveal-delay-3">
     <div><div class="sport-stat__num">80+</div><div class="sport-stat__label">Tours worldwide</div></div>
     <div><div class="sport-stat__num">30+</div><div class="sport-stat__label">Countries covered</div></div>
@@ -128,33 +143,27 @@
   </div>
 </div>
 
-<!-- FEATURED: LADY GAGA -->
+<!-- FEATURED: THE WEEKND -->
 <div class="featured-event">
   <div class="featured-event__inner">
     <div>
-      <div class="featured-event__badge"><span class="live-dot"></span> Featured tour · 2026</div>
-      <div class="featured-event__name">Lady Gaga</div>
-      <div class="featured-event__tour">The Mayhem Ball Tour</div>
-      <div class="featured-event__desc">Lady Gaga's first headline stadium tour in a decade — one of the most ambitious live productions ever staged, with a 26-date world run taking in the UK, Europe and the United States. Officially sold out globally. We still source floor, seated, and VIP packages for every date.</div>
-      <div class="featured-event__dates">
-        <div class="featured-event__date-row"><div><div class="featured-event__date-info">18–22 Jul 2026</div><div class="featured-event__date-venue">Wembley Stadium · London</div></div><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.3);">4 nights</span></div>
-        <div class="featured-event__date-row"><div><div class="featured-event__date-info">2–4 Aug 2026</div><div class="featured-event__date-venue">MetLife Stadium · East Rutherford, NJ</div></div><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.3);">3 nights</span></div>
-        <div class="featured-event__date-row"><div><div class="featured-event__date-info">9–10 Aug 2026</div><div class="featured-event__date-venue">SoFi Stadium · Los Angeles, CA</div></div><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.3);">2 nights</span></div>
-        <div class="featured-event__date-row"><div><div class="featured-event__date-info">25–26 Aug 2026</div><div class="featured-event__date-venue">Stade de France · Paris</div></div><span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.3);">2 nights</span></div>
-        <div style="padding-top:8px;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,238,228,.3);">+ 16 more dates across US, Europe &amp; Oceania</div>
-      </div>
+      <div class="featured-event__badge"><span class="live-dot"></span> Featured · Stadium</div>
+      <div class="featured-event__name">The Weeknd<br>Wembley Stadium</div>
+      <div class="featured-event__venue">Wembley Stadium · London</div>
+      <div class="featured-event__date">14, 15, 16 &amp; 18 August 2026 · After Hours Til Dawn</div>
+      <div class="featured-event__desc">Four nights at Wembley with Playboi Carti to close the European leg of the After Hours Til Dawn stadium tour — the biggest production the tour has carried. Pitch standing, lower and upper tier seating available across all four dates.</div>
     </div>
     <div class="featured-event__tiers">
-      <a href="enquiry.html?event=lady-gaga-2026&tier=standard" class="featured-event__tier">
-        <div class="featured-event__tier-label">Tier 1</div>
-        <div class="featured-event__tier-name">Standard Seat</div>
-        <div class="featured-event__tier-inc">Premium arena or stadium seating · All dates available · Onera host contact</div>
+      <a href="enquiry.html?event=the-weeknd-2026&amp;section=Floor+%2F+Standing&amp;guests=2" class="featured-event__tier">
+        <div class="featured-event__tier-label">Pitch</div>
+        <div class="featured-event__tier-name">Floor / Standing</div>
+        <div class="featured-event__tier-inc">Standing pitch access · Closest to the stage · Onera host contact</div>
         <div class="featured-event__tier-cta">Enquire for availability →</div>
       </a>
-      <a href="enquiry.html?event=lady-gaga-2026&tier=hospitality" class="featured-event__tier featured-event__tier--hosp">
-        <div class="featured-event__tier-label">Tier 2</div>
-        <div class="featured-event__tier-name">VIP Hospitality</div>
-        <div class="featured-event__tier-inc">VIP area or floor access · Pre-show hospitality · Premium seating · Dedicated Onera host</div>
+      <a href="enquiry.html?event=the-weeknd-2026&amp;section=Lower+Tier+Seated&amp;guests=2" class="featured-event__tier">
+        <div class="featured-event__tier-label">Seated</div>
+        <div class="featured-event__tier-name">Lower / Upper Tier</div>
+        <div class="featured-event__tier-inc">Seated across all tiers · Groups seated together where available · Onera host contact</div>
         <div class="featured-event__tier-cta">Enquire for availability →</div>
       </a>
     </div>
@@ -194,267 +203,453 @@
     </div>
   </div>
 
-  <!-- ED SHEERAN -->
-  <div class="artist-item reveal" data-genre="pop" data-regions="uk europe">
+  <!-- THE WEEKND -->
+  <div class="artist-item reveal" data-genre="rnb" data-regions="uk asia">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
-        <div class="artist-item__genre">Pop · Stadium</div>
-        <div class="artist-item__name">Ed Sheeran</div>
-        <div class="artist-item__tour">Stadium Tour 2026</div>
+        <div class="artist-item__genre">R&B · Stadium</div>
+        <div class="artist-item__name">The Weeknd</div>
+        <div class="artist-item__tour">After Hours Til Dawn — Stadium Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">12 dates · UK &amp; Europe</div>
+        <div class="artist-item__count">5 dates · Asia & UK</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">Ed Sheeran's summer stadium run — intimate storytelling at enormous scale. Sold out across all UK dates and most European shows. We source floor, general admission, seated and VIP packages across the full tour.</div>
+      <div class="artist-item__desc">The Weeknd's stadium world tour closes its European leg with a four-night Wembley Stadium run alongside Playboi Carti. Dark, cinematic production at the biggest scale the tour has played.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">18 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Jun 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">8 Aug 2026</div><div><div class="tour-date-row__venue">Tokyo Dome</div><div class="tour-date-row__city">Tokyo, Japan</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=the-weeknd-2026&amp;date=8+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">14 Aug 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=the-weeknd-2026&amp;date=14+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">15 Aug 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=the-weeknd-2026&amp;date=15+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">16 Aug 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=the-weeknd-2026&amp;date=16+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">18 Aug 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=the-weeknd-2026&amp;date=18+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=ed-sheeran-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=ed-sheeran-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="the-weeknd-2026" data-name="The Weeknd" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
 
-  <!-- TAYLOR SWIFT -->
-  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa europe">
-    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
-      <div class="artist-item__left">
-        <div class="artist-item__genre">Pop · Stadium</div>
-        <div class="artist-item__name">Taylor Swift</div>
-        <div class="artist-item__tour">The Eras Tour — Final Leg</div>
-      </div>
-      <div class="artist-item__right">
-        <div class="artist-item__count">18+ dates · Global</div>
-        <div class="artist-item__arrow">↓</div>
-      </div>
-    </button>
-    <div class="artist-item__body">
-      <div class="artist-item__desc">The Eras Tour — the highest-grossing concert tour in history — continues into 2026 with its final global leg. Every date has been sold out through official channels within minutes. We source floor pit, seated and VIP hospitality packages across all remaining dates.</div>
-      <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">8–9 May 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">23–24 May 2026</div><div><div class="tour-date-row__venue">Aviva Stadium</div><div class="tour-date-row__city">Dublin, Ireland</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">6–7 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">10 Jul 2026</div><div><div class="tour-date-row__venue">Gillette Stadium</div><div class="tour-date-row__city">Foxborough, MA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">17–18 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">25 Jul 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-      </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=taylor-swift-eras-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor Pit</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=taylor-swift-eras-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- BEYONCÉ -->
-  <div class="artist-item reveal" data-genre="rnb" data-regions="uk usa europe">
-    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
-      <div class="artist-item__left">
-        <div class="artist-item__genre">R&amp;B / Pop · Stadium</div>
-        <div class="artist-item__name">Beyoncé</div>
-        <div class="artist-item__tour">Cowboy Carter World Tour</div>
-      </div>
-      <div class="artist-item__right">
-        <div class="artist-item__count">20+ dates · Global</div>
-        <div class="artist-item__arrow">↓</div>
-      </div>
-    </button>
-    <div class="artist-item__body">
-      <div class="artist-item__desc">Beyoncé's Cowboy Carter World Tour is the most anticipated stadium run of 2026 — a full-scale visual spectacle supporting the Grammy-sweeping album. European and UK dates officially sold out. Hospitality and VIP packages sourced across all dates.</div>
-      <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">14–15 Jun 2026</div><div><div class="tour-date-row__venue">Tottenham Hotspur Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">20 Jun 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">27 Jun 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Johan Cruyff Arena</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">26 Jul 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">2–3 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=beyonce-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-      </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=beyonce-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=beyonce-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- COLDPLAY -->
-  <div class="artist-item reveal" data-genre="rock" data-regions="uk usa europe">
-    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
-      <div class="artist-item__left">
-        <div class="artist-item__genre">Rock / Pop · Stadium</div>
-        <div class="artist-item__name">Coldplay</div>
-        <div class="artist-item__tour">Music of the Spheres World Tour</div>
-      </div>
-      <div class="artist-item__right">
-        <div class="artist-item__count">24+ dates · Global</div>
-        <div class="artist-item__arrow">↓</div>
-      </div>
-    </button>
-    <div class="artist-item__body">
-      <div class="artist-item__desc">The highest-grossing tour in history continues — Coldplay's Music of the Spheres run has played to over 10 million fans across 6 continents. The light wristbands, confetti cannons and full production remain the benchmark for stadium live music. We source seats across all remaining dates.</div>
-      <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">15–16 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Sep 2026</div><div><div class="tour-date-row__venue">Olympiastadion</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Oct 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Oct 2026</div><div><div class="tour-date-row__venue">Rose Bowl</div><div class="tour-date-row__city">Pasadena, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=coldplay-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-      </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=coldplay-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Seated / Floor</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=coldplay-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
-      </div>
-    </div>
-  </div>
-
-  <!-- BST HYDE PARK -->
+  <!-- ARIANA GRANDE -->
   <div class="artist-item reveal" data-genre="pop" data-regions="uk">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
-        <div class="artist-item__genre">Festival · London</div>
-        <div class="artist-item__name">BST Hyde Park</div>
-        <div class="artist-item__tour">British Summer Time 2026</div>
+        <div class="artist-item__genre">Pop · Arena</div>
+        <div class="artist-item__name">Ariana Grande</div>
+        <div class="artist-item__tour">The Eternal Sunshine Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">4 dates · London</div>
+        <div class="artist-item__count">2 dates · UK</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">BST Hyde Park returns across two weekends in July — one of London's great summer traditions. General admission, premium viewing platforms and full hospitality packages available for all four dates.</div>
+      <div class="artist-item__desc">Ariana Grande's first tour in seven years takes over The O2 for an extended London residency running from mid-August into September. Every night sold out on general sale.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">4 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">5 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">11 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Jul 2026</div><div><div class="tour-date-row__venue">Hyde Park</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">15 Aug 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ariana-grande-2026&amp;date=15+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">1 Sep 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=ariana-grande-2026&amp;date=1+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=bst-hyde-park-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">General / Seated</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=bst-hyde-park-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">Premium Viewing</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="ariana-grande-2026" data-name="Ariana Grande" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
 
-  <!-- DUA LIPA -->
-  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa europe">
+  <!-- DRAKE -->
+  <div class="artist-item reveal" data-genre="hiphop" data-regions="uk">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Hip-Hop · Arena</div>
+        <div class="artist-item__name">Drake</div>
+        <div class="artist-item__tour">It's All a Blur Tour — Chapter 2</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">2 dates · UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">The North American leg has finished. Drake closes the tour with a two-night stand at The O2 in London.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">8 Aug 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=drake-2026&amp;date=8+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">9 Aug 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=drake-2026&amp;date=9+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="drake-2026" data-name="Drake" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OLIVIA RODRIGO -->
+  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa europe asia oceania">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
         <div class="artist-item__genre">Pop · Arena</div>
-        <div class="artist-item__name">Dua Lipa</div>
-        <div class="artist-item__tour">Radical Optimism Tour</div>
+        <div class="artist-item__name">Olivia Rodrigo</div>
+        <div class="artist-item__tour">GUTS World Tour — Extended, then The Unraveled Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">14 dates · UK, US &amp; Europe</div>
+        <div class="artist-item__count">9 dates · Asia & Europe & Oceania & UK & USA</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">Dua Lipa's Radical Optimism tour — one of the biggest pop arena productions in the world, extended into autumn 2026. Every arena date sold out. We source floor, seated and full VIP hospitality packages.</div>
+      <div class="artist-item__desc">The extended GUTS run closes with the Asian and Australian legs in September. The Unraveled Tour then brings an eleven-night O2 residency to London in spring 2027.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">14 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">15 Sep 2026</div><div><div class="tour-date-row__venue">Co-op Live</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Sep 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">26 Sep 2026</div><div><div class="tour-date-row__venue">Accor Arena</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">3 Oct 2026</div><div><div class="tour-date-row__venue">Mercedes-Benz Arena</div><div class="tour-date-row__city">Berlin, Germany</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">15 Oct 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">Crypto.com Arena</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">7 Aug 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=7+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">14 Aug 2026</div><div><div class="tour-date-row__venue">Ziggo Dome</div><div class="tour-date-row__city">Amsterdam, Netherlands</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=14+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">21 Aug 2026</div><div><div class="tour-date-row__venue">Barclays Center</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=21+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">28 Aug 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=28+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">10 Sep 2026</div><div><div class="tour-date-row__venue">Tokyo Garden Theatre</div><div class="tour-date-row__city">Tokyo, Japan</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=10+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">17 Sep 2026</div><div><div class="tour-date-row__venue">Rod Laver Arena</div><div class="tour-date-row__city">Melbourne, Australia</div></div><div class="tour-date-row__region">🌊 Oceania</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=17+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">20 Sep 2026</div><div><div class="tour-date-row__venue">Qudos Bank Arena</div><div class="tour-date-row__city">Sydney, Australia</div></div><div class="tour-date-row__region">🌊 Oceania</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=20+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">5 Apr 2027</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=5+Apr+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">10 May 2027</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=olivia-rodrigo-2026&amp;date=10+May+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=dua-lipa-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=dua-lipa-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="olivia-rodrigo-2026" data-name="Olivia Rodrigo" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
 
-  <!-- CHAPPELL ROAN -->
-  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa">
+  <!-- BIGBANG -->
+  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa europe asia oceania">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
-        <div class="artist-item__genre">Pop / Alt · Arena</div>
-        <div class="artist-item__name">Chappell Roan</div>
-        <div class="artist-item__tour">Pink Pony World Tour</div>
+        <div class="artist-item__genre">K-Pop · Stadium</div>
+        <div class="artist-item__name">BIGBANG</div>
+        <div class="artist-item__tour">20th Anniversary World Stadium Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">10 dates · UK &amp; US</div>
+        <div class="artist-item__count">8 dates · Asia & Europe & Oceania & UK & USA</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">The biggest breakthrough artist of 2024 graduates to arenas for her first headline world tour. Sold out in minutes across every market. We source floor, seating block and VIP packages for UK and US dates.</div>
+      <div class="artist-item__desc">BIGBANG's 31-show 20th anniversary run — the group's first world stadium tour in a decade. Opens in Goyang and runs through to the end of February 2027 across Asia, North America, Europe and Australia. Per-city dates are released leg by leg; tell us the city and we will confirm as they land.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">22 Oct 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">25–26 Oct 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">14 Nov 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">21 Nov 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">21 Aug 2026</div><div><div class="tour-date-row__venue">Goyang Stadium</div><div class="tour-date-row__city">Goyang, South Korea</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=bigbang-2026&amp;date=21+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Autumn 2026</div><div><div class="tour-date-row__venue">Tokyo Dome / Kyocera Dome</div><div class="tour-date-row__city">Tokyo & Osaka, Japan</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=bigbang-2026&amp;date=Autumn+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Autumn 2026</div><div><div class="tour-date-row__venue">Oakland Arena</div><div class="tour-date-row__city">Oakland, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bigbang-2026&amp;date=Autumn+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Autumn 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bigbang-2026&amp;date=Autumn+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Winter 2026</div><div><div class="tour-date-row__venue">Accor Arena</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=bigbang-2026&amp;date=Winter+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Winter 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bigbang-2026&amp;date=Winter+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Early 2027</div><div><div class="tour-date-row__venue">Qudos Bank Arena</div><div class="tour-date-row__city">Sydney, Australia</div></div><div class="tour-date-row__region">🌊 Oceania</div><a href="enquiry.html?event=bigbang-2026&amp;date=Early+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Early 2027</div><div><div class="tour-date-row__venue">Impact Arena</div><div class="tour-date-row__city">Bangkok, Thailand</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=bigbang-2026&amp;date=Early+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=chappell-roan-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=chappell-roan-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="bigbang-2026" data-name="BIGBANG" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
 
-  <!-- SABRINA CARPENTER -->
-  <div class="artist-item reveal" data-genre="pop" data-regions="uk usa">
+  <!-- BTS -->
+  <div class="artist-item reveal" data-genre="pop" data-regions="usa europe asia oceania americas">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
-        <div class="artist-item__genre">Pop · Arena</div>
-        <div class="artist-item__name">Sabrina Carpenter</div>
-        <div class="artist-item__tour">Short n' Sweet World Tour</div>
+        <div class="artist-item__genre">K-Pop · Stadium</div>
+        <div class="artist-item__name">BTS</div>
+        <div class="artist-item__tour">ARIRANG World Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">8 dates · UK &amp; US</div>
+        <div class="artist-item__count">6 dates · Americas & Asia & Oceania</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">Sabrina Carpenter's Short n' Sweet World Tour continues into late 2026. One of the most in-demand live acts of 2025/26 — all UK and US dates sold out. Floor, seated and VIP available.</div>
+      <div class="artist-item__desc">The biggest K-pop tour ever staged — 82 shows across 34 cities in 23 countries, running through to March 2027. The Latin American leg runs through October 2026, Southeast Asia closes out the year, and Australia follows in early 2027.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">28 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">29 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">2 Dec 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Dec 2026</div><div><div class="tour-date-row__venue">Madison Square Garden</div><div class="tour-date-row__city">New York, NY</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">19 Dec 2026</div><div><div class="tour-date-row__venue">Kia Forum</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Oct 2026</div><div><div class="tour-date-row__venue">Estadio River Plate</div><div class="tour-date-row__city">Buenos Aires, Argentina</div></div><div class="tour-date-row__region">🌎 Americas</div><a href="enquiry.html?event=bts-2026&amp;date=Oct+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Oct 2026</div><div><div class="tour-date-row__venue">Estadio Monumental</div><div class="tour-date-row__city">Lima, Peru</div></div><div class="tour-date-row__region">🌎 Americas</div><a href="enquiry.html?event=bts-2026&amp;date=Oct+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Nov 2026</div><div><div class="tour-date-row__venue">Bulacan Philippine Arena</div><div class="tour-date-row__city">Manila, Philippines</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=bts-2026&amp;date=Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Dec 2026</div><div><div class="tour-date-row__venue">Singapore National Stadium</div><div class="tour-date-row__city">Singapore</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=bts-2026&amp;date=Dec+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Early 2027</div><div><div class="tour-date-row__venue">Marvel Stadium</div><div class="tour-date-row__city">Melbourne, Australia</div></div><div class="tour-date-row__region">🌊 Oceania</div><a href="enquiry.html?event=bts-2026&amp;date=Early+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">Early 2027</div><div><div class="tour-date-row__venue">Accor Stadium</div><div class="tour-date-row__city">Sydney, Australia</div></div><div class="tour-date-row__region">🌊 Oceania</div><a href="enquiry.html?event=bts-2026&amp;date=Early+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=sabrina-carpenter-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Arena Seat</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=sabrina-carpenter-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="bts-2026" data-name="BTS" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
 
-  <!-- BAD BUNNY -->
-  <div class="artist-item reveal" data-genre="latin" data-regions="usa europe americas">
+  <!-- BON JOVI -->
+  <div class="artist-item reveal" data-genre="rock" data-regions="uk">
     <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
       <div class="artist-item__left">
-        <div class="artist-item__genre">Reggaeton / Latin · Stadium</div>
-        <div class="artist-item__name">Bad Bunny</div>
-        <div class="artist-item__tour">Most Wanted World Tour</div>
+        <div class="artist-item__genre">Rock · Stadium</div>
+        <div class="artist-item__name">Bon Jovi</div>
+        <div class="artist-item__tour">Forever Tour</div>
       </div>
       <div class="artist-item__right">
-        <div class="artist-item__count">16+ dates · US &amp; Europe</div>
+        <div class="artist-item__count">3 dates · UK</div>
         <div class="artist-item__arrow">↓</div>
       </div>
     </button>
     <div class="artist-item__body">
-      <div class="artist-item__desc">Bad Bunny — the most-streamed artist on Spotify for four consecutive years — brings his Most Wanted World Tour to North America and Europe. Every date sold out instantly. Floor, suite and full VIP hospitality available.</div>
+      <div class="artist-item__desc">Bon Jovi return to Wembley Stadium for three nights in September — four decades of stadium anthems in the biggest venue in the country.</div>
       <div class="tour-dates">
-        <div class="tour-date-row"><div class="tour-date-row__date">8–9 Aug 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">16 Aug 2026</div><div><div class="tour-date-row__venue">SoFi Stadium</div><div class="tour-date-row__city">Los Angeles, CA</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">6 Sep 2026</div><div><div class="tour-date-row__venue">Stade de France</div><div class="tour-date-row__city">Paris, France</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
-        <div class="tour-date-row"><div class="tour-date-row__date">12 Sep 2026</div><div><div class="tour-date-row__venue">Bernabéu Stadium</div><div class="tour-date-row__city">Madrid, Spain</div></div><div class="tour-date-row__region">🌍 Europe</div><a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">4 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bon-jovi-2026&amp;date=4+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">6 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bon-jovi-2026&amp;date=6+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">9 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=bon-jovi-2026&amp;date=9+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
       </div>
-      <div class="tier-options">
-        <a href="enquiry.html?event=bad-bunny-2026&tier=standard" class="tier-option"><span class="tier-option__label">Standard</span><span class="tier-option__name">Floor / Seated</span><span class="tier-option__cta">Enquire →</span></a>
-        <a href="enquiry.html?event=bad-bunny-2026&tier=hospitality" class="tier-option"><span class="tier-option__label">Hospitality</span><span class="tier-option__name">VIP Package</span><span class="tier-option__cta">Enquire →</span></a>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="bon-jovi-2026" data-name="Bon Jovi" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DILJIT DOSANJH -->
+  <div class="artist-item reveal" data-genre="pop" data-regions="uk">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Pop · Stadium</div>
+        <div class="artist-item__name">Diljit Dosanjh</div>
+        <div class="artist-item__tour">Aura Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">1 date · UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">The biggest Punjabi live show ever staged in the UK, headlining Wembley Stadium. A single date and the highest-demand night of the September stadium calendar.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">12 Sep 2026</div><div><div class="tour-date-row__venue">Wembley Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=diljit-dosanjh-2026&amp;date=12+Sep+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="diljit-dosanjh-2026" data-name="Diljit Dosanjh" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOAH KAHAN -->
+  <div class="artist-item reveal" data-genre="rock" data-regions="uk">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Folk-Rock · Arena</div>
+        <div class="artist-item__name">Noah Kahan</div>
+        <div class="artist-item__tour">The Great Divide Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">3 dates · UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">Noah Kahan's UK arena run through November — Glasgow, Manchester and a London finish at The O2. One of the fastest-selling folk-rock tours of the decade.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">5 Nov 2026</div><div><div class="tour-date-row__venue">OVO Hydro</div><div class="tour-date-row__city">Glasgow, Scotland</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=noah-kahan-2026&amp;date=5+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">10 Nov 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=noah-kahan-2026&amp;date=10+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">17 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=noah-kahan-2026&amp;date=17+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="noah-kahan-2026" data-name="Noah Kahan" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DON TOLIVER -->
+  <div class="artist-item reveal" data-genre="hiphop" data-regions="uk">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Hip-Hop · Arena</div>
+        <div class="artist-item__name">Don Toliver</div>
+        <div class="artist-item__tour">Nitrous Octane World Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">4 dates · UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">Don Toliver's UK leg runs across four cities in late November, closing in London.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">18 Nov 2026</div><div><div class="tour-date-row__venue">First Direct Arena</div><div class="tour-date-row__city">Leeds, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=don-toliver-2026&amp;date=18+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">20 Nov 2026</div><div><div class="tour-date-row__venue">Utilita Arena</div><div class="tour-date-row__city">Birmingham, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=don-toliver-2026&amp;date=20+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Nov 2026</div><div><div class="tour-date-row__venue">AO Arena</div><div class="tour-date-row__city">Manchester, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=don-toliver-2026&amp;date=22+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">23 Nov 2026</div><div><div class="tour-date-row__venue">The O2 Arena</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=don-toliver-2026&amp;date=23+Nov+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="don-toliver-2026" data-name="Don Toliver" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GREEN DAY -->
+  <div class="artist-item reveal" data-genre="rock" data-regions="usa americas">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Rock · Stadium</div>
+        <div class="artist-item__name">Green Day</div>
+        <div class="artist-item__tour">Saviors World Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">2 dates · Americas & USA</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">The UK and European legs have finished. The Saviors tour closes with US and South American stadium dates.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">9 Aug 2026</div><div><div class="tour-date-row__venue">MetLife Stadium</div><div class="tour-date-row__city">East Rutherford, NJ</div></div><div class="tour-date-row__region">🇺🇸 USA</div><a href="enquiry.html?event=green-day-2026&amp;date=9+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">16 Aug 2026</div><div><div class="tour-date-row__venue">Estadio River Plate</div><div class="tour-date-row__city">Buenos Aires, Argentina</div></div><div class="tour-date-row__region">🌎 Americas</div><a href="enquiry.html?event=green-day-2026&amp;date=16+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="green-day-2026" data-name="Green Day" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALVIN HARRIS -->
+  <div class="artist-item reveal" data-genre="edm" data-regions="uk asia">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">EDM · Festival</div>
+        <div class="artist-item__name">Calvin Harris</div>
+        <div class="artist-item__tour">Motion World Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">2 dates · Asia & UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">Calvin Harris closes the Motion tour with his Ultra Korea headline slot and a Belfast open-air show.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">15 Aug 2026</div><div><div class="tour-date-row__venue">Ultra Korea</div><div class="tour-date-row__city">Seoul, South Korea</div></div><div class="tour-date-row__region">🌏 Asia</div><a href="enquiry.html?event=calvin-harris-2026&amp;date=15+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+        <div class="tour-date-row"><div class="tour-date-row__date">22 Aug 2026</div><div><div class="tour-date-row__venue">Boucher Road Playing Fields</div><div class="tour-date-row__city">Belfast, Northern Ireland</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=calvin-harris-2026&amp;date=22+Aug+2026&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="calvin-harris-2026" data-name="Calvin Harris" onclick="gigEnquire(this)">Enquire →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAROL G -->
+  <div class="artist-item reveal" data-genre="pop" data-regions="uk">
+    <button class="artist-item__trigger" onclick="toggleArtist(this)" aria-expanded="false">
+      <div class="artist-item__left">
+        <div class="artist-item__genre">Latin Pop · Stadium</div>
+        <div class="artist-item__name">Karol G</div>
+        <div class="artist-item__tour">Tropicoqueta World Tour</div>
+      </div>
+      <div class="artist-item__right">
+        <div class="artist-item__count">1 date · UK</div>
+        <div class="artist-item__arrow">↓</div>
+      </div>
+    </button>
+    <div class="artist-item__body">
+      <div class="artist-item__desc">The biggest Latin live show in the world comes to Tottenham Hotspur Stadium in summer 2027.</div>
+      <div class="tour-dates">
+        <div class="tour-date-row"><div class="tour-date-row__date">6 Jul 2027</div><div><div class="tour-date-row__venue">Tottenham Hotspur Stadium</div><div class="tour-date-row__city">London, England</div></div><div class="tour-date-row__region">🇬🇧 UK</div><a href="enquiry.html?event=karol-g-2027&amp;date=6+Jul+2027&amp;guests=2" class="tour-date-row__enquire">Enquire →</a></div>
+      </div>
+      <div class="gig-enquire">
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Section</span>
+          <select class="gig-enquire__sel" data-role="section"><option>Floor / Standing</option><option>Lower Tier Seated</option><option>Upper Tier Seated</option><option>Premium / Early Entry</option></select>
+        </label>
+        <label class="gig-enquire__field">
+          <span class="gig-enquire__label">Tickets</span>
+          <select class="gig-enquire__sel gig-enquire__sel--qty" data-role="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select>
+        </label>
+        <button type="button" class="gig-enquire__btn" data-event="karol-g-2027" data-name="Karol G" onclick="gigEnquire(this)">Enquire →</button>
       </div>
     </div>
   </div>
@@ -475,7 +670,7 @@
 <div class="enquiry-band">
   <div class="enquiry-band-inner">
     <h2>Group night out<br>or corporate event?</h2>
-    <p>Multiple seats together, VIP suite access, and a night to remember. We put together group packages for concerts across the world — tell us the show, size and what you need.</p>
+    <p>Multiple seats together, floor or premium sections, and a night to remember. We put together group bookings for concerts across the world — tell us the show, how many of you there are, and which section you want.</p>
     <a href="enquiry.html?sport=concerts&type=group" class="btn btn--accent">Get in touch ↗</a>
   </div>
 </div>
@@ -523,6 +718,19 @@
   /* ── Render new artists from concerts-data.js ── */
   var REGION_FLAGS = { uk:'🇬🇧 UK', usa:'🇺🇸 US', europe:'🌍 Europe', asia:'🌏 Asia', americas:'🌎 Americas', oceania:'🇦🇺 Oceania' };
 
+  /* Carry the chosen section and ticket count through to the enquiry
+     form, so the host has what they need without a second exchange. */
+  function gigEnquire(btn) {
+    var wrap = btn.closest('.gig-enquire');
+    if (!wrap) return;
+    var section = wrap.querySelector('[data-role="section"]');
+    var guests  = wrap.querySelector('[data-role="guests"]');
+    var url = 'enquiry.html?event=' + encodeURIComponent(btn.getAttribute('data-event'))
+      + '&section=' + encodeURIComponent(section ? section.value : '')
+      + '&guests=' + encodeURIComponent(guests ? guests.value : '');
+    window.location.href = url;
+  }
+
   function renderConcertsData() {
     var container = document.getElementById('artist-roster-extra');
     if (!container || typeof CONCERTS_DATA === 'undefined') return;
@@ -556,9 +764,9 @@
         + '<span class="tier-option__label">Standard</span>'
         + '<span class="tier-option__name">Seated / Floor</span>'
         + '<span class="tier-option__cta">Enquire →</span></a>'
-        + '<a href="enquiry.html?event=' + a.id + '&amp;tier=hospitality" class="tier-option">'
-        + '<span class="tier-option__label">Hospitality</span>'
-        + '<span class="tier-option__name">VIP Package</span>'
+        + '<a href="enquiry.html?event=' + a.id + '&amp;section=Premium+%2F+Early+Entry" class="tier-option">'
+        + '<span class="tier-option__label">Premium</span>'
+        + '<span class="tier-option__name">Early Entry</span>'
         + '<span class="tier-option__cta">Enquire →</span></a>'
         + '</div></div></div>';
     }).join('');

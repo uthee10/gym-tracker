@@ -48,6 +48,38 @@ function renderUtilBar() {
   return '';
 }
 
+/* Sub-navigation per sport. Only pages that actually exist are listed —
+   a menu entry pointing at a 404 is worse than no menu at all. */
+var NAV_MENUS = {
+  football: [
+    { href: 'premier-league.html',    label: 'Premier League' },
+    { href: 'champions-league.html',  label: 'Champions League' },
+    { href: 'europa-league.html',     label: 'Europa League' },
+    { href: 'conference-league.html', label: 'Conference League' },
+    { href: 'la-liga.html',           label: 'La Liga' },
+    { href: 'serie-a.html',           label: 'Serie A' },
+    { href: 'bundesliga.html',        label: 'Bundesliga' },
+    { href: 'ligue-1.html',           label: 'Ligue 1' },
+    { href: 'browse-europe.html',     label: 'International', rule: true },
+    { href: 'browse.html',            label: 'All fixtures' },
+  ],
+  boxing:   [{ href: 'browse-boxing.html',   label: 'All fight nights' }],
+  concerts: [{ href: 'browse-concerts.html', label: 'All concerts' }],
+  tennis:   [{ href: 'browse-tennis.html',   label: 'All tournaments' }],
+  f1:       [{ href: 'browse-f1.html',       label: 'All race weekends' }],
+};
+
+function renderNavMenu(key) {
+  var items = NAV_MENUS[key];
+  if (!items || items.length < 2) return '';
+  return '<div class="nav-menu" role="menu">'
+    + items.map(function (i) {
+        return '<a role="menuitem" href="' + i.href + '"'
+          + (i.rule ? ' class="nav-menu__rule"' : '') + '>' + i.label + '</a>';
+      }).join('')
+    + '</div>';
+}
+
 function renderNav(active) {
   const links = [
     { href: 'browse.html',         label: 'Football',   key: 'football' },
@@ -66,7 +98,10 @@ function renderNav(active) {
         <span class="nav-logo__sub">Hospitality</span>
       </a>
       <ul class="nav-links">
-        ${links.map(l => `<li><a href="${l.href}"${active === l.key ? ' class="active"' : ''}${l.highlight ? ' style="color:#C9A84C;font-weight:600;"' : ''}>${l.label}</a></li>`).join('')}
+        ${links.map(l => {
+          const menu = renderNavMenu(l.key);
+          return `<li${menu ? ' class="nav-has-menu"' : ''}><a href="${l.href}"${active === l.key ? ' class="active"' : ''}${l.highlight ? ' style="color:#C9A84C;font-weight:600;"' : ''}${menu ? ' aria-haspopup="true" aria-expanded="false"' : ''}>${l.label}${menu ? '<span class="nav-caret" aria-hidden="true">▾</span>' : ''}</a>${menu}</li>`;
+        }).join('')}
       </ul>
       <div class="nav-actions">
         <a href="https://wa.me/447359915354" target="_blank" rel="noopener" class="nav-phone" style="font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;color:var(--muted);text-decoration:none;display:none;" id="nav-phone-link">WhatsApp Us</a>
@@ -834,6 +869,66 @@ function _injectScrollAnimations() {
   }
 }
 
+/* ─── Competition label normalisation ───────────────────
+   Fixtures carry three overlapping labels: `competition` (the
+   machine value), `tag` and `compTag` (display badges, which
+   often append a season — "PREMIER LEAGUE · 2026/27"). Filtering
+   on the raw value produced duplicate options for the same
+   competition, and a mis-encoded separator could surface as a
+   U+FFFD replacement character. Fold everything to one canonical
+   label before it reaches a dropdown. */
+var ONERA_COMP_CANON = {
+  'premier league': 'Premier League',
+  'pl': 'Premier League',
+  'english premier league': 'Premier League',
+  'champions league': 'Champions League',
+  'ucl': 'Champions League',
+  'uefa champions league': 'Champions League',
+  'europa league': 'Europa League',
+  'uel': 'Europa League',
+  'uefa europa league': 'Europa League',
+  'conference league': 'Conference League',
+  'uecl': 'Conference League',
+  'uefa conference league': 'Conference League',
+  'europa conference league': 'Conference League',
+  'fa cup': 'FA Cup',
+  'carabao cup': 'Carabao Cup',
+  'efl cup': 'Carabao Cup',
+  'league cup': 'Carabao Cup',
+  'la liga': 'La Liga',
+  'laliga': 'La Liga',
+  'serie a': 'Serie A',
+  'bundesliga': 'Bundesliga',
+  'ligue 1': 'Ligue 1',
+  'uefa nations league': 'UEFA Nations League',
+  'nations league': 'UEFA Nations League'
+};
+
+function oneraCompetitionOf(f) {
+  if (!f) return '';
+  var c = f.competition || f.tag || f.compTag || '';
+  c = String(c);
+  /* repair a separator that lost its encoding somewhere upstream */
+  c = c.replace(/\uFFFD/g, '·');
+  /* drop a trailing season suffix — "La Liga · 2026/27" → "La Liga" */
+  c = c.replace(/\s*[·–—|\-\/]?\s*20\d\d\s*[\/–—-]\s*\d{2,4}\s*$/, '');
+  c = c.replace(/^\s+|\s+$/g, '');
+  if (!c) return '';
+  var canon = ONERA_COMP_CANON[c.toLowerCase()];
+  return canon || c;
+}
+
+/* month bucket key: "2026-08", or "TBC" when there is no date */
+function oneraMonthKey(f) {
+  return (f && f.date && f.date !== 'TBC') ? String(f.date).slice(0, 7) : 'TBC';
+}
+function oneraMonthLabel(key) {
+  if (key === 'TBC') return 'Date TBC';
+  var p = key.split('-');
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, 1);
+  return d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+}
+
 /* ═══════════════════════════════════════════════════════
    SHARED FIXTURE CARD RENDERER — one implementation for
    every club page, with club crests on each card (crests
@@ -851,6 +946,7 @@ function oneraLogoImg(logo, name, size, style) {
 
 function oneraFixtureCard(f, viewClubKey) {
   var lo = (typeof getLowestPrice === 'function') ? getLowestPrice(f) : null;
+  var isHomeForViewer = !!viewClubKey && f.homeShort === viewClubKey;
   var isAwayForViewer = !!viewClubKey && f.awayShort === viewClubKey && f.homeShort !== viewClubKey;
   var d = f.date && f.date !== 'TBC'
     ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) + (f.kickoff && f.kickoff !== 'TBC' ? ' · ' + f.kickoff : '')
@@ -859,18 +955,25 @@ function oneraFixtureCard(f, viewClubKey) {
   var aCrest = oneraLogoImg(f.awayLogo || (typeof TEAM_LOGOS !== 'undefined' && TEAM_LOGOS[f.awayShort]) || null, f.away, 22, 'margin-right:8px;');
   /* Away fixtures link to the same page as everyone else — the home
      club's page — there is no separate "away" page to route to. A
-     small tag sits in the meta row (in its own flex group with the
-     date, so it never collides with it) to mark it as an away
-     fixture, and the viewer's own club is weighted so it reads at a
-     glance which side of the fixture this club page belongs to. */
+     HOME / AWAY badge sits in the meta row (in its own flex group with
+     the date, so it never collides with it) so it reads at a glance
+     which side of the fixture this club page belongs to. The badge is
+     omitted entirely on competition pages, where there is no club to
+     be relative to. */
+  var badge = '';
+  if (isHomeForViewer) {
+    badge = '<span class="fixture-card__side fixture-card__side--home">Home</span>';
+  } else if (isAwayForViewer) {
+    badge = '<span class="fixture-card__side fixture-card__side--away">Away</span>';
+  }
   var homeNameHtml = isAwayForViewer ? '<span style="font-weight:700;">' + f.home + '</span>' : '<span>' + f.home + '</span>';
-  var awayNameHtml = (!isAwayForViewer && viewClubKey && f.homeShort === viewClubKey)
+  var awayNameHtml = isHomeForViewer
     ? '<span style="font-weight:700;">' + f.away + '</span>' : '<span>' + f.away + '</span>';
   return '<a href="event.html?id=' + f.id + '" class="fixture-card">'
     + '<div class="fixture-card__body">'
     + '<div class="fixture-card__meta"><span class="fixture-card__tag">' + (f.tag || f.compTag || '') + '</span>'
     + '<span style="display:flex;align-items:center;gap:8px;">'
-    +   (isAwayForViewer ? '<span style="font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--bone);padding:3px 7px;flex-shrink:0;">Away</span>' : '')
+    +   badge
     +   '<span style="opacity:.6;font-size:11px;white-space:nowrap;">' + d + '</span>'
     + '</span></div>'
     + '<div class="fixture-card__teams" style="font-size:20px;">'
@@ -883,104 +986,562 @@ function oneraFixtureCard(f, viewClubKey) {
     + '</div></div></div></a>';
 }
 
-function renderClubFixtures(clubKey, elId) {
-  var el = document.getElementById(elId);
-  if (!el) return;
-  var fixtures = [];
-  /* A club's own page shows both its home fixtures and its away
-     fixtures. Every fixture still has exactly one underlying page —
-     owned by the home club — so an away fixture card here links to
-     that same home-club page rather than a separate one. */
-  try { fixtures = getFixtures().filter(function (f) { return f.homeShort === clubKey || f.awayShort === clubKey; }); } catch (e) {}
-  if (!fixtures.length && typeof getIntlFixturesByClub === 'function') {
-    try { fixtures = getIntlFixturesByClub(clubKey); } catch (e) {}
-  }
-  if (!fixtures.length) {
-    el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;">No upcoming fixtures</div>';
-    return;
-  }
-  fixtures.sort(function (a, b) {
-    var da = a.date === 'TBC' ? '9999' : a.date, db = b.date === 'TBC' ? '9999' : b.date;
+/* ═══════════════════════════════════════════════════════
+   FIXTURE FILTER BAR — shared by club pages and competition
+   hubs. Built from the site's existing vocabulary: the same
+   .chip buttons as browse.html and the same mono-uppercase
+   select as the currency picker on event.html. The styles
+   below only ever scope inside .onera-fbar; they never touch
+   the global .chip rule.
+═══════════════════════════════════════════════════════ */
+function oneraFilterStyles() {
+  if (document.getElementById('onera-fbar-css')) return;
+  var s = document.createElement('style');
+  s.id = 'onera-fbar-css';
+  s.textContent = [
+    '.onera-fbar{display:flex;flex-direction:column;gap:12px;margin:0 0 22px;}',
+    '.onera-fbar__search{position:relative;}',
+    '.onera-fbar__input{width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);padding:12px 14px 12px 38px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);outline:none;transition:border-color .15s ease;}',
+    '.onera-fbar__input:hover{border-color:var(--ink);}',
+    '.onera-fbar__input:focus{border-color:var(--accent);}',
+    '.onera-fbar__input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+    '.onera-fbar__icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.4;pointer-events:none;}',
+    '.onera-fbar__controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}',
+    '.onera-fbar__seg{display:flex;flex-wrap:wrap;gap:0;}',
+    /* reuse .chip's look, but never transition:all — transform + colour only */
+    '.onera-fbar .chip{transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .15s cubic-bezier(.2,.8,.3,1);}',
+    '.onera-fbar__seg .chip{margin-left:-1px;}',
+    '.onera-fbar__seg .chip:first-child{margin-left:0;}',
+    '.onera-fbar .chip:not(.active):hover{background:var(--bone-soft);color:var(--ink);border-color:var(--ink);}',
+    '.onera-fbar .chip.active{background:var(--ink);color:var(--bone);border-color:var(--ink);position:relative;z-index:1;}',
+    '.onera-fbar .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;z-index:2;}',
+    '.onera-fbar .chip:active{transform:translateY(1px);}',
+    '.onera-fbar__sel{max-width:100%;background:transparent;border:1px solid var(--line);padding:9px 12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer;outline:none;transition:border-color .15s ease,background-color .15s ease;}',
+    '.onera-fbar__sel:hover{border-color:var(--ink);background:var(--bone-soft);}',
+    '.onera-fbar__sel:focus{border-color:var(--accent);}',
+    '.onera-fbar__sel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+    '.onera-fbar__sel:active{border-color:var(--accent);}',
+    '.onera-fbar__sel[data-on="1"]{border-color:var(--accent);color:var(--accent-deep);}',
+    '.onera-fbar__meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}',
+    '.onera-fbar__count{color:var(--ink);}',
+    '.onera-fbar__reset{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;transition:opacity .15s ease,transform .15s cubic-bezier(.2,.8,.3,1);}',
+    '.onera-fbar__reset:hover{opacity:.72;}',
+    '.onera-fbar__reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+    '.onera-fbar__reset:active{transform:translateY(1px);}',
+    '.onera-fbar__more{display:flex;justify-content:center;margin:28px 0 4px;}',
+    '.onera-fbar__morebtn{background:transparent;border:1px solid var(--ink);padding:13px 30px;font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .15s cubic-bezier(.2,.8,.3,1);}',
+    '.onera-fbar__morebtn:hover{background:var(--ink);color:var(--bone);}',
+    '.onera-fbar__morebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+    '.onera-fbar__morebtn:active{transform:translateY(1px);}',
+    '.fixture-card__side{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:3px 7px;flex-shrink:0;line-height:1.35;}',
+    '.fixture-card__side--home{background:var(--accent);color:var(--bone);}',
+    '.fixture-card__side--away{background:var(--ink);color:var(--bone);}',
+    /* a long competition tag wraps to 2–3 lines on a narrow card; keep the
+       badge + date group pinned to the tag's first line instead of floating
+       against its vertical centre. Scoped with :has() so only cards that
+       actually carry a badge are touched — browsers without :has() simply
+       drop the rule and keep today's centring. */
+    '.fixture-card__meta:has(.fixture-card__side){align-items:flex-start;gap:8px;}',
+    '@media(max-width:600px){',
+    '.onera-fbar__controls{gap:6px;}',
+    '.onera-fbar .chip{padding:8px 12px;font-size:10px;}',
+    /* full-width selects below 600px — at 390px a half-width select
+       clips its own "All competitions" label */
+    '.onera-fbar__sel{padding:9px 10px;font-size:10px;flex:1 1 100%;min-width:0;}',
+    '.onera-fbar__input{font-size:10px;letter-spacing:.08em;}',
+    '}'
+  ].join('');
+  document.head.appendChild(s);
+}
+
+/* Accent-insensitive lowercase fold — typing "atletico" must match
+   "Atlético", "munchen" must match "München" */
+function oneraFoldSearch(s) {
+  s = (s || '').toLowerCase();
+  try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+  return s;
+}
+
+/* Build a folded searchable haystack per fixture once (home, away,
+   venue, city, competition/tag, and the human-formatted date string
+   so a user can type "aug" or "2027" and match what they see). */
+function oneraFixtureHaystack(f) {
+  var d = f.date && f.date !== 'TBC'
+    ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : 'Date TBC';
+  return oneraFoldSearch([f.home, f.away, f.venue, f.city, oneraCompetitionOf(f), f.tag, f.compTag, d, f.kickoff].join(' '));
+}
+
+function oneraSortFixtures(list) {
+  list.sort(function (a, b) {
+    var da = (!a.date || a.date === 'TBC') ? '9999' : a.date;
+    var db = (!b.date || b.date === 'TBC') ? '9999' : b.date;
     return da < db ? -1 : da > db ? 1 : 0;
   });
+  return list;
+}
 
-  /* club's display name, for the filter placeholder + empty state */
-  var clubDisplayName = fixtures[0]
-    ? (fixtures[0].homeShort === clubKey ? fixtures[0].home : fixtures[0].away)
-    : clubKey;
+/* De-duplicating collector — domestic and international datasets
+   overlap for clubs that appear in both, and a fixture must never
+   render twice. */
+function oneraMergeFixtures() {
+  var out = [], seen = {}, i, j, list, f;
+  for (i = 0; i < arguments.length; i++) {
+    list = arguments[i];
+    if (!list || !list.length) continue;
+    for (j = 0; j < list.length; j++) {
+      f = list[j];
+      if (!f) continue;
+      var key = f.id || (f.home + '|' + f.away + '|' + f.date);
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push(f);
+    }
+  }
+  return out;
+}
 
-  /* Accent-insensitive lowercase fold — typing "atletico" must match
-     "Atlético", "munchen" must match "München" */
-  function _foldSearch(s) {
-    s = (s || '').toLowerCase();
-    try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
-    return s;
+/* ═══════════════════════════════════════════════════════
+   THE ENGINE. opts:
+     el          — grid element the cards render into
+     fixtures    — already-merged, already-sorted array
+     label       — human name used in placeholder + empty state
+     clubKey     — set on club pages; drives HOME/AWAY badge + toggle
+     showSide    — home/away/all toggle (club pages only)
+     showComp    — competition dropdown (off when the page IS one comp)
+═══════════════════════════════════════════════════════ */
+function oneraRenderFixtureList(opts) {
+  var el = opts.el;
+  var fixtures = opts.fixtures;
+  var label = opts.label || '';
+  var clubKey = opts.clubKey || null;
+  var showSide = !!opts.showSide;
+  var showComp = !!opts.showComp;
+  var baseId = opts.baseId;
+
+  oneraFilterStyles();
+
+  var i;
+  for (i = 0; i < fixtures.length; i++) {
+    fixtures[i]._search = oneraFixtureHaystack(fixtures[i]);
+    fixtures[i]._comp = oneraCompetitionOf(fixtures[i]);
+    fixtures[i]._month = oneraMonthKey(fixtures[i]);
   }
 
-  /* Build a folded searchable haystack per fixture once (home, away,
-     venue, city, competition/tag, and the human-formatted date string
-     so a user can type "aug" or "2027" and match what they see). */
-  function fixtureHaystack(f) {
-    var d = f.date && f.date !== 'TBC'
-      ? new Date(f.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-      : 'Date TBC';
-    return _foldSearch([f.home, f.away, f.venue, f.city, f.competition, f.tag, f.compTag, d, f.kickoff].join(' '));
+  /* distinct option values, taken from the fixtures actually present */
+  function distinct(fn) {
+    var seen = {}, out = [];
+    for (var k = 0; k < fixtures.length; k++) {
+      var v = fn(fixtures[k]);
+      if (!v || seen[v]) continue;
+      seen[v] = 1; out.push(v);
+    }
+    return out;
   }
-  for (var i = 0; i < fixtures.length; i++) { fixtures[i]._search = fixtureHaystack(fixtures[i]); }
+  var comps = distinct(function (f) { return f._comp; }).sort();
+  var venues = distinct(function (f) { return f.venue; }).sort();
+  var months = distinct(function (f) { return f._month; }).sort(function (a, b) {
+    if (a === 'TBC') return 1;
+    if (b === 'TBC') return -1;
+    return a < b ? -1 : a > b ? 1 : 0;
+  });
 
-  /* this input FILTERS the club's own list — anyone expecting a
+  var state = { q: '', side: 'all', comp: '', venue: '', month: '' };
+
+  /* this bar FILTERS this page's own list — anyone expecting a
      sitewide search gets an explicit escape hatch to browse?q= */
-  function _allGamesLink(q) {
+  function allGamesLink(q) {
     return '<div style="grid-column:1/-1;padding:14px 0 0;text-align:center;">'
       + '<a href="browse.html?q=' + encodeURIComponent(q) + '" style="font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;">Search all fixtures for “' + q + '” →</a>'
       + '</div>';
   }
 
-  function renderList(q) {
-    var raw = (q || '').replace(/^\s+|\s+$/g, '');
-    /* tokenised AND-match, "v"/"vs" connectors ignored — so
-       "arsenal v chelsea" works the same as "chelsea" here */
-    var toks = _foldSearch(raw).split(/\s+/).filter(function (t) {
-      return t && t !== 'v' && t !== 'vs' && t !== 'x' && t !== '-';
-    });
-    var shown = toks.length
-      ? fixtures.filter(function (f) {
-          for (var ti = 0; ti < toks.length; ti++) if (f._search.indexOf(toks[ti]) === -1) return false;
-          return true;
-        })
-      : fixtures;
+  function activeFilterWords() {
+    var parts = [];
+    if (state.side === 'home') parts.push('Home only');
+    if (state.side === 'away') parts.push('Away only');
+    if (state.comp) parts.push(state.comp);
+    if (state.venue) parts.push(state.venue);
+    if (state.month) parts.push(oneraMonthLabel(state.month));
+    if (state.q) parts.push('“' + state.q + '”');
+    return parts;
+  }
+
+  var countEl = null, resetEl = null, moreWrap = null, moreBtn = null;
+
+  function matches(f) {
+    if (state.side === 'home' && !(clubKey && f.homeShort === clubKey)) return false;
+    if (state.side === 'away' && !(clubKey && f.awayShort === clubKey && f.homeShort !== clubKey)) return false;
+    if (state.comp && f._comp !== state.comp) return false;
+    if (state.venue && f.venue !== state.venue) return false;
+    if (state.month && f._month !== state.month) return false;
+    if (state.q) {
+      /* tokenised AND-match, "v"/"vs" connectors ignored — so
+         "arsenal v chelsea" works the same as "chelsea" here */
+      var toks = oneraFoldSearch(state.q).split(/\s+/).filter(function (t) {
+        return t && t !== 'v' && t !== 'vs' && t !== 'x' && t !== '-';
+      });
+      for (var ti = 0; ti < toks.length; ti++) {
+        if (f._search.indexOf(toks[ti]) === -1) return false;
+      }
+    }
+    return true;
+  }
+
+  /* Long lists (Serie A ships 133) render a page at a time. paint()
+     draws the current page; renderList() is what every filter calls,
+     so changing a filter always drops back to page one. */
+  var PAGE_SIZE = 24;
+  var limit = PAGE_SIZE;
+
+  function paint() {
+    var shown = fixtures.filter(matches);
+    var words = activeFilterWords();
+    var slice = shown.slice(0, limit);
+
+    if (countEl) {
+      countEl.textContent = slice.length < shown.length
+        ? 'Showing ' + slice.length + ' of ' + shown.length
+        : shown.length + (shown.length === 1 ? ' fixture' : ' fixtures');
+    }
+    if (resetEl) {
+      resetEl.style.display = words.length ? '' : 'none';
+    }
+    if (moreBtn) {
+      var rest = shown.length - slice.length;
+      moreWrap.style.display = rest > 0 ? '' : 'none';
+      moreBtn.textContent = 'Load ' + Math.min(PAGE_SIZE, rest) + ' more';
+    }
+
     if (!shown.length) {
-      el.innerHTML = '<div style="grid-column:1/-1;padding:40px 0 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;">No ' + clubDisplayName + ' fixtures match “' + raw + '”</div>'
-        + _allGamesLink(raw);
+      var msg = 'No ' + (label ? label + ' ' : '') + 'fixtures match';
+      msg += words.length ? ': ' + words.join(' · ') : ' these filters';
+      el.innerHTML = '<div style="grid-column:1/-1;padding:40px 0 0;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;line-height:1.8;">' + msg + '</div>'
+        + (state.q ? allGamesLink(state.q) : '');
       return;
     }
-    el.innerHTML = shown.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('')
-      + (raw ? _allGamesLink(raw) : '');
+    el.innerHTML = slice.map(function (f) { return oneraFixtureCard(f, clubKey); }).join('')
+      + (state.q ? allGamesLink(state.q) : '');
   }
 
-  /* Inject the search bar once, immediately before the fixtures grid,
-     inside the same parent. Guard against re-renders so typing state is
-     preserved and we never stack two inputs. */
-  var searchId = elId + '-search';
-  if (el.parentNode && !document.getElementById(searchId)) {
-    var wrap = document.createElement('div');
-    wrap.style.cssText = 'position:relative;margin-bottom:20px;';
+  function renderList() { limit = PAGE_SIZE; paint(); }
+
+  /* ── build the bar once, immediately before the grid, inside the
+     same parent. Guard against re-renders so typing state is
+     preserved and we never stack two bars. ── */
+  var barId = baseId + '-fbar';
+  if (el.parentNode && !document.getElementById(barId)) {
+    var bar = document.createElement('div');
+    bar.className = 'onera-fbar';
+    bar.id = barId;
+
+    /* free-text search */
+    var searchWrap = document.createElement('div');
+    searchWrap.className = 'onera-fbar__search';
     var input = document.createElement('input');
     input.type = 'text';
-    input.id = searchId;
+    input.id = baseId + '-search';
+    input.className = 'onera-fbar__input';
     input.setAttribute('autocomplete', 'off');
-    input.placeholder = 'FILTER ' + clubDisplayName.toUpperCase() + ' FIXTURES — OPPONENT, VENUE, DATE…';
-    input.style.cssText = 'width:100%;box-sizing:border-box;background:transparent;border:1px solid var(--line);padding:12px 14px 12px 38px;font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);outline:none;';
-    input.addEventListener('focus', function () { input.style.borderColor = 'var(--accent)'; });
-    input.addEventListener('blur', function () { input.style.borderColor = 'var(--line)'; });
-    input.addEventListener('input', function () { renderList(input.value); });
+    input.setAttribute('aria-label', 'Filter ' + (label || 'fixtures'));
+    input.placeholder = 'FILTER ' + (label ? label.toUpperCase() + ' ' : '') + 'FIXTURES — OPPONENT, VENUE, DATE…';
+    input.addEventListener('input', function () { state.q = input.value.replace(/^\s+|\s+$/g, ''); renderList(); });
     var icon = document.createElement('span');
+    icon.className = 'onera-fbar__icon';
     icon.textContent = '⌕';
-    icon.style.cssText = 'position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.4;pointer-events:none;';
-    wrap.appendChild(input);
-    wrap.appendChild(icon);
-    el.parentNode.insertBefore(wrap, el);
+    icon.setAttribute('aria-hidden', 'true');
+    searchWrap.appendChild(input);
+    searchWrap.appendChild(icon);
+    bar.appendChild(searchWrap);
+
+    var controls = document.createElement('div');
+    controls.className = 'onera-fbar__controls';
+
+    /* home / away / all */
+    var sideBtns = [];
+    if (showSide && clubKey) {
+      var seg = document.createElement('div');
+      seg.className = 'onera-fbar__seg';
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Home or away');
+      ['all', 'home', 'away'].forEach(function (side) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (side === 'all' ? ' active' : '');
+        b.textContent = side === 'all' ? 'All' : side === 'home' ? 'Home' : 'Away';
+        b.setAttribute('data-side', side);
+        b.setAttribute('aria-pressed', side === 'all' ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          state.side = side;
+          sideBtns.forEach(function (o) {
+            var on = o.getAttribute('data-side') === side;
+            o.className = 'chip' + (on ? ' active' : '');
+            o.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          renderList();
+        });
+        sideBtns.push(b);
+        seg.appendChild(b);
+      });
+      controls.appendChild(seg);
+    }
+
+    /* dropdowns — only rendered when there is more than one value to
+       choose between, so a single-venue page isn't given a dead control */
+    function addSelect(key, allLabel, values, labelFn) {
+      if (values.length < 2) return null;
+      var sel = document.createElement('select');
+      sel.className = 'onera-fbar__sel';
+      sel.id = baseId + '-' + key;
+      sel.setAttribute('aria-label', allLabel);
+      sel.appendChild(new Option(allLabel, ''));
+      values.forEach(function (v) { sel.appendChild(new Option(labelFn ? labelFn(v) : v, v)); });
+      sel.addEventListener('change', function () {
+        state[key] = sel.value;
+        sel.setAttribute('data-on', sel.value ? '1' : '0');
+        renderList();
+      });
+      controls.appendChild(sel);
+      return sel;
+    }
+
+    var compSel = showComp ? addSelect('comp', 'All competitions', comps) : null;
+    var venueSel = addSelect('venue', 'All venues', venues);
+    var monthSel = addSelect('month', 'All months', months, oneraMonthLabel);
+
+    bar.appendChild(controls);
+
+    /* count + reset */
+    var meta = document.createElement('div');
+    meta.className = 'onera-fbar__meta';
+    countEl = document.createElement('span');
+    countEl.className = 'onera-fbar__count';
+    countEl.id = baseId + '-count';
+    countEl.setAttribute('aria-live', 'polite');
+    resetEl = document.createElement('button');
+    resetEl.type = 'button';
+    resetEl.className = 'onera-fbar__reset';
+    resetEl.id = baseId + '-reset';
+    resetEl.textContent = 'Reset filters';
+    resetEl.style.display = 'none';
+    resetEl.addEventListener('click', function () {
+      state.q = ''; state.side = 'all'; state.comp = ''; state.venue = ''; state.month = '';
+      input.value = '';
+      sideBtns.forEach(function (o) {
+        var on = o.getAttribute('data-side') === 'all';
+        o.className = 'chip' + (on ? ' active' : '');
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      [compSel, venueSel, monthSel].forEach(function (s) {
+        if (s) { s.value = ''; s.setAttribute('data-on', '0'); }
+      });
+      renderList();
+      input.focus();
+    });
+    meta.appendChild(countEl);
+    meta.appendChild(resetEl);
+    bar.appendChild(meta);
+
+    el.parentNode.insertBefore(bar, el);
+
+    /* "Load more" lives AFTER the grid and outside it, so redrawing
+       el.innerHTML (including the empty state) never destroys it */
+    moreWrap = document.createElement('div');
+    moreWrap.className = 'onera-fbar__more';
+    moreWrap.id = baseId + '-more';
+    moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.className = 'onera-fbar__morebtn';
+    moreBtn.id = baseId + '-morebtn';
+    moreBtn.addEventListener('click', function () {
+      limit += PAGE_SIZE;
+      paint();
+      /* keep the button under the thumb/cursor rather than yanking
+         the page, but move focus on if it just disappeared */
+      if (moreWrap.style.display === 'none') el.focus && el.focus();
+      else moreBtn.focus();
+    });
+    moreWrap.appendChild(moreBtn);
+    if (el.nextSibling) el.parentNode.insertBefore(moreWrap, el.nextSibling);
+    else el.parentNode.appendChild(moreWrap);
+  } else {
+    countEl = document.getElementById(baseId + '-count');
+    resetEl = document.getElementById(baseId + '-reset');
+    moreWrap = document.getElementById(baseId + '-more');
+    moreBtn = document.getElementById(baseId + '-morebtn');
   }
 
-  renderList(document.getElementById(searchId) ? document.getElementById(searchId).value : '');
+  renderList();
 }
+
+function renderClubFixtures(clubKey, elId) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  /* A club's own page shows both its home fixtures and its away
+     fixtures. Every fixture still has exactly one underlying page —
+     owned by the home club — so an away fixture card here links to
+     that same home-club page rather than a separate one.
+     Domestic and international fixtures are MERGED, not either/or:
+     a club with both a domestic league and a European campaign used
+     to silently lose the European half. */
+  var domestic = [], intl = [];
+  try {
+    domestic = getFixtures().filter(function (f) { return f.homeShort === clubKey || f.awayShort === clubKey; });
+  } catch (e) {}
+  if (typeof getIntlFixtures === 'function') {
+    try {
+      intl = getIntlFixtures().filter(function (f) { return f.homeShort === clubKey || f.awayShort === clubKey; });
+    } catch (e) {}
+  }
+  if (!intl.length && typeof getIntlFixturesByClub === 'function') {
+    try { intl = getIntlFixturesByClub(clubKey); } catch (e) {}
+  }
+  var fixtures = oneraMergeFixtures(domestic, intl);
+
+  if (!fixtures.length) {
+    el.innerHTML = '<div style="padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;">No upcoming fixtures</div>';
+    return;
+  }
+  oneraSortFixtures(fixtures);
+
+  /* club's display name, for the placeholder + empty state */
+  var clubDisplayName = fixtures[0]
+    ? (fixtures[0].homeShort === clubKey ? fixtures[0].home : fixtures[0].away)
+    : clubKey;
+
+  oneraRenderFixtureList({
+    el: el,
+    baseId: elId,
+    fixtures: fixtures,
+    label: clubDisplayName,
+    clubKey: clubKey,
+    showSide: true,
+    showComp: true
+  });
+}
+
+/* Competition hub pages. `competition` is matched against the same
+   canonical label the dropdowns use, so "La Liga · 2026/27" and
+   "La Liga" both land in the same bucket. Home/away is meaningless
+   here (there is no club to be relative to) so that toggle is off,
+   as is the competition dropdown — the page IS the competition. */
+function renderCompetitionFixtures(competition, elId) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  var want = oneraCompetitionOf({ competition: competition });
+  var domestic = [], intl = [];
+  function pick(list) {
+    return list.filter(function (f) { return oneraCompetitionOf(f) === want; });
+  }
+  if (typeof getFixtures === 'function') {
+    try { domestic = pick(getFixtures()); } catch (e) {}
+  }
+  if (typeof getIntlFixtures === 'function') {
+    try { intl = pick(getIntlFixtures()); } catch (e) {}
+  }
+  var fixtures = oneraMergeFixtures(domestic, intl);
+
+  if (!fixtures.length) {
+    /* Honest empty state — never invent fixtures to fill the grid. */
+    el.innerHTML = '<div style="grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;line-height:1.9;">No ' + want + ' fixtures are on sale yet<br><span style="text-transform:none;letter-spacing:.04em;font-family:var(--font-body);font-size:13px;">Dates are released by the league — pick a club below, or <a href="enquiry.html" style="color:var(--accent);">ask a host</a>.</span></div>';
+    return;
+  }
+  oneraSortFixtures(fixtures);
+
+  oneraRenderFixtureList({
+    el: el,
+    baseId: elId,
+    fixtures: fixtures,
+    label: want,
+    clubKey: null,
+    showSide: false,
+    showComp: false
+  });
+}
+
+/* ═══════════════════════════════════════════════════════
+   Ticket-quantity picker for the single-event sport pages
+   (boxing, tennis, F1). Those pages already say WHAT you are
+   buying via the Standard/Hospitality tier links, but sent the
+   enquiry without ever asking HOW MANY — so every enquiry needed
+   a follow-up message before a host could quote. This injects one
+   quantity control per event and folds the choice into whichever
+   tier link is clicked. Concerts has its own richer section +
+   quantity form and is deliberately left alone.
+═══════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  function injectCss() {
+    if (document.getElementById('onera-qty-css')) return;
+    var s = document.createElement('style');
+    s.id = 'onera-qty-css';
+    s.textContent = [
+      '.onera-qty{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap;}',
+      '.onera-qty__label{font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);}',
+      '.onera-qty__sel{background:transparent;border:1px solid var(--line);padding:9px 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;outline:none;transition:border-color .15s ease;}',
+      '.onera-qty__sel:hover{border-color:var(--ink);}',
+      '.onera-qty__sel:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}',
+      '.onera-qty__hint{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.75;}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  var QTYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'];
+
+  function build(tierBlock, idx) {
+    var wrap = document.createElement('div');
+    wrap.className = 'onera-qty';
+    var id = 'onera-qty-' + idx;
+
+    var label = document.createElement('label');
+    label.className = 'onera-qty__label';
+    label.setAttribute('for', id);
+    label.textContent = 'How many tickets?';
+
+    var sel = document.createElement('select');
+    sel.className = 'onera-qty__sel';
+    sel.id = id;
+    QTYS.forEach(function (q) {
+      var o = document.createElement('option');
+      o.textContent = q;
+      if (q === '2') o.selected = true;
+      sel.appendChild(o);
+    });
+
+    var hint = document.createElement('span');
+    hint.className = 'onera-qty__hint';
+    hint.textContent = 'Seated together where available';
+
+    wrap.appendChild(label);
+    wrap.appendChild(sel);
+    wrap.appendChild(hint);
+    tierBlock.parentNode.insertBefore(wrap, tierBlock);
+
+    /* fold the choice into the tier link at click time, so the
+       enquiry form receives it as ?guests= like every other page */
+    tierBlock.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href*="enquiry.html"]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href').replace(/([&?])guests=[^&]*/g, '');
+      href += (href.indexOf('?') === -1 ? '?' : '&') + 'guests=' + encodeURIComponent(sel.value);
+      a.setAttribute('href', href);
+    });
+  }
+
+  function init() {
+    /* concerts already asks for section + quantity — don't double up */
+    if (document.querySelector('.gig-enquire')) return;
+    var blocks = document.querySelectorAll('.tier-options');
+    if (!blocks.length) return;
+    injectCss();
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].previousElementSibling &&
+          blocks[i].previousElementSibling.className === 'onera-qty') continue;
+      build(blocks[i], i);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

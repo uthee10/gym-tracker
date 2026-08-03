@@ -1,4 +1,4 @@
-/* Selhurst Park zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Selhurst Park zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'East_R': 'away',

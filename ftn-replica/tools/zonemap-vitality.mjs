@@ -1,4 +1,4 @@
-/* Vitality Stadium zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Vitality Stadium zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'EAST': 'na',

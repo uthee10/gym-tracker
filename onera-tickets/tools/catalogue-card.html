@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Onera — Catalogue Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  /* ═══════════════════════════════════════════════════════
+     ONERA — WhatsApp Business catalogue card
+     Renders ONE stadium map as a square 800×800 CSS-px card.
+     Screenshot #card at device_scale_factor=2 → 1600×1600 PNG.
+     Additive tool page: touches nothing on the live site.
+  ═══════════════════════════════════════════════════════ */
+  :root {
+    --ink:    #0E1318;
+    --ink-2:  #161C23;
+    --bone:   #F2EEE4;
+    --accent: #E8612E;
+    --muted:  #6B6560;
+    --surface:#FDFCF9;
+
+    --pad:    46px;   /* card side gutter */
+    --map-w:  668px;  /* fixed map box — letterboxes every aspect ratio */
+    --map-h:  430px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #05080B;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { display: flex; align-items: flex-start; justify-content: flex-start; }
+
+  /* ── the exported square ───────────────────────────── */
+  #card {
+    position: relative;
+    width: 800px;
+    height: 800px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(60% 55% at 50% 44%, rgba(232,97,46,.06) 0%, rgba(14,19,24,0) 72%),
+      linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: var(--bone);
+  }
+
+  /* faint structural grid, mirrors brand_assets/og-image.svg at 4% */
+  .grid { position: absolute; inset: 0; pointer-events: none; }
+  .grid i {
+    position: absolute;
+    background: var(--bone);
+    opacity: .04;
+  }
+  .grid .h { left: 0; right: 0; height: 1px; }
+  .grid .v { top: 0; bottom: 0; width: 1px; }
+
+  /* thin accent rules top + bottom */
+  .bar-top {
+    position: relative;
+    z-index: 2;
+    height: 5px;
+    flex: 0 0 5px;
+    background: var(--accent);
+  }
+  .bar-bot {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background: var(--accent);
+    opacity: .32;
+    z-index: 2;
+  }
+  /* vertical accent hairline, echoing the OG image */
+  .rule-left {
+    position: absolute;
+    left: 22px; top: 56px; bottom: 56px;
+    width: 3px;
+    background: var(--accent);
+    opacity: .3;
+    z-index: 2;
+  }
+
+  /* ── header ────────────────────────────────────────── */
+  .head {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    padding: 30px var(--pad) 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .wordmark {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -.03em;
+    color: var(--bone);
+  }
+  .wordmark span { color: var(--accent); }
+  .kicker {
+    margin-top: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: .42em;
+    color: rgba(242,238,228,.42);
+  }
+  .chip {
+    margin-top: 4px;
+    padding: 8px 14px;
+    border: 1px solid rgba(232,97,46,.34);
+    background: rgba(232,97,46,.10);
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: .3em;
+    color: var(--accent);
+  }
+
+  /* ── map ───────────────────────────────────────────── */
+  .map-wrap {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 var(--pad);
+  }
+  .surface {
+    padding: 20px;
+    border-radius: 6px;
+    background: var(--surface);
+    /* layered, colour-tinted, low-opacity depth — no flat shadow */
+    box-shadow:
+      0 1px 2px rgba(5,8,11,.55),
+      0 14px 30px -10px rgba(5,8,11,.62),
+      0 34px 68px -26px rgba(232,97,46,.20),
+      0 0 0 1px rgba(242,238,228,.07);
+  }
+  #map {
+    width: var(--map-w);
+    height: var(--map-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  /* Beat traced-map.js's injected `.traced-map{width:100%;height:auto}`
+     so the SVG fills the fixed box and preserveAspectRatio="xMidYMid meet"
+     letterboxes it — never cropped, never distorted. */
+  #card #map .traced-map {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: var(--surface);
+  }
+
+  /* ── footer ────────────────────────────────────────── */
+  .foot {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    padding: 26px var(--pad) 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .foot-l { min-width: 0; }
+  #name {
+    font-family: 'Anton', 'Arial Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1.02;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    color: var(--bone);
+    white-space: nowrap;
+  }
+  #club {
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  #cap {
+    margin-top: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: .16em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  #cap:empty { display: none; }
+  .foot-r {
+    flex: 0 0 auto;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    letter-spacing: .12em;
+    color: rgba(242,238,228,.30);
+  }
+
+  .err {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 16px;
+    color: var(--accent); background: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<div id="card">
+  <div class="grid">
+    <i class="h" style="top:266px"></i>
+    <i class="h" style="top:533px"></i>
+    <i class="v" style="left:266px"></i>
+    <i class="v" style="left:533px"></i>
+  </div>
+  <div class="rule-left"></div>
+
+  <div class="bar-top"></div>
+
+  <header class="head">
+    <div>
+      <div class="wordmark">onera<span>.</span></div>
+      <div class="kicker">HOSPITALITY</div>
+    </div>
+    <div class="chip">SEATING MAP</div>
+  </header>
+
+  <div class="map-wrap">
+    <div class="surface">
+      <div id="map"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-l">
+      <div id="name"></div>
+      <div id="club"></div>
+      <div id="cap"></div>
+    </div>
+    <div class="foot-r">
+      @onerahospitality
+    </div>
+  </footer>
+
+  <div class="bar-bot"></div>
+</div>
+
+<script src="../js/traced-stadiums.js"></script>
+<script src="../js/traced-map.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  window.__cardReady = false;
+  window.__cardError = null;
+
+  function fail(msg) {
+    window.__cardError = msg;
+    var d = document.createElement('div');
+    d.className = 'err';
+    d.textContent = msg;
+    document.getElementById('card').appendChild(d);
+    window.__cardReady = true;
+  }
+
+  var key = new URLSearchParams(location.search).get('key') || 'che';
+  var DB = window.TRACED_STADIUMS || {};
+  var DEF = DB[key];
+  if (!DEF) { fail('Unknown stadium key: ' + key); return; }
+
+  /* map */
+  window.renderTracedMap(document.getElementById('map'), DEF);
+
+  /* text — accents are preserved verbatim here; only filenames flatten */
+  var elName = document.getElementById('name');
+  var elClub = document.getElementById('club');
+  var elCap  = document.getElementById('cap');
+
+  elName.textContent = DEF.name || key;
+  elClub.textContent = DEF.club || '';
+
+  var cap = DEF.capacity;
+  if (cap !== undefined && cap !== null && cap !== '') {
+    var n = typeof cap === 'number' ? cap : parseInt(String(cap).replace(/[^0-9]/g, ''), 10);
+    elCap.textContent = isNaN(n)
+      ? String(cap).toUpperCase() + ' CAPACITY'
+      : n.toLocaleString('en-GB') + ' CAPACITY';
+  }
+
+  /* shrink-to-fit so long names/clubs stay on one line inside the gutter */
+  function fit(el, start, min) {
+    if (!el.textContent) return;
+    var avail = el.parentNode.clientWidth;
+    var size = start;
+    el.style.fontSize = size + 'px';
+    while (el.scrollWidth > avail && size > min) {
+      size -= 1;
+      el.style.fontSize = size + 'px';
+    }
+  }
+
+  function layout() {
+    fit(elName, 50, 26);
+    fit(elClub, 13, 9);
+    fit(elCap, 11, 8);
+  }
+
+  var faces = [
+    '800 36px Sora', '400 50px Anton',
+    '700 13px "JetBrains Mono"', '500 10px "JetBrains Mono"',
+    '400 14px "Space Grotesk"'
+  ];
+
+  Promise.all(faces.map(function (f) {
+    return document.fonts.load(f).catch(function () {});
+  }))
+    .then(function () { return document.fonts.ready; })
+    .then(function () {
+      layout();
+      /* one extra frame so the SVG has laid out at final metrics */
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { window.__cardReady = true; });
+      });
+    });
+})();
+</script>
+</body>
+</html>

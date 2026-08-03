@@ -1,4 +1,4 @@
-/* Estádio da Luz zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Estádio da Luz zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   '1-1': 'cat3',

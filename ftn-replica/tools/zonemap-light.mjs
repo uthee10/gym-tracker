@@ -1,4 +1,4 @@
-/* Stadium of Light zone mapping — finalized from FTN fill groups (2026-07-15) */
+/* Stadium of Light zone mapping — finalized from FTN fill groups (2026-08-03) */
 
 const byId = {
   'L1': 'cat1',
