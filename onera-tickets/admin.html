@@ -83,6 +83,7 @@
       <button class="adm-tab active" data-tab="prices" onclick="switchTab('prices')">Ticket Prices</button>
       <button class="adm-tab" data-tab="orders" onclick="switchTab('orders')">Order Management</button>
       <button class="adm-tab" data-tab="fixturewatch" id="fw-tab-btn" onclick="switchTab('fixturewatch')">Fixture Watch <span id="fw-badge" style="display:none;background:var(--accent);color:#fff;font-size:8px;letter-spacing:.1em;font-family:var(--font-mono);padding:2px 7px;border-radius:10px;margin-left:4px;vertical-align:middle;"></span></button>
+      <button class="adm-tab" data-tab="sellers" onclick="switchTab('sellers')">Sellers</button>
     </div>
 
     <!-- TAB: PRICES -->
@@ -306,12 +307,21 @@
 
     </div><!-- /tab-fixturewatch -->
 
+    <!-- TAB: SELLERS (backend-only — never rendered on public pages) -->
+    <div id="tab-sellers" style="display:none;">
+      <div style="margin-bottom:20px;padding:14px 20px;background:var(--pitch);color:var(--bone);font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;">
+        Seller assignment is internal only. Nothing here is ever shown to site visitors.
+      </div>
+      <div id="seller-registry" style="margin-bottom:28px;"></div>
+      <div id="seller-fixture-list"></div>
+    </div><!-- /tab-sellers -->
+
   </div><!-- /admin-wrap -->
 </div><!-- /admin-panel -->
 
 <script src="js/data.js"></script>
 <script src="js/intl-data.js"></script><script src="js/live-fixtures.js"></script>
-<script src="js/business-config.js"></script><script src="js/nav.js"></script>
+<script src="js/business-config.js"></script><script src="js/sellers-config.js"></script><script src="js/nav.js"></script>
 <script>
   const ADMIN_USER = 'onera';    /* ← Change username here */
   const ADMIN_PW   = 'onera2026'; /* ← Change password here */
@@ -487,6 +497,39 @@
     URL.revokeObjectURL(url);
   }
 
+  /* ══════════════════════════════════════════════════════
+     SELLERS (backend-only — never rendered on public pages)
+  ══════════════════════════════════════════════════════ */
+  function renderSellerRegistry() {
+    const el = document.getElementById('seller-registry');
+    el.innerHTML = '<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Registered sellers</div>'
+      + ONERA_SELLERS.map(s => `
+        <div style="padding:10px 14px;border:1px solid var(--line);margin-bottom:6px;font-size:13px;">
+          <strong>${s.id}</strong> — ${s.legalName}${s.isDefault ? ' <span style="color:var(--muted);">(default)</span>' : ''}
+        </div>
+      `).join('');
+  }
+
+  function renderSellerFixtureList() {
+    const el = document.getElementById('seller-fixture-list');
+    const fixtures = FIXTURES_DEFAULT;
+    el.innerHTML = '<div style="font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-bottom:10px;">Assign seller per fixture</div>'
+      + fixtures.map(f => {
+          const current = (() => { try { return localStorage.getItem('onera_seller_' + f.id) || 'seller-primary'; } catch (e) { return 'seller-primary'; } })();
+          const options = ONERA_SELLERS.map(s => `<option value="${s.id}" ${s.id === current ? 'selected' : ''}>${s.id}</option>`).join('');
+          return `
+            <div style="display:flex;align-items:center;gap:14px;padding:8px 14px;border-top:1px solid var(--line);font-size:13px;">
+              <span style="min-width:220px;">${f.home} vs ${f.away}</span>
+              <select onchange="setFixtureSeller('${f.id}', this.value)" style="font-family:var(--font-body);font-size:13px;padding:4px 8px;">${options}</select>
+            </div>
+          `;
+        }).join('');
+  }
+
+  function setFixtureSeller(fixtureId, sellerId) {
+    try { localStorage.setItem('onera_seller_' + fixtureId, sellerId); } catch (e) {}
+  }
+
   /* Focus username field on load */
   window.addEventListener('load', () => document.getElementById('user-input').focus());
 
@@ -497,9 +540,11 @@
     document.getElementById('tab-prices').style.display      = tab === 'prices'       ? '' : 'none';
     document.getElementById('tab-orders').style.display      = tab === 'orders'       ? '' : 'none';
     document.getElementById('tab-fixturewatch').style.display= tab === 'fixturewatch' ? '' : 'none';
+    document.getElementById('tab-sellers').style.display     = tab === 'sellers'      ? '' : 'none';
     document.querySelectorAll('.adm-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     if (tab === 'orders')       { populateFixtureDropdown(); renderOrderList(); renderOrderStats(); }
     if (tab === 'fixturewatch') { fwRenderTBC(); fwRenderAutoResults(); }
+    if (tab === 'sellers')      { renderSellerRegistry(); renderSellerFixtureList(); }
   }
 
   /* ══════════════════════════════════════════════════════
